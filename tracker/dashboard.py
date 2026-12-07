@@ -371,8 +371,8 @@ def render(snapshot, history, cfg, tr=None):
     oo_rows = []
     none = f"<li class='muted'>{L('none found', 'niets gevonden')}</li>"
     for comp in ["GoDutch"] + competitors:
-        offs = collect(comp, "offers")[:4]
-        onb = collect(comp, "onboarding")[:2]
+        offs = collect(comp, "offers")[:6]
+        onb = collect(comp, "onboarding")[:3]
         oo_rows.append(
             f"<tr class='{'us' if comp == 'GoDutch' else ''}' data-s='{both(comp, *offs, *onb, *(tr.get(x, '') for x in offs + onb))}'><td>{E(comp)}</td>"
             f"<td><ul class='clean'>{''.join(f'<li>{S(o)}</li>' for o in offs) or none}</ul></td>"
