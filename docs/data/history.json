@@ -1,5 +1,364 @@
 [
  {
+  "run_at": "2026-12-07T21:57:40+00:00",
+  "first_run": false,
+  "ok": 22,
+  "broken": 0,
+  "newly_broken": [],
+  "changes": [
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Smooth!” — Works very smooth, happy with it."
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Getting error messages non stop” — Error messages all over."
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Best bank for international SaaS” — This bank is a step further in comparison to your national banks. The benefits for international business is really good and trustworthy."
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Costumer service” — Their costumer is like my girlfriend: non-existent. \n\nCostumer service, more like service in costume? 🤡"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Account frozen, no reason given” — Business account restricted since 9 October 2026 \"for routine security checks\". Card frozen, €7,364 Apple payment declined, 3D Secure prompt never arrived. Supp"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Van deze tijd!!” — De dames en heren van Revolut bedankt voor de fijne app en samenwerking ben super blij met de app alles is tot nu toe heel duidelijk en simpel!"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Best bank” — Meerdere banken gehad maar Revolut springt er bovenuit. Zeer tevreden!"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Top” — Geweldig"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Banking made hard” — Good job!"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Love this bank” — Love it"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 4★ review: “Een feedback punt” — Alles top, modern, goed. Alleen waneer een betaling op de laptop gedaan wordt. Moet het geautoriseerd worden via mobiel. \n\nMaar als je al in de app zit, komt de"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Waardeloos bedrijf” — Als de bedrijfsnaam ze niet aanstaat kan je helaas geen klant worden omdat er dus blijkbaar onderscheid gemaakt word. Je moet uiteraard wel eerst betalen voorda"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Marketing spam via pushes” — Stop spamming with your pushups about merchant account. I’m not interested and won’t be."
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “what banking should be like” — it's so easy with revolut, you're left to wonder why other banks make it so hard - switching everything!\n\nthe app can be confusing tho"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Better pricing than Swedbank” — Much better pricing than swedbank for all transactions"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Toppp” — Toppp"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Waardeloze bank” — Zonder uitleg zeggen ze jouw rekening op"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “It’s a disgrace,” — If you want to take contactless payments then stay away. I stated that I wanted it for uber and submitted my documents for the merchant account and they approve"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Black screen” — After logging in I see my personal overview for 1 sec followed by a black screen on the app. The only way to log in is via laptop QR code daling for comfirmatio"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Goede app” — Makkelijk en vooral heel snel"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Useless” — Useless customer service\n\nThe meaning of incompetent\n((Do not get trapped ))"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Dit is modern bankieren!” — Ik zit zowel zakelijk als privé bij Revolut sinds dit jaar en wat een verademing is het platform dat ze bieden. Alles in hand bereik, gemakkelijk te gebruiken, "
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Beste zakelijke bank in NL” — Zeer tevreden met revolut altijd persoonlijk contact en een gebruiksvriendelijk interface"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Top” — Top bank"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Awesome” — This is a great app. Especially because some other payment companies make it so unnecessary complicated."
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Top” — Top"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Profesjonalna obsługa” — Przelewy natychmiastowe, bardzo szeroka opcja zarządzania i dająca tym samym wiele opcji współprac w przełożeniu na rozwój."
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Unreliable bank” — The app itself is good, but Revolut can close your account anytime without any warning, even if you’ve provided all required documents. I use Revolut Business, "
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “SCAM!! Don’t use this bank.” — Terrible bank. They’re stealing and misleading you as a customer for their own benefit. We applied multiple referrals, and they didn’t pay us our rewards. All i"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Top bank” — Hele fijne bank"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Great Customer Service” — The customer service was excellent!! They were attentive, kind, and fast. They solve my problem within a day, and I am honestly shocked of how good and responsi"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Revolut banking best Business banking experience” — After being with many professional/business banks this is the first one where I’m not having a feature that annoyed me yet. Been using for 2 months without any "
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Functies ontbreken” — Op website staan meer functies genoemd. Sluit abonnement af en dan vind je, na bevestiging van alle stappen, in de FAQ dat bepaalde functies zoals crypto niet m"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Gtvg” — Tu high"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Want to close account” — Want to close account and have to provide all kind of proof"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Strange” — My account is closed without a reason! Uncredible"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “No support for GrapheneOS” — What a shame, closing my accounts"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Watch out” — I received a transfer once that was blocked by Revolut. They never provided me with a response and their support have now stopped answering me.\nThey kept the mo"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Prim” — Niet geweldig"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Verification” — Terrible. Submitted ton of official documents. Still not accepted as ‘proof’. Think about it: Tax, regional tax, invoice Internet, health care, pension insuranc"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Quick” — Nice"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Impossible to open, no response on service requests” — Tried opening an account for over a month. Everything I either get a password is incorrect, check with your company owner or you’re not the owner of your compan"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Snel en betrouwbaar” — De app werkt super snel geld overschrijven van land naar land gaat binnen enkele seconden. Aanrader voor iedereen!!!"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Terrible customer support” — Customer support is just useless. The business is charged for absolutely everything. Don’t support standard statement export formats. Can’t wait to change it."
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Doesnt work” — The application does not work. It constantly gives errors. It is impossible to log in via web browser with qr code. It gives qr code expired error. They could n"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 3★ review: “Why isnt Revolut connected to snel start accoubting software yet?” — Revolut is cool but we cant connect it to iurnaccounting software so we have difficulties to use it"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Best bank” — easy , fast and reliable"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Er is geen betere” — Uitstekend! Prima online bank. Goed geschikt voor MKB. De eindige bank die accepteert klanten als Klanten."
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Poor communication” — I initially signed up for a free plan but was unexpectedly upgraded to a paid plan without my consent or any notification. When I contacted customer support, th"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Notifications” — Continuous notifications for nothing but to to increase engagement."
+   }
+  ]
+ },
+ {
   "run_at": "2026-12-07T21:55:24+00:00",
   "first_run": false,
   "ok": 22,
