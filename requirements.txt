@@ -1,2 +1,2 @@
-playwright==1.*
-pypdf==5.*
+playwright==1.60.0
+pypdf==6.21.4
