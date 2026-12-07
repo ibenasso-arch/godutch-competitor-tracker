@@ -16,10 +16,19 @@ A light tracker that checks what Dutch business-account competitors are doing, t
 | Rabobank, ING | Incumbents that entrepreneurs default to; Rabo's €0 ZZP account is the price anchor |
 | GoDutch | Own baseline, so the differences are visible |
 
-Signals, chosen because they are what someone sees right before choosing an account:
-- **Pricing page:** prices, plan names, free periods
-- **Homepage:** headline and campaign/bonus copy
-- **App Store:** rating, number of ratings, new reviews (what customers complain about = what GoDutch can promise)
+Signals, ranked by how much they move sign-ups. The dashboard sorts changes in this order and folds everything else away.
+
+| # | Signal | Why it matters for sign-ups | How it's tracked |
+|---|---|---|---|
+| 1 | **Sign-up offers** (bonus, free months, cashback) | They change most often and target the same person at the same moment | Offer lines pulled from pricing pages, homepages and comparison sites |
+| 2 | **Entry price / free plan** | The first number people compare | € prices on pricing pages and fee documents |
+| 3 | **Onboarding promise** ("open in 5 minutes") | GoDutch's biggest leak is the identity check; competitors' speed promises set the expectation | Phrases like "binnen 5 minuten" or "within 1 working day" |
+| 4 | **Comparison-site ranking** | Entrepreneurs read these lists while choosing | Rank of every account in Onderneming.nl's "best business accounts for ZZP'ers" |
+| 5 | **Complaints** (1–2★ reviews) | Reasons to switch, and material for GoDutch's messaging | Apple's App Store API |
+| 6 | **Headline** | Shows the positioning a competitor leads with | First heading on each page |
+| – | **Ads** | What competitors pay to say | Links to the Meta, Google and LinkedIn ad libraries per competitor. Automatic collection needs a Meta API token (next step) |
+
+**Assumption:** this ranking is my judgment. Week-one check: compare it with the "How did you discover GoDutch" answers and ask new sign-ups which accounts they compared and what decided it.
 
 ## How it works
 

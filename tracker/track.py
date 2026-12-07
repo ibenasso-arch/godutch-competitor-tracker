@@ -33,6 +33,23 @@ PROMO_RE = re.compile(
     re.I,
 )
 PRICE_RE = re.compile(r"€\s?\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?(?!\d)")
+# Sign-up offers: the signal most likely to move a comparing entrepreneur
+OFFER_RE = re.compile(
+    r"bonus|welkomst|welcome (bonus|offer|gift)|cadeau|\bontvang je\b|\bkorting\b|\bdiscount\b|\bactie\b|startersactie|"
+    r"\baanbieding\b|\boffers?\b|\bpromo\b|"
+    r"(eerste|first)\s+\d+\s+(maanden|months)|\d+\s+(maanden|months)\s+(gratis|free)|gratis\s+voor|free\s+for|"
+    r"cashback|\btrial\b|proefperiode",
+    re.I,
+)
+# Onboarding promise: how fast / how easy opening an account is claimed to be
+ONBOARD_RE = re.compile(
+    r"[^.\n]{0,60}\b(binnen|in|within|under|onder)\s+(\d+|een|één|a|one)\s*"
+    r"(minuten|minuut|minutes?|min\.?|uur|hours?|werkdagen|werkdag|dagen|dag|business days?|working days?|days?)\b[^.\n]{0,60}"
+    r"|[^.\n]{0,60}\b(direct|instant|meteen|same day|dezelfde dag|vandaag nog)\b[^.\n]{0,40}(rekening|account|iban|open)[^.\n]{0,40}",
+    re.I,
+)
+# Order of importance for sign-ups (see README)
+KEY_TYPES = ["offer", "price", "onboarding", "ranking", "complaint", "headline"]
 
 
 def now():
@@ -164,13 +181,37 @@ def extract_page(text, h1):
         if PROMO_RE.search(l) and l.lower() not in seen:
             seen.add(l.lower())
             promos.append(l)
+    onboarding = []
+    for m in ONBOARD_RE.finditer(re.sub(r"[ \t]+", " ", text)):
+        s = m.group(0).strip()
+        if s and s.lower() not in {o.lower() for o in onboarding}:
+            onboarding.append(s[:160])
     return {
         "headline": h1[:200],
         "prices": sorted({norm_price(p) for p in PRICE_RE.findall(text)}),
+        "offers": [p for p in promos if OFFER_RE.search(p)][:20],
+        "onboarding": onboarding[:10],
         "promo_lines": promos[:60],
         "text_hash": hashlib.sha1(re.sub(r"\s+", " ", text).encode()).hexdigest()[:12],
         "chars": len(text),
     }
+
+
+TRACKED = ["GoDutch", "bunq", "Knab", "Qonto", "Revolut", "Finom", "Rabobank", "ING", "ABN AMRO", "Triodos", "N26", "Wise"]
+
+
+def extract_ranking(text):
+    """Parse a numbered 'best business accounts' list: lines '1', '<rating word>', '<product>', '<badge?>'."""
+    lines = [l.strip() for l in text.splitlines() if l.strip()]
+    rows = []
+    for i, l in enumerate(lines[:-2]):
+        if re.fullmatch(r"\d{1,2}", l) and int(l) == len(rows) + 1 and len(lines[i + 2]) < 80:
+            product = lines[i + 2]
+            badge = lines[i + 3] if i + 3 < len(lines) and OFFER_RE.search(lines[i + 3]) and len(lines[i + 3]) < 80 else ""
+            brand = next((n for n in TRACKED if n.lower() in product.lower()), product.split()[0])
+            rows.append({"rank": int(l), "product": product, "brand": brand, "badge": badge})
+    gd = next((r["rank"] for r in rows if r["brand"] == "GoDutch"), None)
+    return {"ranking": rows, "godutch_rank": gd}
 
 
 def health(source, status, text, error):
@@ -187,6 +228,8 @@ def health(source, status, text, error):
         return f"expected text missing: {', '.join(missing)} (page changed or moved)"
     if source["signal"] in ("pricing", "fee_document") and not PRICE_RE.search(text):
         return "pricing source shows no € prices"
+    if source["signal"] == "ranking" and len(extract_ranking(text)["ranking"]) < 3:
+        return "ranking list not found (page layout changed)"
     return None
 
 
@@ -197,7 +240,7 @@ def key(s):
 
 
 def diff(src, old, new):
-    """List of human-readable changes for one source."""
+    """List of human-readable changes for one source, each tagged with a type (see KEY_TYPES)."""
     if not old or old.get("status") != "OK" or new.get("status") != "OK":
         return []
     o, n, ch = old["data"], new["data"], []
@@ -209,7 +252,22 @@ def diff(src, old, new):
         old_ids = {r["id"] for r in o["reviews"]}
         for r in n["reviews"]:
             if r["id"] not in old_ids:
-                ch.append({"type": "review", "text": f"New {r['rating']}★ review: “{r['title']}” — {r['text'][:160]}"})
+                t = "complaint" if r["rating"] <= 2 else "review"
+                ch.append({"type": t, "text": f"New {r['rating']}★ review: “{r['title']}” — {r['text'][:160]}"})
+        return ch
+    if src["signal"] == "ranking":
+        def fmt(rows):
+            return {r["brand"]: r["rank"] for r in rows}
+        a, b = fmt(o["ranking"]), fmt(n["ranking"])
+        for brand in sorted(set(a) | set(b)):
+            if a.get(brand) != b.get(brand):
+                was = f"#{a[brand]}" if brand in a else "not listed"
+                now_ = f"#{b[brand]}" if brand in b else "not listed"
+                ch.append({"type": "ranking", "text": f"{brand}: {was} → {now_}"})
+        ob = {r["brand"]: r["badge"] for r in o["ranking"]}
+        for r in n["ranking"]:
+            if r["badge"] and r["badge"] != ob.get(r["brand"]):
+                ch.append({"type": "offer", "text": f"{r['brand']} now highlighted with: “{r['badge']}”"})
         return ch
     if o["headline"] != n["headline"]:
         ch.append({"type": "headline", "text": f"Headline changed: “{o['headline']}” → “{n['headline']}”"})
@@ -217,12 +275,20 @@ def diff(src, old, new):
         ch.append({"type": "price", "text": f"New price on page: {p}"})
     for p in sorted(set(o["prices"]) - set(n["prices"])):
         ch.append({"type": "price", "text": f"Price removed from page: {p}"})
+    for l in n.get("onboarding", []):
+        if l not in o.get("onboarding", []):
+            ch.append({"type": "onboarding", "text": f"New onboarding promise: “{l}”"})
+    for l in o.get("onboarding", []):
+        if l not in n.get("onboarding", []):
+            ch.append({"type": "onboarding", "text": f"Onboarding promise removed: “{l}”"})
     for l in n["promo_lines"]:
         if l not in o["promo_lines"]:
-            ch.append({"type": "promo", "text": f"New campaign/feature text: “{l}”"})
+            t = "offer" if OFFER_RE.search(l) else "promo"
+            ch.append({"type": t, "text": f"{'New offer' if t == 'offer' else 'New text'}: “{l}”"})
     for l in o["promo_lines"]:
         if l not in n["promo_lines"]:
-            ch.append({"type": "promo_removed", "text": f"Removed text: “{l}”"})
+            t = "offer" if OFFER_RE.search(l) else "promo_removed"
+            ch.append({"type": t, "text": f"{'Offer removed' if t == 'offer' else 'Removed text'}: “{l}”"})
     return ch
 
 
@@ -251,7 +317,7 @@ def run():
             else:
                 status, text, h1, err = pages[s["url"]]
                 problem = health(s, status, text, err)
-                data = None if problem else extract_page(text, h1)
+                data = None if problem else (extract_ranking(text) if s["signal"] == "ranking" else extract_page(text, h1))
         except Exception as e:
             data, problem = None, f"error: {str(e)[:200]}"
 
@@ -270,7 +336,8 @@ def run():
                     f"https://apps.apple.com/nl/app/id{s['app_id']}"})
         results[k] = res
         for c in diff(s, old, res):
-            changes.append({"competitor": s["competitor"], "signal": s["signal"], **c})
+            changes.append({"competitor": s["competitor"], "signal": s["signal"],
+                            "key": c["type"] in KEY_TYPES, **c})
 
     snapshot = {"run_at": run_at.isoformat(), "results": results}
     SNAPS.mkdir(parents=True, exist_ok=True)
@@ -289,7 +356,7 @@ def run():
     HISTORY.write_text(json.dumps(history[:200], ensure_ascii=False, indent=1))
 
     from dashboard import render
-    DASHBOARD.write_text(render(snapshot, history))
+    DASHBOARD.write_text(render(snapshot, history, cfg))
 
     print(f"Run {run_at.isoformat()}: {len(results)} sources, {len(changes)} changes, "
           f"{history[0]['broken']} broken ({len(newly_broken)} new)")

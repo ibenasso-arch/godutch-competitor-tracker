@@ -1,8 +1,19 @@
 {
-  "_help": "One entry per source. To add a competitor: copy a block, change name/url, save, re-run. 'expect' = words that must appear, otherwise the source is flagged BROKEN (page moved or layout changed). 'via' = where the data comes from when the company's own site blocks automated visits. Every URL must be allowed by that site's robots.txt; the tracker checks this before each visit.",
+  "_help": "One entry per source. To add a competitor: copy a block, change name/url, save, re-run. 'expect' = words that must appear, otherwise the source is flagged BROKEN (page moved or layout changed). 'via' = where the data comes from when the company's own site blocks automated visits. Every URL must be allowed by that site's robots.txt; the tracker checks this before each visit. 'competitors' = website domain per company, used for the ad library links. A new competitor needs a source block and a line here.",
+  "competitors": {
+    "GoDutch": {"domain": "godutch.com"},
+    "bunq": {"domain": "bunq.com"},
+    "Knab": {"domain": "knab.nl"},
+    "Qonto": {"domain": "qonto.com"},
+    "Revolut Business": {"domain": "revolut.com", "ad_search": "Revolut Business"},
+    "Finom": {"domain": "finom.co"},
+    "Rabobank": {"domain": "rabobank.nl"},
+    "ING": {"domain": "ing.nl", "ad_search": "ING Nederland"}
+  },
   "sources": [
     {"competitor": "GoDutch", "signal": "pricing", "url": "https://godutch.com/en/pricing", "expect": ["Starter", "Pro"]},
     {"competitor": "GoDutch", "signal": "app_store", "app_id": "6745019017"},
+    {"competitor": "Comparison site", "signal": "ranking", "url": "https://www.onderneming.nl/zakelijke-rekening/top-3/", "expect": ["beste zakelijke"], "via": "Onderneming.nl: best business accounts for ZZP'ers"},
     {"competitor": "bunq", "signal": "pricing", "url": "https://www.bunq.com/nl-nl/business/plans", "expect": ["Free", "Pro"]},
     {"competitor": "bunq", "signal": "homepage", "url": "https://www.bunq.com/nl-nl/business"},
     {"competitor": "bunq", "signal": "app_store", "app_id": "1021178150"},
