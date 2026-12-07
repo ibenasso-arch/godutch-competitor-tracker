@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   track:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # pinned: Playwright 1.60 does not support newer images
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
