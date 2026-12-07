@@ -96,8 +96,8 @@ def render(snapshot, history, cfg):
         rows = "".join(
             f"<tr class='{'us' if r['brand']=='GoDutch' else ''}'><td>#{r['rank']}</td><td>{E(r['product'])}</td><td>{E(r['badge'])}</td></tr>"
             for r in d["ranking"])
-        gd = f"GoDutch is <b>#{d['godutch_rank']}</b>" if d["godutch_rank"] else "<b>GoDutch is not in this list</b>"
-        rank_html = (f"<p class='muted'>{gd} on <a href='{E(rank_src['url'])}'>Onderneming.nl's best business accounts for ZZP'ers</a>, "
+        gd = f"GoDutch is <b>#{d['godutch_rank']}</b>" if d["godutch_rank"] else "<b>GoDutch is not in the featured spots</b>"
+        rank_html = (f"<p class='muted'>{gd} on <a href='{E(rank_src['url'])}'>{E(rank_src.get('via') or 'the comparison page')}</a>, "
                      f"a page entrepreneurs read while comparing.</p>"
                      f"<table><tr><th>Rank</th><th>Account</th><th>Highlighted offer</th></tr>{rows}</table>")
 

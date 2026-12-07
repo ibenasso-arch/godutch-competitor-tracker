@@ -200,15 +200,29 @@ def extract_page(text, h1):
 TRACKED = ["GoDutch", "bunq", "Knab", "Qonto", "Revolut", "Finom", "Rabobank", "ING", "ABN AMRO", "Triodos", "N26", "Wise"]
 
 
+RATING_WORDS = {"uitstekend", "zeer goed", "goed", "voldoende", "redelijk"}
+
+
 def extract_ranking(text):
-    """Parse a numbered 'best business accounts' list: lines '1', '<rating word>', '<product>', '<badge?>'."""
+    """Parse a numbered 'best accounts' list: a line with the rank number, then within the next 3 lines
+    the product name and optionally a highlighted offer (e.g. 'ACTIE: 6 maanden gratis')."""
     lines = [l.strip() for l in text.splitlines() if l.strip()]
     rows = []
-    for i, l in enumerate(lines[:-2]):
-        if re.fullmatch(r"\d{1,2}", l) and int(l) == len(rows) + 1 and len(lines[i + 2]) < 80:
-            product = lines[i + 2]
-            badge = lines[i + 3] if i + 3 < len(lines) and OFFER_RE.search(lines[i + 3]) and len(lines[i + 3]) < 80 else ""
-            brand = next((n for n in TRACKED if n.lower() in product.lower()), product.split()[0])
+    for i, l in enumerate(lines[:-1]):
+        if not (re.fullmatch(r"\d{1,2}", l) and int(l) == len(rows) + 1):
+            continue
+        product, badge = None, ""
+        for c in lines[i + 1:i + 4]:
+            if c.lower() in RATING_WORDS or len(c) > 80:
+                continue
+            if (OFFER_RE.search(c) or c.upper().startswith("ACTIE")) and not badge:
+                badge = c
+                continue
+            if product is None and not re.fullmatch(r"\d{1,2}", c):
+                product = c
+        if product:
+            # whole-word, case-sensitive match: "ING" must not match "Rekening"
+            brand = next((n for n in TRACKED if re.search(rf"\b{re.escape(n)}\b", product)), product.split()[0])
             rows.append({"rank": int(l), "product": product, "brand": brand, "badge": badge})
     gd = next((r["rank"] for r in rows if r["brand"] == "GoDutch"), None)
     return {"ranking": rows, "godutch_rank": gd}

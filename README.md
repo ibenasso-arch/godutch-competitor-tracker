@@ -23,7 +23,7 @@ Signals, ranked by how much they move sign-ups. The dashboard sorts changes in t
 | 1 | **Sign-up offers** (bonus, free months, cashback) | They change most often and target the same person at the same moment | Offer lines pulled from pricing pages, homepages and comparison sites |
 | 2 | **Entry price / free plan** | The first number people compare | € prices on pricing pages and fee documents |
 | 3 | **Onboarding promise** ("open in 5 minutes") | GoDutch's biggest leak is the identity check; competitors' speed promises set the expectation | Phrases like "binnen 5 minuten" or "within 1 working day" |
-| 4 | **Comparison-site ranking** | Entrepreneurs read these lists while choosing | Rank of every account in Onderneming.nl's "best business accounts for ZZP'ers" |
+| 4 | **Comparison-site ranking** | Entrepreneurs read these lists while choosing | Featured spots (and their offers) on Bank.nl's ZZP account comparison |
 | 5 | **Complaints** (1–2★ reviews) | Reasons to switch, and material for GoDutch's messaging | Apple's App Store API |
 | 6 | **Headline** | Shows the positioning a competitor leads with | First heading on each page |
 | – | **Ads** | What competitors pay to say | Links to the Meta, Google and LinkedIn ad libraries per competitor. Automatic collection needs a Meta API token (next step) |
@@ -42,14 +42,15 @@ Signals, ranked by how much they move sign-ups. The dashboard sorts changes in t
 ## Staying within each site's rules
 - The tracker identifies itself as a bot and **checks robots.txt before every visit**. If a site refuses automated visits, the tracker doesn't get around it.
 - Revolut, Finom, Rabobank and ING block bots on their websites, so they are tracked through sources that allow it (marked "via" on the dashboard):
-  - **Revolut:** its official fee PDF (Grow plan, NL branch) on Revolut's own CDN, plus its page on Onderneming.nl
-  - **ING:** its official business fee brochure (PDF) on assets.ing.com, plus its page on Onderneming.nl
-  - **Finom, Rabobank:** their pages on Onderneming.nl, an independent Dutch comparison site
+  - **Revolut:** its official fee PDF (Grow plan, NL branch) on Revolut's own CDN, plus its page on Bank.nl
+  - **ING:** its official business fee brochure (PDF) on assets.ing.com, plus its page on Bank.nl
+  - **Finom, Rabobank:** their pages on Bank.nl, an independent Dutch comparison site
   - **All four:** their App Store data
 
 ## Known limitations (and what I'd do in week one)
+- Onderneming.nl started showing a bot check to GitHub's servers after a burst of test runs, so the comparison sources moved to Bank.nl. Runs twice a day keep the load light. If Bank.nl ever shows a bot check, the tracker flags it; it never tries to get past one.
 - Comparison-site data can be a few days behind the bank's own site. In week one, check it against the live sites and ask Finom and Rabobank whether they offer a pricing feed or partner access.
-- Revolut puts a version number in its fee PDF's file name, so a new version gets a new link. Week one: also track the Onderneming.nl page (done) and check the PDF link monthly.
+- Revolut puts a version number in its fee PDF's file name, so a new version gets a new link. Week one: also track the Bank.nl page (done) and check the PDF link monthly.
 - Ad libraries (Meta, Google) are not scraped yet; they need an API token. Next step.
 - Change detection is text-based, so a reworded sentence counts as a change. It is good enough for a weekly review, not for automatic decisions.
 
