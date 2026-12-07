@@ -24,7 +24,7 @@ Signals, ranked by how much they move sign-ups. The dashboard sorts changes in t
 | 2 | **Entry price / free plan** | The first number people compare | € prices on pricing pages and fee documents |
 | 3 | **Onboarding promise** ("open in 5 minutes") | GoDutch's biggest leak is the identity check; competitors' speed promises set the expectation | Phrases like "binnen 5 minuten" or "within 1 working day" |
 | 4 | **Comparison-site ranking** | Entrepreneurs read these lists while choosing | Featured spots (and their offers) on Bank.nl's ZZP account comparison |
-| 5 | **Complaints** (1–2★ reviews) | Reasons to switch, and material for GoDutch's messaging | Apple's App Store API |
+| 5 | **Complaints** (1–2★ reviews) | Reasons to switch, and material for GoDutch's messaging | Apple's App Store API; bad reviews grouped into themes (customer service, app bugs, login, payments, fees, blocked accounts, sign-up) per company and across the market |
 | 6 | **Headline** | Shows the positioning a competitor leads with | First heading on each page |
 | – | **Ads** | What competitors pay to say | Links to the Meta, Google and LinkedIn ad libraries per competitor. Automatic collection needs a Meta API token (next step) |
 

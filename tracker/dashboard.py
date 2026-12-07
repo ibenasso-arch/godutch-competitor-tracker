@@ -21,6 +21,40 @@ TYPE_LABEL = {
 ORDER = ["offer", "price", "onboarding", "ranking", "complaint", "headline"]
 GITHUB = "https://github.com/ibenasso-arch/godutch-competitor-tracker"
 
+# Complaint themes for 1–2★ reviews (Dutch + English keywords). A review can match several themes.
+THEMES = OrderedDict([
+    ("Customer service", r"klantenservice|customer (service|support)|support|service|bereikbaar|reactie|geen antwoord|no answer|"
+                         r"no response|chat|helpdesk|contact|bellen|gebeld|telefo"),
+    ("App bugs & crashes", r"crash|bug|fout|error|storing|werkt niet|doesn.?t work|not working|loopt vast|traag|slow|glitch|kapot|broken"),
+    ("Login & updates", r"inlog|log ?in|wachtwoord|password|update|verificat|face ?id|pincode|uitgelogd|logged out"),
+    ("Payments & transfers", r"overboek|overschrijv|transfer|betaling|payment|ideal|tikkie|wero|storten|deposit|incasso|pinnen|withdraw"),
+    ("Fees & costs", r"kosten|\bfees?\b|duur|expensive|prijs|price|tarief|abonnement|subscription|charge"),
+    ("Account blocked or closed", r"geblokkeerd|blocked|frozen|bevroren|opgezegd|restrict|beperkt|locked|suspended|afgesloten"),
+    ("Sign-up & verification", r"aanmeld|registr|sign ?up|onboarding|kyc|identiteit|identity|paspoort|passport|kvk|selfie|goedkeur|approval"),
+])
+
+
+def complaint_themes(reviews, limit=100):
+    """Count complaint themes in the latest 1–2★ reviews. Returns (bad_reviews, [(theme, count), ...] sorted)."""
+    bad = [v for v in reviews[:limit] if v["rating"] <= 2]
+    counts = OrderedDict((t, 0) for t in THEMES)
+    for v in bad:
+        txt = (v["title"] + " " + v["text"]).lower()
+        for t, rx in THEMES.items():
+            if re.search(rx, txt):
+                counts[t] += 1
+    return bad, sorted([(t, n) for t, n in counts.items() if n], key=lambda x: -x[1])
+
+
+def summary_sentence(bad, themes):
+    if not bad:
+        return "No 1–2★ reviews in the latest batch."
+    if not themes:
+        return f"{len(bad)} bad reviews, no clear pattern."
+    top = themes[0]
+    rest = ", ".join(f"{t.lower()} ({n})" for t, n in themes[1:3])
+    return (f"Mostly {top[0].lower()} ({top[1]} of {len(bad)} bad reviews)" + (f", then {rest}." if rest else "."))
+
 CSS = """
 :root{--blue:#064EE3;--blue-soft:#DFE8F7;--blue-50:#F2F6FD;--ink:#2A2924;--muted:#72716C;--line:#ECEAE6;--bg:#F4F3F0;--card:#fff;
 --green:#0F8A4F;--green-soft:#E3F5EA;--red:#C0362C;--red-soft:#FDE8E6;--amber:#8A5A00;--amber-soft:#FFF1D6}
@@ -287,14 +321,33 @@ def render(snapshot, history, cfg, tr=None):
 <table><tr><th>Company</th><th>Meta</th><th>Google</th><th>LinkedIn</th></tr>{ad_rows}</table>
 <div class='note'>Opens each public ad library for the Netherlands. Collecting ads automatically needs a Meta API token (next step).</div></div>"""
 
-    # ---- reviews ----
-    rv_rows = "".join(
-        f"<tr class='{'us' if c == 'GoDutch' else ''}' data-s='{E(c.lower())}'><td>{E(c)}</td><td>{a['rating']}★</td><td>{a['rating_count']:,}</td>"
-        f"<td>{sum(1 for v in a['reviews'][:50] if v['rating'] <= 2)} of {len(a['reviews'][:50])}</td>"
-        f"<td class='small'>{E(T(next((v['title'] for v in a['reviews'][:50] if v['rating'] <= 2), '')))}</td></tr>"
-        for c, a in sorted(apps.items(), key=lambda x: -x[1]["rating"]))
-    reviews_card = f"""<div class='card section' id='reviews'><div class='ch'><h2>App Store ratings and complaints</h2></div>
-<table><tr><th>Company</th><th>Rating</th><th>Ratings</th><th>1–2★ in latest 50</th><th>Latest complaint</th></tr>{rv_rows}</table></div>"""
+    # ---- reviews: complaint themes ----
+    market = OrderedDict((t, 0) for t in THEMES)
+    market_bad = 0
+    rv_rows = []
+    for c, a in sorted(apps.items(), key=lambda x: -x[1]["rating"]):
+        bad, themes = complaint_themes(a["reviews"])
+        if c != "GoDutch":
+            market_bad += len(bad)
+            for t, n in themes:
+                market[t] += n
+        chips = "".join(f"<span class='chip {'red' if i == 0 else 'grey'}' style='margin:2px 4px 2px 0'>{E(t)} · {n}</span>"
+                        for i, (t, n) in enumerate(themes[:3])) or "<span class='muted'>–</span>"
+        rv_rows.append(
+            f"<tr class='{'us' if c == 'GoDutch' else ''}' data-s='{E((c + ' ' + ' '.join(t for t, _ in themes)).lower())}'>"
+            f"<td>{E(c)}</td><td>{a['rating']}★<div class='small muted'>{a['rating_count']:,} ratings</div></td>"
+            f"<td>{len(bad)} of {len(a['reviews'][:100])}</td><td>{chips}</td><td class='small'>{E(summary_sentence(bad, themes))}</td></tr>")
+    mk = sorted([(t, n) for t, n in market.items() if n], key=lambda x: -x[1])
+    mx_t = max([n for _, n in mk] + [1])
+    market_bars = "".join(
+        f"<div class='row'><span>{E(t)}</span><b>{n}</b></div><div class='bar'><i style='width:{n / mx_t * 100}%'></i></div>" for t, n in mk)
+    complaints_card = f"""<div class='card' id='complaints'><div class='ch'><h2>What competitors' customers complain about</h2></div>
+<p class='small muted' style='margin-top:0'>Themes in {market_bad} recent 1–2★ App Store reviews of the 7 competitors. A review can count for more than one theme.</p>
+{market_bars or "<p class='muted'>No bad reviews collected yet.</p>"}
+<div class='note'>Use: these are the frustrations GoDutch can promise to solve (e.g. real human support, care) in ads and emails.
+Note: ING and Rabobank reviews cover their whole app, not just business accounts.</div></div>"""
+    reviews_card = f"""<div class='card' id='reviews'><div class='ch'><h2>Bad reviews by company</h2><span class='muted small'>latest App Store reviews, summarised by theme</span></div>
+<table><tr><th>Company</th><th>Rating</th><th>1–2★ reviews</th><th>Main complaints</th><th>Summary</th></tr>{''.join(rv_rows)}</table></div>"""
 
     # ---- sources ----
     def data_from(r):
@@ -316,7 +369,7 @@ def render(snapshot, history, cfg, tr=None):
     first = history[-1]["run_at"]
     nav = [("▦", "Dashboard", "#top", f"<span class='chip blue'>{n_key}</span>" if n_key else ""),
            ("↻", "Recent changes", "#changes", ""), ("🎁", "Offers & onboarding", "#offers", ""),
-           ("⇅", "Comparison sites", "#ranking", ""), ("📣", "Ads", "#ads", ""), ("★", "Reviews", "#reviews", ""),
+           ("⇅", "Comparison sites", "#ranking", ""), ("📣", "Ads", "#ads", ""), ("★", "Complaints", "#complaints", ""),
            ("⚙", "Sources", "#sources", "" if not broken else f"<span class='chip red'>{len(broken)}</span>")]
     nav_html = "".join(f"<a href='{h}' class='{'active' if i == 0 else ''}'><span class='l'><span class='ico'>{ic}</span>{E(t)}</span>{x}</a>"
                        for i, (ic, t, h, x) in enumerate(nav))
@@ -343,7 +396,7 @@ def render(snapshot, history, cfg, tr=None):
 {changes_card}
 {oo_card}
 <div class="grid g-half section">{rank_card}{ads_card}</div>
-{reviews_card}
+<div class='grid section' style='grid-template-columns:1fr 2fr'>{complaints_card}{reviews_card}</div>
 {sources_card}
 <p class="note" style="margin-top:24px">Built for the GoDutch Growth Associate case. Data: public pricing and home pages, comparison sites and official fee PDFs (robots.txt respected), Apple's App Store API. Dutch text translated to English with Claude and cached.</p>
 </main></div><script>{SEARCH_JS}</script></body></html>"""
