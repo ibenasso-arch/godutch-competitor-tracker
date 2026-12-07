@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-07T22:09:13+00:00",
+ "run_at": "2026-12-07T22:11:48+00:00",
  "results": {
   "GoDutch|pricing": {
    "status": "OK",
@@ -189,7 +189,7 @@
   },
   "Comparison site|ranking": {
    "status": "BROKEN",
-   "reason": "page almost empty (46 characters), likely blocked or moved",
+   "reason": "page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved",
    "broken_since": "2026-12-07T22:06:57+00:00",
    "data": null,
    "competitor": "Comparison site",
@@ -1433,7 +1433,7 @@
   },
   "Revolut Business|pricing": {
    "status": "BROKEN",
-   "reason": "page almost empty (46 characters), likely blocked or moved",
+   "reason": "page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved",
    "broken_since": "2026-12-07T22:06:57+00:00",
    "data": null,
    "competitor": "Revolut Business",
@@ -1808,7 +1808,7 @@
   },
   "Finom|pricing": {
    "status": "BROKEN",
-   "reason": "page almost empty (46 characters), likely blocked or moved",
+   "reason": "page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved",
    "broken_since": "2026-12-07T22:06:57+00:00",
    "data": null,
    "competitor": "Finom",
@@ -1994,7 +1994,7 @@
   },
   "Rabobank|pricing": {
    "status": "BROKEN",
-   "reason": "page almost empty (46 characters), likely blocked or moved",
+   "reason": "page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved",
    "broken_since": "2026-12-07T22:06:57+00:00",
    "data": null,
    "competitor": "Rabobank",
@@ -2545,7 +2545,7 @@
   },
   "ING|pricing": {
    "status": "BROKEN",
-   "reason": "page almost empty (46 characters), likely blocked or moved",
+   "reason": "page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved",
    "broken_since": "2026-12-07T22:06:57+00:00",
    "data": null,
    "competitor": "ING",
