@@ -1,5 +1,13 @@
 [
  {
+  "run_at": "2026-12-07T22:09:13+00:00",
+  "first_run": false,
+  "ok": 17,
+  "broken": 5,
+  "newly_broken": [],
+  "changes": []
+ },
+ {
   "run_at": "2026-12-07T22:06:57+00:00",
   "first_run": true,
   "ok": 17,
