@@ -1,5 +1,32 @@
 [
  {
+  "run_at": "2026-12-07T21:27:51+00:00",
+  "first_run": false,
+  "ok": 21,
+  "broken": 0,
+  "newly_broken": [],
+  "changes": [
+   {
+    "competitor": "Revolut Business",
+    "signal": "fee_document",
+    "type": "promo",
+    "text": "New campaign/feature text: “Type of Payment Variable fee (% of the”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "fee_document",
+    "type": "promo",
+    "text": "New campaign/feature text: “Pay by Bank 1% of the transaction”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "fee_document",
+    "type": "promo_removed",
+    "text": "Removed text: “Type of Payment Variable fee (% of thepayment) Flat fee in your countryand Base Currency”"
+   }
+  ]
+ },
+ {
   "run_at": "2026-12-07T21:22:41+00:00",
   "first_run": false,
   "ok": 21,

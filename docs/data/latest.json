@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-07T21:22:41+00:00",
+ "run_at": "2026-12-07T21:27:51+00:00",
  "results": {
   "GoDutch|pricing": {
    "status": "OK",
@@ -199,8 +199,8 @@
      "Freelancen geeft je vrijheid, maar ook financiële complexiteit. Zo vereenvoudig je je bankzaken en belastingen over grenzen, klanten en valuta heen.",
      "Voorwaarden van toepassing. Prijzen, inbegrepen functies en beschikbaarheid kunnen per land, rechtsvorm en abonnement verschillen. Check de nieuwste abonnementsvoorwaarden voordat je een zakelijke rekening opent."
     ],
-    "text_hash": "9d8db511810a",
-    "chars": 4649
+    "text_hash": "f63be92e3d94",
+    "chars": 4458
    },
    "competitor": "bunq",
    "signal": "pricing",
@@ -1349,10 +1349,11 @@
      "your free allowance.",
      "0,2% of the transfer",
      "are payable on all transactions and there is no free allowance.",
-     "Type of Payment Variable fee (% of thepayment) Flat fee in your countryand Base Currency",
+     "Type of Payment Variable fee (% of the",
      "1% of the transaction",
      "1.7% of the transaction",
      "2.8% of the transaction",
+     "Pay by Bank 1% of the transaction",
      "0,8% of the transaction",
      "2,6% of the transaction",
      "0.5% of the transaction",
@@ -1368,8 +1369,8 @@
      "2.6% of the transaction",
      "The Cryptocurrency products are offered by Revolut Digital Assets Europe Limited"
     ],
-    "text_hash": "fbb8e5365480",
-    "chars": 22055
+    "text_hash": "d5f475b2665f",
+    "chars": 22070
    },
    "competitor": "Revolut Business",
    "signal": "fee_document",
