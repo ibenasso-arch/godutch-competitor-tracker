@@ -203,27 +203,33 @@ TRACKED = ["GoDutch", "bunq", "Knab", "Qonto", "Revolut", "Finom", "Rabobank", "
 RATING_WORDS = {"uitstekend", "zeer goed", "goed", "voldoende", "redelijk"}
 
 
+def _brand(line):
+    return next((n for n in TRACKED if re.search(rf"\b{re.escape(n)}\b", line)), None)
+
+
 def extract_ranking(text):
-    """Parse a numbered 'best accounts' list: a line with the rank number, then within the next 3 lines
-    the product name and optionally a highlighted offer (e.g. 'ACTIE: 6 maanden gratis')."""
+    """Parse a numbered 'best accounts' list. After each rank number come, in some order: an optional label or
+    offer badge (e.g. 'ACTIE: 6 maanden gratis', 'Meest gekozen'), the product name, and a description."""
     lines = [l.strip() for l in text.splitlines() if l.strip()]
     rows = []
     for i, l in enumerate(lines[:-1]):
         if not (re.fullmatch(r"\d{1,2}", l) and int(l) == len(rows) + 1):
             continue
-        product, badge = None, ""
-        for c in lines[i + 1:i + 4]:
-            if c.lower() in RATING_WORDS or len(c) > 80:
-                continue
-            if (OFFER_RE.search(c) or c.upper().startswith("ACTIE")) and not badge:
-                badge = c
-                continue
-            if product is None and not re.fullmatch(r"\d{1,2}", c):
-                product = c
-        if product:
-            # whole-word, case-sensitive match: "ING" must not match "Rekening"
-            brand = next((n for n in TRACKED if re.search(rf"\b{re.escape(n)}\b", product)), product.split()[0])
-            rows.append({"rank": int(l), "product": product, "brand": brand, "badge": badge})
+        window = [c for c in lines[i + 1:i + 5] if c.lower() not in RATING_WORDS]
+        # product = first short line naming a known brand, else the first short line
+        p_idx = next((j for j, c in enumerate(window) if len(c) < 80 and _brand(c)), None)
+        if p_idx is None:
+            p_idx = next((j for j, c in enumerate(window) if len(c) < 80), None)
+        if p_idx is None:
+            continue
+        product = window[p_idx]
+        labels = [c for c in window[:p_idx] if len(c) < 80]
+        after = window[p_idx + 1:]
+        badge = next((c for c in labels + [c for c in after[:2] if len(c) < 80] if OFFER_RE.search(c) or c.upper().startswith("ACTIE")),
+                     labels[0] if labels else "")
+        detail = next((c for c in after if len(c) >= 40), "")
+        brand = _brand(product) or product.split()[0]
+        rows.append({"rank": int(l), "product": product, "brand": brand, "badge": badge, "detail": detail[:300]})
     gd = next((r["rank"] for r in rows if r["brand"] == "GoDutch"), None)
     return {"ranking": rows, "godutch_rank": gd}
 
@@ -284,10 +290,13 @@ def diff(src, old, new):
                 was = f"#{a[brand]}" if brand in a else "not listed"
                 now_ = f"#{b[brand]}" if brand in b else "not listed"
                 ch.append({"type": "ranking", "text": f"{brand}: {was} → {now_}"})
-        ob = {r["brand"]: r["badge"] for r in o["ranking"]}
+        ob = {r["brand"]: r for r in o["ranking"]}
         for r in n["ranking"]:
-            if r["badge"] and r["badge"] != ob.get(r["brand"]):
+            prev = ob.get(r["brand"], {})
+            if r["badge"] and r["badge"] != prev.get("badge"):
                 ch.append({"type": "offer", "text": f"{r['brand']} now highlighted with: “{r['badge']}”"})
+            if r.get("detail") and r["detail"] != prev.get("detail") and OFFER_RE.search(r["detail"]):
+                ch.append({"type": "offer", "text": f"{r['brand']} offer text: “{r['detail']}”"})
         return ch
     if o["headline"] != n["headline"]:
         ch.append({"type": "headline", "text": f"Headline changed: “{o['headline']}” → “{n['headline']}”"})
@@ -380,8 +389,14 @@ def run():
     })
     HISTORY.write_text(json.dumps(history[:200], ensure_ascii=False, indent=1))
 
-    from dashboard import render
-    DASHBOARD.write_text(render(snapshot, history, cfg))
+    from dashboard import displayed_texts, render
+    import translate
+    tr = translate.load()
+    untranslated = translate.translate_missing(displayed_texts(snapshot, history), tr)
+    translate.save(tr)
+    if untranslated:
+        print(f"  {len(untranslated)} text(s) shown untranslated (set ANTHROPIC_API_KEY to translate)")
+    DASHBOARD.write_text(render(snapshot, history, cfg, tr))
 
     print(f"Run {run_at.isoformat()}: {len(results)} sources, {len(changes)} changes, "
           f"{history[0]['broken']} broken ({len(newly_broken)} new)")

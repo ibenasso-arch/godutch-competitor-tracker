@@ -13,7 +13,8 @@
   "sources": [
     {"competitor": "GoDutch", "signal": "pricing", "url": "https://godutch.com/en/pricing", "expect": ["Starter", "Pro"]},
     {"competitor": "GoDutch", "signal": "app_store", "app_id": "6745019017"},
-    {"competitor": "Comparison site", "signal": "ranking", "url": "https://www.bank.nl/bankrekening/zzp-rekening/", "expect": ["ZZP"], "via": "Bank.nl: ZZP account comparison (featured spots)"},
+    {"competitor": "Bank.nl ZZP", "signal": "ranking", "url": "https://www.bank.nl/bankrekening/zzp-rekening/", "expect": ["ZZP"], "via": "Bank.nl: ZZP account comparison (featured spots)"},
+    {"competitor": "Bank.nl business", "signal": "ranking", "url": "https://www.bank.nl/bankrekening/zakelijke-rekening/", "expect": ["zakelijke"], "via": "Bank.nl: business account comparison (featured spots)"},
     {"competitor": "bunq", "signal": "pricing", "url": "https://www.bunq.com/nl-nl/business/plans", "expect": ["Free", "Pro"]},
     {"competitor": "bunq", "signal": "homepage", "url": "https://www.bunq.com/nl-nl/business"},
     {"competitor": "bunq", "signal": "app_store", "app_id": "1021178150"},

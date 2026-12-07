@@ -5,3 +5,5 @@ ALERT.txt
 # private case brief with interview notes: never publish
 CLAUDE.md
 .tools/
+.preview/
+.claude/

@@ -36,7 +36,8 @@ Signals, ranked by how much they move sign-ups. The dashboard sorts changes in t
 2. `tracker/track.py` loads each page in a headless browser (Playwright/Chromium) and pulls App Store data from Apple's public API.
 3. It saves a snapshot (`docs/data/snapshots/`), compares it with the previous one, and writes the changes to `docs/data/history.json`.
 4. **Health check:** a source is marked BROKEN on an HTTP error, an almost-empty page, missing expected words (page moved or redesigned), or a pricing page with no € prices. A source that breaks makes the scheduled run fail, so GitHub emails the owner. The dashboard lists every broken source and when it broke.
-5. `tracker/dashboard.py` rebuilds `docs/index.html`.
+5. `tracker/dashboard.py` rebuilds `docs/index.html`, a dashboard in GoDutch's brand: key changes first, then offers, onboarding promises, comparison-site rankings, ad library links, reviews and source health. It has a search box that filters every table.
+   - **English:** Dutch text is shown in English through a translation cache (`tracker/translations.json`). New sentences are translated with Claude (Anthropic API) when the repository has an `ANTHROPIC_API_KEY` secret; without one, new sentences show in Dutch until translated.
 6. `.github/workflows/track.yml` runs all of this at 06:00 and 18:00 UTC and commits the results. You can also start a run manually with "Run workflow".
 
 ## Staying within each site's rules

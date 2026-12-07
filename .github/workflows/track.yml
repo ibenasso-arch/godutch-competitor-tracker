@@ -30,12 +30,15 @@ jobs:
 
       - name: Run tracker
         run: python tracker/track.py
+        env:
+          # optional: translates new Dutch text to English. Without it, new text shows in Dutch.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 
       - name: Save results to the repo (this also updates the dashboard)
         run: |
           git config user.name "tracker-bot"
           git config user.email "tracker-bot@users.noreply.github.com"
-          git add docs
+          git add docs tracker/translations.json
           git commit -m "Tracker run $(date -u +'%Y-%m-%d %H:%M UTC')" || echo "nothing to commit"
           git pull --rebase
           git push
