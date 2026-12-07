@@ -222,7 +222,8 @@ def health(source, status, text, error):
         hint = " (site blocks automated visits)" if status in (401, 403, 429) else ""
         return f"HTTP {status}{hint}"
     if len(text) < MIN_CHARS:
-        return f"page almost empty ({len(text)} characters), likely blocked or moved"
+        snippet = re.sub(r"\s+", " ", text).strip()[:80]
+        return f"page almost empty ({len(text)} characters: “{snippet}”), likely blocked or moved"
     missing = [w for w in source.get("expect", []) if w.lower() not in text.lower()]
     if missing:
         return f"expected text missing: {', '.join(missing)} (page changed or moved)"
