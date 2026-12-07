@@ -252,7 +252,9 @@ def diff(src, old, new):
         # Apple's feed sometimes returns a different batch of older reviews, so "new" = unseen AND
         # dated after the newest review we already had (not just an unseen id).
         old_ids = {r["id"] for r in o["reviews"]}
-        newest_seen = max((r["date"] for r in o["reviews"]), default="")
+        if not o["reviews"]:
+            return ch  # nothing to compare against yet: don't report the whole feed as new
+        newest_seen = max(r["date"] for r in o["reviews"])
         for r in n["reviews"]:
             if r["id"] not in old_ids and r["date"] > newest_seen:
                 t = "complaint" if r["rating"] <= 2 else "review"
