@@ -30,8 +30,17 @@ Signals, chosen because they are what someone sees right before choosing an acco
 5. `tracker/dashboard.py` rebuilds `docs/index.html`.
 6. `.github/workflows/track.yml` runs all of this at 06:00 and 18:00 UTC and commits the results. You can also start a run manually with "Run workflow".
 
+## Staying within each site's rules
+- The tracker identifies itself as a bot and **checks robots.txt before every visit**. If a site refuses automated visits, the tracker doesn't get around it.
+- Revolut, Finom, Rabobank and ING block bots on their websites, so they are tracked through sources that allow it (marked "via" on the dashboard):
+  - **Revolut:** its official fee PDF (Grow plan, NL branch) on Revolut's own CDN, plus its page on Onderneming.nl
+  - **ING:** its official business fee brochure (PDF) on assets.ing.com, plus its page on Onderneming.nl
+  - **Finom, Rabobank:** their pages on Onderneming.nl, an independent Dutch comparison site
+  - **All four:** their App Store data
+
 ## Known limitations (and what I'd do in week one)
-- Revolut, Finom, Rabobank and ING block automated visits to their web pages. The tracker reports this rather than working around it; their App Store data is still tracked. Fix: ask them for a feed or partner access, use a paid monitoring tool that has permission, or do a weekly manual check.
+- Comparison-site data can be a few days behind the bank's own site. In week one, check it against the live sites and ask Finom and Rabobank whether they offer a pricing feed or partner access.
+- Revolut puts a version number in its fee PDF's file name, so a new version gets a new link. Week one: also track the Onderneming.nl page (done) and check the PDF link monthly.
 - Ad libraries (Meta, Google) are not scraped yet; they need an API token. Next step.
 - Change detection is text-based, so a reworded sentence counts as a change. It is good enough for a weekly review, not for automatic decisions.
 

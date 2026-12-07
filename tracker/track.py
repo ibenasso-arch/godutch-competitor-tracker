@@ -54,7 +54,11 @@ def fetch_pages(sources):
             page = ctx.new_page()
             try:
                 resp = page.goto(url, wait_until="domcontentloaded", timeout=45000)
-                page.wait_for_timeout(3000)  # let JS-rendered prices appear
+                try:  # let JS-rendered prices and rates finish loading
+                    page.wait_for_load_state("networkidle", timeout=15000)
+                except Exception:
+                    pass
+                page.wait_for_timeout(2000)
                 text = page.inner_text("body")
                 h1 = page.eval_on_selector_all("h1", "els => els.map(e => e.innerText.trim()).filter(Boolean)")
                 out[url] = (resp.status if resp else None, text, (h1 or [""])[0], None)
@@ -66,8 +70,53 @@ def fetch_pages(sources):
     return out
 
 
+UA = "godutch-case-tracker/1.0"
+_robots = {}
+
+
+def robots_allows(url):
+    """Respect each site's robots.txt. If robots.txt itself refuses us, treat the whole site as off-limits."""
+    import urllib.robotparser
+    from urllib.parse import urlparse
+
+    p = urlparse(url)
+    base = f"{p.scheme}://{p.netloc}"
+    if base not in _robots:
+        rp = urllib.robotparser.RobotFileParser(base + "/robots.txt")
+        try:
+            rp.read()
+        except Exception:
+            rp.disallow_all = True
+        _robots[base] = rp
+    rp = _robots[base]
+    return rp.can_fetch(UA, url) and rp.can_fetch("*", url)
+
+
+def is_pdf(source):
+    return source["signal"] == "fee_document" or source["url"].lower().endswith(".pdf")
+
+
+def fetch_pdf(url):
+    """Download an official fee PDF and return its text. Returns (status, text, title, error)."""
+    import io
+    from pypdf import PdfReader
+
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=45) as r:
+            data = r.read()
+            status = r.status
+        text = "\n".join((pg.extract_text() or "") for pg in PdfReader(io.BytesIO(data)).pages)
+        first = next((l.strip() for l in text.splitlines() if len(l.strip()) > 10), "")
+        return status, text, first, None
+    except urllib.error.HTTPError as e:
+        return e.code, "", "", None
+    except Exception as e:
+        return None, "", "", str(e).splitlines()[0][:200]
+
+
 def get_json(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "godutch-case-tracker/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read().decode("utf-8"))
 
@@ -136,8 +185,8 @@ def health(source, status, text, error):
     missing = [w for w in source.get("expect", []) if w.lower() not in text.lower()]
     if missing:
         return f"expected text missing: {', '.join(missing)} (page changed or moved)"
-    if source["signal"] == "pricing" and not PRICE_RE.search(text):
-        return "pricing page shows no € prices"
+    if source["signal"] in ("pricing", "fee_document") and not PRICE_RE.search(text):
+        return "pricing source shows no € prices"
     return None
 
 
@@ -186,13 +235,19 @@ def run():
     history = json.loads(HISTORY.read_text()) if HISTORY.exists() else []
     run_at = now()
 
-    pages = fetch_pages([s for s in sources if "url" in s])
+    allowed = {s["url"]: robots_allows(s["url"]) for s in sources if "url" in s}
+    pages = fetch_pages([s for s in sources if "url" in s and allowed[s["url"]] and not is_pdf(s)])
+    for s in sources:
+        if "url" in s and allowed[s["url"]] and is_pdf(s):
+            pages[s["url"]] = fetch_pdf(s["url"])
     results, changes, newly_broken = {}, [], []
     for s in sources:
         k = key(s)
         try:
             if s["signal"] == "app_store":
                 data, problem = fetch_app(s["app_id"]), None
+            elif not allowed[s["url"]]:
+                data, problem = None, "robots.txt does not allow automated visits to this page; replace the source"
             else:
                 status, text, h1, err = pages[s["url"]]
                 problem = health(s, status, text, err)
@@ -211,7 +266,7 @@ def run():
             if old and old.get("status") == "BROKEN":
                 changes.append({"competitor": s["competitor"], "signal": s["signal"], "type": "fixed",
                                 "text": "Source is working again"})
-        res.update({"competitor": s["competitor"], "signal": s["signal"], "url": s.get("url") or
+        res.update({"competitor": s["competitor"], "signal": s["signal"], "via": s.get("via"), "url": s.get("url") or
                     f"https://apps.apple.com/nl/app/id{s['app_id']}"})
         results[k] = res
         for c in diff(s, old, res):

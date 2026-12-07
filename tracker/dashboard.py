@@ -95,7 +95,8 @@ def render(snapshot, history):
                 promos = "".join(f"<li>{E(p)}</li>" for p in d.get("promo_lines", [])[:6])
                 body = (f"<div class='small'><i>{E(d.get('headline',''))}</i></div><div class='small'>Prices seen: {E(prices)}</div>"
                         f"<ul class='small'>{promos}</ul>") if d else ""
-            parts.append(f"<div><b class='small'>{E(r['signal'])}</b> {st} <a class='small' href='{E(r['url'])}'>source</a>{body}</div>")
+            via = f" <span class='muted small'>via {E(r['via'])}</span>" if r.get("via") else ""
+            parts.append(f"<div><b class='small'>{E(r['signal'].replace('_', ' '))}</b> {st} <a class='small' href='{E(r['url'])}'>source</a>{via}{body}</div>")
         cards.append(f"<div class='card'><h3 style='margin:0 0 6px'>{E(comp)}</h3>{''.join(parts)}</div>")
 
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
