@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-07T21:27:51+00:00",
+ "run_at": "2026-12-07T21:55:24+00:00",
  "results": {
   "GoDutch|pricing": {
    "status": "OK",
@@ -23,6 +23,15 @@
      "€5",
      "€5.00",
      "€54"
+    ],
+    "offers": [
+     "0.5% cashback on all card spending",
+     "1.0% cashback on all card spending",
+     "Cashback on spending —",
+     "How does cashback work?"
+    ],
+    "onboarding": [
+     "Free account within 1 working day"
     ],
     "promo_lines": [
      "To get started quickly and for free",
@@ -178,6 +187,54 @@
    "via": null,
    "url": "https://apps.apple.com/nl/app/id6745019017"
   },
+  "Comparison site|ranking": {
+   "status": "OK",
+   "data": {
+    "ranking": [
+     {
+      "rank": 1,
+      "product": "ABN AMRO Volop Ondernemen Slim",
+      "brand": "ABN AMRO",
+      "badge": ""
+     },
+     {
+      "rank": 2,
+      "product": "Knab Zakelijk",
+      "brand": "Knab",
+      "badge": "Tijdelijke actie"
+     },
+     {
+      "rank": 3,
+      "product": "Finom Solo",
+      "brand": "Finom",
+      "badge": ""
+     },
+     {
+      "rank": 4,
+      "product": "Qonto Starter",
+      "brand": "Qonto",
+      "badge": "€ 250 welkomstbonus"
+     },
+     {
+      "rank": 5,
+      "product": "GoDutch Free",
+      "brand": "GoDutch",
+      "badge": ""
+     },
+     {
+      "rank": 6,
+      "product": "ASN Betalen Zelfstandigen",
+      "brand": "ASN",
+      "badge": ""
+     }
+    ],
+    "godutch_rank": 5
+   },
+   "competitor": "Comparison site",
+   "signal": "ranking",
+   "via": "Onderneming.nl: best business accounts for ZZP'ers",
+   "url": "https://www.onderneming.nl/zakelijke-rekening/top-3/"
+  },
   "bunq|pricing": {
    "status": "OK",
    "data": {
@@ -189,6 +246,8 @@
      "€23.99",
      "€7.99"
     ],
+    "offers": [],
+    "onboarding": [],
     "promo_lines": [
      "Start gratis, of kies een abonnement vanaf €7,99 per maand.",
      "Betaal overal met een fysieke pas · Geef geld uit in het buitenland tegen de echte Mastercard-koers + 0,5%",
@@ -217,6 +276,10 @@
      "€23.99",
      "€50",
      "€7.99"
+    ],
+    "offers": [],
+    "onboarding": [
+     "Open je rekening in 5 minuten"
     ],
     "promo_lines": [
      "Begin gratis als eenmanszaak",
@@ -611,6 +674,15 @@
      "€50",
      "€7"
     ],
+    "offers": [
+     "Actie extra rente",
+     "De eerste 6 maanden gratis, inclusief 500 transacties per jaar én een privérekening.",
+     "De eerste 6 maanden:",
+     "*Actie: ontvang nu € 250"
+    ],
+    "onboarding": [
+     "Open binnen 5 minuten je zakelijke rekening en regel alles eenvoudig in de Knab a"
+    ],
     "promo_lines": [
      "Actie extra rente",
      "Actuele hypotheekrente",
@@ -645,6 +717,14 @@
     "prices": [
      "€250",
      "€50"
+    ],
+    "offers": [
+     "Actie extra rente",
+     "Steeds meer ondernemers starten met een bv. Als je nu een zakelijke rekening opent, ontvang je 250 euro. En de eerste 6 maanden zijn gratis! Da's een lekker begin."
+    ],
+    "onboarding": [
+     "Open je zakelijke rekening in 5 minuten",
+     "Open vandaag nog je zakelijke rekening bij dé bank voor zzp'ers"
     ],
     "promo_lines": [
      "Actie extra rente",
@@ -1061,6 +1141,13 @@
      "€82.52",
      "€84"
     ],
+    "offers": [
+     "Tarief verhoogd naar 5% gedurende de eerste 2 maanden.",
+     "Als je bedrijf al bestond voordat je je inschreef voor een Qonto-abonnement, wordt je eerste betaling afgeschreven aan het einde van de 30-daagse gratis proefperiode."
+    ],
+    "onboarding": [
+     "Open een account binnen 5 minuten"
+    ],
     "promo_lines": [
      "Voor freelancers en zelfstandigen",
      "Voor freelancers en zelfstandigen: een gratis zakelijke rekening met ingebouwde facturatie, slimme boekhoudtools en 24/7 support.",
@@ -1125,6 +1212,10 @@
    "data": {
     "headline": "Zakelijk bankieren dat al je cijfers verbindt.",
     "prices": [],
+    "offers": [],
+    "onboarding": [
+     "Accepteer betaalkaarten en ontvang geld binnen 24 uur op je rekening"
+    ],
     "promo_lines": [
      "Tot 2,5%* vergoeding op het saldo van al je Qonto-rekeningen.",
      "Een gratis rekening voor zzp'ers en bv, geopend in enkele minuten.",
@@ -1339,6 +1430,8 @@
      "€5.99",
      "€8"
     ],
+    "offers": [],
+    "onboarding": [],
     "promo_lines": [
      "1 free plastic card",
      "1 free Metal card",
@@ -1349,11 +1442,10 @@
      "your free allowance.",
      "0,2% of the transfer",
      "are payable on all transactions and there is no free allowance.",
-     "Type of Payment Variable fee (% of the",
+     "Type of Payment Variable fee (% of thepayment) Flat fee in your countryand Base Currency",
      "1% of the transaction",
      "1.7% of the transaction",
      "2.8% of the transaction",
-     "Pay by Bank 1% of the transaction",
      "0,8% of the transaction",
      "2,6% of the transaction",
      "0.5% of the transaction",
@@ -1369,8 +1461,8 @@
      "2.6% of the transaction",
      "The Cryptocurrency products are offered by Revolut Digital Assets Europe Limited"
     ],
-    "text_hash": "d5f475b2665f",
-    "chars": 22070
+    "text_hash": "fbb8e5365480",
+    "chars": 22055
    },
    "competitor": "Revolut Business",
    "signal": "fee_document",
@@ -1396,6 +1488,10 @@
      "€57.99",
      "€60.000"
     ],
+    "offers": [
+     "Tijdelijke actie"
+    ],
+    "onboarding": [],
     "promo_lines": [
      "Gratis zakelijke rekening",
      "Tijdelijke actie",
@@ -1422,358 +1518,7 @@
     "rating": 4.88,
     "rating_count": 5321,
     "version": "6.20",
-    "reviews": [
-     {
-      "id": "14865537969",
-      "rating": 5,
-      "date": "2026-12-03",
-      "title": "Smooth!",
-      "text": "Works very smooth, happy with it."
-     },
-     {
-      "id": "14751442983",
-      "rating": 1,
-      "date": "2026-11-04",
-      "title": "Getting error messages non stop",
-      "text": "Error messages all over."
-     },
-     {
-      "id": "14692835111",
-      "rating": 5,
-      "date": "2026-10-21",
-      "title": "Best bank for international SaaS",
-      "text": "This bank is a step further in comparison to your national banks. The benefits for international business is really good and trustworthy."
-     },
-     {
-      "id": "14689037288",
-      "rating": 1,
-      "date": "2026-10-20",
-      "title": "Costumer service",
-      "text": "Their costumer is like my girlfriend: non-existent. \n\nCostumer service, more like service in costume? 🤡"
-     },
-     {
-      "id": "14654295028",
-      "rating": 1,
-      "date": "2026-10-11",
-      "title": "Account frozen, no reason given",
-      "text": "Business account restricted since 9 October 2026 \"for routine security checks\". Card frozen, €7,364 Apple payment declined, 3D Secure prompt never arrived. Support says the review cannot be sped up and gives no reason, no reference, no date. The support button on our plan even asks us to upgrade. A business cannot operate like this."
-     },
-     {
-      "id": "14629574547",
-      "rating": 5,
-      "date": "2026-10-04",
-      "title": "Van deze tijd!!",
-      "text": "De dames en heren van Revolut bedankt voor de fijne app en samenwerking ben super blij met de app alles is tot nu toe heel duidelijk en simpel!"
-     },
-     {
-      "id": "14471306413",
-      "rating": 5,
-      "date": "2026-08-25",
-      "title": "Best bank",
-      "text": "Meerdere banken gehad maar Revolut springt er bovenuit. Zeer tevreden!"
-     },
-     {
-      "id": "14447579091",
-      "rating": 5,
-      "date": "2026-08-19",
-      "title": "Top",
-      "text": "Geweldig"
-     },
-     {
-      "id": "14430034716",
-      "rating": 1,
-      "date": "2026-08-15",
-      "title": "Banking made hard",
-      "text": "Good job!"
-     },
-     {
-      "id": "14400447499",
-      "rating": 5,
-      "date": "2026-08-07",
-      "title": "Love this bank",
-      "text": "Love it"
-     },
-     {
-      "id": "14386265807",
-      "rating": 4,
-      "date": "2026-08-04",
-      "title": "Een feedback punt",
-      "text": "Alles top, modern, goed. Alleen waneer een betaling op de laptop gedaan wordt. Moet het geautoriseerd worden via mobiel. \n\nMaar als je al in de app zit, komt de autorisatie prompt niet live omhoog. Hiervoor moet je de app opnieuw opstarten. \n\nDit soms 2x per betaling."
-     },
-     {
-      "id": "14379179276",
-      "rating": 1,
-      "date": "2026-08-02",
-      "title": "Waardeloos bedrijf",
-      "text": "Als de bedrijfsnaam ze niet aanstaat kan je helaas geen klant worden omdat er dus blijkbaar onderscheid gemaakt word. Je moet uiteraard wel eerst betalen voordat ze je meedelen racistisch te zijn om vervolgens te moeten betalen om het abonnement te stoppen. Absoluut ver van weg blijven. UPDATE ze claimen dat ze je fair behandelen, realiteit is dat de als crimineel weggezet word zonder dat er ook m"
-     },
-     {
-      "id": "14224588946",
-      "rating": 1,
-      "date": "2026-06-25",
-      "title": "Marketing spam via pushes",
-      "text": "Stop spamming with your pushups about merchant account. I’m not interested and won’t be."
-     },
-     {
-      "id": "14214126565",
-      "rating": 5,
-      "date": "2026-06-22",
-      "title": "what banking should be like",
-      "text": "it's so easy with revolut, you're left to wonder why other banks make it so hard - switching everything!\n\nthe app can be confusing tho"
-     },
-     {
-      "id": "14155461628",
-      "rating": 5,
-      "date": "2026-06-07",
-      "title": "Better pricing than Swedbank",
-      "text": "Much better pricing than swedbank for all transactions"
-     },
-     {
-      "id": "14135830775",
-      "rating": 5,
-      "date": "2026-06-02",
-      "title": "Toppp",
-      "text": "Toppp"
-     },
-     {
-      "id": "14107158311",
-      "rating": 1,
-      "date": "2026-05-26",
-      "title": "Waardeloze bank",
-      "text": "Zonder uitleg zeggen ze jouw rekening op"
-     },
-     {
-      "id": "13991198745",
-      "rating": 1,
-      "date": "2026-04-24",
-      "title": "It’s a disgrace,",
-      "text": "If you want to take contactless payments then stay away. I stated that I wanted it for uber and submitted my documents for the merchant account and they approved it. A few months later with zero disputed payments they froze my account. I submitted all the uber rides, including the times and routes but they I insisted to hold my funds for up to 6 months. Their employee started looking through my Li"
-     },
-     {
-      "id": "13877745605",
-      "rating": 1,
-      "date": "2026-03-23",
-      "title": "Black screen",
-      "text": "After logging in I see my personal overview for 1 sec followed by a black screen on the app. The only way to log in is via laptop QR code daling for comfirmation with the pop up screen. Then I can log in. Very inconvenient"
-     },
-     {
-      "id": "13842711903",
-      "rating": 5,
-      "date": "2026-03-12",
-      "title": "Goede app",
-      "text": "Makkelijk en vooral heel snel"
-     },
-     {
-      "id": "13804875264",
-      "rating": 1,
-      "date": "2026-03-01",
-      "title": "Useless",
-      "text": "Useless customer service\n\nThe meaning of incompetent\n((Do not get trapped ))"
-     },
-     {
-      "id": "13779737030",
-      "rating": 5,
-      "date": "2026-02-23",
-      "title": "Dit is modern bankieren!",
-      "text": "Ik zit zowel zakelijk als privé bij Revolut sinds dit jaar en wat een verademing is het platform dat ze bieden. Alles in hand bereik, gemakkelijk te gebruiken, goede snelheid en erg overzichtelijk. Traditionele banken kunnen hier nog van leren!"
-     },
-     {
-      "id": "13763291975",
-      "rating": 5,
-      "date": "2026-02-18",
-      "title": "Beste zakelijke bank in NL",
-      "text": "Zeer tevreden met revolut altijd persoonlijk contact en een gebruiksvriendelijk interface"
-     },
-     {
-      "id": "13712335787",
-      "rating": 5,
-      "date": "2026-02-04",
-      "title": "Top",
-      "text": "Top bank"
-     },
-     {
-      "id": "13445381528",
-      "rating": 5,
-      "date": "2025-11-26",
-      "title": "Awesome",
-      "text": "This is a great app. Especially because some other payment companies make it so unnecessary complicated."
-     },
-     {
-      "id": "13432594002",
-      "rating": 5,
-      "date": "2025-11-23",
-      "title": "Top",
-      "text": "Top"
-     },
-     {
-      "id": "13356396129",
-      "rating": 5,
-      "date": "2025-11-04",
-      "title": "Profesjonalna obsługa",
-      "text": "Przelewy natychmiastowe, bardzo szeroka opcja zarządzania i dająca tym samym wiele opcji współprac w przełożeniu na rozwój."
-     },
-     {
-      "id": "13355487777",
-      "rating": 1,
-      "date": "2025-11-04",
-      "title": "Unreliable bank",
-      "text": "The app itself is good, but Revolut can close your account anytime without any warning, even if you’ve provided all required documents. I use Revolut Business, and my account was suddenly closed without notice, which seriously affected my business. Who will cover the losses? Not recommended for anyone who values stability. Give 2 stars only for good app"
-     },
-     {
-      "id": "13239934419",
-      "rating": 1,
-      "date": "2025-10-08",
-      "title": "SCAM!! Don’t use this bank.",
-      "text": "Terrible bank. They’re stealing and misleading you as a customer for their own benefit. We applied multiple referrals, and they didn’t pay us our rewards. All in all terrible app and service. Wouldn’t recommend!"
-     },
-     {
-      "id": "13203484151",
-      "rating": 5,
-      "date": "2025-09-29",
-      "title": "Top bank",
-      "text": "Hele fijne bank"
-     },
-     {
-      "id": "12982961633",
-      "rating": 5,
-      "date": "2025-08-06",
-      "title": "Great Customer Service",
-      "text": "The customer service was excellent!! They were attentive, kind, and fast. They solve my problem within a day, and I am honestly shocked of how good and responsive they were. Truly outstanding support, thank you!!!"
-     },
-     {
-      "id": "12961792409",
-      "rating": 5,
-      "date": "2025-07-31",
-      "title": "Revolut banking best Business banking experience",
-      "text": "After being with many professional/business banks this is the first one where I’m not having a feature that annoyed me yet. Been using for 2 months without any issues now!"
-     },
-     {
-      "id": "12894168940",
-      "rating": 1,
-      "date": "2025-07-15",
-      "title": "Functies ontbreken",
-      "text": "Op website staan meer functies genoemd. Sluit abonnement af en dan vind je, na bevestiging van alle stappen, in de FAQ dat bepaalde functies zoals crypto niet meer actief zijn voor NL ondernemers.\n\nChat is blijkbaar niet mogelijk tenzij je upgrade voor >700€ per maand.\n\nZorg dan dat het van te voren duidelijk is"
-     },
-     {
-      "id": "12818857184",
-      "rating": 5,
-      "date": "2025-06-26",
-      "title": "Gtvg",
-      "text": "Tu high"
-     },
-     {
-      "id": "12574000250",
-      "rating": 1,
-      "date": "2025-04-22",
-      "title": "Want to close account",
-      "text": "Want to close account and have to provide all kind of proof"
-     },
-     {
-      "id": "12527730028",
-      "rating": 5,
-      "date": "2025-04-10",
-      "title": "Strange",
-      "text": "My account is closed without a reason! Uncredible"
-     },
-     {
-      "id": "12453515091",
-      "rating": 1,
-      "date": "2025-03-23",
-      "title": "No support for GrapheneOS",
-      "text": "What a shame, closing my accounts"
-     },
-     {
-      "id": "12382121282",
-      "rating": 1,
-      "date": "2025-03-04",
-      "title": "Watch out",
-      "text": "I received a transfer once that was blocked by Revolut. They never provided me with a response and their support have now stopped answering me.\nThey kept the money"
-     },
-     {
-      "id": "12336768202",
-      "rating": 5,
-      "date": "2025-02-21",
-      "title": "Prim",
-      "text": "Niet geweldig"
-     },
-     {
-      "id": "12330255483",
-      "rating": 1,
-      "date": "2025-02-19",
-      "title": "Verification",
-      "text": "Terrible. Submitted ton of official documents. Still not accepted as ‘proof’. Think about it: Tax, regional tax, invoice Internet, health care, pension insurance…So now account is freezed. Unbelievable."
-     },
-     {
-      "id": "12323160800",
-      "rating": 5,
-      "date": "2025-02-17",
-      "title": "Quick",
-      "text": "Nice"
-     },
-     {
-      "id": "12236179096",
-      "rating": 1,
-      "date": "2025-01-26",
-      "title": "Impossible to open, no response on service requests",
-      "text": "Tried opening an account for over a month. Everything I either get a password is incorrect, check with your company owner or you’re not the owner of your company. Bit weird for a one person firm and logging in as the owner. Contacted supported on every occasion, contacted sales as well. No answer whatsoever."
-     },
-     {
-      "id": "12180737331",
-      "rating": 5,
-      "date": "2025-01-13",
-      "title": "Snel en betrouwbaar",
-      "text": "De app werkt super snel geld overschrijven van land naar land gaat binnen enkele seconden. Aanrader voor iedereen!!!"
-     },
-     {
-      "id": "12162037138",
-      "rating": 1,
-      "date": "2025-01-08",
-      "title": "Terrible customer support",
-      "text": "Customer support is just useless. The business is charged for absolutely everything. Don’t support standard statement export formats. Can’t wait to change it."
-     },
-     {
-      "id": "12121546398",
-      "rating": 1,
-      "date": "2024-12-29",
-      "title": "Doesnt work",
-      "text": "The application does not work. It constantly gives errors. It is impossible to log in via web browser with qr code. It gives qr code expired error. They could not find a solution.\n\nI could not trust. I am sorry."
-     },
-     {
-      "id": "12040317123",
-      "rating": 3,
-      "date": "2024-12-08",
-      "title": "Why isnt Revolut connected to snel start accoubting software yet?",
-      "text": "Revolut is cool but we cant connect it to iurnaccounting software so we have difficulties to use it"
-     },
-     {
-      "id": "11971476661",
-      "rating": 5,
-      "date": "2024-11-20",
-      "title": "Best bank",
-      "text": "easy , fast and reliable"
-     },
-     {
-      "id": "11950337848",
-      "rating": 5,
-      "date": "2024-11-14",
-      "title": "Er is geen betere",
-      "text": "Uitstekend! Prima online bank. Goed geschikt voor MKB. De eindige bank die accepteert klanten als Klanten."
-     },
-     {
-      "id": "11911842652",
-      "rating": 1,
-      "date": "2024-11-04",
-      "title": "Poor communication",
-      "text": "I initially signed up for a free plan but was unexpectedly upgraded to a paid plan without my consent or any notification. When I contacted customer support, they only highlighted the benefits of the paid plan and didn’t address the issue of how this was handled. I’m switching to N26 now."
-     },
-     {
-      "id": "11847143486",
-      "rating": 1,
-      "date": "2024-10-18",
-      "title": "Notifications",
-      "text": "Continuous notifications for nothing but to to increase engagement."
-     }
-    ]
+    "reviews": []
    },
    "competitor": "Revolut Business",
    "signal": "app_store",
@@ -1807,6 +1552,16 @@
      "€40.00",
      "€50.000"
     ],
+    "offers": [
+     "Proefperiode van 30 dagen",
+     "Cashback, koppelingen en meer",
+     "3,0% cashback, onbeperkt gebruikers en meer",
+     "Onbeperkte cashback tot 0,5%",
+     "Accountmanager en onbeperkte cashback tot 1,0%",
+     "Gratis transacties per jaar 0% cashback per transactie",
+     "Cashback 0% 1,0% 3,0% Onbeperkte cashback tot 0,5% Onbeperkte cashback tot 1,0%"
+    ],
+    "onboarding": [],
     "promo_lines": [
      "Gratis zakelijke rekening",
      "Proefperiode van 30 dagen",
@@ -2029,6 +1784,15 @@
      "€63.60",
      "€70.00",
      "€9"
+    ],
+    "offers": [
+     "Startersactie",
+     "Starters profiteren 6 maanden van korting",
+     "Ondernemers die korter dan 1 jaar bij de KvK staan ingeschreven, betalen de eerste 6 maanden geen kosten voor de zakelijke rekening, betaalpas, eurobetalingen en Rabo Business Banking.",
+     "Eerste 6 maanden gratis voor starters"
+    ],
+    "onboarding": [
+     "Binnen 24 uur een definitief aanbod"
     ],
     "promo_lines": [
      "Gratis zakelijke rekening",
@@ -2519,6 +2283,11 @@
      "€90.00",
      "€97.50"
     ],
+    "offers": [
+     "2 Uitzondering: indien de Betaalpas kapotgaat binnen de eerste 6 maanden na aanvraag wordt deze kosteloos vervangen.",
+     "Cadeaukaarten € 0,25 + kosten"
+    ],
+    "onboarding": [],
     "promo_lines": [
      "brochure kan wijzigen. Dit geldt ook voor tarieven en rentepercentages.",
      "Dit gratis zakelijke betaalpakket is speciaal bedoeld",
@@ -2607,6 +2376,19 @@
      "€9",
      "€9.90"
     ],
+    "offers": [
+     "Voor starters 6 maanden gratis",
+     "Startersactie",
+     "Starter? Profiteer 6 maanden lang van gratis voordelen: zakelijke rekening, boekhoudkoppeling, digitale transacties in euro en een ING Bedrijfsaansprakelijkheidsverzekering.",
+     "€ 200 cashback",
+     "Eerste 6 maanden gratis",
+     "eerste 6 maanden",
+     "Voor verenigingen en stichtingen die korter dan 1 jaar staan ingeschreven bij de Kamer van Koophandel (KvK) is het betaalpakket de eerste 6 maanden gratis",
+     "Eerste 6 maanden gratis voor startende V&S",
+     "Eerste 6 maanden gratis voor starters",
+     "ING heeft diverse samenwerkingsverbanden met zakelijke partijen, waardoor er met korting gebruik gemaakt kan worden van hun diensten."
+    ],
+    "onboarding": [],
     "promo_lines": [
      "Gratis zakelijke rekening",
      "Voor starters 6 maanden gratis",

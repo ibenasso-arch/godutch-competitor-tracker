@@ -1,5 +1,91 @@
 [
  {
+  "run_at": "2026-12-07T21:55:24+00:00",
+  "first_run": false,
+  "ok": 22,
+  "broken": 0,
+  "newly_broken": [],
+  "changes": [
+   {
+    "competitor": "GoDutch",
+    "signal": "pricing",
+    "key": true,
+    "type": "onboarding",
+    "text": "New onboarding promise: “Free account within 1 working day”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "homepage",
+    "key": true,
+    "type": "onboarding",
+    "text": "New onboarding promise: “Open je rekening in 5 minuten”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": true,
+    "type": "onboarding",
+    "text": "New onboarding promise: “Open binnen 5 minuten je zakelijke rekening en regel alles eenvoudig in de Knab a”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "homepage",
+    "key": true,
+    "type": "onboarding",
+    "text": "New onboarding promise: “Open je zakelijke rekening in 5 minuten”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "homepage",
+    "key": true,
+    "type": "onboarding",
+    "text": "New onboarding promise: “Open vandaag nog je zakelijke rekening bij dé bank voor zzp'ers”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": true,
+    "type": "onboarding",
+    "text": "New onboarding promise: “Open een account binnen 5 minuten”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "homepage",
+    "key": true,
+    "type": "onboarding",
+    "text": "New onboarding promise: “Accepteer betaalkaarten en ontvang geld binnen 24 uur op je rekening”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "fee_document",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Type of Payment Variable fee (% of thepayment) Flat fee in your countryand Base Currency”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "fee_document",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “Type of Payment Variable fee (% of the”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "fee_document",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “Pay by Bank 1% of the transaction”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "pricing",
+    "key": true,
+    "type": "onboarding",
+    "text": "New onboarding promise: “Binnen 24 uur een definitief aanbod”"
+   }
+  ]
+ },
+ {
   "run_at": "2026-12-07T21:27:51+00:00",
   "first_run": false,
   "ok": 21,
