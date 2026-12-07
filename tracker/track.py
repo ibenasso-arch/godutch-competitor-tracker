@@ -249,9 +249,12 @@ def diff(src, old, new):
             ch.append({"type": "rating", "text": f"App rating {o['rating']} → {n['rating']}"})
         if o["version"] != n["version"]:
             ch.append({"type": "release", "text": f"New app version {o['version']} → {n['version']}"})
+        # Apple's feed sometimes returns a different batch of older reviews, so "new" = unseen AND
+        # dated after the newest review we already had (not just an unseen id).
         old_ids = {r["id"] for r in o["reviews"]}
+        newest_seen = max((r["date"] for r in o["reviews"]), default="")
         for r in n["reviews"]:
-            if r["id"] not in old_ids:
+            if r["id"] not in old_ids and r["date"] > newest_seen:
                 t = "complaint" if r["rating"] <= 2 else "review"
                 ch.append({"type": t, "text": f"New {r['rating']}★ review: “{r['title']}” — {r['text'][:160]}"})
         return ch
