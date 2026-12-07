@@ -1,0 +1,44 @@
+# GoDutch competitor tracker
+
+A light tracker that checks what Dutch business-account competitors are doing, twice a day, and shows **what changed since the last run** and **which sources broke**.
+
+**Dashboard:** `docs/index.html` (published with GitHub Pages)
+
+## What it tracks and why
+
+| Competitor | Why |
+|---|---|
+| bunq | Closest Dutch neobank: licensed, free plan, frequent campaigns |
+| Knab | Long-time favourite among ZZP'ers; runs sign-up bonuses (e.g. €250 + 6 months free for a BV) |
+| Qonto | Most similar product (teams, invoicing, bookkeeping); heavy comparison-page SEO |
+| Revolut Business | Named in the case; changes plans and prices often |
+| Finom | Most aggressive on promotions (interest + cash bonus, free plan) |
+| Rabobank, ING | Incumbents that entrepreneurs default to; Rabo's €0 ZZP account is the price anchor |
+| GoDutch | Own baseline, so the differences are visible |
+
+Signals, chosen because they are what someone sees right before choosing an account:
+- **Pricing page:** prices, plan names, free periods
+- **Homepage:** headline and campaign/bonus copy
+- **App Store:** rating, number of ratings, new reviews (what customers complain about = what GoDutch can promise)
+
+## How it works
+
+1. `tracker/config.json` lists the sources. **To add a competitor, add one block and re-run.**
+2. `tracker/track.py` loads each page in a headless browser (Playwright/Chromium) and pulls App Store data from Apple's public API.
+3. It saves a snapshot (`docs/data/snapshots/`), compares it with the previous one, and writes the changes to `docs/data/history.json`.
+4. **Health check:** a source is marked BROKEN on an HTTP error, an almost-empty page, missing expected words (page moved or redesigned), or a pricing page with no € prices. A source that breaks makes the scheduled run fail, so GitHub emails the owner. The dashboard lists every broken source and when it broke.
+5. `tracker/dashboard.py` rebuilds `docs/index.html`.
+6. `.github/workflows/track.yml` runs all of this at 06:00 and 18:00 UTC and commits the results. You can also start a run manually with "Run workflow".
+
+## Known limitations (and what I'd do in week one)
+- Revolut, Finom, Rabobank and ING block automated visits to their web pages. The tracker reports this rather than working around it; their App Store data is still tracked. Fix: ask them for a feed or partner access, use a paid monitoring tool that has permission, or do a weekly manual check.
+- Ad libraries (Meta, Google) are not scraped yet; they need an API token. Next step.
+- Change detection is text-based, so a reworded sentence counts as a change. It is good enough for a weekly review, not for automatic decisions.
+
+## Run locally
+```
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/python -m playwright install chromium
+.venv/bin/python tracker/track.py
+```
+
+Built with Claude Code (Anthropic) as a coding assistant.

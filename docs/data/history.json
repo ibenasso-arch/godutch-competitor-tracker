@@ -1,0 +1,17 @@
+[
+ {
+  "run_at": "2026-12-07T20:52:43+00:00",
+  "first_run": true,
+  "ok": 15,
+  "broken": 6,
+  "newly_broken": [
+   "Revolut Business|pricing: HTTP 403 (site blocks automated visits)",
+   "Revolut Business|homepage: HTTP 403 (site blocks automated visits)",
+   "Finom|pricing: HTTP 403 (site blocks automated visits)",
+   "Finom|homepage: HTTP 403 (site blocks automated visits)",
+   "Rabobank|pricing: HTTP 403 (site blocks automated visits)",
+   "ING|pricing: could not load page (Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.ing.nl/zakelijk/betalen/zakelijke-rekening)"
+  ],
+  "changes": []
+ }
+]

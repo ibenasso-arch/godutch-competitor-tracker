@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+ALERT.txt
+.DS_Store
+# private case brief with interview notes: never publish
+CLAUDE.md
+.tools/

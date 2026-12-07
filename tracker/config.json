@@ -1,0 +1,33 @@
+{
+  "_help": "One entry per source. To add a competitor: copy a block, change name/url, save, re-run. 'expect' = words that must appear on the page, otherwise the source is flagged BROKEN (page moved or layout changed).",
+  "sources": [
+    {"competitor": "GoDutch", "signal": "pricing", "url": "https://godutch.com/en/pricing", "expect": ["Starter", "Pro"]},
+    {"competitor": "GoDutch", "signal": "app_store", "app_id": "6745019017"},
+
+    {"competitor": "bunq", "signal": "pricing", "url": "https://www.bunq.com/nl-nl/business/plans", "expect": ["Free", "Pro"]},
+    {"competitor": "bunq", "signal": "homepage", "url": "https://www.bunq.com/nl-nl/business"},
+    {"competitor": "bunq", "signal": "app_store", "app_id": "1021178150"},
+
+    {"competitor": "Knab", "signal": "pricing", "url": "https://www.knab.nl/zakelijk/betalen/zakelijke-rekening-openen", "expect": ["zakelijke rekening"]},
+    {"competitor": "Knab", "signal": "homepage", "url": "https://www.knab.nl/zakelijk"},
+    {"competitor": "Knab", "signal": "app_store", "app_id": "529493145"},
+
+    {"competitor": "Qonto", "signal": "pricing", "url": "https://qonto.com/nl/pricing", "expect": ["Basic"]},
+    {"competitor": "Qonto", "signal": "homepage", "url": "https://qonto.com/nl"},
+    {"competitor": "Qonto", "signal": "app_store", "app_id": "1214811644"},
+
+    {"competitor": "Revolut Business", "signal": "pricing", "url": "https://www.revolut.com/en-NL/business/business-account-plans/", "expect": ["Basic", "Grow"]},
+    {"competitor": "Revolut Business", "signal": "homepage", "url": "https://www.revolut.com/en-NL/business/"},
+    {"competitor": "Revolut Business", "signal": "app_store", "app_id": "1436969262"},
+
+    {"competitor": "Finom", "signal": "pricing", "url": "https://finom.co/nl-nl/pricing/", "expect": ["Solo"]},
+    {"competitor": "Finom", "signal": "homepage", "url": "https://finom.co/nl-nl/"},
+    {"competitor": "Finom", "signal": "app_store", "app_id": "1483892148"},
+
+    {"competitor": "Rabobank", "signal": "pricing", "url": "https://www.rabobank.nl/bedrijven/betalen/rekening-openen/zzp-rekening", "expect": ["ZZP"]},
+    {"competitor": "Rabobank", "signal": "app_store", "app_id": "346790636"},
+
+    {"competitor": "ING", "signal": "pricing", "url": "https://www.ing.nl/zakelijk/betalen/zakelijke-rekening", "expect": ["zakelijk"]},
+    {"competitor": "ING", "signal": "app_store", "app_id": "474495017"}
+  ]
+}

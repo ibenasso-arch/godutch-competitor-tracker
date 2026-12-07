@@ -1,0 +1,253 @@
+"""GoDutch competitor tracker.
+
+Each run:
+  1. visits every source in config.json (web pages in a headless browser, App Store via Apple's public API)
+  2. extracts the signals that matter for sign-ups: prices, campaign/promo lines, headline, app rating, new reviews
+  3. compares with the previous run and writes what changed
+  4. health-checks every source and flags it BROKEN instead of silently returning nothing
+  5. rebuilds the dashboard (docs/index.html)
+
+Run locally:  .venv/bin/python tracker/track.py
+"""
+import datetime as dt
+import hashlib
+import html
+import json
+import re
+import sys
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG = ROOT / "tracker" / "config.json"
+DATA = ROOT / "docs" / "data"
+SNAPS = DATA / "snapshots"
+LATEST = DATA / "latest.json"
+HISTORY = DATA / "history.json"
+DASHBOARD = ROOT / "docs" / "index.html"
+
+MIN_CHARS = 800  # a real pricing/home page has far more text; less means blocked or empty
+PROMO_RE = re.compile(
+    r"bonus|gratis|free|actie|korting|discount|cashback|rente|interest|maanden|months|"
+    r"welkom|welcome|cadeau|nieuw|new|%|aanbieding|offer|promo|trial|proef",
+    re.I,
+)
+PRICE_RE = re.compile(r"€\s?\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?(?!\d)")
+
+
+def now():
+    return dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+
+
+# ---------- fetching ----------
+
+def fetch_pages(sources):
+    """Load all web pages in one headless Chromium session. Returns {url: (status, text, h1, error)}."""
+    from playwright.sync_api import sync_playwright
+
+    out = {}
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        ctx = browser.new_context(locale="nl-NL", viewport={"width": 1280, "height": 900})
+        for s in sources:
+            url = s["url"]
+            page = ctx.new_page()
+            try:
+                resp = page.goto(url, wait_until="domcontentloaded", timeout=45000)
+                page.wait_for_timeout(3000)  # let JS-rendered prices appear
+                text = page.inner_text("body")
+                h1 = page.eval_on_selector_all("h1", "els => els.map(e => e.innerText.trim()).filter(Boolean)")
+                out[url] = (resp.status if resp else None, text, (h1 or [""])[0], None)
+            except Exception as e:  # network error, timeout, protocol error
+                out[url] = (None, "", "", str(e).splitlines()[0][:200])
+            finally:
+                page.close()
+        browser.close()
+    return out
+
+
+def get_json(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "godutch-case-tracker/1.0"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def fetch_app(app_id):
+    look = get_json(f"https://itunes.apple.com/lookup?id={app_id}&country=nl")
+    if not look.get("results"):
+        raise ValueError("app not found in App Store lookup")
+    a = look["results"][0]
+    feed = get_json(f"https://itunes.apple.com/nl/rss/customerreviews/id={app_id}/sortby=mostrecent/json")
+    entries = feed.get("feed", {}).get("entry", [])
+    if isinstance(entries, dict):
+        entries = [entries]
+    reviews = [
+        {
+            "id": e["id"]["label"],
+            "rating": int(e["im:rating"]["label"]),
+            "date": e["updated"]["label"][:10],
+            "title": e["title"]["label"][:120],
+            "text": e["content"]["label"][:400],
+        }
+        for e in entries
+        if "im:rating" in e
+    ]
+    return {
+        "app_name": a.get("trackName"),
+        "rating": round(a.get("averageUserRating") or 0, 2),
+        "rating_count": a.get("userRatingCount"),
+        "version": a.get("version"),
+        "reviews": reviews[:50],
+    }
+
+
+# ---------- extracting ----------
+
+def norm_price(p):
+    return re.sub(r"\s", "", p).replace(",", ".")
+
+
+def extract_page(text, h1):
+    lines = [re.sub(r"\s+", " ", l).strip() for l in text.splitlines()]
+    lines = [l for l in lines if 12 <= len(l) <= 220]
+    promos, seen = [], set()
+    for l in lines:
+        if PROMO_RE.search(l) and l.lower() not in seen:
+            seen.add(l.lower())
+            promos.append(l)
+    return {
+        "headline": h1[:200],
+        "prices": sorted({norm_price(p) for p in PRICE_RE.findall(text)}),
+        "promo_lines": promos[:60],
+        "text_hash": hashlib.sha1(re.sub(r"\s+", " ", text).encode()).hexdigest()[:12],
+        "chars": len(text),
+    }
+
+
+def health(source, status, text, error):
+    """Return None if healthy, else a human-readable reason."""
+    if error:
+        return f"could not load page ({error})"
+    if status and status >= 400:
+        hint = " (site blocks automated visits)" if status in (401, 403, 429) else ""
+        return f"HTTP {status}{hint}"
+    if len(text) < MIN_CHARS:
+        return f"page almost empty ({len(text)} characters), likely blocked or moved"
+    missing = [w for w in source.get("expect", []) if w.lower() not in text.lower()]
+    if missing:
+        return f"expected text missing: {', '.join(missing)} (page changed or moved)"
+    if source["signal"] == "pricing" and not PRICE_RE.search(text):
+        return "pricing page shows no € prices"
+    return None
+
+
+# ---------- comparing ----------
+
+def key(s):
+    return f"{s['competitor']}|{s['signal']}"
+
+
+def diff(src, old, new):
+    """List of human-readable changes for one source."""
+    if not old or old.get("status") != "OK" or new.get("status") != "OK":
+        return []
+    o, n, ch = old["data"], new["data"], []
+    if src["signal"] == "app_store":
+        if o["rating"] != n["rating"]:
+            ch.append({"type": "rating", "text": f"App rating {o['rating']} → {n['rating']}"})
+        if o["version"] != n["version"]:
+            ch.append({"type": "release", "text": f"New app version {o['version']} → {n['version']}"})
+        old_ids = {r["id"] for r in o["reviews"]}
+        for r in n["reviews"]:
+            if r["id"] not in old_ids:
+                ch.append({"type": "review", "text": f"New {r['rating']}★ review: “{r['title']}” — {r['text'][:160]}"})
+        return ch
+    if o["headline"] != n["headline"]:
+        ch.append({"type": "headline", "text": f"Headline changed: “{o['headline']}” → “{n['headline']}”"})
+    for p in sorted(set(n["prices"]) - set(o["prices"])):
+        ch.append({"type": "price", "text": f"New price on page: {p}"})
+    for p in sorted(set(o["prices"]) - set(n["prices"])):
+        ch.append({"type": "price", "text": f"Price removed from page: {p}"})
+    for l in n["promo_lines"]:
+        if l not in o["promo_lines"]:
+            ch.append({"type": "promo", "text": f"New campaign/feature text: “{l}”"})
+    for l in o["promo_lines"]:
+        if l not in n["promo_lines"]:
+            ch.append({"type": "promo_removed", "text": f"Removed text: “{l}”"})
+    return ch
+
+
+# ---------- main ----------
+
+def run():
+    cfg = json.loads(CONFIG.read_text())
+    sources = cfg["sources"]
+    prev = json.loads(LATEST.read_text()) if LATEST.exists() else {"results": {}}
+    history = json.loads(HISTORY.read_text()) if HISTORY.exists() else []
+    run_at = now()
+
+    pages = fetch_pages([s for s in sources if "url" in s])
+    results, changes, newly_broken = {}, [], []
+    for s in sources:
+        k = key(s)
+        try:
+            if s["signal"] == "app_store":
+                data, problem = fetch_app(s["app_id"]), None
+            else:
+                status, text, h1, err = pages[s["url"]]
+                problem = health(s, status, text, err)
+                data = None if problem else extract_page(text, h1)
+        except Exception as e:
+            data, problem = None, f"error: {str(e)[:200]}"
+
+        old = prev["results"].get(k)
+        if problem:
+            since = old["broken_since"] if old and old.get("status") == "BROKEN" else run_at.isoformat()
+            res = {"status": "BROKEN", "reason": problem, "broken_since": since, "data": (old or {}).get("data")}
+            if not old or old.get("status") != "BROKEN":
+                newly_broken.append(f"{k}: {problem}")
+        else:
+            res = {"status": "OK", "data": data}
+            if old and old.get("status") == "BROKEN":
+                changes.append({"competitor": s["competitor"], "signal": s["signal"], "type": "fixed",
+                                "text": "Source is working again"})
+        res.update({"competitor": s["competitor"], "signal": s["signal"], "url": s.get("url") or
+                    f"https://apps.apple.com/nl/app/id{s['app_id']}"})
+        results[k] = res
+        for c in diff(s, old, res):
+            changes.append({"competitor": s["competitor"], "signal": s["signal"], **c})
+
+    snapshot = {"run_at": run_at.isoformat(), "results": results}
+    SNAPS.mkdir(parents=True, exist_ok=True)
+    (SNAPS / f"{run_at.strftime('%Y-%m-%dT%H%M')}.json").write_text(json.dumps(snapshot, ensure_ascii=False, indent=1))
+    LATEST.write_text(json.dumps(snapshot, ensure_ascii=False, indent=1))
+
+    first_run = not prev["results"]
+    history.insert(0, {
+        "run_at": run_at.isoformat(),
+        "first_run": first_run,
+        "ok": sum(r["status"] == "OK" for r in results.values()),
+        "broken": sum(r["status"] == "BROKEN" for r in results.values()),
+        "newly_broken": newly_broken,
+        "changes": changes,
+    })
+    HISTORY.write_text(json.dumps(history[:200], ensure_ascii=False, indent=1))
+
+    from dashboard import render
+    DASHBOARD.write_text(render(snapshot, history))
+
+    print(f"Run {run_at.isoformat()}: {len(results)} sources, {len(changes)} changes, "
+          f"{history[0]['broken']} broken ({len(newly_broken)} new)")
+    for c in changes:
+        print(f"  CHANGE {c['competitor']} [{c['signal']}] {c['text'][:150]}")
+    for b in newly_broken:
+        print(f"  NEWLY BROKEN {b}")
+    # Signal newly broken sources to the scheduler (GitHub Actions emails on failure)
+    if newly_broken:
+        Path(ROOT / "ALERT.txt").write_text("\n".join(newly_broken))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).parent))
+    sys.exit(run())

@@ -1,0 +1,49 @@
+name: Competitor tracker
+
+on:
+  schedule:
+    - cron: "0 6,18 * * *"   # twice a day: 07:00 and 19:00 Amsterdam (22:00 / 10:00 San Francisco)
+  workflow_dispatch: {}       # "Run workflow" button for a manual re-run (e.g. after adding a competitor)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tracker
+  cancel-in-progress: false
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install headless browser
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Run tracker
+        run: python tracker/track.py
+
+      - name: Save results to the repo (this also updates the dashboard)
+        run: |
+          git config user.name "tracker-bot"
+          git config user.email "tracker-bot@users.noreply.github.com"
+          git add docs
+          git commit -m "Tracker run $(date -u +'%Y-%m-%d %H:%M UTC')" || echo "nothing to commit"
+          git pull --rebase
+          git push
+
+      - name: Alert if a source broke
+        run: |
+          if [ -f ALERT.txt ]; then
+            echo "::error::Source(s) broke in this run:"
+            cat ALERT.txt
+            exit 1   # a failed run makes GitHub email the repo owner
+          fi
