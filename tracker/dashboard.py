@@ -1,8 +1,13 @@
 """Renders docs/index.html: an admin-style dashboard in GoDutch's brand (blue #064EE3, warm off-white, Host Grotesk).
 
+Two views on one page, switched with the EN | NL toggle:
+- NL: every piece of collected text is shown exactly as it appears on the source (word for word, untranslated,
+  untrimmed); the dashboard's own labels are in Dutch.
+- EN: labels in English; collected text from the translation cache (translate.py). Text not yet translated is
+  shown in the original and marked.
+
 Order follows what matters most for GoDutch sign-ups: key changes (offers, prices, onboarding promises,
-comparison ranking, complaints) first; everything else further down. All collected text is shown in English
-via the translation cache (see translate.py).
+comparison ranking, complaints) first; everything else further down.
 """
 import datetime as dt
 import html
@@ -13,13 +18,21 @@ from urllib.parse import quote
 from track import OFFER_RE, ONBOARD_RE
 
 E = html.escape
-TYPE_LABEL = {
-    "offer": "Sign-up offer", "price": "Price", "onboarding": "Onboarding", "ranking": "Ranking",
-    "complaint": "Complaint", "headline": "Headline", "promo": "Copy", "promo_removed": "Copy removed",
-    "rating": "App rating", "release": "App release", "review": "Review", "fixed": "Source fixed",
-}
-ORDER = ["offer", "price", "onboarding", "ranking", "complaint", "headline"]
 GITHUB = "https://github.com/ibenasso-arch/godutch-competitor-tracker"
+ORDER = ["offer", "price", "onboarding", "ranking", "complaint", "headline"]
+
+TYPE_LABEL = {  # type: (English, Dutch)
+    "offer": ("Sign-up offer", "Aanbod"), "price": ("Price", "Prijs"), "onboarding": ("Onboarding", "Openen"),
+    "ranking": ("Ranking", "Ranking"), "complaint": ("Complaint", "Klacht"), "headline": ("Headline", "Kop"),
+    "promo": ("Copy", "Tekst"), "promo_removed": ("Copy removed", "Tekst weg"), "rating": ("App rating", "App-score"),
+    "release": ("App release", "App-update"), "review": ("Review", "Review"), "fixed": ("Source fixed", "Bron hersteld"),
+}
+SIGNAL_LABEL = {
+    "pricing": ("pricing", "prijzen"), "homepage": ("homepage", "homepage"), "app_store": ("app store", "app store"),
+    "fee_document": ("fee document", "tarievenoverzicht"), "ranking": ("ranking", "ranking"),
+    "comparison site": ("comparison site", "vergelijkingssite"),
+}
+MONTHS_NL = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"]
 
 # Complaint themes for 1–2★ reviews (Dutch + English keywords). A review can match several themes.
 THEMES = OrderedDict([
@@ -32,33 +45,29 @@ THEMES = OrderedDict([
     ("Account blocked or closed", r"geblokkeerd|blocked|frozen|bevroren|opgezegd|restrict|beperkt|locked|suspended|afgesloten"),
     ("Sign-up & verification", r"aanmeld|registr|sign ?up|onboarding|kyc|identiteit|identity|paspoort|passport|kvk|selfie|goedkeur|approval"),
 ])
+THEMES_NL = {
+    "Customer service": "Klantenservice", "App bugs & crashes": "App-fouten en storingen", "Login & updates": "Inloggen en updates",
+    "Payments & transfers": "Betalingen en overboekingen", "Fees & costs": "Kosten", "Account blocked or closed": "Rekening geblokkeerd of opgezegd",
+    "Sign-up & verification": "Aanmelden en verificatie",
+}
 
-
-def complaint_themes(reviews, limit=100):
-    """Count complaint themes in the latest 1–2★ reviews. Returns (bad_reviews, [(theme, count), ...] sorted)."""
-    bad = [v for v in reviews[:limit] if v["rating"] <= 2]
-    counts = OrderedDict((t, 0) for t in THEMES)
-    for v in bad:
-        txt = (v["title"] + " " + v["text"]).lower()
-        for t, rx in THEMES.items():
-            if re.search(rx, txt):
-                counts[t] += 1
-    return bad, sorted([(t, n) for t, n in counts.items() if n], key=lambda x: -x[1])
-
-
-def summary_sentence(bad, themes):
-    if not bad:
-        return "No 1–2★ reviews in the latest batch."
-    if not themes:
-        return f"{len(bad)} bad reviews, no clear pattern."
-    top = themes[0]
-    rest = ", ".join(f"{t.lower()} ({n})" for t, n in themes[1:3])
-    return (f"Mostly {top[0].lower()} ({top[1]} of {len(bad)} bad reviews)" + (f", then {rest}." if rest else "."))
+# The dashboard's own wording around a quoted change (the quote itself is always the source text)
+CHANGE_PREFIX_NL = [
+    (r"^New offer: ", "Nieuw aanbod: "), (r"^Offer removed: ", "Aanbod verwijderd: "),
+    (r"^New text: ", "Nieuwe tekst: "), (r"^Removed text: ", "Verwijderde tekst: "),
+    (r"^New price on page: ", "Nieuwe prijs op de pagina: "), (r"^Price removed from page: ", "Prijs van de pagina verwijderd: "),
+    (r"^New onboarding promise: ", "Nieuwe belofte over openen: "), (r"^Onboarding promise removed: ", "Belofte over openen verwijderd: "),
+    (r"^Headline changed: ", "Kop gewijzigd: "), (r"^New (\d)★ review: ", r"Nieuwe \1★-review: "),
+    (r"^App rating ", "App-score "), (r"^New app version ", "Nieuwe appversie "),
+    (r"^(.+?) now highlighted with: ", r"\1 nu uitgelicht met: "), (r"^(.+?) offer text: ", r"\1 aanbiedingstekst: "),
+    (r"not listed", "niet vermeld"), (r"^Source is working again$", "Bron werkt weer"),
+]
 
 CSS = """
 :root{--blue:#064EE3;--blue-soft:#DFE8F7;--blue-50:#F2F6FD;--ink:#2A2924;--muted:#72716C;--line:#ECEAE6;--bg:#F4F3F0;--card:#fff;
 --green:#0F8A4F;--green-soft:#E3F5EA;--red:#C0362C;--red-soft:#FDE8E6;--amber:#8A5A00;--amber-soft:#FFF1D6}
 *{box-sizing:border-box}body{margin:0;font-family:'Host Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+body.l-en .nl,body.l-nl .en{display:none!important}
 a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 .app{display:flex;min-height:100vh}
 .side{width:236px;flex-shrink:0;background:#fff;border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
@@ -78,9 +87,13 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 .search{flex:1;max-width:420px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;color:var(--muted)}
 .search input{border:0;outline:0;flex:1;font:inherit;color:var(--ink);background:transparent}
 .top .right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.lang{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:3px}
+.lang button{border:0;background:transparent;font:inherit;font-weight:600;font-size:13px;padding:6px 12px;border-radius:9px;color:var(--muted);cursor:pointer}
+body.l-en .lang .b-en,body.l-nl .lang .b-nl{background:var(--blue);color:#fff}
 .avatar{width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
 .who{font-size:12px;color:var(--muted);line-height:1.25}.who b{display:block;color:var(--ink);font-size:14px}
-.head{display:flex;align-items:center;gap:10px;margin:22px 0 16px}.head h1{font-size:30px;margin:0;letter-spacing:-.02em}
+.head{display:flex;align-items:center;gap:10px;margin:22px 0 6px}.head h1{font-size:30px;margin:0;letter-spacing:-.02em}
+.langnote{font-size:12px;color:var(--muted);margin:0 0 16px}
 .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--ink);font-weight:500}
 .head .pill:first-of-type{margin-left:auto}
 .grid{display:grid;gap:16px}.g-main{grid-template-columns:2fr 1fr}.g-half{grid-template-columns:1.25fr 1fr}
@@ -96,30 +109,37 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 .chart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
 .chart .col i{display:block;width:100%;max-width:34px}.chart .k{background:var(--blue)}.chart .o{background:#9DB8F2;border-radius:6px 6px 0 0}
 .chart .col.empty i{background:#EEF1F7;height:3px}
-.xl{display:flex;gap:10px}.xl span{flex:1;text-align:center;font-size:11px;color:var(--muted);padding-top:6px}
+.xl{display:flex;gap:10px}.xl span.x{flex:1;text-align:center;font-size:11px;color:var(--muted);padding-top:6px}
 .legend{display:flex;gap:14px;font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:6px;vertical-align:middle}
 .offer{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.offer:first-of-type{border-top:0}
 .mono{width:36px;height:36px;border-radius:10px;background:var(--blue-50);color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
-.offer .t{flex:1;min-width:0}.offer .t b{display:block}.offer .t span{font-size:12.5px;color:var(--muted)}
+.offer .t{flex:1;min-width:0}.offer .t b{display:block}.offer .t .q{font-size:12.5px;color:var(--muted)}
 table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;font-weight:600;color:var(--ink);background:#F8F7F4;padding:10px 12px}
 th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10px 0}td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 tr:last-child td{border-bottom:0}tr.us td{background:var(--blue-50)}tr.us td:first-child{font-weight:700;color:var(--blue)}
 .section{margin-top:16px}.btn{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:13px;color:var(--ink);background:#fff;font-weight:500}
 ul.clean{margin:0;padding-left:16px}ul.clean li{margin:2px 0}
 .note{font-size:12px;color:var(--muted);margin-top:10px}
+.untr{font-size:10px;font-weight:600;color:var(--amber);background:var(--amber-soft);border-radius:6px;padding:1px 5px;margin-left:4px}
 .hidden{display:none}
 @media(max-width:1000px){.side{display:none}.g-main,.g-half{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}.kpi{border-left:0;padding-left:0}}
 """
 
-SEARCH_JS = """
+JS = """
+function setLang(l){document.body.classList.remove('l-en','l-nl');document.body.classList.add('l-'+l);
+document.documentElement.lang=l;try{localStorage.setItem('gd-lang',l)}catch(e){}
+document.getElementById('q').placeholder=l==='nl'?'Zoek concurrent, aanbod, wijziging…':'Search competitor, offer, change…';}
+setLang((function(){try{return localStorage.getItem('gd-lang')||'en'}catch(e){return 'en'}})());
 document.getElementById('q').addEventListener('input',function(){const v=this.value.toLowerCase();
 document.querySelectorAll('[data-s]').forEach(r=>{r.classList.toggle('hidden',v&&!r.dataset.s.includes(v))})});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='f'){e.preventDefault();document.getElementById('q').focus()}});
 """
 
 
-def fmt(ts, short=False):
+def fmt(ts, short=False, nl=False):
     t = dt.datetime.fromisoformat(ts)
+    if nl:
+        return f"{t.day:02d} {MONTHS_NL[t.month - 1]}, {t:%H:%M}"
     return t.strftime("%d %b, %H:%M") if short else t.strftime("%a %d %b %Y, %H:%M UTC")
 
 
@@ -131,8 +151,40 @@ def best_offer(offers):
     return scored[0] if scored else ""
 
 
+def complaint_themes(reviews, limit=100):
+    """Count complaint themes in the latest 1–2★ reviews. Returns (bad_reviews, [(theme, count), ...] sorted)."""
+    bad = [v for v in reviews[:limit] if v["rating"] <= 2]
+    counts = OrderedDict((t, 0) for t in THEMES)
+    for v in bad:
+        txt = (v["title"] + " " + v["text"]).lower()
+        for t, rx in THEMES.items():
+            if re.search(rx, txt):
+                counts[t] += 1
+    return bad, sorted([(t, n) for t, n in counts.items() if n], key=lambda x: -x[1])
+
+
+def summary_sentence(bad, themes, nl=False):
+    if not bad:
+        return "Geen 1–2★-reviews in de laatste reviews." if nl else "No 1–2★ reviews in the latest batch."
+    if not themes:
+        return f"{len(bad)} slechte reviews, geen duidelijk patroon." if nl else f"{len(bad)} bad reviews, no clear pattern."
+    name = (lambda t: THEMES_NL[t].lower()) if nl else (lambda t: t.lower())
+    top = themes[0]
+    rest = ", ".join(f"{name(t)} ({n})" for t, n in themes[1:3])
+    if nl:
+        return f"Vooral {name(top[0])} ({top[1]} van {len(bad)} slechte reviews)" + (f", daarna {rest}." if rest else ".")
+    return f"Mostly {name(top[0])} ({top[1]} of {len(bad)} bad reviews)" + (f", then {rest}." if rest else ".")
+
+
+def change_nl(text):
+    """Dutch version of a change line: only the dashboard's own words are translated; quoted source text stays as is."""
+    for pat, rep in CHANGE_PREFIX_NL:
+        text = re.sub(pat, rep, text)
+    return text
+
+
 def displayed_texts(snapshot, history):
-    """Every collected string the dashboard shows, so it can be translated before rendering."""
+    """Every collected string the English view shows, so it can be translated before rendering."""
     out = set()
     for r in snapshot["results"].values():
         d = r.get("data") or {}
@@ -142,10 +194,6 @@ def displayed_texts(snapshot, history):
         for row in d.get("ranking", []):
             out.add(row["badge"])
             out.add(row.get("detail", ""))
-        for v in d.get("reviews", [])[:50]:
-            if v["rating"] <= 2:
-                out.add(v["title"])
-                break
     for h in history[:10]:
         for c in h["changes"]:
             out.add(c["text"])
@@ -154,7 +202,36 @@ def displayed_texts(snapshot, history):
 
 def render(snapshot, history, cfg, tr=None):
     tr = tr or {}
-    T = lambda s: tr.get(s, s)  # noqa: E731
+
+    def L(en, nl):
+        """Dashboard label in both languages (escaped)."""
+        return f"<span class='en'>{E(en)}</span><span class='nl'>{E(nl)}</span>"
+
+    def H(en, nl):
+        """Like L, for pieces that already contain HTML."""
+        return f"<span class='en'>{en}</span><span class='nl'>{nl}</span>"
+
+    def S(orig):
+        """Collected text: NL view = original, word for word; EN view = translation (marked if missing)."""
+        if not orig:
+            return ""
+        en = tr.get(orig)
+        en_html = E(en) if en is not None else E(orig) + "<span class='untr'>not yet translated</span>"
+        return f"<span class='en'>{en_html}</span><span class='nl'>{E(orig)}</span>"
+
+    def C(text):
+        """A change line: EN = translated line; NL = Dutch wording around the original quoted text."""
+        en = tr.get(text)
+        en_html = E(en) if en is not None else E(text)
+        return f"<span class='en'>{en_html}</span><span class='nl'>{E(change_nl(text))}</span>"
+
+    def SIG(signal):
+        return L(*SIGNAL_LABEL.get(signal, (signal.replace("_", " "),) * 2))
+
+    def both(*parts):
+        """Lower-cased search text in both languages."""
+        return E(" ".join(p for p in parts if p).lower())
+
     res = snapshot["results"]
     last = history[0]
     broken = [r for r in res.values() if r["status"] == "BROKEN"]
@@ -166,7 +243,6 @@ def render(snapshot, history, cfg, tr=None):
     for r in res.values():
         if r["signal"] != "ranking":
             by_comp.setdefault(r["competitor"], []).append(r)
-
     rank_srcs = [r for r in res.values() if r["signal"] == "ranking"]
     rank_rows = [row for r in rank_srcs for row in ((r.get("data") or {}).get("ranking", []))]
 
@@ -185,7 +261,7 @@ def render(snapshot, history, cfg, tr=None):
             for t in (row.get("badge", ""), row.get("detail", "")):
                 hit = OFFER_RE.search(t) if field == "offers" else ONBOARD_RE.search(t)
                 if t and hit and t not in out:
-                    out.append(t if field == "offers" else hit.group(0).strip())
+                    out.append(t)
         return out
 
     with_offer = [c for c in competitors if any(re.search(r"€|\d", o) for o in collect(c, "offers"))]
@@ -196,40 +272,45 @@ def render(snapshot, history, cfg, tr=None):
     avg_rating = round(sum(others) / len(others), 2) if others else 0
     gd_spot = next((r["rank"] for r in rank_rows if r["brand"] == "GoDutch"), None)
     featured = len(rank_rows)
-
-    gd_onb_list = collect("GoDutch", "onboarding")
-    gd_onb = f"“{T(gd_onb_list[0])[:40]}”" if gd_onb_list else "no speed promise found"
-    gd_offer = (T(best_offer(collect("GoDutch", "offers")))[:40] or "no offer found")
+    gd_onb = collect("GoDutch", "onboarding")
+    gd_off = best_offer(collect("GoDutch", "offers"))
 
     # ---- summary ----
     delta = n_key - prev_key
-    delta_chip = (f"<span class='chip {'blue' if delta >= 0 else 'grey'}'>{'↑' if delta >= 0 else '↓'} {abs(delta)} vs previous run</span>"
-                  if not last["first_run"] else "<span class='chip grey'>baseline run</span>")
+    delta_chip = (f"<span class='chip {'blue' if delta >= 0 else 'grey'}'>{'↑' if delta >= 0 else '↓'} {abs(delta)} "
+                  f"{L('vs previous run', 't.o.v. vorige run')}</span>" if not last["first_run"]
+                  else f"<span class='chip grey'>{L('baseline run', 'nulmeting')}</span>")
     summary = f"""
-<div class='card'><div class='ch'><h2>Summary</h2><span class='muted small'>latest run</span></div>
+<div class='card'><div class='ch'><h2>{L('Summary', 'Samenvatting')}</h2><span class='muted small'>{L('latest run', 'laatste run')}</span></div>
 <div class='kpis'>
-<div class='kpi'><div class='lab'><span class='ic'>⚡</span>Key changes</div><div class='val'>{n_key}</div>{delta_chip}<div class='note'>offers, prices, onboarding, ranking, complaints</div></div>
-<div class='kpi'><div class='lab'><span class='ic'>🎁</span>Competitors with a starter offer</div><div class='val'>{len(with_offer)}/{len(competitors)}</div>
-<span class='chip amber'>GoDutch: {E(gd_offer)}</span><div class='note'>bonus, free months or cashback on their pages</div></div>
-<div class='kpi'><div class='lab'><span class='ic'>⏱</span>Promise “open in minutes”</div><div class='val'>{len(fast)}/{len(competitors)}</div>
-<span class='chip red'>GoDutch: {E(gd_onb)}</span><div class='note'>onboarding speed claimed on their pages</div></div>
+<div class='kpi'><div class='lab'><span class='ic'>⚡</span>{L('Key changes', 'Belangrijke wijzigingen')}</div><div class='val'>{n_key}</div>{delta_chip}
+<div class='note'>{L('offers, prices, onboarding, ranking, complaints', 'aanbod, prijzen, openen, ranking, klachten')}</div></div>
+<div class='kpi'><div class='lab'><span class='ic'>🎁</span>{L('Competitors with a starter offer', 'Concurrenten met een startersaanbod')}</div>
+<div class='val'>{len(with_offer)}/{len(competitors)}</div>
+<span class='chip amber'>GoDutch: {S(gd_off) if gd_off else L('no offer found', 'geen aanbod gevonden')}</span>
+<div class='note'>{L('bonus, free months or cashback on their pages', 'bonus, gratis maanden of cashback op hun pagina’s')}</div></div>
+<div class='kpi'><div class='lab'><span class='ic'>⏱</span>{L('Promise “open in minutes”', 'Belofte “open in minuten”')}</div>
+<div class='val'>{len(fast)}/{len(competitors)}</div>
+<span class='chip red'>GoDutch: “{S(gd_onb[0]) if gd_onb else L('no promise found', 'geen belofte gevonden')}”</span>
+<div class='note'>{L('onboarding speed claimed on their pages', 'beloofde snelheid van openen op hun pagina’s')}</div></div>
 </div></div>"""
 
-    # ---- GoDutch position (like 'Target') ----
+    # ---- GoDutch position ----
     def bar(label, value, pct, note=""):
-        return (f"<div class='row'><span>{E(label)}</span><b>{E(value)}</b></div>"
+        return (f"<div class='row'><span>{label}</span><b>{value}</b></div>"
                 f"<div class='bar'><i style='width:{max(2, min(100, pct))}%'></i></div>"
-                + (f"<div class='note' style='margin:-8px 0 12px'>{E(note)}</div>" if note else ""))
+                + (f"<div class='note' style='margin:-8px 0 12px'>{note}</div>" if note else ""))
     counts = [a["rating_count"] for c, a in apps.items() if c != "GoDutch"]
     position = f"""
-<div class='card'><div class='ch'><h2>GoDutch position</h2><a class='small' href='#reviews'>details</a></div>
-{bar('App Store rating', f"{gd_app.get('rating', '–')} vs {avg_rating} avg", (gd_app.get('rating', 0) / 5) * 100)}
-{bar('Number of App Store ratings', f"{gd_app.get('rating_count', 0):,}", min(100, gd_app.get('rating_count', 0) / 2),
-     f"Competitors: {min(counts):,} to {max(counts):,}" if counts else "")}
-{bar('Featured on comparison sites', f"#{gd_spot}" if gd_spot else f"0 of {featured} spots", 100 if gd_spot else 0, "Bank.nl featured spots (ZZP and business pages)")}
+<div class='card'><div class='ch'><h2>{L('GoDutch position', 'Positie van GoDutch')}</h2><a class='small' href='#complaints'>{L('details', 'details')}</a></div>
+{bar(L('App Store rating', 'App Store-score'), H(f"{gd_app.get('rating', '–')} vs {avg_rating} avg", f"{gd_app.get('rating', '–')} vs {avg_rating} gem."), (gd_app.get('rating', 0) / 5) * 100)}
+{bar(L('Number of App Store ratings', 'Aantal App Store-beoordelingen'), f"{gd_app.get('rating_count', 0):,}", min(100, gd_app.get('rating_count', 0) / 2),
+     L(f"Competitors: {min(counts):,} to {max(counts):,}", f"Concurrenten: {min(counts):,} tot {max(counts):,}") if counts else "")}
+{bar(L('Featured on comparison sites', 'Uitgelicht op vergelijkingssites'), f"#{gd_spot}" if gd_spot else L(f"0 of {featured} spots", f"0 van {featured} plekken"),
+     100 if gd_spot else 0, L('Bank.nl featured spots (ZZP and business pages)', 'Uitgelichte plekken op Bank.nl (zzp- en zakelijke pagina)'))}
 </div>"""
 
-    # ---- changes per run chart (like 'Balance') ----
+    # ---- changes per run chart ----
     runs = list(reversed(history[:12]))
     mx = max([len(h["changes"]) for h in runs if not h["first_run"]] + [1])
     cols, labels = [], []
@@ -237,63 +318,70 @@ def render(snapshot, history, cfg, tr=None):
         k = sum(1 for c in h["changes"] if c.get("key"))
         o = len(h["changes"]) - k
         if h["first_run"] or not h["changes"]:
-            cols.append("<div class='col empty' title='no changes'><i></i></div>")
+            cols.append("<div class='col empty'><i></i></div>")
         else:
             cols.append(f"<div class='col' title='{k} key, {o} other'><i class='o' style='height:{o / mx * 100}%'></i>"
                         f"<i class='k' style='height:{k / mx * 100}%;border-radius:{'0' if o else '6px 6px 0 0'}'></i></div>")
-        d, t = fmt(h["run_at"], short=True).split(", ")
-        labels.append(f"<span>{E(d)}<br>{E(t)}</span>")
+        d_en, t_ = fmt(h["run_at"], short=True).split(", ")
+        d_nl = fmt(h["run_at"], nl=True).split(", ")[0]
+        labels.append(f"<span class='x'>{L(d_en, d_nl)}<br>{t_}</span>")
     chart = f"""
-<div class='card'><div class='ch'><h2>Changes per run</h2><div class='legend'><span>Key<i style='background:var(--blue)'></i></span><span>Other<i style='background:#9DB8F2'></i></span></div></div>
+<div class='card'><div class='ch'><h2>{L('Changes per run', 'Wijzigingen per run')}</h2><div class='legend'>
+<span>{L('Key', 'Belangrijk')}<i style='background:var(--blue)'></i></span><span>{L('Other', 'Overig')}<i style='background:#9DB8F2'></i></span></div></div>
 <div class='chart'>{''.join(cols)}</div><div class='xl'>{''.join(labels)}</div>
-<div class='note'>Runs automatically at 06:00 and 18:00 UTC. A flat bar means nothing changed that run.</div></div>"""
+<div class='note'>{L('Runs automatically at 06:00 and 18:00 UTC. A flat bar means nothing changed that run.',
+                     'Draait automatisch om 06:00 en 18:00 UTC. Een vlakke balk betekent: niets veranderd in die run.')}</div></div>"""
 
-    # ---- top competitor offers (like 'Top Sales Product') ----
+    # ---- top competitor offers ----
     offer_items = []
     for comp in competitors:
         o = best_offer(collect(comp, "offers"))
         if not o:
             continue
-        src = next((r for r in by_comp[comp] if o in (r.get("data") or {}).get("offers", [])),
+        src = next(({"url": r["url"], "signal": r["signal"]} for r in by_comp[comp] if o in (r.get("data") or {}).get("offers", [])),
                    next(({"url": r["url"], "signal": "comparison site"} for r in rank_srcs
                          if any(o in (row.get("badge"), row.get("detail")) for row in (r.get("data") or {}).get("ranking", []))), {}))
         offer_items.append(
-            f"<div class='offer' data-s='{E((comp + ' ' + T(o)).lower())}'><div class='mono'>{E(comp[0])}</div>"
-            f"<div class='t'><b>{E(comp)}</b><span>{E(T(o)[:160])}</span></div>"
-            f"<a class='chip blue' href='{E(src.get('url', '#'))}'>{E(src.get('signal', '').replace('_', ' '))}</a></div>")
+            f"<div class='offer' data-s='{both(comp, o, tr.get(o, ''))}'><div class='mono'>{E(comp[0])}</div>"
+            f"<div class='t'><b>{E(comp)}</b><span class='q'>{S(o)}</span></div>"
+            f"<a class='chip blue' href='{E(src.get('url', '#'))}'>{SIG(src.get('signal', ''))}</a></div>")
     offers_card = f"""
-<div class='card'><div class='ch'><h2>Top competitor offers</h2><a class='btn' href='#offers'>Show all</a></div>
-{''.join(offer_items[:5]) or "<p class='muted'>No offers found.</p>"}</div>"""
+<div class='card'><div class='ch'><h2>{L('Top competitor offers', 'Beste aanbiedingen van concurrenten')}</h2><a class='btn' href='#offers'>{L('Show all', 'Toon alles')}</a></div>
+{''.join(offer_items[:5]) or f"<p class='muted'>{L('No offers found.', 'Geen aanbiedingen gevonden.')}</p>"}</div>"""
 
-    # ---- recent changes table (like 'Recent Transactions') ----
+    # ---- recent changes ----
     recent = [(h["run_at"], c) for h in history[:10] if not h["first_run"] for c in h["changes"]]
     recent.sort(key=lambda x: x[0], reverse=True)
     recent.sort(key=lambda x: (not x[1].get("key"), ORDER.index(x[1]["type"]) if x[1]["type"] in ORDER else 9))
     chip_cls = {"offer": "amber", "price": "", "onboarding": "blue", "ranking": "blue", "complaint": "red", "headline": "blue"}
     rows = "".join(
-        f"<tr data-s='{E((c['competitor'] + ' ' + T(c['text']) + ' ' + c['type']).lower())}'><td><b>{E(c['competitor'])}</b></td>"
-        f"<td>{E(T(c['text'])[:220])}</td><td>{E(c['signal'].replace('_', ' '))}</td><td class='muted'>{E(fmt(ts, short=True))}</td>"
-        f"<td><span class='chip {chip_cls.get(c['type'], 'grey')}'>{E(TYPE_LABEL.get(c['type'], c['type']))}</span></td></tr>"
+        f"<tr data-s='{both(c['competitor'], c['text'], tr.get(c['text'], ''), c['type'])}'><td><b>{E(c['competitor'])}</b></td>"
+        f"<td>{C(c['text'])}</td><td>{SIG(c['signal'])}</td><td class='muted'>{L(fmt(ts, short=True), fmt(ts, nl=True))}</td>"
+        f"<td><span class='chip {chip_cls.get(c['type'], 'grey')}'>{L(*TYPE_LABEL.get(c['type'], (c['type'], c['type'])))}</span></td></tr>"
         for ts, c in recent[:25])
     if not rows:
-        rows = ("<tr><td colspan='5' class='muted'>No competitor changes yet. The first run is the baseline; changes "
-                "appear here from the next scheduled run.</td></tr>")
+        rows = (f"<tr><td colspan='5' class='muted'>{L('No competitor changes yet. The first run is the baseline; changes appear here from the next scheduled run.', 'Nog geen wijzigingen bij concurrenten. De eerste run is de nulmeting; wijzigingen verschijnen hier vanaf de volgende geplande run.')}</td></tr>")
     changes_card = f"""
-<div class='card section' id='changes'><div class='ch'><h2>Recent changes</h2><span class='muted small'>key changes first · last 10 runs</span></div>
-<table><tr><th>Competitor</th><th>What changed</th><th>Source</th><th>Date (UTC)</th><th>Type</th></tr>{rows}</table></div>"""
+<div class='card section' id='changes'><div class='ch'><h2>{L('Recent changes', 'Recente wijzigingen')}</h2>
+<span class='muted small'>{L('key changes first · last 10 runs', 'belangrijkste eerst · laatste 10 runs')}</span></div>
+<table><tr><th>{L('Competitor', 'Concurrent')}</th><th>{L('What changed', 'Wat is er veranderd')}</th><th>{L('Source', 'Bron')}</th>
+<th>{L('Date (UTC)', 'Datum (UTC)')}</th><th>{L('Type', 'Soort')}</th></tr>{rows}</table></div>"""
 
     # ---- offers & onboarding table ----
     oo_rows = []
+    none = f"<li class='muted'>{L('none found', 'niets gevonden')}</li>"
     for comp in ["GoDutch"] + competitors:
         offs = collect(comp, "offers")[:4]
         onb = collect(comp, "onboarding")[:2]
         oo_rows.append(
-            f"<tr class='{'us' if comp == 'GoDutch' else ''}' data-s='{E((comp + ' ' + ' '.join(T(x) for x in offs + onb)).lower())}'><td>{E(comp)}</td>"
-            f"<td><ul class='clean'>{''.join(f'<li>{E(T(o)[:180])}</li>' for o in offs) or '<li class=muted>none found</li>'}</ul></td>"
-            f"<td><ul class='clean'>{''.join(f'<li>{E(T(o))}</li>' for o in onb) or '<li class=muted>none found</li>'}</ul></td></tr>")
+            f"<tr class='{'us' if comp == 'GoDutch' else ''}' data-s='{both(comp, *offs, *onb, *(tr.get(x, '') for x in offs + onb))}'><td>{E(comp)}</td>"
+            f"<td><ul class='clean'>{''.join(f'<li>{S(o)}</li>' for o in offs) or none}</ul></td>"
+            f"<td><ul class='clean'>{''.join(f'<li>{S(o)}</li>' for o in onb) or none}</ul></td></tr>")
     oo_card = f"""
-<div class='card section' id='offers'><div class='ch'><h2>Sign-up offers and onboarding promises</h2><span class='muted small'>what each company says today</span></div>
-<table><tr><th>Company</th><th>Offers (bonus, free months, cashback)</th><th>Onboarding promise</th></tr>{''.join(oo_rows)}</table></div>"""
+<div class='card section' id='offers'><div class='ch'><h2>{L('Sign-up offers and onboarding promises', 'Aanbiedingen en beloftes over openen')}</h2>
+<span class='muted small'>{L('what each company says today', 'wat elk bedrijf vandaag zegt')}</span></div>
+<table><tr><th>{L('Company', 'Bedrijf')}</th><th>{L('Offers (bonus, free months, cashback)', 'Aanbod (bonus, gratis maanden, cashback)')}</th>
+<th>{L('Onboarding promise', 'Belofte over openen')}</th></tr>{''.join(oo_rows)}</table></div>"""
 
     # ---- comparison ranking ----
     rank_parts = []
@@ -303,12 +391,16 @@ def render(snapshot, history, cfg, tr=None):
             continue
         rrows = "".join(
             f"<tr class='{'us' if r['brand'] == 'GoDutch' else ''}'><td>#{r['rank']}</td><td>{E(r['product'])}</td>"
-            f"<td>{E(T(r['badge'])) or '<span class=muted>–</span>'}</td></tr>" for r in d["ranking"])
-        gd = f"GoDutch is <b>#{d['godutch_rank']}</b>" if d.get("godutch_rank") else "<b>GoDutch is not featured</b>"
-        rank_parts.append(f"<p class='small muted' style='margin:0 0 8px'><a href='{E(rs['url'])}'>{E(rs.get('via') or rs['competitor'])}</a> · {gd}</p>"
-                          f"<table style='margin-bottom:14px'><tr><th>Spot</th><th>Account</th><th>Label / offer</th></tr>{rrows}</table>")
-    rank_card = (f"<div class='card' id='ranking'><div class='ch'><h2>Comparison sites</h2><span class='muted small'>featured spots entrepreneurs see first</span></div>"
-                 f"{''.join(rank_parts) or '<p class=muted>Ranking not available.</p>'}</div>")
+            f"<td>{S(r['badge']) or '<span class=muted>–</span>'}</td></tr>" for r in d["ranking"])
+        gd = (L(f"GoDutch is #{d['godutch_rank']}", f"GoDutch staat op #{d['godutch_rank']}") if d.get("godutch_rank")
+              else L("GoDutch is not featured", "GoDutch wordt niet uitgelicht"))
+        title = L("ZZP account comparison", "Vergelijking zzp-rekeningen") if "zzp" in rs["url"] else L("Business account comparison", "Vergelijking zakelijke rekeningen")
+        rank_parts.append(f"<p class='small muted' style='margin:0 0 8px'><a href='{E(rs['url'])}'>Bank.nl: {title}</a> · <b>{gd}</b></p>"
+                          f"<table style='margin-bottom:14px'><tr><th>{L('Spot', 'Plek')}</th><th>{L('Account', 'Rekening')}</th>"
+                          f"<th>{L('Label / offer', 'Label / aanbod')}</th></tr>{rrows}</table>")
+    rank_card = (f"<div class='card' id='ranking'><div class='ch'><h2>{L('Comparison sites', 'Vergelijkingssites')}</h2>"
+                 f"<span class='muted small'>{L('featured spots entrepreneurs see first', 'uitgelichte plekken die ondernemers als eerste zien')}</span></div>"
+                 f"{''.join(rank_parts) or L('Ranking not available.', 'Ranking niet beschikbaar.')}</div>")
 
     # ---- ads ----
     ad_rows = "".join(
@@ -317,11 +409,12 @@ def render(snapshot, history, cfg, tr=None):
         f"<td><a href='https://adstransparency.google.com/?region=NL&domain={E(m['domain'])}'>Google ↗</a></td>"
         f"<td><a href='https://www.linkedin.com/ad-library/search?companyName={quote(m.get('ad_search', comp))}'>LinkedIn ↗</a></td></tr>"
         for comp, m in cfg.get("competitors", {}).items())
-    ads_card = f"""<div class='card' id='ads'><div class='ch'><h2>Ads running now</h2><span class='chip grey'>links</span></div>
-<table><tr><th>Company</th><th>Meta</th><th>Google</th><th>LinkedIn</th></tr>{ad_rows}</table>
-<div class='note'>Opens each public ad library for the Netherlands. Collecting ads automatically needs a Meta API token (next step).</div></div>"""
+    ads_card = f"""<div class='card' id='ads'><div class='ch'><h2>{L('Ads running now', 'Advertenties die nu lopen')}</h2><span class='chip grey'>{L('links', 'links')}</span></div>
+<table><tr><th>{L('Company', 'Bedrijf')}</th><th>Meta</th><th>Google</th><th>LinkedIn</th></tr>{ad_rows}</table>
+<div class='note'>{L('Opens each public ad library for the Netherlands. Collecting ads automatically needs a Meta API token (next step).',
+                     'Opent de openbare advertentiebibliotheek voor Nederland. Automatisch verzamelen vraagt een Meta API-token (volgende stap).')}</div></div>"""
 
-    # ---- reviews: complaint themes ----
+    # ---- complaints ----
     market = OrderedDict((t, 0) for t in THEMES)
     market_bad = 0
     rv_rows = []
@@ -331,72 +424,89 @@ def render(snapshot, history, cfg, tr=None):
             market_bad += len(bad)
             for t, n in themes:
                 market[t] += n
-        chips = "".join(f"<span class='chip {'red' if i == 0 else 'grey'}' style='margin:2px 4px 2px 0'>{E(t)} · {n}</span>"
+        chips = "".join(f"<span class='chip {'red' if i == 0 else 'grey'}' style='margin:2px 4px 2px 0'>{L(t, THEMES_NL[t])} · {n}</span>"
                         for i, (t, n) in enumerate(themes[:3])) or "<span class='muted'>–</span>"
+        n_ratings = f"{a['rating_count']:,}"
+        n_latest = len(a["reviews"][:100])
         rv_rows.append(
-            f"<tr class='{'us' if c == 'GoDutch' else ''}' data-s='{E((c + ' ' + ' '.join(t for t, _ in themes)).lower())}'>"
-            f"<td>{E(c)}</td><td>{a['rating']}★<div class='small muted'>{a['rating_count']:,} ratings</div></td>"
-            f"<td>{len(bad)} of {len(a['reviews'][:100])}</td><td>{chips}</td><td class='small'>{E(summary_sentence(bad, themes))}</td></tr>")
+            f"<tr class='{'us' if c == 'GoDutch' else ''}' data-s='{both(c, *(t for t, _ in themes), *(THEMES_NL[t] for t, _ in themes))}'>"
+            f"<td>{E(c)}</td><td>{a['rating']}★<div class='small muted'>{L(n_ratings + ' ratings', n_ratings + ' beoordelingen')}</div></td>"
+            f"<td>{L(f'{len(bad)} of {n_latest}', f'{len(bad)} van {n_latest}')}</td>"
+            f"<td>{chips}</td><td class='small'>{L(summary_sentence(bad, themes), summary_sentence(bad, themes, nl=True))}</td></tr>")
     mk = sorted([(t, n) for t, n in market.items() if n], key=lambda x: -x[1])
     mx_t = max([n for _, n in mk] + [1])
     market_bars = "".join(
-        f"<div class='row'><span>{E(t)}</span><b>{n}</b></div><div class='bar'><i style='width:{n / mx_t * 100}%'></i></div>" for t, n in mk)
-    complaints_card = f"""<div class='card' id='complaints'><div class='ch'><h2>What competitors' customers complain about</h2></div>
-<p class='small muted' style='margin-top:0'>Themes in {market_bad} recent 1–2★ App Store reviews of the 7 competitors. A review can count for more than one theme.</p>
-{market_bars or "<p class='muted'>No bad reviews collected yet.</p>"}
-<div class='note'>Use: these are the frustrations GoDutch can promise to solve (e.g. real human support, care) in ads and emails.
-Note: ING and Rabobank reviews cover their whole app, not just business accounts.</div></div>"""
-    reviews_card = f"""<div class='card' id='reviews'><div class='ch'><h2>Bad reviews by company</h2><span class='muted small'>latest App Store reviews, summarised by theme</span></div>
-<table><tr><th>Company</th><th>Rating</th><th>1–2★ reviews</th><th>Main complaints</th><th>Summary</th></tr>{''.join(rv_rows)}</table></div>"""
+        f"<div class='row'><span>{L(t, THEMES_NL[t])}</span><b>{n}</b></div><div class='bar'><i style='width:{n / mx_t * 100}%'></i></div>" for t, n in mk)
+    complaints_card = f"""<div class='card' id='complaints'><div class='ch'><h2>{L("What competitors' customers complain about", 'Waar klanten van concurrenten over klagen')}</h2></div>
+<p class='small muted' style='margin-top:0'>{L(f'Themes in {market_bad} recent 1–2★ App Store reviews of the 7 competitors. A review can count for more than one theme.',
+                                               f'Thema’s in {market_bad} recente 1–2★-reviews in de App Store van de 7 concurrenten. Een review kan bij meer dan één thema horen.')}</p>
+{market_bars or L('No bad reviews collected yet.', 'Nog geen slechte reviews verzameld.')}
+<div class='note'>{L('Use: these are the frustrations GoDutch can promise to solve (e.g. real human support, care) in ads and emails. Note: ING and Rabobank reviews cover their whole app, not just business accounts.',
+                     'Gebruik: dit zijn de frustraties die GoDutch kan oplossen (bijv. echte menselijke support, zorg) in advertenties en e-mails. Let op: reviews van ING en Rabobank gaan over hun hele app, niet alleen zakelijke rekeningen.')}</div></div>"""
+    reviews_card = f"""<div class='card' id='reviews'><div class='ch'><h2>{L('Bad reviews by company', 'Slechte reviews per bedrijf')}</h2>
+<span class='muted small'>{L('latest App Store reviews, summarised by theme', 'laatste App Store-reviews, samengevat per thema')}</span></div>
+<table><tr><th>{L('Company', 'Bedrijf')}</th><th>{L('Rating', 'Score')}</th><th>{L('1–2★ reviews', '1–2★-reviews')}</th>
+<th>{L('Main complaints', 'Belangrijkste klachten')}</th><th>{L('Summary', 'Samenvatting')}</th></tr>{''.join(rv_rows)}</table></div>"""
 
     # ---- sources ----
     def data_from(r):
         if r["signal"] == "app_store":
-            return "Apple App Store API"
-        return r.get("via") or "company website"
+            return L("Apple App Store API", "Apple App Store API")
+        if r.get("via"):
+            return E(r["via"])
+        return L("company website", "website van het bedrijf")
     src_rows = "".join(
-        f"<tr data-s='{E((r['competitor'] + ' ' + r['signal']).lower())}'><td>{E(r['competitor'])}</td><td>{E(r['signal'].replace('_', ' '))}</td>"
-        f"<td class='small muted'>{E(data_from(r))}</td>"
-        f"<td><span class='chip {'' if r['status'] == 'OK' else 'red'}'>{'Working' if r['status'] == 'OK' else 'Broken'}</span>"
+        f"<tr data-s='{both(r['competitor'], r['signal'])}'><td>{E(r['competitor'])}</td><td>{SIG(r['signal'])}</td>"
+        f"<td class='small muted'>{data_from(r)}</td>"
+        f"<td><span class='chip {'' if r['status'] == 'OK' else 'red'}'>{L('Working', 'Werkt') if r['status'] == 'OK' else L('Broken', 'Kapot')}</span>"
         f"{'<div class=small>' + E(r.get('reason', '')) + '</div>' if r['status'] != 'OK' else ''}</td>"
-        f"<td><a href='{E(r['url'])}'>open ↗</a></td></tr>" for r in res.values())
-    sources_card = f"""<div class='card section' id='sources'><div class='ch'><h2>Sources</h2>
-<span class='muted small'>robots.txt checked before every visit · <a href='{GITHUB}/blob/main/tracker/config.json'>edit list</a></span></div>
-<table><tr><th>Company</th><th>Signal</th><th>Data from</th><th>Status</th><th></th></tr>{src_rows}</table></div>"""
+        f"<td><a href='{E(r['url'])}'>{L('open', 'open')} ↗</a></td></tr>" for r in res.values())
+    sources_card = f"""<div class='card section' id='sources'><div class='ch'><h2>{L('Sources', 'Bronnen')}</h2>
+<span class='muted small'>{L('robots.txt checked before every visit', 'robots.txt gecontroleerd voor elk bezoek')} · <a href='{GITHUB}/blob/main/tracker/config.json'>{L('edit list', 'lijst bewerken')}</a></span></div>
+<table><tr><th>{L('Company', 'Bedrijf')}</th><th>{L('Signal', 'Signaal')}</th><th>{L('Data from', 'Gegevens van')}</th><th>{L('Status', 'Status')}</th><th></th></tr>{src_rows}</table></div>"""
 
-    status = (f"<span class='dot'></span>All {len(res)} sources working" if not broken
-              else f"<span class='dot red'></span>{len(broken)} of {len(res)} sources broken")
+    status = (f"<span class='dot'></span>{L(f'All {len(res)} sources working', f'Alle {len(res)} bronnen werken')}" if not broken
+              else f"<span class='dot red'></span>{L(f'{len(broken)} of {len(res)} sources broken', f'{len(broken)} van {len(res)} bronnen kapot')}")
     first = history[-1]["run_at"]
-    nav = [("▦", "Dashboard", "#top", f"<span class='chip blue'>{n_key}</span>" if n_key else ""),
-           ("↻", "Recent changes", "#changes", ""), ("🎁", "Offers & onboarding", "#offers", ""),
-           ("⇅", "Comparison sites", "#ranking", ""), ("📣", "Ads", "#ads", ""), ("★", "Complaints", "#complaints", ""),
-           ("⚙", "Sources", "#sources", "" if not broken else f"<span class='chip red'>{len(broken)}</span>")]
-    nav_html = "".join(f"<a href='{h}' class='{'active' if i == 0 else ''}'><span class='l'><span class='ico'>{ic}</span>{E(t)}</span>{x}</a>"
+    nav = [("▦", ("Dashboard", "Dashboard"), "#top", f"<span class='chip blue'>{n_key}</span>" if n_key else ""),
+           ("↻", ("Recent changes", "Recente wijzigingen"), "#changes", ""),
+           ("🎁", ("Offers & onboarding", "Aanbod en openen"), "#offers", ""),
+           ("⇅", ("Comparison sites", "Vergelijkingssites"), "#ranking", ""),
+           ("📣", ("Ads", "Advertenties"), "#ads", ""),
+           ("★", ("Complaints", "Klachten"), "#complaints", ""),
+           ("⚙", ("Sources", "Bronnen"), "#sources", "" if not broken else f"<span class='chip red'>{len(broken)}</span>")]
+    nav_html = "".join(f"<a href='{h}' class='{'active' if i == 0 else ''}'><span class='l'><span class='ico'>{ic}</span>{L(*t)}</span>{x}</a>"
                        for i, (ic, t, h, x) in enumerate(nav))
+    period = L(f"{fmt(first, short=True)} – {fmt(last['run_at'], short=True)} UTC", f"{fmt(first, nl=True)} – {fmt(last['run_at'], nl=True)} UTC")
 
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GoDutch competitor tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>{CSS}</style></head><body><div class="app" id="top">
+<style>{CSS}</style></head><body class="l-en"><div class="app" id="top">
 <aside class="side">
-<div class="brand"><div class="logo">go<small>dutch</small></div><div class="sub">Competitor<br>tracker</div></div>
+<div class="brand"><div class="logo">go<small>dutch</small></div><div class="sub">{L('Competitor', 'Concurrentie')}<br>tracker</div></div>
 <nav class="nav">{nav_html}</nav>
-<div class="foot">{status}<br>Runs at 06:00 and 18:00 UTC<br>{len(history)} run(s) since {E(fmt(first, short=True))}<br>
-<a href="{GITHUB}/actions">Run history ↗</a></div>
+<div class="foot">{status}<br>{L('Runs at 06:00 and 18:00 UTC', 'Draait om 06:00 en 18:00 UTC')}<br>
+{L(f"{len(history)} run(s) since {fmt(first, short=True)}", f"{len(history)} run(s) sinds {fmt(first, nl=True)}")}<br>
+<a href="{GITHUB}/actions">{L('Run history', 'Run-geschiedenis')} ↗</a></div>
 </aside>
 <main class="main">
 <div class="top"><label class="search">⌕<input id="q" placeholder="Search competitor, offer, change…"><span class="small">CTRL + F</span></label>
-<div class="right"><a class="pill" href="{GITHUB}">How it works ↗</a><div class="avatar">G</div><div class="who">Prepared for<b>GoDutch Growth</b></div></div></div>
-<div class="head"><h1>Dashboard</h1>
-<span class="pill">📅 {E(fmt(first, short=True))} – {E(fmt(last['run_at'], short=True))} UTC</span>
-<a class="pill" href="{GITHUB}/actions/workflows/track.yml">↻ Run now</a></div>
+<div class="right"><div class="lang" role="group" aria-label="Language"><button class="b-en" onclick="setLang('en')">EN</button><button class="b-nl" onclick="setLang('nl')">NL</button></div>
+<a class="pill" href="{GITHUB}">{L('How it works', 'Hoe het werkt')} ↗</a><div class="avatar">G</div>
+<div class="who">{L('Prepared for', 'Gemaakt voor')}<b>GoDutch Growth</b></div></div></div>
+<div class="head"><h1>Dashboard</h1><span class="pill">📅 {period}</span>
+<a class="pill" href="{GITHUB}/actions/workflows/track.yml">↻ {L('Run now', 'Nu draaien')}</a></div>
+<p class="langnote">{L('English view: collected text is translated. Switch to NL to see it exactly as on the source.',
+                       'Nederlandse weergave: alle verzamelde tekst staat er woord voor woord zoals op de bron (niet vertaald, niet ingekort).')}</p>
 <div class="grid g-main">{summary}{position}</div>
 <div class="grid g-half section">{chart}{offers_card}</div>
 {changes_card}
 {oo_card}
 <div class="grid g-half section">{rank_card}{ads_card}</div>
-<div class='grid section' style='grid-template-columns:1fr 2fr'>{complaints_card}{reviews_card}</div>
+<div class="grid section" style="grid-template-columns:1fr 2fr">{complaints_card}{reviews_card}</div>
 {sources_card}
-<p class="note" style="margin-top:24px">Built for the GoDutch Growth Associate case. Data: public pricing and home pages, comparison sites and official fee PDFs (robots.txt respected), Apple's App Store API. Dutch text translated to English with Claude and cached.</p>
-</main></div><script>{SEARCH_JS}</script></body></html>"""
+<p class="note" style="margin-top:24px">{L("Built for the GoDutch Growth Associate case. Data: public pricing and home pages, comparison sites and official fee PDFs (robots.txt respected), Apple's App Store API. English view: Dutch text translated with Claude and cached.",
+                                           "Gemaakt voor de GoDutch Growth Associate-case. Gegevens: openbare prijs- en homepagina’s, vergelijkingssites en officiële tarieven-PDF’s (robots.txt gerespecteerd), de App Store API van Apple. Engelse weergave: Nederlandse tekst vertaald met Claude en opgeslagen.")}</p>
+</main></div><script>{JS}</script></body></html>"""

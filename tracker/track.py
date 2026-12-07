@@ -152,8 +152,8 @@ def fetch_app(app_id):
             "id": e["id"]["label"],
             "rating": int(e["im:rating"]["label"]),
             "date": e["updated"]["label"][:10],
-            "title": e["title"]["label"][:120],
-            "text": e["content"]["label"][:400],
+            "title": e["title"]["label"],
+            "text": e["content"]["label"],
         }
         for e in entries
         if "im:rating" in e
@@ -181,11 +181,11 @@ def extract_page(text, h1):
         if PROMO_RE.search(l) and l.lower() not in seen:
             seen.add(l.lower())
             promos.append(l)
+    # keep the whole line (word for word from the source), not just the matched fragment
     onboarding = []
-    for m in ONBOARD_RE.finditer(re.sub(r"[ \t]+", " ", text)):
-        s = m.group(0).strip()
-        if s and s.lower() not in {o.lower() for o in onboarding}:
-            onboarding.append(s[:160])
+    for l in lines:
+        if ONBOARD_RE.search(l) and l.lower() not in {o.lower() for o in onboarding}:
+            onboarding.append(l)
     return {
         "headline": h1[:200],
         "prices": sorted({norm_price(p) for p in PRICE_RE.findall(text)}),
@@ -229,7 +229,7 @@ def extract_ranking(text):
                      labels[0] if labels else "")
         detail = next((c for c in after if len(c) >= 40), "")
         brand = _brand(product) or product.split()[0]
-        rows.append({"rank": int(l), "product": product, "brand": brand, "badge": badge, "detail": detail[:300]})
+        rows.append({"rank": int(l), "product": product, "brand": brand, "badge": badge, "detail": detail})
     gd = next((r["rank"] for r in rows if r["brand"] == "GoDutch"), None)
     return {"ranking": rows, "godutch_rank": gd}
 
@@ -279,7 +279,7 @@ def diff(src, old, new):
         for r in n["reviews"]:
             if r["id"] not in old_ids and r["date"] > newest_seen:
                 t = "complaint" if r["rating"] <= 2 else "review"
-                ch.append({"type": t, "text": f"New {r['rating']}★ review: “{r['title']}” — {r['text'][:160]}"})
+                ch.append({"type": t, "text": f"New {r['rating']}★ review: “{r['title']}” — {r['text']}"})
         return ch
     if src["signal"] == "ranking":
         def fmt(rows):
