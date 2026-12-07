@@ -133,7 +133,7 @@ def render(snapshot, history, cfg):
     apps = sorted([r for r in res.values() if r["signal"] == "app_store" and r.get("data")], key=lambda r: -(r["data"]["rating"] or 0))
     app_rows = "".join(
         f"<tr class='{'us' if r['competitor']=='GoDutch' else ''}'><td>{E(r['competitor'])}</td><td>{r['data']['rating']}</td>"
-        f"<td>{r['data']['rating_count']:,}</td><td>{sum(1 for v in r['data']['reviews'] if v['rating'] <= 2)} / {len(r['data']['reviews'])}</td>"
+        f"<td>{r['data']['rating_count']:,}</td><td>{sum(1 for v in r['data']['reviews'][:50] if v['rating'] <= 2)} / {len(r['data']['reviews'][:50])}</td>"
         f"<td class='small'>{E(next((v['title'] for v in r['data']['reviews'] if v['rating'] <= 2), ''))}</td></tr>"
         for r in apps)
 
@@ -179,7 +179,7 @@ def render(snapshot, history, cfg):
 <p class="muted">Live links to the public ad libraries (Netherlands). Automatic collection needs a Meta API token: planned next step.</p>
 <table><tr><th>Company</th><th>Meta (Facebook/Instagram)</th><th>Google</th><th>LinkedIn</th></tr>{''.join(ad_rows)}</table>
 <h2>Complaints and ratings (App Store)</h2>
-<table><tr><th>Company</th><th>Rating</th><th>Ratings</th><th>1–2★ in latest reviews</th><th>Latest complaint</th></tr>{app_rows}</table>
+<table><tr><th>Company</th><th>Rating</th><th>Ratings</th><th>1–2★ in latest 50 reviews</th><th>Latest complaint</th></tr>{app_rows}</table>
 <h2>Earlier runs</h2>{hist_html or "<p class='muted'>No earlier runs yet.</p>"}
 <h2>All sources</h2><div class="grid">{''.join(cards)}</div>
 <p class="muted" style="margin-top:30px">Built for the GoDutch Growth Associate case. Sources: public pricing/home pages and comparison sites (headless browser, robots.txt respected), official fee PDFs, Apple's public App Store API.</p>

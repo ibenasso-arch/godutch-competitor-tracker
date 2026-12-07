@@ -315,6 +315,11 @@ def run():
         try:
             if s["signal"] == "app_store":
                 data, problem = fetch_app(s["app_id"]), None
+                # Apple's review feed is flaky (sometimes empty or a different batch): keep reviews already seen
+                old_data = (prev["results"].get(k) or {}).get("data") or {}
+                merged = {r["id"]: r for r in old_data.get("reviews", [])}
+                merged.update({r["id"]: r for r in data["reviews"]})
+                data["reviews"] = sorted(merged.values(), key=lambda r: r["date"], reverse=True)[:100]
             elif not allowed[s["url"]]:
                 data, problem = None, "robots.txt does not allow automated visits to this page; replace the source"
             else:
