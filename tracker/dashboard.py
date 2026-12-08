@@ -51,6 +51,62 @@ THEMES_NL = {
     "Sign-up & verification": "Aanmelden en verificatie",
 }
 
+# What people actually say within each theme: (pattern, English, Dutch). Used to summarise the main complaint.
+# Edit freely: a review counts for every point whose pattern it matches.
+SAYING = {
+    "Customer service": [
+        (r"geen reactie|nergens reactie|no (reaction|response|answer|news)|stopped answering|never provided|ignores|hard to reach|"
+         r"niemand te pakken|get in touch|won.?t react|niet .{0,20}gereageerd|geen antwoord|slow|traag|lot of time|\d+ dagen|\d+ days",
+         "support doesn't reply, or only after days", "support reageert niet, of pas na dagen"),
+        (r"geld|money|saldo|frozen|blocked|geblokkeerd|restricted|vast|kept|holding",
+         "their money or account is frozen and nobody explains why", "hun geld of rekening staat vast en niemand legt uit waarom"),
+        (r"useless|nutteloos|incompetent|geen raad|sorry for the inconvenience|didn.?t address|forwarding|doorverwezen|schuift|niet ons probleem",
+         "support is unhelpful: stock answers, passed between teams", "support helpt niet: standaardantwoorden, doorverwezen tussen teams"),
+        (r"chat|whatsapp|bellen|phone|telefo", "the chat closes or goes unanswered and there's no one to call",
+         "de chat sluit of blijft onbeantwoord en er is niemand om te bellen"),
+    ],
+    "App bugs & crashes": [
+        (r"storing|outage|kom niet bij|can.?t access|niet inzien|verdwenen|geen betalingen|disappeared",
+         "outages lock them out of their account, sometimes for days", "storingen houden ze uit hun rekening, soms dagenlang"),
+        (r"niet op de hoogte|wasn.?t informed|zonder aankondiging|kunnen niet aangeven|no news|nergens via",
+         "the bank doesn't say what's wrong or how long it will last", "de bank zegt niet wat er mis is of hoe lang het duurt"),
+        (r"overboek|overmaken|overgemaakt|betaling|payment|transfer", "transfers fail or are delayed", "overboekingen mislukken of zijn vertraagd"),
+        (r"crash|bug|foutmelding|error|loopt vast|sluit .{0,10}af", "the app crashes or has bugs", "de app crasht of zit vol bugs"),
+    ],
+    "Login & updates": [
+        (r"interface|\bui\b|\bux\b|leesba|kleuren|overzicht|lelijk|knoppen|buttons|tekengrootte",
+         "the latest update made the app harder to read and use", "de laatste update maakte de app onoverzichtelijker"),
+        (r"verplicht|forced|so (damn )?much|alweer|wederom|upon updates|every fortnight",
+         "updates are forced and too frequent", "updates zijn verplicht en te vaak"),
+        (r"inlog|log ?in|selfie|verificat|face ?id|bevestigen|pincode|laadt niet|nieuwe (tablet|telefoon|iphone)",
+         "logging in or verifying fails", "inloggen of verifiëren lukt niet"),
+    ],
+    "Payments & transfers": [
+        (r"ideal|iban kopi|handmatig|incasso|knop", "basic payment features are missing (e.g. iDEAL, copying the IBAN)",
+         "basisfuncties voor betalen ontbreken (bijv. iDEAL, IBAN kopiëren)"),
+        (r"niet uitgevoerd|vertraagd|delayed|geweigerd|declined|not in my account|holding|blocked",
+         "payments are refused, delayed or held", "betalingen worden geweigerd, vertraagd of vastgehouden"),
+        (r"storten|deposit|top.?up", "depositing or returning money is awkward", "geld storten of terugstorten is omslachtig"),
+    ],
+    "Fees & costs": [
+        (r"charged|upgraded|without my consent|facturen|abonnement|subscription", "they're charged unexpectedly or moved to a paid plan",
+         "ze betalen onverwacht of worden naar een betaald abonnement gezet"),
+        (r"duur|expensive|for everything|kosten", "it's expensive: fees on everything", "het is duur: overal kosten voor"),
+    ],
+    "Account blocked or closed": [
+        (r"no reason|zonder (een )?reden|geen reden|without reason|routine", "accounts are blocked without a reason",
+         "rekeningen worden zonder reden geblokkeerd"),
+        (r"geld|money|kept|terug", "their money is held for weeks or months", "hun geld blijft weken of maanden vastzitten"),
+        (r"support|reactie|response|answer|contact", "support can't or won't help unblock it", "support kan of wil het niet oplossen"),
+    ],
+    "Sign-up & verification": [
+        (r"selfie|paspoort|passport|identit|verificat|kyc", "the identity check fails or gets rejected", "de identiteitscontrole mislukt of wordt afgewezen"),
+        (r"weken|weeks|dagen|days|month|maand|wacht|wait", "approval takes days or weeks", "goedkeuring duurt dagen of weken"),
+        (r"afgewezen|rejected|denied|impossible to open|geen klant|niet aanstaat", "they're refused without a clear reason",
+         "ze worden zonder duidelijke reden geweigerd"),
+    ],
+}
+
 # The dashboard's own wording around a quoted change (the quote itself is always the source text)
 CHANGE_PREFIX_NL = [
     (r"^New offer: ", "Nieuw aanbod: "), (r"^Offer removed: ", "Aanbod verwijderd: "),
@@ -164,16 +220,25 @@ def complaint_themes(reviews, limit=100):
 
 
 def summary_sentence(bad, themes, nl=False):
+    """What reviewers say about the main complaint, e.g. 'Customer service (12 of 22): support doesn't reply… (6); …'"""
     if not bad:
         return "Geen 1–2★-reviews in de laatste reviews." if nl else "No 1–2★ reviews in the latest batch."
     if not themes:
         return f"{len(bad)} slechte reviews, geen duidelijk patroon." if nl else f"{len(bad)} bad reviews, no clear pattern."
-    name = (lambda t: THEMES_NL[t].lower()) if nl else (lambda t: t.lower())
-    top = themes[0]
-    rest = ", ".join(f"{name(t)} ({n})" for t, n in themes[1:3])
+    top, n = themes[0]
+    about = [v for v in bad if re.search(THEMES[top], (v["title"] + " " + v["text"]).lower())]
+    points = []
+    for rx, en, du in SAYING.get(top, []):
+        k = sum(1 for v in about if re.search(rx, (v["title"] + " " + v["text"]).lower()))
+        if k:
+            points.append((k, du if nl else en))
+    points.sort(key=lambda p: -p[0])
+    said = "; ".join(f"{t} ({k})" for k, t in points[:3])
     if nl:
-        return f"Vooral {name(top[0])} ({top[1]} van {len(bad)} slechte reviews)" + (f", daarna {rest}." if rest else ".")
-    return f"Mostly {name(top[0])} ({top[1]} of {len(bad)} bad reviews)" + (f", then {rest}." if rest else ".")
+        head = f"{THEMES_NL[top]} ({n} van {len(bad)} slechte reviews)"
+        return f"{head}: {said}." if said else f"{head}."
+    head = f"{top} ({n} of {len(bad)} bad reviews)"
+    return f"{head}: {said}." if said else f"{head}."
 
 
 def change_nl(text):
