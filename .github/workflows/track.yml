@@ -2,7 +2,7 @@ name: Competitor tracker
 
 on:
   schedule:
-    - cron: "0 6,18 * * *"   # twice a day: 07:00 and 19:00 Amsterdam (22:00 / 10:00 San Francisco)
+    - cron: "17 6,18 * * *"  # twice a day: 07:17 and 19:17 Amsterdam (22:17 / 10:17 San Francisco); not on the hour, when GitHub drops scheduled runs
   workflow_dispatch: {}       # "Run workflow" button for a manual re-run (e.g. after adding a competitor)
 
 permissions:
@@ -15,7 +15,7 @@ concurrency:
 jobs:
   track:
     runs-on: ubuntu-24.04   # pinned: Playwright 1.60 does not support newer images
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -25,7 +25,7 @@ jobs:
 
       - name: Install headless browser
         run: |
-          sudo apt-get install -y -q tesseract-ocr tesseract-ocr-nld
+          sudo apt-get install -y -q -o Acquire::Retries=3 tesseract-ocr tesseract-ocr-nld
           pip install -r requirements.txt
           python -m playwright install --with-deps chromium
 

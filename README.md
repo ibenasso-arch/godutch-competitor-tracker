@@ -38,7 +38,7 @@ Signals, ranked by how much they move sign-ups. The dashboard sorts changes in t
 4. **Health check:** a source is marked BROKEN on an HTTP error, an almost-empty page, missing expected words (page moved or redesigned), or a pricing page with no € prices. A source that breaks makes the scheduled run fail, so GitHub emails the owner. The dashboard lists every broken source and when it broke.
 5. `tracker/dashboard.py` rebuilds `docs/index.html`, a dashboard in GoDutch's brand: key changes first, then offers, onboarding promises, comparison-site rankings, what competitors' ads say, reviews and source health. It has a search box that filters every table.
    - **English:** Dutch text is shown in English through a translation cache (`tracker/translations.json`). New sentences are translated with Claude (Anthropic API) when the repository has an `ANTHROPIC_API_KEY` secret; without one, new sentences show in Dutch until translated.
-6. `.github/workflows/track.yml` runs all of this at 06:00 and 18:00 UTC and commits the results. You can also start a run manually with "Run workflow".
+6. `.github/workflows/track.yml` runs all of this at 06:17 and 18:17 UTC and commits the results. You can also start a run manually with "Run workflow".
 
 ## Staying within each site's rules
 - The tracker identifies itself as a bot and **checks robots.txt before every visit**. If a site refuses automated visits, the tracker doesn't get around it.

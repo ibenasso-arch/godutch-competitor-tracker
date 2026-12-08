@@ -447,8 +447,8 @@ def render(snapshot, history, cfg, tr=None):
 <div class='card'><div class='ch'><h2>{L('Changes per run', 'Wijzigingen per run')}</h2><div class='legend'>
 <span>{L('Key', 'Belangrijk')}<i style='background:var(--blue)'></i></span><span>{L('Other', 'Overig')}<i style='background:#9DB8F2'></i></span></div></div>
 <div class='chart'>{''.join(cols)}</div><div class='xl'>{''.join(labels)}</div>
-<div class='note'>{L('Runs automatically at 06:00 and 18:00 UTC. A flat bar means nothing changed that run.',
-                     'Draait automatisch om 06:00 en 18:00 UTC. Een vlakke balk betekent: niets veranderd in die run.')}</div></div>"""
+<div class='note'>{L('Runs automatically at 06:17 and 18:17 UTC. A flat bar means nothing changed that run.',
+                     'Draait automatisch om 06:17 en 18:17 UTC. Een vlakke balk betekent: niets veranderd in die run.')}</div></div>"""
 
     # ---- top competitor offers ----
     offer_items = []
@@ -623,7 +623,7 @@ def render(snapshot, history, cfg, tr=None):
 <aside class="side">
 <div class="brand"><div class="logo">go<small>dutch</small></div><div class="sub">{L('Competitor', 'Concurrentie')}<br>tracker</div></div>
 <nav class="nav">{nav_html}</nav>
-<div class="foot">{status}<br>{L('Runs at 06:00 and 18:00 UTC', 'Draait om 06:00 en 18:00 UTC')}<br>
+<div class="foot">{status}<br>{L('Runs at 06:17 and 18:17 UTC', 'Draait om 06:17 en 18:17 UTC')}<br>
 {L(f"{len(history)} run(s) since {fmt(first, short=True)}", f"{len(history)} run(s) sinds {fmt(first, nl=True)}")}<br>
 <a href="{GITHUB}/actions">{L('Run history', 'Run-geschiedenis')} ↗</a></div>
 </aside>
