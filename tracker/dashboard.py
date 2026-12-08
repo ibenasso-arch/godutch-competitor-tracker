@@ -32,7 +32,11 @@ SIGNAL_LABEL = {
     "fee_document": ("fee document", "tarievenoverzicht"), "ranking": ("ranking", "ranking"),
     "comparison site": ("comparison site", "vergelijkingssite"),
 }
-MONTHS_NL = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"]
+OFFER_SOURCE = {  # where an offer was found, shown next to it under "Top competitor offers"
+    "pricing": ("Source: pricing page", "Bron: prijspagina"), "homepage": ("Source: homepage", "Bron: homepage"),
+    "comparison site": ("Source: Bank.nl", "Bron: Bank.nl"),
+}
+MONTHS_NL =["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"]
 
 # Complaint themes for 1–2★ reviews (Dutch + English keywords). A review can match several themes.
 THEMES = OrderedDict([
@@ -169,7 +173,7 @@ body.l-en .lang .b-en,body.l-nl .lang .b-nl{background:var(--blue);color:#fff}
 .legend{display:flex;gap:14px;font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:6px;vertical-align:middle}
 .offer{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.offer:first-of-type{border-top:0}
 .mono{width:36px;height:36px;border-radius:10px;background:var(--blue-50);color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
-.offer .t{flex:1;min-width:0}.offer .t b{display:block}.offer .t .q{font-size:12.5px;color:var(--muted)}
+.offer .src{white-space:nowrap;padding-top:2px}.offer .t{flex:1;min-width:0}.offer .t b{display:block}.offer .t .q{font-size:12.5px;color:var(--muted)}
 table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;font-weight:600;color:var(--ink);background:#F8F7F4;padding:10px 12px}
 th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10px 0}td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 tr:last-child td{border-bottom:0}tr.us td{background:var(--blue-50)}tr.us td:first-child{font-weight:700;color:var(--blue)}
@@ -409,7 +413,8 @@ def render(snapshot, history, cfg, tr=None):
         offer_items.append(
             f"<div class='offer' data-s='{both(comp, o, tr.get(o, ''))}'><div class='mono'>{E(comp[0])}</div>"
             f"<div class='t'><b>{E(comp)}</b><span class='q'>{S(o)}</span></div>"
-            f"<a class='chip blue' href='{E(src.get('url', '#'))}'>{SIG(src.get('signal', ''))}</a></div>")
+            f"<a class='small src' href='{E(src.get('url', '#'))}'>"
+            f"{L(*OFFER_SOURCE.get('comparison site' if 'bank.nl' in src.get('url', '') else src.get('signal', ''), ('Source', 'Bron')))} ↗</a></div>")
     offers_card = f"""
 <div class='card'><div class='ch'><h2>{L('Top competitor offers', 'Beste aanbiedingen van concurrenten')}</h2><a class='btn' href='#offers'>{L('Show all', 'Toon alles')}</a></div>
 {''.join(offer_items[:5]) or f"<p class='muted'>{L('No offers found.', 'Geen aanbiedingen gevonden.')}</p>"}</div>"""
