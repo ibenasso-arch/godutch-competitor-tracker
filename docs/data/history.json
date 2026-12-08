@@ -1,5 +1,49 @@
 [
  {
+  "run_at": "2026-12-08T16:35:52+00:00",
+  "first_run": false,
+  "ok": 31,
+  "broken": 0,
+  "newly_broken": [],
+  "changes": [
+   {
+    "competitor": "GoDutch",
+    "signal": "app_store",
+    "key": false,
+    "type": "rating",
+    "text": "App rating 4.27 → 4.29"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "app_store",
+    "key": false,
+    "type": "release",
+    "text": "New app version 4.11 → 4.11.1"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Onderhoud” — Slecht, ga zo snel mogelijk weg, tijdens inderhoud kan ik geen betaling maken, lekker sta ik bij tankstation kan ik niet betalen"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "app_store",
+    "key": false,
+    "type": "rating",
+    "text": "App rating 4.41 → 4.4"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "app_store",
+    "key": false,
+    "type": "release",
+    "text": "New app version 20261202.0 → 20261207.1"
+   }
+  ]
+ },
+ {
   "run_at": "2026-12-07T23:11:42+00:00",
   "first_run": true,
   "ok": 23,
