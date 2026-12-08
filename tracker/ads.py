@@ -18,41 +18,117 @@ KEEP = 20        # business-related ads kept after filtering
 BUSINESS_RE = re.compile(r"zakelijk|business|ondernem|zzp|freelanc|\bbv\b|b\.v\.|bedrijf|kvk|boekhoud|factur|btw|"
                          r"administratie|startup|starter|eenmanszaak|entrepreneur|company|invoice", re.I)
 
+# Ads in other languages (the library also lists ads shown elsewhere in Europe): not aimed at Dutch entrepreneurs
+OTHER_LANG_RE = re.compile(r"\b(konto|karta|biznesow\w*|conta|empresa\w*|cuenta|eröffne|währung\w*|fremd\w+|geschäft\w*|"
+                           r"firmen\w*|compte|ouvrez|paiement|entreprise|carte|checking account|zł|r\$)", re.I)
+
 
 def library_url(domain):
     return f"https://adstransparency.google.com/?region=NL&domain={domain}&preset-date=Last+30+days&format=TEXT"
 
 
-def _ocr(img, blue_only=False):
-    import pytesseract
+def _words(im):
+    """OCR words with confidence and box: [(text, conf, x, y, w, h)]. Tesseract via pytesseract (tesserocr if installed)."""
+    try:
+        import tesserocr
+        out = []
+        with tesserocr.PyTessBaseAPI(lang="nld+eng", **({"path": TESSDATA} if TESSDATA else {})) as api:
+            api.SetImage(im)
+            api.Recognize()
+            for r in tesserocr.iterate_level(api.GetIterator(), tesserocr.RIL.WORD):
+                t, box = r.GetUTF8Text(tesserocr.RIL.WORD), r.BoundingBox(tesserocr.RIL.WORD)
+                if t and box:
+                    out.append((t, r.Confidence(tesserocr.RIL.WORD), box[0], box[1], box[2] - box[0], box[3] - box[1]))
+        return out
+    except ImportError:
+        import pytesseract
+        d = pytesseract.image_to_data(im, lang="nld+eng", output_type=pytesseract.Output.DICT)
+        return [(d["text"][i], float(d["conf"][i]), d["left"][i], d["top"][i], d["width"][i], d["height"][i])
+                for i in range(len(d["text"])) if d["text"][i].strip()]
+
+
+BLUE_MIN = 0.2  # share of blue pixels in a line for it to count as headline text
+TESSDATA = None  # local testing only: folder with nld/eng traineddata for tesserocr
+
+
+def _colour(px, x, y, w, h):
+    """Share of blue pixels and of light pixels in a box."""
+    blue = light = n = 0
+    for i in range(x, x + w):
+        for j in range(y, y + h):
+            r, g, b = px[i, j]
+            n += 1
+            if b > 140 and b - r > 50 and b - g > 20:
+                blue += 1
+            elif r > 200 and g > 200 and b > 200:
+                light += 1
+    return blue / max(n, 1), light / max(n, 1)
+
+
+def _lines(words):
+    """Group words into lines by vertical position, top to bottom."""
+    lines = []
+    for wd in sorted(words, key=lambda w: (w[3], w[2])):
+        mid = wd[3] + wd[5] / 2
+        for ln in lines:
+            if abs(ln["mid"] - mid) < max(ln["h"], wd[5]) * 0.6:
+                ln["words"].append(wd)
+                break
+        else:
+            lines.append({"mid": mid, "h": wd[5], "words": [wd]})
+    for ln in lines:
+        ln["words"].sort(key=lambda w: w[2])
+        ln["text"] = " ".join(w[0] for w in ln["words"])
+        hs = sorted(w[5] for w in ln["words"] if re.search(r"[A-Za-zÀ-ÿ0-9]", w[0]))
+        ln["h"] = hs[len(hs) // 2] if hs else 0
+        x0, y0 = min(w[2] for w in ln["words"]), min(w[3] for w in ln["words"])
+        x1, y1 = max(w[2] + w[4] for w in ln["words"]), max(w[3] + w[5] for w in ln["words"])
+        ln["box"] = (x0, y0, x1 - x0, y1 - y0)
+    return lines
+
+
+def read_card(img):
+    """OCR one ad card. Returns the headline (large blue text) and the ad's text (sure words only, no web address)."""
     from PIL import Image
 
     im = Image.open(io.BytesIO(img)).convert("RGB")
     im = im.resize((im.width * 2, im.height * 2))
-    if blue_only:  # keep only the blue headline text: blue clearly above red and green
-        px = im.load()
-        for x in range(im.width):
-            for y in range(im.height):
-                r, g, b = px[x, y]
-                px[x, y] = (0, 0, 0) if b > 150 and b - r > 60 and b - g > 25 else (255, 255, 255)
-    return pytesseract.image_to_string(im, lang="nld+eng", config="--psm 6").strip()
-
-
-def _clean(text):
-    lines = [re.sub(r"\s+", " ", l).strip(" |‘’'\"") for l in text.splitlines()]
-    return [l for l in lines if len(l) > 2]
-
-
-def read_card(img):
-    """OCR one ad card. Returns headline and the ad's text (advertiser name and web address removed)."""
-    headline = " ".join(_clean(_ocr(img, blue_only=True)))
-    lines = _clean(_ocr(img))
-    # drop the advertiser line(s) above the web address, and the address itself
-    for i, l in enumerate(lines[:4]):
-        if re.search(r"www\.|https?:|\.(nl|com|co|eu)\b", l):
+    px = im.load()
+    words = [w for w in _words(im) if (w[1] >= 70 and re.search(r"[A-Za-zÀ-ÿ0-9€%]", w[0])) or w[0] in ("-", "|", "–")]
+    lines = _lines(words)
+    for ln in lines:  # blue text on a light background = search-ad headline (white text on a blue button is not)
+        blue, light = _colour(px, *ln["box"])
+        ln["blue"] = blue > BLUE_MIN and light > 0.4
+    blue = [ln for ln in lines if ln["blue"]]
+    head = []
+    if blue:
+        big = max(ln["h"] for ln in blue)
+        for ln in lines:  # first run of large blue lines = headline (sitelinks are smaller)
+            if ln["blue"] and ln["h"] >= big * 0.75:
+                head.append(ln["text"])
+            elif head:
+                break
+    lines = [ln for ln in lines if sum(c.isalpha() for c in ln["text"]) >= len(ln["text"]) * 0.5]
+    for i, ln in enumerate(lines[:4]):  # drop advertiser name and web address above the ad
+        if re.search(r"www\.|https?:|\.(nl|com|co|eu)\b", ln["text"]):
             lines = lines[i + 1:]
             break
-    return {"headline": headline, "text": " ".join(lines)}
+    text = _tidy(re.sub(r"^.{0,4}\bSponsored\b", "", " ".join(ln["text"] for ln in lines)))
+    headline = _tidy(" ".join(head))
+    if not headline:  # banner/video ad: use its first full sentence, if there is a clean one
+        m = re.match(r"([^.!?]{12,80}[.!?])\s", text + " ")
+        headline = _tidy(m.group(1).rstrip(".")) if m else ""
+    return {"headline": headline, "text": text, "search": bool(head)}
+
+
+# Logos and brand names OCR tends to misread
+FIXES = {r"\bbung\b": "bunq", r"\bKrab\b": "Knab", r"\bGobutcn\b": "GoDutch", r"\bGeverifieerd\b": ""}
+
+
+def _tidy(t):
+    for a, b in FIXES.items():
+        t = re.sub(a, b, t)
+    return re.sub(r"\s+", " ", t).strip(" -|‘’'\"…")
 
 
 def fetch_ads(sources):
@@ -85,13 +161,17 @@ def fetch_ads(sources):
                         img = shot.screenshot(timeout=5000)
                     except Exception:
                         continue
-                    ad = read_card(img)
+                    try:
+                        ad = read_card(img)
+                    except Exception:  # one unreadable card shouldn't lose the company's other ads
+                        continue
                     link = c.evaluate("e => e.querySelector('a') ? e.querySelector('a').href : ''")
                     ad["id"] = (re.search(r"creative/(CR\d+)", link) or [None, ""])[1]
                     ad["url"] = link.split("?")[0] + "?region=NL" if link else s["url"]
                     if ad["headline"] or ad["text"]:
                         ads.append(ad)
-                business = [a for a in ads if BUSINESS_RE.search(a["headline"] + " " + a["text"])]
+                business = [a for a in ads if BUSINESS_RE.search(a["headline"] + " " + a["text"])
+                            and not OTHER_LANG_RE.search(a["headline"] + " " + a["text"])]
                 out[s["url"]] = ({"total": total, "read": len(ads), "business": len(business), "ads": business[:KEEP]}, None)
             except Exception as e:
                 out[s["url"]] = (None, str(e).splitlines()[0][:200])

@@ -26,7 +26,7 @@ Signals, ranked by how much they move sign-ups. The dashboard sorts changes in t
 | 4 | **Comparison-site ranking** | Entrepreneurs read these lists while choosing | Featured spots (and their offers) on Bank.nl's ZZP account comparison |
 | 5 | **Complaints** (1–2★ reviews) | Reasons to switch, and material for GoDutch's messaging | Apple's App Store API; bad reviews grouped into themes (customer service, app bugs, login, payments, fees, blocked accounts, sign-up) per company and across the market |
 | 6 | **Headline** | Shows the positioning a competitor leads with | First heading on each page |
-| – | **Ads** | What competitors pay to say | Links to the Meta, Google and LinkedIn ad libraries per competitor. Automatic collection needs a Meta API token (next step) |
+| – | **Ads** | What competitors pay to say | Google Ads Transparency Center (NL, last 30 days): the newest 40 ads per company are screenshotted and read with OCR (Tesseract); the dashboard summarises what they push and shows the most used headlines. A headline never seen before counts as a change. Meta and LinkedIn are linked only: their robots.txt disallows automated visits |
 
 **Assumption:** this ranking is my judgment. Week-one check: compare it with the "How did you discover GoDutch" answers and ask new sign-ups which accounts they compared and what decided it.
 
@@ -36,7 +36,7 @@ Signals, ranked by how much they move sign-ups. The dashboard sorts changes in t
 2. `tracker/track.py` loads each page in a headless browser (Playwright/Chromium) and pulls App Store data from Apple's public API.
 3. It saves a snapshot (`docs/data/snapshots/`), compares it with the previous one, and writes the changes to `docs/data/history.json`.
 4. **Health check:** a source is marked BROKEN on an HTTP error, an almost-empty page, missing expected words (page moved or redesigned), or a pricing page with no € prices. A source that breaks makes the scheduled run fail, so GitHub emails the owner. The dashboard lists every broken source and when it broke.
-5. `tracker/dashboard.py` rebuilds `docs/index.html`, a dashboard in GoDutch's brand: key changes first, then offers, onboarding promises, comparison-site rankings, ad library links, reviews and source health. It has a search box that filters every table.
+5. `tracker/dashboard.py` rebuilds `docs/index.html`, a dashboard in GoDutch's brand: key changes first, then offers, onboarding promises, comparison-site rankings, what competitors' ads say, reviews and source health. It has a search box that filters every table.
    - **English:** Dutch text is shown in English through a translation cache (`tracker/translations.json`). New sentences are translated with Claude (Anthropic API) when the repository has an `ANTHROPIC_API_KEY` secret; without one, new sentences show in Dutch until translated.
 6. `.github/workflows/track.yml` runs all of this at 06:00 and 18:00 UTC and commits the results. You can also start a run manually with "Run workflow".
 
@@ -52,7 +52,7 @@ Signals, ranked by how much they move sign-ups. The dashboard sorts changes in t
 - Onderneming.nl started showing a bot check to GitHub's servers after a burst of test runs, so the comparison sources moved to Bank.nl. Runs twice a day keep the load light. If Bank.nl ever shows a bot check, the tracker flags it; it never tries to get past one.
 - Comparison-site data can be a few days behind the bank's own site. In week one, check it against the live sites and ask Finom and Rabobank whether they offer a pricing feed or partner access.
 - Revolut puts a version number in its fee PDF's file name, so a new version gets a new link. Week one: also track the Bank.nl page (done) and check the PDF link monthly.
-- Ad libraries (Meta, Google) are not scraped yet; they need an API token. Next step.
+- Ads are read from images with OCR, so a character can be off, and banner or video ads without a clear headline are used for the summary only. Meta's Ad Library API (needs a verified Meta developer account) would add Facebook/Instagram ads. Ad headlines rotate often, so without an `ANTHROPIC_API_KEY` secret new ones show untranslated in the English view.
 - Change detection is text-based, so a reworded sentence counts as a change. It is good enough for a weekly review, not for automatic decisions.
 
 ## Run locally

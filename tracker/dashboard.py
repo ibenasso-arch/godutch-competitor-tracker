@@ -19,18 +19,18 @@ from track import OFFER_RE, ONBOARD_RE
 
 E = html.escape
 GITHUB = "https://github.com/ibenasso-arch/godutch-competitor-tracker"
-ORDER = ["offer", "price", "onboarding", "ranking", "complaint", "headline"]
+ORDER = ["offer", "price", "onboarding", "ranking", "ad", "complaint", "headline"]
 
 TYPE_LABEL = {  # type: (English, Dutch)
     "offer": ("Sign-up offer", "Aanbod"), "price": ("Price", "Prijs"), "onboarding": ("Onboarding", "Openen"),
     "ranking": ("Ranking", "Ranking"), "complaint": ("Complaint", "Klacht"), "headline": ("Headline", "Kop"),
     "promo": ("Copy", "Tekst"), "promo_removed": ("Copy removed", "Tekst weg"), "rating": ("App rating", "App-score"),
-    "release": ("App release", "App-update"), "review": ("Review", "Review"), "fixed": ("Source fixed", "Bron hersteld"),
+    "release": ("App release", "App-update"), "review": ("Review", "Review"), "fixed": ("Source fixed", "Bron hersteld"), "ad": ("New ad", "Nieuwe advertentie"),
 }
 SIGNAL_LABEL = {
     "pricing": ("pricing", "prijzen"), "homepage": ("homepage", "homepage"), "app_store": ("app store", "app store"),
     "fee_document": ("fee document", "tarievenoverzicht"), "ranking": ("ranking", "ranking"),
-    "comparison site": ("comparison site", "vergelijkingssite"),
+    "comparison site": ("comparison site", "vergelijkingssite"), "ads": ("Google ads", "Google-advertenties"),
 }
 OFFER_SOURCE = {  # where an offer was found, shown next to it under "Top competitor offers"
     "pricing": ("Source: pricing page", "Bron: prijspagina"), "homepage": ("Source: homepage", "Bron: homepage"),
@@ -120,7 +120,7 @@ CHANGE_PREFIX_NL = [
     (r"^Headline changed: ", "Kop gewijzigd: "), (r"^New (\d)★ review: ", r"Nieuwe \1★-review: "),
     (r"^App rating ", "App-score "), (r"^New app version ", "Nieuwe appversie "),
     (r"^(.+?) now highlighted with: ", r"\1 nu uitgelicht met: "), (r"^(.+?) offer text: ", r"\1 aanbiedingstekst: "),
-    (r"not listed", "niet vermeld"), (r"^Source is working again$", "Bron werkt weer"),
+    (r"not listed", "niet vermeld"), (r"^New ad: ", "Nieuwe advertentie: "), (r"^Source is working again$", "Bron werkt weer"),
 ]
 
 CSS = """
@@ -245,6 +245,53 @@ def summary_sentence(bad, themes, nl=False):
     return f"{head}: {said}." if said else f"{head}."
 
 
+# What competitor ads push: (pattern, English, Dutch). An ad counts for every message it matches. Edit freely.
+AD_THEMES = [
+    (r"\d+\s?(min|minuten|minutes|uur|hours?)\b|minuten|minutes|instant|direct een|vandaag nog|binnen 24", "opening fast", "snel openen"),
+    (r"gratis|free|bonus|cashback|cadeau|korting|maanden|months|welkom|actie|€0", "a free account, free months or a bonus",
+     "een gratis rekening, gratis maanden of een bonus"),
+    (r"boekhoud|administratie|factur|\bbtw\b|bookkeeping|invoic|accounting|belasting|\bai\b", "bookkeeping and admin", "boekhouding en administratie"),
+    (r"rente|interest|spaar|savings|\d+[.,]?\d*\s?%", "interest on savings", "rente op sparen"),
+    (r"garantie|beschermd|veilig|secure|safe|protected|vergunning|licen", "safety of your money", "veiligheid van je geld"),
+    (r"prijs|price|kosten|costs|€|goedkoop|cheap|verborgen|hidden|tarief|lage", "low price or no hidden costs", "lage prijs of geen verborgen kosten"),
+    (r"iban|kaart|card|mastercard|apple pay|google pay|app\b", "cards, IBANs and the app", "passen, IBAN's en de app"),
+]
+
+
+def ads_sentence(ads, nl=False):
+    """One line on what a company's ads mostly say, e.g. 'Mostly opening fast (12 of 20 ads), then …'"""
+    if not ads:
+        return "Geen zakelijke zoekadvertenties in de laatste 30 dagen." if nl else "No business search ads in the last 30 days."
+    counts = []
+    for rx, en, du in AD_THEMES:
+        k = sum(1 for a in ads if re.search(rx, (a["headline"] + " " + a["text"]).lower()))
+        if k:
+            counts.append((k, du if nl else en))
+    counts.sort(key=lambda c: -c[0])
+    if not counts:
+        return f"{len(ads)} advertenties, geen duidelijk patroon." if nl else f"{len(ads)} ads, no clear pattern."
+    (k0, t0), rest = counts[0], counts[1:3]
+    more = ", ".join(f"{t} ({k})" for k, t in rest)
+    if nl:
+        return f"Vooral {t0} ({k0} van {len(ads)} advertenties)" + (f", daarna {more}." if more else ".")
+    return f"Mostly {t0} ({k0} of {len(ads)} ads)" + (f", then {more}." if more else ".")
+
+
+def top_headlines(ads, n=3):
+    """The headlines used most often, [(ad, times), ...]. Near-identical OCR readings count as the same headline."""
+    groups = OrderedDict()
+    for a in ads:
+        if not a["headline"]:
+            continue
+        k = re.sub(r"[^a-z0-9€%]", "", a["headline"].lower())
+        if k in groups:
+            groups[k][1] += 1
+        else:
+            groups[k] = [a, 1]
+    # most used first; on a tie prefer search-ad headlines (read from the blue headline) and clean starts
+    return sorted(groups.values(), key=lambda g: (-g[1], not g[0].get("search"), not re.match(r"[A-Z0-9€]", g[0]["headline"])))[:n]
+
+
 def change_nl(text):
     """Dutch version of a change line: only the dashboard's own words are translated; quoted source text stays as is."""
     for pat, rep in CHANGE_PREFIX_NL:
@@ -263,6 +310,8 @@ def displayed_texts(snapshot, history):
         for row in d.get("ranking", []):
             out.add(row["badge"])
             out.add(row.get("detail", ""))
+        if r["signal"] == "ads":
+            out.update(a["headline"] for a, _ in top_headlines(d.get("ads", [])))
     for h in history[:10]:
         for c in h["changes"]:
             out.add(c["text"])
@@ -423,7 +472,7 @@ def render(snapshot, history, cfg, tr=None):
     recent = [(h["run_at"], c) for h in history[:10] if not h["first_run"] for c in h["changes"]]
     recent.sort(key=lambda x: x[0], reverse=True)
     recent.sort(key=lambda x: (not x[1].get("key"), ORDER.index(x[1]["type"]) if x[1]["type"] in ORDER else 9))
-    chip_cls = {"offer": "amber", "price": "", "onboarding": "blue", "ranking": "blue", "complaint": "red", "headline": "blue"}
+    chip_cls = {"offer": "amber", "price": "", "onboarding": "blue", "ranking": "blue", "complaint": "red", "headline": "blue", "ad": "blue"}
     rows = "".join(
         f"<tr data-s='{both(c['competitor'], c['text'], tr.get(c['text'], ''), c['type'])}'><td><b>{E(c['competitor'])}</b></td>"
         f"<td>{C(c['text'])}</td><td>{SIG(c['signal'])}</td><td class='muted'>{L(fmt(ts, short=True), fmt(ts, nl=True))}</td>"
@@ -473,16 +522,33 @@ def render(snapshot, history, cfg, tr=None):
                  f"{''.join(rank_parts) or L('Ranking not available.', 'Ranking niet beschikbaar.')}</div>")
 
     # ---- ads ----
-    ad_rows = "".join(
-        f"<tr class='{'us' if comp == 'GoDutch' else ''}'><td>{E(comp)}</td>"
-        f"<td><a href='https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=NL&q={quote(m.get('ad_search', comp))}&search_type=keyword_unordered'>Meta ↗</a></td>"
-        f"<td><a href='https://adstransparency.google.com/?region=NL&domain={E(m['domain'])}'>Google ↗</a></td>"
-        f"<td><a href='https://www.linkedin.com/ad-library/search?companyName={quote(m.get('ad_search', comp))}'>LinkedIn ↗</a></td></tr>"
-        for comp, m in cfg.get("competitors", {}).items())
-    ads_card = f"""<div class='card' id='ads'><div class='ch'><h2>{L('Ads running now', 'Advertenties die nu lopen')}</h2><span class='chip grey'>{L('links', 'links')}</span></div>
-<table><tr><th>{L('Company', 'Bedrijf')}</th><th>Meta</th><th>Google</th><th>LinkedIn</th></tr>{ad_rows}</table>
-<div class='note'>{L('Opens each public ad library for the Netherlands. Collecting ads automatically needs a Meta API token (next step).',
-                     'Opent de openbare advertentiebibliotheek voor Nederland. Automatisch verzamelen vraagt een Meta API-token (volgende stap).')}</div></div>"""
+    ad_rows = []
+    for comp, m in cfg.get("competitors", {}).items():
+        r = res.get(f"{comp}|ads") or {}
+        d = r.get("data") or {}
+        meta = (f"https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=NL"
+                f"&q={quote(m.get('ad_search', comp))}&search_type=keyword_unordered")
+        linkedin = f"https://www.linkedin.com/ad-library/search?companyName={quote(m.get('ad_search', comp))}"
+        sources = (f"<a href='{E(r.get('url') or '#')}'>{L('Google Ads Transparency', 'Google Ads Transparency')} ↗</a>"
+                   f"<div class='small muted'>{L('check by hand', 'zelf bekijken')}: <a href='{meta}'>Meta ↗</a> · <a href='{linkedin}'>LinkedIn ↗</a></div>")
+        if r.get("status") != "OK":
+            said = f"<span class='muted'>{L('Not collected this run', 'Niet verzameld in deze run')}</span>"
+            heads, count = "", "–"
+        else:
+            ads = d.get("ads", [])
+            said = L(ads_sentence(ads), ads_sentence(ads, nl=True))
+            heads = "".join(f"<li><a href='{E(a['url'])}'>{S(a['headline'])}</a>{f' <span class=muted>×{n}</span>' if n > 1 else ''}</li>"
+                            for a, n in top_headlines(ads))
+            count = (f"{E(d.get('total', '?'))}<div class='small muted'>{L(f'{len(ads)} business ads read', f'{len(ads)} zakelijke advertenties gelezen')}</div>")
+        ad_rows.append(f"<tr class='{'us' if comp == 'GoDutch' else ''}' data-s='{both(comp, *(a['headline'] for a in d.get('ads', [])))}'>"
+                       f"<td>{E(comp)}</td><td>{count}</td><td class='small'>{said}</td>"
+                       f"<td><ul class='clean small'>{heads or ''}</ul></td><td class='small'>{sources}</td></tr>")
+    ads_card = f"""<div class='card section' id='ads'><div class='ch'><h2>{L('Ads running now', 'Advertenties die nu lopen')}</h2>
+<span class='muted small'>{L('Google ads shown in the Netherlands, last 30 days', 'Google-advertenties getoond in Nederland, laatste 30 dagen')}</span></div>
+<table><tr><th>{L('Company', 'Bedrijf')}</th><th>{L('Ads (30 days)', 'Advertenties (30 dagen)')}</th><th>{L('What their ads say', 'Wat hun advertenties zeggen')}</th>
+<th>{L('Most used headlines', 'Meest gebruikte koppen')}</th><th>{L('Source', 'Bron')}</th></tr>{''.join(ad_rows)}</table>
+<div class='note'>{L("Google stores ads as images; the tracker screenshots the newest 40 per company, reads them with OCR (an odd character can be off) and keeps the business ones. Meta's and LinkedIn's ad libraries don't allow automated visits (robots.txt), so they are linked to check by hand.",
+                     'Google bewaart advertenties als afbeeldingen; de tracker maakt een schermafbeelding van de nieuwste 40 per bedrijf, leest ze met OCR (soms wijkt een teken af) en houdt de zakelijke over. De advertentiebibliotheken van Meta en LinkedIn staan geen automatische bezoeken toe (robots.txt), dus die staan er als link om zelf te bekijken.')}</div></div>"""
 
     # ---- complaints ----
     market = OrderedDict((t, 0) for t in THEMES)
@@ -574,7 +640,8 @@ def render(snapshot, history, cfg, tr=None):
 <div class="grid g-half section">{chart}{offers_card}</div>
 {changes_card}
 {oo_card}
-<div class="grid g-half section">{rank_card}{ads_card}</div>
+{ads_card}
+<div class="section">{rank_card}</div>
 <div class="grid section" style="grid-template-columns:1fr 2fr">{complaints_card}{reviews_card}</div>
 {sources_card}
 <p class="note" style="margin-top:24px">{L("Built for the GoDutch Growth Associate case. Data: public pricing and home pages, comparison sites and official fee PDFs (robots.txt respected), Apple's App Store API. English view: Dutch text translated with Claude and cached.",

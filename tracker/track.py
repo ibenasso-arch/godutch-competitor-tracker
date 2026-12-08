@@ -49,7 +49,7 @@ ONBOARD_RE = re.compile(
     re.I,
 )
 # Order of importance for sign-ups (see README)
-KEY_TYPES = ["offer", "price", "onboarding", "ranking", "complaint", "headline"]
+KEY_TYPES = ["offer", "price", "onboarding", "ranking", "complaint", "headline", "ad"]
 
 
 def now():
@@ -260,6 +260,11 @@ def key(s):
     return f"{s['competitor']}|{s['signal']}"
 
 
+def ad_key(headline):
+    """Headlines compared loosely (OCR can differ by a character or a space between runs)."""
+    return re.sub(r"[^a-z0-9€%]", "", headline.lower())
+
+
 def diff(src, old, new):
     """List of human-readable changes for one source, each tagged with a type (see KEY_TYPES)."""
     if not old or old.get("status") != "OK" or new.get("status") != "OK":
@@ -280,6 +285,13 @@ def diff(src, old, new):
             if r["id"] not in old_ids and r["date"] > newest_seen:
                 t = "complaint" if r["rating"] <= 2 else "review"
                 ch.append({"type": t, "text": f"New {r['rating']}★ review: “{r['title']}” — {r['text']}"})
+        return ch
+    if src["signal"] == "ads":
+        if not o.get("seen"):
+            return ch  # first run with ads: nothing to compare against yet
+        for a in n["ads"]:
+            if a["headline"] and ad_key(a["headline"]) not in o["seen"]:
+                ch.append({"type": "ad", "text": f"New ad: “{a['headline']}”"})
         return ch
     if src["signal"] == "ranking":
         def fmt(rows):
@@ -325,13 +337,17 @@ def diff(src, old, new):
 
 def run():
     cfg = json.loads(CONFIG.read_text())
-    sources = cfg["sources"]
+    import ads
+    sources = cfg["sources"] + [  # one Google ads source per company, so a new competitor gets its ads too
+        {"competitor": c, "signal": "ads", "url": ads.library_url(m["domain"]), "via": "Google Ads Transparency Center"}
+        for c, m in cfg["competitors"].items() if m.get("domain") and m.get("track_ads", True)]
     prev = json.loads(LATEST.read_text()) if LATEST.exists() else {"results": {}}
     history = json.loads(HISTORY.read_text()) if HISTORY.exists() else []
     run_at = now()
 
     allowed = {s["url"]: robots_allows(s["url"]) for s in sources if "url" in s}
-    pages = fetch_pages([s for s in sources if "url" in s and allowed[s["url"]] and not is_pdf(s)])
+    pages = fetch_pages([s for s in sources if "url" in s and allowed[s["url"]] and not is_pdf(s) and s["signal"] != "ads"])
+    ad_pages = ads.fetch_ads([s for s in sources if s["signal"] == "ads" and allowed[s["url"]]])
     for s in sources:
         if "url" in s and allowed[s["url"]] and is_pdf(s):
             pages[s["url"]] = fetch_pdf(s["url"])
@@ -348,6 +364,13 @@ def run():
                 data["reviews"] = sorted(merged.values(), key=lambda r: r["date"], reverse=True)[:100]
             elif not allowed[s["url"]]:
                 data, problem = None, "robots.txt does not allow automated visits to this page; replace the source"
+            elif s["signal"] == "ads":
+                data, err = ad_pages[s["url"]]
+                problem = f"could not load the ad library ({err})" if err else ads.health(data)
+                if not problem:  # remember every headline seen, so only truly new ads count as changes
+                    old_data = (prev["results"].get(k) or {}).get("data") or {}
+                    seen = list(dict.fromkeys(old_data.get("seen", []) + [ad_key(a["headline"]) for a in data["ads"] if a["headline"]]))
+                    data["seen"] = seen[-1000:]
             else:
                 status, text, h1, err = pages[s["url"]]
                 problem = health(s, status, text, err)
