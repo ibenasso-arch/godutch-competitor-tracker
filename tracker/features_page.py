@@ -59,9 +59,6 @@ def cell_class(text):
     return ""
 
 
-def tabs(L, active):
-    return (f"<div class='tabs'><a href='index.html' class='{'on' if active == 'dash' else ''}'>{L('Dashboard', 'Dashboard')}</a>"
-            f"<a href='features.html' class='{'on' if active == 'features' else ''}'>{L('Feature comparison', 'Functievergelijking')}</a></div>")
 
 
 def render_features(data):
@@ -88,7 +85,8 @@ def render_features(data):
     side_nav = [("▦", ("Dashboard", "Dashboard"), "index.html#top"), ("↻", ("Recent changes", "Recente wijzigingen"), "index.html#changes"),
                 ("🎁", ("Offers & onboarding", "Aanbod en openen"), "index.html#offers"), ("⇅", ("Comparison sites", "Vergelijkingssites"), "index.html#ranking"),
                 ("📣", ("Ads", "Advertenties"), "index.html#ads"), ("☷", ("Feature comparison", "Functievergelijking"), "features.html"),
-                ("★", ("Complaints", "Klachten"), "index.html#complaints"), ("⚙", ("Sources", "Bronnen"), "index.html#sources")]
+                ("★", ("Complaints", "Klachten"), "index.html#complaints"), ("⚙", ("Sources", "Bronnen"), "index.html#sources"),
+                ("▤", ("Data", "Gegevens"), "index.html#data")]
     nav_html = "".join(f"<a href='{h}' class='{'active' if h == 'features.html' else ''}'><span class='l'><span class='ico'>{ic}</span>{L(*t)}</span></a>"
                        for ic, t, h in side_nav)
 
@@ -109,7 +107,6 @@ def render_features(data):
 <div class="right"><div class="lang" role="group" aria-label="Language"><button class="b-en" onclick="setLang('en')">EN</button><button class="b-nl" onclick="setLang('nl')">NL</button></div>
 <a class="pill" href="{GITHUB}">{L('How it works', 'Hoe het werkt')} ↗</a><div class="avatar">G</div>
 <div class="who">{L('Prepared for', 'Gemaakt voor')}<b>GoDutch Growth</b></div></div></div>
-{tabs(L, 'features')}
 <div class="head"><h1>{L('Feature comparison', 'Functievergelijking')}</h1></div>
 <p class="langnote">{L(f'Business account features of GoDutch and 7 competitors, ordered from most to least important for sign-ups. The top {k} are shown; the other {n_more} are behind the button.',
                        f'Functies van zakelijke rekeningen van GoDutch en 7 concurrenten, van belangrijkst naar minst belangrijk voor aanmeldingen. De top {k} staat open; de andere {n_more} zitten achter de knop. De tabel is een samenvatting in het Engels, geen letterlijke brontekst.')}</p>
@@ -144,4 +141,6 @@ if __name__ == "__main__":
     history = json.loads(track.HISTORY.read_text())
     cfg = json.loads((ROOT / "tracker" / "config.json").read_text())
     track.DASHBOARD.write_text(render(snapshot, history, cfg, translate.load()))
+    from dashboard import write_csv
+    write_csv(snapshot, track.DATA / "data.csv")
     print("wrote", track.DASHBOARD)

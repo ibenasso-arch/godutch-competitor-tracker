@@ -182,6 +182,12 @@ ul.clean{margin:0;padding-left:16px}ul.clean li{margin:2px 0}
 .note{font-size:12px;color:var(--muted);margin-top:10px}
 .untr{font-size:10px;font-weight:600;color:var(--amber);background:var(--amber-soft);border-radius:6px;padding:1px 5px;margin-left:4px}
 .hidden{display:none}
+.page{display:none}.page.on{display:block}body.searching .page{display:block}
+.page>.card:first-child,.page>.section:first-child{margin-top:0}
+.filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}
+.fbtn{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 11px;font:inherit;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+.fbtn.on{background:var(--blue);border-color:var(--blue);color:#fff}tr.fhide{display:none}
+.dwrap{max-height:620px;overflow:auto;border:1px solid var(--line);border-radius:12px}.dt th{position:sticky;top:0;z-index:1;border-radius:0!important}.dt{table-layout:fixed}.dt th:nth-child(1){width:110px}.dt th:nth-child(2){width:150px}.dt th:nth-child(3){width:115px}.dt th:nth-child(5){width:80px}.dt td{overflow-wrap:break-word}.dt td:first-child{white-space:nowrap;font-weight:600}
 .tabs{display:flex;gap:6px;margin:18px 0 0}.tabs a{padding:8px 14px;border-radius:10px;font-weight:600;color:var(--muted);border:1px solid transparent}
 .tabs a:hover{text-decoration:none;background:#fff}.tabs a.on{background:#fff;color:var(--blue);border-color:var(--line)}
 @media(max-width:1000px){.side{display:none}.g-main,.g-half{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}.kpi{border-left:0;padding-left:0}}
@@ -193,7 +199,17 @@ document.documentElement.lang=l;try{localStorage.setItem('gd-lang',l)}catch(e){}
 document.getElementById('q').placeholder=l==='nl'?'Zoek concurrent, aanbod, wijziging…':'Search competitor, offer, change…';}
 setLang((function(){try{return localStorage.getItem('gd-lang')||'en'}catch(e){return 'en'}})());
 document.getElementById('q').addEventListener('input',function(){const v=this.value.toLowerCase();
+document.body.classList.toggle('searching',!!v);
 document.querySelectorAll('[data-s]').forEach(r=>{r.classList.toggle('hidden',v&&!r.dataset.s.includes(v))})});
+function showPage(){if(!document.querySelector('.page'))return;let k=(location.hash||'#top').slice(1);
+if(!document.querySelector('.page[data-page="'+k+'"]'))k='top';
+document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.dataset.page===k));
+let act=null;document.querySelectorAll('.nav a[data-nav]').forEach(a=>{const on=a.dataset.nav===k;a.classList.toggle('active',on);if(on)act=a});
+const t=document.getElementById('ptitle');if(t&&act)t.innerHTML=act.querySelector('.l').innerHTML.replace(/<span class="ico">.*?<\/span>/,'');setTimeout(()=>window.scrollTo(0,0),0)}
+window.addEventListener('hashchange',showPage);showPage();
+document.querySelectorAll('.fbtn').forEach(b=>b.addEventListener('click',function(){
+document.querySelectorAll('.fbtn').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;
+document.querySelectorAll('#ctable tr[data-type]').forEach(r=>r.classList.toggle('fhide',!!f&&r.dataset.type!==f))}));
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='f'){e.preventDefault();document.getElementById('q').focus()}});
 """
 
@@ -319,6 +335,64 @@ def displayed_texts(snapshot, history):
             out.add(c["text"])
     return {t for t in out if t}
 
+
+
+# ---- master data table: every value the tracker collected, one row per item ----
+FIELD_LABEL = {
+    "status": ("Status", "Status"), "headline": ("Headline", "Kop"), "offer": ("Offer", "Aanbod"),
+    "onboarding": ("Onboarding promise", "Belofte over openen"), "prices": ("Prices on page", "Prijzen op de pagina"),
+    "promo": ("Promo line", "Promotieregel"), "rating": ("App rating", "App-score"), "version": ("App version", "Appversie"),
+    "review": ("Review", "Review"), "ads_total": ("Ads (30 days)", "Advertenties (30 dagen)"), "ad": ("Ad", "Advertentie"),
+    "spot": ("Comparison spot", "Plek op vergelijkingssite"),
+}
+
+
+def data_rows(snapshot):
+    """Flatten the latest snapshot into rows: company, source key, signal, field, value, link, status."""
+    rows = []
+    for key, r in snapshot["results"].items():
+        d = r.get("data") or {}
+        base = {"company": r["competitor"], "key": key, "signal": r["signal"], "via": r.get("via") or "", "url": r["url"],
+                "broken": r["status"] != "OK", "reason": r.get("reason", ""), "since": r.get("broken_since", "")}
+
+        def add(field, value, link=""):
+            if value not in (None, "", []):
+                rows.append({**base, "field": field, "value": str(value), "link": link or r["url"]})
+        if r["status"] != "OK":
+            add("status", f"Broken: {r.get('reason', '')}" + (" (showing the last good data)" if d else ""))
+        if r["signal"] == "app_store":
+            add("rating", f"{d.get('rating')}★ ({d.get('rating_count', 0):,} ratings)" if d.get("rating") is not None else "")
+            add("version", d.get("version"))
+            for rv in d.get("reviews", []):
+                add("review", f"{rv.get('rating')}★ {rv.get('date', '')} · {rv.get('title', '')}: {rv.get('text', '')}")
+        elif r["signal"] == "ads":
+            add("ads_total", f"{d.get('total', '?')} ads; {d.get('read', 0)} read, {d.get('business', 0)} about business accounts")
+            for a in d.get("ads", []):
+                add("ad", (a.get("headline") or "") + (" — " + a["text"] if a.get("text") and a.get("text") != a.get("headline") else ""), a.get("url"))
+        elif r["signal"] == "ranking":
+            for sp in d.get("ranking", []):
+                add("spot", f"#{sp.get('rank')} {sp.get('product', '')}" + (f" [{sp['badge']}]" if sp.get("badge") else "")
+                    + (f": {sp['detail']}" if sp.get("detail") else ""))
+        else:
+            add("headline", d.get("headline"))
+            for o in d.get("offers", []):
+                add("offer", o)
+            for o in d.get("onboarding", []):
+                add("onboarding", o)
+            add("prices", ", ".join(d.get("prices", [])))
+            for o in d.get("promo_lines", []):
+                add("promo", o)
+    return rows
+
+
+def write_csv(snapshot, path):
+    import csv
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["company", "source", "signal", "field", "value", "link", "source_status", "collected_at"])
+        for x in data_rows(snapshot):
+            w.writerow([x["company"], x["via"] or "company website", x["signal"], FIELD_LABEL[x["field"]][0], x["value"], x["link"],
+                        "broken" if x["broken"] else "working", snapshot["run_at"]])
 
 def render(snapshot, history, cfg, tr=None):
     tr = tr or {}
@@ -476,16 +550,24 @@ def render(snapshot, history, cfg, tr=None):
     recent.sort(key=lambda x: (not x[1].get("key"), ORDER.index(x[1]["type"]) if x[1]["type"] in ORDER else 9))
     chip_cls = {"offer": "amber", "price": "", "onboarding": "blue", "ranking": "blue", "complaint": "red", "headline": "blue", "ad": "blue"}
     rows = "".join(
-        f"<tr data-s='{both(c['competitor'], c['text'], tr.get(c['text'], ''), c['type'])}'><td><b>{E(c['competitor'])}</b></td>"
+        f"<tr data-type='{E(c['type'])}' data-s='{both(c['competitor'], c['text'], tr.get(c['text'], ''), c['type'])}'><td><b>{E(c['competitor'])}</b></td>"
         f"<td>{C(c['text'])}</td><td>{SIG(c['signal'])}</td><td class='muted'>{L(fmt(ts, short=True), fmt(ts, nl=True))}</td>"
         f"<td><span class='chip {chip_cls.get(c['type'], 'grey')}'>{L(*TYPE_LABEL.get(c['type'], (c['type'], c['type'])))}</span></td></tr>"
-        for ts, c in recent[:25])
+        for ts, c in recent[:300])
+    type_counts = OrderedDict()
+    for t in ORDER + sorted({c["type"] for _, c in recent} - set(ORDER)):
+        n = sum(c["type"] == t for _, c in recent[:300])
+        if n:
+            type_counts[t] = n
+    filters = (f"<button class='fbtn on' data-f=''>{L('All', 'Alles')} · {min(len(recent), 300)}</button>" + "".join(
+        f"<button class='fbtn' data-f='{E(t)}'>{L(*TYPE_LABEL.get(t, (t, t)))} · {n}</button>" for t, n in type_counts.items()))
     if not rows:
         rows = (f"<tr><td colspan='5' class='muted'>{L('No competitor changes yet. The first run is the baseline; changes appear here from the next scheduled run.', 'Nog geen wijzigingen bij concurrenten. De eerste run is de nulmeting; wijzigingen verschijnen hier vanaf de volgende geplande run.')}</td></tr>")
     changes_card = f"""
-<div class='card section' id='changes'><div class='ch'><h2>{L('Recent changes', 'Recente wijzigingen')}</h2>
+<div class='card section' id='card-changes'><div class='ch'><h2>{L('Recent changes', 'Recente wijzigingen')}</h2>
 <span class='muted small'>{L('key changes first · last 10 runs', 'belangrijkste eerst · laatste 10 runs')}</span></div>
-<table><tr><th>{L('Competitor', 'Concurrent')}</th><th>{L('What changed', 'Wat is er veranderd')}</th><th>{L('Source', 'Bron')}</th>
+<div class='filters'><span class='small muted'>{L('Filter by type:', 'Filter op soort:')}</span> {filters}</div>
+<table id='ctable'><tr><th>{L('Competitor', 'Concurrent')}</th><th>{L('What changed', 'Wat is er veranderd')}</th><th>{L('Source', 'Bron')}</th>
 <th>{L('Date (UTC)', 'Datum (UTC)')}</th><th>{L('Type', 'Soort')}</th></tr>{rows}</table></div>"""
 
     # ---- offers & onboarding table ----
@@ -499,7 +581,7 @@ def render(snapshot, history, cfg, tr=None):
             f"<td><ul class='clean'>{''.join(f'<li>{S(o)}</li>' for o in offs) or none}</ul></td>"
             f"<td><ul class='clean'>{''.join(f'<li>{S(o)}</li>' for o in onb) or none}</ul></td></tr>")
     oo_card = f"""
-<div class='card section' id='offers'><div class='ch'><h2>{L('Sign-up offers and onboarding promises', 'Aanbiedingen en beloftes over openen')}</h2>
+<div class='card section' id='card-offers'><div class='ch'><h2>{L('Sign-up offers and onboarding promises', 'Aanbiedingen en beloftes over openen')}</h2>
 <span class='muted small'>{L('what each company says today', 'wat elk bedrijf vandaag zegt')}</span></div>
 <table><tr><th>{L('Company', 'Bedrijf')}</th><th>{L('Offers (bonus, free months, cashback)', 'Aanbod (bonus, gratis maanden, cashback)')}</th>
 <th>{L('Onboarding promise', 'Belofte over openen')}</th></tr>{''.join(oo_rows)}</table></div>"""
@@ -519,7 +601,7 @@ def render(snapshot, history, cfg, tr=None):
         rank_parts.append(f"<p class='small muted' style='margin:0 0 8px'><a href='{E(rs['url'])}'>Bank.nl: {title}</a> · <b>{gd}</b></p>"
                           f"<table style='margin-bottom:14px'><tr><th>{L('Spot', 'Plek')}</th><th>{L('Account', 'Rekening')}</th>"
                           f"<th>{L('Label / offer', 'Label / aanbod')}</th></tr>{rrows}</table>")
-    rank_card = (f"<div class='card' id='ranking'><div class='ch'><h2>{L('Comparison sites', 'Vergelijkingssites')}</h2>"
+    rank_card = (f"<div class='card' id='card-ranking'><div class='ch'><h2>{L('Comparison sites', 'Vergelijkingssites')}</h2>"
                  f"<span class='muted small'>{L('featured spots entrepreneurs see first', 'uitgelichte plekken die ondernemers als eerste zien')}</span></div>"
                  f"{''.join(rank_parts) or L('Ranking not available.', 'Ranking niet beschikbaar.')}</div>")
 
@@ -545,7 +627,7 @@ def render(snapshot, history, cfg, tr=None):
         ad_rows.append(f"<tr class='{'us' if comp == 'GoDutch' else ''}' data-s='{both(comp, *(a['headline'] for a in d.get('ads', [])))}'>"
                        f"<td>{E(comp)}</td><td>{count}</td><td class='small'>{said}</td>"
                        f"<td><ul class='clean small'>{heads or ''}</ul></td><td class='small'>{sources}</td></tr>")
-    ads_card = f"""<div class='card section' id='ads'><div class='ch'><h2>{L('Ads running now', 'Advertenties die nu lopen')}</h2>
+    ads_card = f"""<div class='card section' id='card-ads'><div class='ch'><h2>{L('Ads running now', 'Advertenties die nu lopen')}</h2>
 <span class='muted small'>{L('Google ads shown in the Netherlands, last 30 days', 'Google-advertenties getoond in Nederland, laatste 30 dagen')}</span></div>
 <table><tr><th>{L('Company', 'Bedrijf')}</th><th>{L('Ads (30 days)', 'Advertenties (30 dagen)')}</th><th>{L('What their ads say', 'Wat hun advertenties zeggen')}</th>
 <th>{L('Most used headlines', 'Meest gebruikte koppen')}</th><th>{L('Source', 'Bron')}</th></tr>{''.join(ad_rows)}</table>
@@ -575,7 +657,7 @@ def render(snapshot, history, cfg, tr=None):
     mx_t = max([n for _, n in mk] + [1])
     market_bars = "".join(
         f"<div class='row'><span>{L(t, THEMES_NL[t])}</span><b>{n}</b></div><div class='bar'><i style='width:{n / mx_t * 100}%'></i></div>" for t, n in mk)
-    complaints_card = f"""<div class='card' id='complaints'><div class='ch'><h2>{L("What competitors' customers complain about", 'Waar klanten van concurrenten over klagen')}</h2></div>
+    complaints_card = f"""<div class='card' id='card-complaints'><div class='ch'><h2>{L("What competitors' customers complain about", 'Waar klanten van concurrenten over klagen')}</h2></div>
 <p class='small muted' style='margin-top:0'>{L(f'Themes in {market_bad} recent 1–2★ App Store reviews of the 7 competitors. A review can count for more than one theme.',
                                                f'Thema’s in {market_bad} recente 1–2★-reviews in de App Store van de 7 concurrenten. Een review kan bij meer dan één thema horen.')}</p>
 {market_bars or L('No bad reviews collected yet.', 'Nog geen slechte reviews verzameld.')}
@@ -599,9 +681,27 @@ def render(snapshot, history, cfg, tr=None):
         f"<td><span class='chip {'' if r['status'] == 'OK' else 'red'}'>{L('Working', 'Werkt') if r['status'] == 'OK' else L('Broken', 'Kapot')}</span>"
         f"{'<div class=small>' + E(r.get('reason', '')) + '</div>' if r['status'] != 'OK' else ''}</td>"
         f"<td><a href='{E(r['url'])}'>{L('open', 'open')} ↗</a></td></tr>" for r in res.values())
-    sources_card = f"""<div class='card section' id='sources'><div class='ch'><h2>{L('Sources', 'Bronnen')}</h2>
+    sources_card = f"""<div class='card section' id='card-sources'><div class='ch'><h2>{L('Sources', 'Bronnen')}</h2>
 <span class='muted small'>{L('robots.txt checked before every visit', 'robots.txt gecontroleerd voor elk bezoek')} · <a href='{GITHUB}/blob/main/tracker/config.json'>{L('edit list', 'lijst bewerken')}</a></span></div>
 <table><tr><th>{L('Company', 'Bedrijf')}</th><th>{L('Signal', 'Signaal')}</th><th>{L('Data from', 'Gegevens van')}</th><th>{L('Status', 'Status')}</th><th></th></tr>{src_rows}</table></div>"""
+
+    # ---- master data ----
+    drows = data_rows(snapshot)
+    broken_chip = f"<span class='chip red'>{L('Broken', 'Kapot')}</span> "
+    data_tr = "".join(
+        f"<tr data-s='{both(x['company'], x['value'][:300], FIELD_LABEL[x['field']][0])}'><td>{E(x['company'])}</td>"
+        f"<td class='small'>{SIG(x['signal'])}<div class='muted'>{E(x['via']) if x['via'] else L('company website', 'website van het bedrijf')}</div></td>"
+        f"<td class='small'>{L(*FIELD_LABEL[x['field']])}</td>"
+        f"<td class='small'>{E(x['value'])}</td>"
+        f"<td>{broken_chip if x['broken'] else ''}<a href='{E(x['link'])}'>{L('open', 'open')} ↗</a></td></tr>"
+        for x in drows)
+    data_card = f"""<div class='card section' id='card-data'><div class='ch'><h2>{L('Data', 'Gegevens')}</h2>
+<span class='muted small'>{L(f'{len(drows)} values from the latest run ({fmt(snapshot["run_at"], short=True)} UTC)', f'{len(drows)} waarden uit de laatste run ({fmt(snapshot["run_at"], nl=True)} UTC)')} ·
+<a href='data/data.csv'>{L('Download CSV', 'CSV downloaden')}</a> · <a href='data/latest.json'>JSON</a></span></div>
+<p class='small muted' style='margin-top:0'>{L('Everything the tracker collected, one row per value. Values are exactly as on the source (not translated). The search box above filters this table too.',
+                                               'Alles wat de tracker heeft verzameld, één rij per waarde. Waarden staan er precies zoals op de bron. Het zoekveld hierboven filtert ook deze tabel.')}</p>
+<div class='dwrap'><table class='dt'><thead><tr><th>{L('Company', 'Bedrijf')}</th><th>{L('Source', 'Bron')}</th><th>{L('Field', 'Veld')}</th><th>{L('Value', 'Waarde')}</th><th></th></tr></thead>
+<tbody>{data_tr}</tbody></table></div></div>"""
 
     status = (f"<span class='dot'></span>{L(f'All {len(res)} sources working', f'Alle {len(res)} bronnen werken')}" if not broken
               else f"<span class='dot red'></span>{L(f'{len(broken)} of {len(res)} sources broken', f'{len(broken)} van {len(res)} bronnen kapot')}")
@@ -613,8 +713,9 @@ def render(snapshot, history, cfg, tr=None):
            ("📣", ("Ads", "Advertenties"), "#ads", ""),
            ("☷", ("Feature comparison", "Functievergelijking"), "features.html", ""),
            ("★", ("Complaints", "Klachten"), "#complaints", ""),
-           ("⚙", ("Sources", "Bronnen"), "#sources", "" if not broken else f"<span class='chip red'>{len(broken)}</span>")]
-    nav_html = "".join(f"<a href='{h}' class='{'active' if i == 0 else ''}'><span class='l'><span class='ico'>{ic}</span>{L(*t)}</span>{x}</a>"
+           ("⚙", ("Sources", "Bronnen"), "#sources", "" if not broken else f"<span class='chip red'>{len(broken)}</span>"),
+           ("▤", ("Data", "Gegevens"), "#data", "")]
+    nav_html = "".join(f"<a href='{h}' data-nav='{h.lstrip('#') if h.startswith('#') else ''}' class='{'active' if i == 0 else ''}'><span class='l'><span class='ico'>{ic}</span>{L(*t)}</span>{x}</a>"
                        for i, (ic, t, h, x) in enumerate(nav))
     period = L(f"{fmt(first, short=True)} – {fmt(last['run_at'], short=True)} UTC", f"{fmt(first, nl=True)} – {fmt(last['run_at'], nl=True)} UTC")
 
@@ -635,19 +736,19 @@ def render(snapshot, history, cfg, tr=None):
 <div class="right"><div class="lang" role="group" aria-label="Language"><button class="b-en" onclick="setLang('en')">EN</button><button class="b-nl" onclick="setLang('nl')">NL</button></div>
 <a class="pill" href="{GITHUB}">{L('How it works', 'Hoe het werkt')} ↗</a><div class="avatar">G</div>
 <div class="who">{L('Prepared for', 'Gemaakt voor')}<b>GoDutch Growth</b></div></div></div>
-<div class="tabs"><a href="index.html" class="on">{L('Dashboard', 'Dashboard')}</a><a href="features.html">{L('Feature comparison', 'Functievergelijking')}</a></div>
-<div class="head"><h1>Dashboard</h1><span class="pill">📅 {period}</span>
+<div class="head"><h1 id="ptitle">Dashboard</h1><span class="pill">📅 {period}</span>
 <a class="pill" href="{GITHUB}/actions/workflows/track.yml">↻ {L('Run now', 'Nu draaien')}</a></div>
 <p class="langnote">{L('English view: collected text is translated. Switch to NL to see it exactly as on the source.',
                        'Nederlandse weergave: alle verzamelde tekst staat er woord voor woord zoals op de bron (niet vertaald, niet ingekort).')}</p>
-<div class="grid g-main">{summary}{position}</div>
-<div class="grid g-half section">{chart}{offers_card}</div>
-{changes_card}
-{oo_card}
-{ads_card}
-<div class="section">{rank_card}</div>
-<div class="grid section" style="grid-template-columns:1fr 2fr">{complaints_card}{reviews_card}</div>
-{sources_card}
+<section class="page" data-page="top"><div class="grid g-main">{summary}{position}</div>
+<div class="grid g-half section">{chart}{offers_card}</div></section>
+<section class="page" data-page="changes">{changes_card}</section>
+<section class="page" data-page="offers">{oo_card}</section>
+<section class="page" data-page="ranking"><div class="section">{rank_card}</div></section>
+<section class="page" data-page="ads">{ads_card}</section>
+<section class="page" data-page="complaints"><div class="grid section" style="grid-template-columns:1fr 2fr">{complaints_card}{reviews_card}</div></section>
+<section class="page" data-page="sources">{sources_card}</section>
+<section class="page" data-page="data">{data_card}</section>
 <p class="note" style="margin-top:24px">{L("Built for the GoDutch Growth Associate case. Data: public pricing and home pages, comparison sites and official fee PDFs (robots.txt respected), Apple's App Store API. English view: Dutch text translated with Claude and cached.",
                                            "Gemaakt voor de GoDutch Growth Associate-case. Gegevens: openbare prijs- en homepagina’s, vergelijkingssites en officiële tarieven-PDF’s (robots.txt gerespecteerd), de App Store API van Apple. Engelse weergave: Nederlandse tekst vertaald met Claude en opgeslagen.")}</p>
 </main></div><script>{JS}</script></body></html>"""

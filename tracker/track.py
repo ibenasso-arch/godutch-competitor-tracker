@@ -422,6 +422,8 @@ def run():
     DASHBOARD.write_text(render(snapshot, history, cfg, tr))
     import features_page
     features_page.build()
+    from dashboard import write_csv
+    write_csv(snapshot, DATA / "data.csv")
 
     print(f"Run {run_at.isoformat()}: {len(results)} sources, {len(changes)} changes, "
           f"{history[0]['broken']} broken ({len(newly_broken)} new)")
