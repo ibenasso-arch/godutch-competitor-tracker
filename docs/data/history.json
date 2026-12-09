@@ -1,5 +1,151 @@
 [
  {
+  "run_at": "2026-12-09T23:14:18+00:00",
+  "first_run": false,
+  "ok": 32,
+  "broken": 0,
+  "newly_broken": [],
+  "changes": [
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "release",
+    "text": "New app version 6.20 → 6.20.1"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Rabo recensie” — Fijne app makkelijk"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Bemoeizucht” — Veruit veel wantrouwen naar een klant die al meer dan 50 jaar klant is."
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “GoDutch: rekening - Open gratis zakelijke rekening”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Investeer moeiteloos - Bouw je aandelenportfolio op”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “bunq Met tot wel Lear jekind sparen Open een voor je kind”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Geen bezoek aan een filiaal”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “D €250 en 6 mnd gratis voor bv's”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Voor zzp'ers, startups en mkb - Gratis 1 maand proefperiode”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Qonto - simpel en snel - Betaalrekening voor bedrijven”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Register as a freelancer - Start as a freelancer”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Je zakelijke rekening binnen 24 uur ac Hulp nodig at 2 klaar”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Tap to Pay: Revolut Business - Betalingsverwerking”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke verzekeringen Rabo”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Bedrijfshypotheek berekenen”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Open a business account? - Start as an entrepreneur now”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Benieuwd wat een zakelijke financiering kost?”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “ING zakelijke verzekeringen - Bereken direct je premie”"
+   }
+  ],
+  "ai_share": {},
+  "ai_sov": {
+   "bunq": 15,
+   "ING": 14,
+   "Qonto": 14,
+   "Rabobank": 13,
+   "Knab": 12,
+   "Finom": 11,
+   "Godutch": 10,
+   "Revolut Business": 10
+  }
+ },
+ {
   "run_at": "2026-12-09T22:00:56+00:00",
   "first_run": false,
   "ok": 31,
