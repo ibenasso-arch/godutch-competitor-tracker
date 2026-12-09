@@ -35,10 +35,8 @@ def _get(path, key, **params):
 
 
 def pct(x):
-    """Otterly gives shares as fractions (0.42); show them as percentages."""
-    if x is None:
-        return None
-    return round(100 * x, 1) if x <= 1 else round(x, 1)
+    """Otterly's API returns shares as percentages already (15 = 15%; checked on a live run, 9 Dec)."""
+    return None if x is None else round(x, 1)
 
 
 def is_set_up():
