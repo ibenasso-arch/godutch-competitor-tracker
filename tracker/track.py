@@ -420,6 +420,8 @@ def run():
     if untranslated:
         print(f"  {len(untranslated)} text(s) shown untranslated (set ANTHROPIC_API_KEY to translate)")
     DASHBOARD.write_text(render(snapshot, history, cfg, tr))
+    import features_page
+    features_page.build()
 
     print(f"Run {run_at.isoformat()}: {len(results)} sources, {len(changes)} changes, "
           f"{history[0]['broken']} broken ({len(newly_broken)} new)")

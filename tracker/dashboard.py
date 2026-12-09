@@ -182,6 +182,8 @@ ul.clean{margin:0;padding-left:16px}ul.clean li{margin:2px 0}
 .note{font-size:12px;color:var(--muted);margin-top:10px}
 .untr{font-size:10px;font-weight:600;color:var(--amber);background:var(--amber-soft);border-radius:6px;padding:1px 5px;margin-left:4px}
 .hidden{display:none}
+.tabs{display:flex;gap:6px;margin:18px 0 0}.tabs a{padding:8px 14px;border-radius:10px;font-weight:600;color:var(--muted);border:1px solid transparent}
+.tabs a:hover{text-decoration:none;background:#fff}.tabs a.on{background:#fff;color:var(--blue);border-color:var(--line)}
 @media(max-width:1000px){.side{display:none}.g-main,.g-half{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}.kpi{border-left:0;padding-left:0}}
 """
 
@@ -609,6 +611,7 @@ def render(snapshot, history, cfg, tr=None):
            ("🎁", ("Offers & onboarding", "Aanbod en openen"), "#offers", ""),
            ("⇅", ("Comparison sites", "Vergelijkingssites"), "#ranking", ""),
            ("📣", ("Ads", "Advertenties"), "#ads", ""),
+           ("☷", ("Feature comparison", "Functievergelijking"), "features.html", ""),
            ("★", ("Complaints", "Klachten"), "#complaints", ""),
            ("⚙", ("Sources", "Bronnen"), "#sources", "" if not broken else f"<span class='chip red'>{len(broken)}</span>")]
     nav_html = "".join(f"<a href='{h}' class='{'active' if i == 0 else ''}'><span class='l'><span class='ico'>{ic}</span>{L(*t)}</span>{x}</a>"
@@ -632,6 +635,7 @@ def render(snapshot, history, cfg, tr=None):
 <div class="right"><div class="lang" role="group" aria-label="Language"><button class="b-en" onclick="setLang('en')">EN</button><button class="b-nl" onclick="setLang('nl')">NL</button></div>
 <a class="pill" href="{GITHUB}">{L('How it works', 'Hoe het werkt')} ↗</a><div class="avatar">G</div>
 <div class="who">{L('Prepared for', 'Gemaakt voor')}<b>GoDutch Growth</b></div></div></div>
+<div class="tabs"><a href="index.html" class="on">{L('Dashboard', 'Dashboard')}</a><a href="features.html">{L('Feature comparison', 'Functievergelijking')}</a></div>
 <div class="head"><h1>Dashboard</h1><span class="pill">📅 {period}</span>
 <a class="pill" href="{GITHUB}/actions/workflows/track.yml">↻ {L('Run now', 'Nu draaien')}</a></div>
 <p class="langnote">{L('English view: collected text is translated. Switch to NL to see it exactly as on the source.',
