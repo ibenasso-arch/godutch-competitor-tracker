@@ -26,7 +26,7 @@ TYPE_LABEL = {  # type: (English, Dutch)
     "offer": ("Sign-up offer", "Aanbod"), "price": ("Price", "Prijs"), "onboarding": ("Onboarding", "Openen"),
     "ranking": ("Ranking", "Ranking"), "complaint": ("Complaint", "Klacht"), "headline": ("Headline", "Kop"),
     "promo": ("Copy", "Tekst"), "promo_removed": ("Copy removed", "Tekst weg"), "rating": ("App rating", "App-score"),
-    "release": ("App release", "App-update"), "review": ("Review", "Review"), "fixed": ("Source fixed", "Bron hersteld"), "ad": ("New ad", "Nieuwe advertentie"), "ai": ("AI answers", "AI-antwoorden"),
+    "release": ("App release", "App-update"), "review": ("Review", "Review"), "fixed": ("Source fixed", "Bron hersteld"), "ad": ("New ad", "Nieuwe advertentie"), "ai": ("AI share of voice", "AI share of voice"),
 }
 SIGNAL_LABEL = {
     "pricing": ("pricing", "prijzen"), "homepage": ("homepage", "homepage"), "app_store": ("app store", "app store"),
@@ -751,7 +751,7 @@ def render(snapshot, history, cfg, tr=None):
            (icon("offer"), ("Offers & onboarding", "Aanbod en openen"), "#offers", ""),
            (icon("ranking"), ("Comparison sites", "Vergelijkingssites"), "#ranking", ""),
            (icon("ads"), ("Ads", "Advertenties"), "#ads", ""),
-           (icon("ai"), ("AI answers", "AI-antwoorden"), "#ai", ""),
+           (icon("ai"), ("AI share of voice", "AI share of voice"), "#ai", ""),
            (icon("features"), ("Feature comparison", "Functievergelijking"), "features.html", ""),
            (icon("complaints"), ("Complaints", "Klachten"), "#complaints", ""),
            (icon("sources"), ("Sources", "Bronnen"), "#sources", "" if not broken else f"<span class='chip red'>{len(broken)}</span>"),
