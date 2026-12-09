@@ -137,7 +137,7 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 .brand .sub{font-size:12px;color:var(--muted);line-height:1.2}
 .nav a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:10px;color:var(--ink);margin:2px 0;font-weight:500}
 .nav a:hover{background:var(--blue-50);text-decoration:none}.nav a.active{background:var(--blue-soft);color:var(--blue)}
-.nav .ico{width:18px;text-align:center;opacity:.75}.nav .l{display:flex;gap:10px;align-items:center}
+.nav .ico{width:18px;display:flex;align-items:center;justify-content:center;color:#8a8f98}.svgi{display:block;flex-shrink:0}.pill .svgi{display:inline-block;vertical-align:-2px;margin-right:4px}.nav .l{display:flex;gap:10px;align-items:center}
 .chip{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--green-soft);color:var(--green);white-space:nowrap;display:inline-block}
 .chip.blue{background:var(--blue-soft);color:var(--blue)}.chip.red{background:var(--red-soft);color:var(--red)}.chip.amber{background:var(--amber-soft);color:var(--amber)}.chip.grey{background:#F1F0ED;color:var(--muted)}
 .side .foot{margin-top:auto;padding:12px;border-radius:12px;background:var(--blue-50);font-size:12px;color:var(--muted);line-height:1.5}
@@ -205,13 +205,35 @@ function showPage(){if(!document.querySelector('.page'))return;let k=(location.h
 if(!document.querySelector('.page[data-page="'+k+'"]'))k='top';
 document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.dataset.page===k));
 let act=null;document.querySelectorAll('.nav a[data-nav]').forEach(a=>{const on=a.dataset.nav===k;a.classList.toggle('active',on);if(on)act=a});
-const t=document.getElementById('ptitle');if(t&&act)t.innerHTML=act.querySelector('.l').innerHTML.replace(/<span class="ico">.*?<\/span>/,'');setTimeout(()=>window.scrollTo(0,0),0)}
+const t=document.getElementById('ptitle');if(t&&act)t.innerHTML=act.querySelector('.l').innerHTML.replace(/<span class="ico">[\s\S]*?<\/span>/,'');setTimeout(()=>window.scrollTo(0,0),0)}
 window.addEventListener('hashchange',showPage);showPage();
 document.querySelectorAll('.fbtn').forEach(b=>b.addEventListener('click',function(){
 document.querySelectorAll('.fbtn').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;
 document.querySelectorAll('#ctable tr[data-type]').forEach(r=>r.classList.toggle('fhide',!!f&&r.dataset.type!==f))}));
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='f'){e.preventDefault();document.getElementById('q').focus()}});
 """
+
+
+# Simple line icons (inline SVG, 24x24 grid, drawn with the current text colour)
+_ICON_PATHS = {
+    "home": '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    "changes": '<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/>',
+    "offer": '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="8" cy="8" r="1.5"/>',
+    "ranking": '<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>',
+    "ads": '<path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1Z"/><path d="M17 9a4 4 0 0 1 0 6"/>',
+    "features": '<path d="M9 6h12"/><path d="M9 12h12"/><path d="M9 18h12"/><path d="m3 6 1.5 1.5L7 5"/><path d="m3 12 1.5 1.5L7 11"/><path d="m3 18 1.5 1.5L7 17"/>',
+    "complaints": '<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M12 7v4"/><path d="M12 14h.01"/>',
+    "sources": '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+    "data": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M3 15h18"/><path d="M9 10v10"/>',
+    "bolt": '<path d="M13 2 4 14h7l-1 8 9-12h-7Z"/>',
+    "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    "calendar": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/>',
+}
+
+
+def icon(name, size=16):
+    return (f"<svg class='svgi' width='{size}' height='{size}' viewBox='0 0 24 24' fill='none' stroke='currentColor' "
+            f"stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>{_ICON_PATHS[name]}</svg>")
 
 
 def fmt(ts, short=False, nl=False):
@@ -477,13 +499,13 @@ def render(snapshot, history, cfg, tr=None):
     summary = f"""
 <div class='card'><div class='ch'><h2>{L('Summary', 'Samenvatting')}</h2><span class='muted small'>{L('latest run', 'laatste run')}</span></div>
 <div class='kpis'>
-<div class='kpi'><div class='lab'><span class='ic'>⚡</span>{L('Key changes', 'Belangrijke wijzigingen')}</div><div class='val'>{n_key}</div>{delta_chip}
+<div class='kpi'><div class='lab'><span class='ic'>{icon('bolt', 15)}</span>{L('Key changes', 'Belangrijke wijzigingen')}</div><div class='val'>{n_key}</div>{delta_chip}
 <div class='note'>{L('offers, prices, onboarding, ranking, complaints', 'aanbod, prijzen, openen, ranking, klachten')}</div></div>
-<div class='kpi'><div class='lab'><span class='ic'>🎁</span>{L('Competitors with a starter offer', 'Concurrenten met een startersaanbod')}</div>
+<div class='kpi'><div class='lab'><span class='ic'>{icon('offer', 15)}</span>{L('Competitors with a starter offer', 'Concurrenten met een startersaanbod')}</div>
 <div class='val'>{len(with_offer)}/{len(competitors)}</div>
 <span class='chip amber'>GoDutch: {S(gd_off) if gd_off else L('no offer found', 'geen aanbod gevonden')}</span>
 <div class='note'>{L('bonus, free months or cashback on their pages', 'bonus, gratis maanden of cashback op hun pagina’s')}</div></div>
-<div class='kpi'><div class='lab'><span class='ic'>⏱</span>{L('Promise “open in minutes”', 'Belofte “open in minuten”')}</div>
+<div class='kpi'><div class='lab'><span class='ic'>{icon('clock', 15)}</span>{L('Promise “open in minutes”', 'Belofte “open in minuten”')}</div>
 <div class='val'>{len(fast)}/{len(competitors)}</div>
 <span class='chip red'>GoDutch: “{S(gd_onb[0]) if gd_onb else L('no promise found', 'geen belofte gevonden')}”</span>
 <div class='note'>{L('onboarding speed claimed on their pages', 'beloofde snelheid van openen op hun pagina’s')}</div></div>
@@ -708,15 +730,15 @@ def render(snapshot, history, cfg, tr=None):
     status = (f"<span class='dot'></span>{L(f'All {len(res)} sources working', f'Alle {len(res)} bronnen werken')}" if not broken
               else f"<span class='dot red'></span>{L(f'{len(broken)} of {len(res)} sources broken', f'{len(broken)} van {len(res)} bronnen kapot')}")
     first = history[-1]["run_at"]
-    nav = [("▦", ("Dashboard", "Dashboard"), "#top", f"<span class='chip blue'>{n_key}</span>" if n_key else ""),
-           ("↻", ("Recent changes", "Recente wijzigingen"), "#changes", ""),
-           ("🎁", ("Offers & onboarding", "Aanbod en openen"), "#offers", ""),
-           ("⇅", ("Comparison sites", "Vergelijkingssites"), "#ranking", ""),
-           ("📣", ("Ads", "Advertenties"), "#ads", ""),
-           ("☷", ("Feature comparison", "Functievergelijking"), "features.html", ""),
-           ("★", ("Complaints", "Klachten"), "#complaints", ""),
-           ("⚙", ("Sources", "Bronnen"), "#sources", "" if not broken else f"<span class='chip red'>{len(broken)}</span>"),
-           ("▤", ("Data", "Gegevens"), "#data", "")]
+    nav = [(icon("home"), ("Dashboard", "Dashboard"), "#top", f"<span class='chip blue'>{n_key}</span>" if n_key else ""),
+           (icon("changes"), ("Recent changes", "Recente wijzigingen"), "#changes", ""),
+           (icon("offer"), ("Offers & onboarding", "Aanbod en openen"), "#offers", ""),
+           (icon("ranking"), ("Comparison sites", "Vergelijkingssites"), "#ranking", ""),
+           (icon("ads"), ("Ads", "Advertenties"), "#ads", ""),
+           (icon("features"), ("Feature comparison", "Functievergelijking"), "features.html", ""),
+           (icon("complaints"), ("Complaints", "Klachten"), "#complaints", ""),
+           (icon("sources"), ("Sources", "Bronnen"), "#sources", "" if not broken else f"<span class='chip red'>{len(broken)}</span>"),
+           (icon("data"), ("Data", "Gegevens"), "#data", "")]
     nav_html = "".join(f"<a href='{h}' data-nav='{h.lstrip('#') if h.startswith('#') else ''}' class='{'active' if i == 0 else ''}'><span class='l'><span class='ico'>{ic}</span>{L(*t)}</span>{x}</a>"
                        for i, (ic, t, h, x) in enumerate(nav))
     period = L(f"{fmt(first, short=True)} – {fmt(last['run_at'], short=True)} UTC", f"{fmt(first, nl=True)} – {fmt(last['run_at'], nl=True)} UTC")
@@ -738,7 +760,7 @@ def render(snapshot, history, cfg, tr=None):
 <div class="right"><div class="lang" role="group" aria-label="Language"><button class="b-en" onclick="setLang('en')">EN</button><button class="b-nl" onclick="setLang('nl')">NL</button></div>
 <a class="pill" href="{GITHUB}">{L('How it works', 'Hoe het werkt')} ↗</a><div class="avatar">G</div>
 <div class="who">{L('Prepared for', 'Gemaakt voor')}<b>GoDutch Growth</b></div></div></div>
-<div class="head"><h1 id="ptitle">Dashboard</h1><span class="pill">📅 {period}</span>
+<div class="head"><h1 id="ptitle">Dashboard</h1><span class="pill">{icon("calendar", 14)} {period}</span>
 <a class="pill" href="{GITHUB}/actions/workflows/track.yml">↻ {L('Run now', 'Nu draaien')}</a></div>
 <p class="langnote">{L('English view: collected text is translated. Switch to NL to see it exactly as on the source.',
                        'Nederlandse weergave: alle verzamelde tekst staat er woord voor woord zoals op de bron (niet vertaald, niet ingekort).')}</p>
