@@ -77,14 +77,53 @@ def collect(cfg):
                       if not stats.get("totalPrompts") else "Otterly returned no brand numbers")
     rows = sorted(({"brand": b["brand"], "main": bool(b.get("isMainBrand")), "mentions": b.get("mentions", 0),
                     "share_of_voice": pct(b.get("shareOfVoice")), "coverage": pct(b.get("brandCoverage")),
-                    "avg_position": b.get("averagePosition"),
-                    "sentiment": (b.get("sentiment") or {}).get("nss")} for b in brands),
+                    "avg_position": b.get("averagePosition"), "visibility": b.get("visibilityScore"),
+                    "sentiment": (b.get("sentiment") or {}).get("nss"),
+                    "positive": (b.get("sentiment") or {}).get("positive"),
+                    "negative": (b.get("sentiment") or {}).get("negative")} for b in brands),
                   key=lambda r: -(r["share_of_voice"] or 0))
+    recs = recommendations(key, report["id"], country)
     sites = [{"domain": c["domain"], "citations": c.get("citations", 0), "share": pct(c.get("citationShare")), "main": c.get("main", False)}
              for c in ((cites.get("domainRank") or {}).get("citations") or [])[:15]]
     return {"report": report.get("reportTitle") or report.get("brand"), "report_id": report["id"], "country": country,
             "from": window["startDate"], "to": window["endDate"], "prompts": stats.get("totalPrompts", 0),
-            "status": stats.get("status"), "brands": rows, "sites": sites}, None
+            "status": stats.get("status"), "brands": rows, "sites": sites, "recommendations": recs}, None
+
+
+def recommendations(key, report_id, country, pages=4):
+    """Otterly's suggested actions (get mentioned on a cited page, Reddit thread, improve own page, ...), best first.
+
+    The same action often comes once per AI tool; those are merged into one item listing the tools.
+    Nice to have: if this call fails, the rest of the data is kept and the error is shown instead."""
+    items, cursor = [], None
+    try:
+        for _ in range(pages):
+            r = _get(f"/reports/brand/{report_id}/recommendations", key, country=country, **({"cursor": cursor} if cursor else {}))
+            items += r.get("items", [])
+            cursor = (r.get("paging") or {}).get("nextCursor")
+            if not cursor:
+                break
+    except RuntimeError as e:
+        return {"error": str(e).splitlines()[0][:200], "items": []}
+    merged = {}
+    for it in items:
+        if it.get("state") in ("archived", "removed") or not it.get("copy"):
+            continue
+        d, c = it.get("data") or {}, it["copy"]
+        k = (it.get("type"), d.get("url") or d.get("promptId") or c.get("headline"))
+        m = merged.setdefault(k, {
+            "type": it.get("type"), "group": it.get("group"), "score": 0, "engines": [],
+            "headline": c.get("headline") or c.get("title"), "title": c.get("title"),
+            "reasoning": c.get("reasoning", ""), "suggestions": c.get("suggestions", []),
+            "url": d.get("url"), "domain": d.get("domain") or d.get("subreddit"), "citations": d.get("citations"),
+            "competitors": d.get("mentionedCompetitors", []),
+            "prompts": [p.get("prompt") for p in d.get("prompts", []) if p.get("prompt")] or ([d["prompt"]] if d.get("prompt") else []),
+            "status": it.get("status")})
+        m["score"] = max(m["score"], it.get("score") or 0)
+        eng = it.get("engine") or d.get("service")
+        if eng and eng not in m["engines"]:
+            m["engines"].append(eng)
+    return {"error": None, "items": sorted(merged.values(), key=lambda m: -m["score"])[:30]}
 
 
 def share(data):
@@ -103,3 +142,5 @@ if __name__ == "__main__":
     for b in data["brands"]:
         print(f"  {b['brand']:<20} share of voice {b['share_of_voice']}%  coverage {b['coverage']}%  mentions {b['mentions']}")
     print("Top sources:", ", ".join(s["domain"] for s in data["sites"]))
+    for r in data["recommendations"]["items"][:10]:
+        print(f"  [{r['group']}] {r['headline']} ({', '.join(r['engines'])})")

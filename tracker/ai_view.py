@@ -3,6 +3,7 @@
 render(...) returns the page's HTML. L(en, nl) gives a label in both languages; both(...) builds search text.
 """
 import html
+import re
 from collections import Counter
 
 E = html.escape
@@ -33,7 +34,8 @@ def otterly_card(snapshot, history, L, both, fmt):
         f"<tr class='{'us' if b['main'] else ''}' data-s='{both(b['brand'])}'><td>{E(b['brand'])}</td>"
         f"<td style='min-width:160px'><div class='row'><span></span><b>{b['share_of_voice']}%</b></div>"
         f"<div class='bar' style='margin:2px 0 0'><i style='width:{max(2, round(100 * (b['share_of_voice'] or 0) / top))}%'></i></div></td>"
-        f"<td>{b['coverage']}%</td><td>{b['mentions']}</td><td>{b['avg_position'] if b['avg_position'] is not None else '–'}</td></tr>"
+        f"<td>{b['coverage']}%</td><td>{b['mentions']}</td>"
+        f"<td>{num(b.get('visibility'))}</td><td>{sentiment(b)}</td></tr>"
         for b in d["brands"])
     pts = [(h["run_at"], h["ai_sov"]) for h in reversed(history[:30]) if h.get("ai_sov")]
     trend = ""
@@ -46,14 +48,75 @@ def otterly_card(snapshot, history, L, both, fmt):
     sites = ", ".join(f"{E(s['domain'])} ({s['citations']})" for s in d.get("sites", [])) or "–"
     return f"""<div class='card section'><div class='ch'><h2>{L('AI share of voice (Otterly.AI)', 'AI share of voice (Otterly.AI)')}</h2>
 <span class='muted small'>{E(d['report'] or '')} · {E(d['country'].upper())} · {E(d['from'])} – {E(d['to'])} · {d['prompts']} prompts</span></div>{warn}
-<table><tr><th>{L('Bank', 'Bank')}</th><th>{L('Share of voice', 'Share of voice')}</th><th>{L('In % of answers', 'In % van antwoorden')}</th><th>{L('Mentions', 'Vermeldingen')}</th><th>{L('Avg. position', 'Gem. positie')}</th></tr>{rows}</table>{trend}
+<table><tr><th>{L('Bank', 'Bank')}</th><th>{L('Share of voice', 'Share of voice')}</th><th>{L('In % of answers', 'In % van antwoorden')}</th><th>{L('Mentions', 'Vermeldingen')}</th><th title="{L('Otterly’s combined score for how visible the bank is in AI answers', 'Otterly’s gecombineerde score voor hoe zichtbaar de bank is in AI-antwoorden')}">{L('Visibility score', 'Zichtbaarheidsscore')}</th><th title="{L('Net sentiment: positive minus negative mentions', 'Netto sentiment: positieve min negatieve vermeldingen')}">{L('Sentiment', 'Sentiment')}</th></tr>{rows}</table>{trend}
 <p class='small'><b>{L('Most-cited sites', 'Meest geciteerde sites')}:</b> {sites}</p>
 <div class='note'>{L('From Otterly.AI, a paid tool (free 7-day trial) that asks ChatGPT, Google AI Overviews, Perplexity and others the prompts set up in Otterly every day, through the consumer products.',
                      'Van Otterly.AI, een betaalde tool (7 dagen gratis proef) die ChatGPT, Google AI Overviews, Perplexity en anderen elke dag de in Otterly ingestelde prompts stelt, via de consumentenproducten.')}</div></div>"""
 
 
+def num(x):
+    return "–" if x is None else (f"{x:.0f}" if isinstance(x, (int, float)) else E(str(x)))
+
+
+def sentiment(b):
+    """Net sentiment score, coloured, with the positive/negative split on hover."""
+    n = b.get("sentiment")
+    if n is None:
+        return "–"
+    cls = "red" if n < 40 else ("amber" if n < 60 else "blue")
+    tip = f"positive {num(b.get('positive'))} · negative {num(b.get('negative'))}" if b.get("positive") is not None else ""
+    return f"<span class='chip {cls}' title='{E(tip)}'>{num(n)}</span>"
+
+
+def md(text):
+    """The little Markdown Otterly uses (links, bold, escaped dashes) as safe HTML."""
+    t = E(text or "").replace("\\-", "-").replace("\\", "")
+    t = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r"<a href='\2' target='_blank' rel='noopener'>\1</a>", t)
+    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+
+
+ENGINE = {"chatgpt": "ChatGPT", "google": "Google AI Overviews", "google_ai_mode": "Google AI Mode", "perplexity": "Perplexity",
+          "copilot": "Copilot", "gemini": "Gemini", "claude": "Claude", "grok": "Grok", "deepseek": "DeepSeek", "meta_ai": "Meta AI",
+          "bing_ai_mode": "Bing AI Mode", "all": "All AI tools"}
+GROUP = {"off_page": ("Get mentioned elsewhere", "Elders genoemd worden"), "on_page": ("GoDutch’s own website", "Eigen website van GoDutch"),
+         "general": ("Tracking setup", "Instellingen tracking")}
+
+
+def recs_card(snapshot, L, both):
+    r = snapshot["results"].get("Otterly.AI|ai_sov") or {}
+    rec = (r.get("data") or {}).get("recommendations")
+    if not rec:
+        return ""
+    if rec.get("error") and not rec["items"]:
+        return (f"<div class='card section'><div class='ch'><h2>{L('Otterly recommendations', 'Aanbevelingen van Otterly')}</h2></div>"
+                f"<p class='small' style='color:var(--red)'>{L('Could not load', 'Niet geladen')}: {E(rec['error'])}</p></div>")
+    out = ""
+    for g in ("off_page", "on_page", "general"):
+        items = [i for i in rec["items"] if i.get("group") == g] or []
+        if not items:
+            continue
+        rows = ""
+        for i in items:
+            eng = " ".join(f"<span class='chip grey' style='margin:2px 3px 2px 0'>{E(ENGINE.get(e, e))}</span>" for e in i["engines"])
+            where = (f"<a href='{E(i['url'])}' target='_blank' rel='noopener'>{E(i.get('domain') or i['url'])}</a>" if i.get("url") else "")
+            comp = (f"<div class='small muted'>{L('Mentions', 'Noemt')}: {E(', '.join(i['competitors']))}</div>" if i.get("competitors") else "")
+            prom = (f"<div class='small muted'>{L('For', 'Bij')}: {E(' · '.join(i['prompts'][:3]))}</div>" if i.get("prompts") else "")
+            steps = "".join(f"<li>{md(x.lstrip('- ').strip())}</li>" for x in i.get("suggestions", []))
+            rows += (f"<tr data-s='{both(i['headline'] or '', i.get('domain') or '', *i.get('competitors', []))}'>"
+                     f"<td style='min-width:260px'><b>{md(i['headline'])}</b>{comp}{prom}"
+                     f"<details class='small'><summary>{L('why and how', 'waarom en hoe')}</summary>"
+                     f"<div style='margin-top:6px'>{md(i.get('reasoning'))}</div>{'<ul>' + steps + '</ul>' if steps else ''}</details></td>"
+                     f"<td>{where}{(' · ' + str(i['citations']) + L(' citations', ' citaties')) if i.get('citations') else ''}</td>"
+                     f"<td>{eng}</td></tr>")
+        out += (f"<h3 style='margin:14px 0 6px'>{L(*GROUP.get(g, (g, g)))} <span class='muted small'>({len(items)})</span></h3>"
+                f"<table><tr><th>{L('What to do', 'Wat te doen')}</th><th>{L('Page', 'Pagina')}</th><th>{L('AI tools', 'AI-tools')}</th></tr>{rows}</table>")
+    return (f"<div class='card section'><div class='ch'><h2>{L('Otterly recommendations', 'Aanbevelingen van Otterly')}</h2>"
+            f"<span class='muted small'>{L('highest-impact first, as ranked by Otterly', 'grootste impact eerst, volgens Otterly')}</span></div>{out}"
+            f"<div class='note'>{L('Generated by Otterly.AI from the same AI answers: pages and threads the AI tools already cite that name competitors but not GoDutch, and GoDutch pages to improve. Shown as given; check each before acting.', 'Gemaakt door Otterly.AI op basis van dezelfde AI-antwoorden: pagina’s en threads die de AI-tools al citeren en die concurrenten noemen maar GoDutch niet, en GoDutch-pagina’s om te verbeteren. Zoals gegeven; controleer elk punt voor je iets doet.')}</div></div>")
+
+
 def render(snapshot, history, cfg, L, both, fmt):
-    sov = otterly_card(snapshot, history, L, both, fmt)
+    sov = otterly_card(snapshot, history, L, both, fmt) + recs_card(snapshot, L, both)
     return sov + _render_answers(snapshot, history, cfg, L, both, fmt)
 
 
