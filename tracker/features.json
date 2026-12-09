@@ -1,647 +1,886 @@
 {
- "_how_to_edit": "One entry per feature, most important for sign-ups first. The first 'key_count' are shown; the rest sit behind 'Show all features'. Each cell is short text; markdown **bold** is allowed. Symbols: ✅ offered, ❌ not offered, 💶 paid extra, ❔ unknown, ⚠️ conflicting. To add a competitor: add its name to 'companies' and one more cell to every feature.",
- "read_on": "9 Dec 2026",
- "key_count": 12,
- "companies": [
-  "GoDutch",
-  "bunq",
-  "Knab",
-  "Qonto",
-  "Revolut Business",
-  "Finom",
-  "Rabobank",
-  "ING"
- ],
- "features": [
-  {
-   "feature": "Price per month",
-   "why": "The first filter on every comparison site and in every search.",
-   "cells": [
-    "Free €0 · Starter €12 · Pro €29 (\"Most popular\") · Max €49",
-    "Free €0 (eenmanszaak only) · Core €7.99 · Pro €13.99 · Elite €23.99; 30-day free trial",
-    "€7 (eenmanszaak) / €11 per BV; first 6 months free",
-    "Starter €0 · Basic €7 · Smart €15 · Premium €25 (annual billing)",
-    "Basic €10 · Grow €35 · Scale €125 · Enterprise (custom)",
-    "Solo €0 · Basic €17 · Smart €34 (annual billing); 30-day trial",
-    "ZZP Rekening €0 + per payment · Zakelijke Rekening from €9.95",
-    "Starters €0 for 6 months, then Ondernemers from €9.90"
-   ]
+  "_how_to_edit": "One entry per feature, most important for sign-ups first. The first 'key_count' are shown; the rest sit behind 'Show all features'. Each cell is short text; markdown **bold** is allowed. Symbols: ✅ offered, ❌ not offered, 💶 paid extra, ❔ unknown, ⚠️ conflicting. To add a competitor: add its name to 'companies' and one more cell to every feature. A cell can also be {\"eenmanszaak\": \"…\", \"bv\": \"…\", \"vof\": \"…\"} when it differs by business type; the page then shows the one picked with the business-type switch. The 'year1' block holds the numbers for the 'Year-1 cost' row.",
+  "read_on": "9 Dec 2026",
+  "key_count": 12,
+  "companies": [
+    "GoDutch",
+    "bunq",
+    "Knab",
+    "Qonto",
+    "Revolut Business",
+    "Finom",
+    "Rabobank",
+    "ING"
+  ],
+  "features": [
+    {
+      "feature": "Price per month",
+      "why": "The first filter on every comparison site and in every search.",
+      "cells": [
+        "Free €0 · Starter €12 · Pro €29 (\"Most popular\") · Max €49",
+        {
+          "eenmanszaak": "Free €0 · Core €7.99 · Pro €13.99 · Elite €23.99; 30-day free trial",
+          "bv": "Core €7.99 · Pro €13.99 · Elite €23.99 (Free is for an eenmanszaak only); 30-day free trial",
+          "vof": "Core €7.99 · Pro €13.99 · Elite €23.99 (Free is for an eenmanszaak only); 30-day free trial"
+        },
+        {
+          "eenmanszaak": "€7; first 6 months free",
+          "bv": "€11; first 6 months free",
+          "vof": "❌ Not available for a VOF"
+        },
+        "Starter €0 · Basic €7 · Smart €15 · Premium €25 (annual billing)",
+        "Basic €10 · Grow €35 · Scale €125 · Enterprise (custom)",
+        "Solo €0 · Basic €17 · Smart €34 (annual billing); 30-day trial",
+        {
+          "eenmanszaak": "ZZP Rekening €0 + €0.39 per payment · Zakelijke Rekening from €9.95",
+          "bv": "ZZP Rekening €0 + per payment (one-owner BV) · Zakelijke Rekening from €9.95; plus €8.75 a month customer-due-diligence fee for a BV (Bank.nl)",
+          "vof": "Zakelijke Rekening from €9.95 (open by phone)"
+        },
+        "Starters €0 for 6 months, then Ondernemers from €9.90"
+      ]
+    },
+    {
+      "feature": "Transaction fees",
+      "why": "The hidden cost entrepreneurs check next; decides 'free' vs really free.",
+      "cells": [
+        "€0.12 per SEPA transfer on every plan",
+        "100 free instant transactions (Core), 250 (Pro); Free ❔",
+        "500 transactions/year free, then €0.10 (in and out). Transfers between Knab accounts are free.",
+        "5 / 30 / 100 / 200 transfers a month included, then €0.20 (€0.10 on Premium)",
+        "10 / 100 / 1,000 free local transfers (Basic / Grow / Scale), then €0.20",
+        "Free SEPA up to €2,500 / €25,000 / €50,000 a month",
+        "ZZP: €0.39 per euro payment, in and out (free for 6 months for starters). Zakelijke: €0.15 in / €0.12 out. BV customer-due-diligence fee €8.75 a month (Bank.nl)",
+        "€0.14 per payment, in and out (instant too); free for 6 months for starters"
+      ]
+    },
+    {
+      "feature": "Sign-up offer",
+      "why": "Tips a close decision; competitors lead with €100–250 in their ads.",
+      "cells": [
+        "€150 (Google ads); \"4x deposit bonus\" banner",
+        "30-day free trial; €50 each when you refer a friend",
+        {
+          "eenmanszaak": "6 months free",
+          "bv": "€250 for BVs + 6 months free",
+          "vof": "❌ Not available for a VOF"
+        },
+        "€250 welcome bonus (ads) + 5% on balance for 2 months",
+        "❔ none shown",
+        "5% savings rate for 5 months; 30-day trial",
+        "€100 + Startersvoordeel (6 months free payments and bookkeeping link, 6 months free AVB)",
+        "€200 cashback + 6 months free"
+      ]
+    },
+    {
+      "feature": "Time to open",
+      "why": "The speed promise in every competitor's ad; KYC drop-off makes this sensitive for GoDutch.",
+      "cells": [
+        "⚠️ \"A working business account within 1 day\" (homepage headline) and \"Set up in 5 minutes\" (homepage). Pricing page: \"1 working day\". Ads: \"binnen 3 min\".",
+        "\"Ready in 5 minutes\"",
+        "\"Within 5 minutes\"",
+        "\"Active within 24 hours\" / \"set up in 10 minutes\" (ads)",
+        "❔",
+        "\"Dutch IBAN in 24 hours\"",
+        "Decision within 1 working day; card in 3–5 working days",
+        "Apply in ~10 minutes; 4 letters within 5 working days of approval"
+      ]
+    },
+    {
+      "feature": "Deposit protection",
+      "why": "\"Is my money safe?\" is the first trust question for a new brand.",
+      "cells": [
+        "⚠️ E-money account, not a bank: \"Your funds are securely managed by Swan and held by BNP Paribas\" (Swan: French e-money institution, ACPR). An ad mentions cover \"tot €100.000 via het depositogarantiestelsel\": to verify.",
+        "✅ Dutch bank (DNB); \"Tot €100.000 beschermd\" via Dutch DGS",
+        "✅ Dutch bank, DGS (assumption, check)",
+        "❔ (assumption: French payment institution, no DGS)",
+        "✅ Revolut Bank UAB (Lithuanian bank), named on the page; DGS (assumption, check)",
+        "❌ no DGS: \"separate protection foundation supervised by DNB\", funds at BNP Paribas",
+        "✅ Dutch bank, DGS",
+        "✅ Dutch bank, DGS"
+      ]
+    },
+    {
+      "feature": "Who can sign up",
+      "why": "Decides whether a BV, VOF or holding can sign up at all.",
+      "cells": [
+        {
+          "eenmanszaak": "✅ every plan",
+          "bv": "✅ every plan, any number of directors",
+          "vof": "✅ every plan"
+        },
+        {
+          "eenmanszaak": "✅ every plan, incl. Free",
+          "bv": "✅ Core and up (not Free)",
+          "vof": "✅ Core and up (not Free)"
+        },
+        {
+          "eenmanszaak": "✅",
+          "bv": "⚠️ Only a BV with **one director who owns 100%** (max holding + operating BV)",
+          "vof": "❌ Not accepted (also no maatschap)"
+        },
+        {
+          "eenmanszaak": "✅",
+          "bv": "✅",
+          "vof": "✅"
+        },
+        {
+          "eenmanszaak": "✅",
+          "bv": "✅",
+          "vof": "✅"
+        },
+        {
+          "eenmanszaak": "✅",
+          "bv": "✅",
+          "vof": "✅"
+        },
+        {
+          "eenmanszaak": "✅ online",
+          "bv": "⚠️ Online only for a one-owner BV; otherwise by phone",
+          "vof": "⚠️ By phone only, not online"
+        },
+        {
+          "eenmanszaak": "✅",
+          "bv": "✅ (not a BV in formation)",
+          "vof": "✅"
+        }
+      ]
+    },
+    {
+      "feature": "24/7 support",
+      "why": "Poor support is the top complaint in competitors' bad reviews.",
+      "cells": [
+        "✅ phone, chat, email",
+        "✅ 24/7 in your language",
+        "❌ chat Mon–Sat 9–17",
+        "✅ 24/7; priority on Premium",
+        "✅ 24/7 chat in Dutch",
+        "⚠️ \"help within minutes\" (home) vs replies within 1 working day / 3 hours / 3 minutes by plan (pricing)",
+        "❌ phone weekdays 9–17; chatbot",
+        "❔"
+      ]
+    },
+    {
+      "feature": "Phone support from people",
+      "why": "GoDutch's 'care' promise; most competitors are chat or bot only.",
+      "cells": [
+        "✅ \"no bots, no tickets, no queue\"",
+        "❔",
+        "✅ Mon–Fri 9–15 (voicebot 15–17)",
+        "✅",
+        "❌ chat",
+        "❌ chat and email only",
+        "✅ weekdays 9–17 + Startersdesk",
+        "✅ \"personal contact\" (Ondernemers)"
+      ]
+    },
+    {
+      "feature": "Accounting integrations",
+      "why": "Accountants (a key partner channel) decide on this.",
+      "cells": [
+        "✅ 1 / 2 / 5 (Exact, Moneybird, e-Boekhouden, Twinfield, Yuki… 60+)",
+        "✅ 50+, Zapier (Pro)",
+        "💶 €1.50 a month",
+        "✅ Smart+",
+        "✅",
+        "❔",
+        "💶 €2 a month (free 6 months for starters)",
+        "💶 from €3.25 a month (free 6 months for starters)"
+      ]
+    },
+    {
+      "feature": "Invoicing",
+      "why": "The core freelancer job; saves a separate tool.",
+      "cells": [
+        "✅ 3 / 10 / 50 a month",
+        "❔ (only receipt scanning mentioned)",
+        "💶 via Knab Boekhoudpakket (€16 a month)",
+        "✅ unlimited on every plan",
+        "✅ incl. recurring and reminders",
+        "✅ multi-currency, in 60 seconds",
+        "✅ invoice with QR code in the app",
+        "❔"
+      ]
+    },
+    {
+      "feature": "VAT and tax pots",
+      "why": "Dutch freelancers fear the VAT bill; a common reason to switch.",
+      "cells": [
+        "✅ \"Tax agent\" Starter+; virtual IBANs for VAT",
+        "✅ savings goals + automatic sorting of income",
+        "✅ automatic VAT and tax pots",
+        "✅ automatic rules + live VAT estimate",
+        "❌",
+        "❔",
+        "❔",
+        "✅ \"Automatisch Btw Sparen\""
+      ]
+    },
+    {
+      "feature": "Dutch IBAN",
+      "why": "Dutch clients and the tax office expect an NL IBAN.",
+      "cells": [
+        "✅ local IBAN for NL, BE, DE, FR, IT, ES",
+        "✅",
+        "✅",
+        "✅",
+        "✅",
+        "✅",
+        "✅",
+        "✅"
+      ]
+    },
+    {
+      "feature": "Accountant access",
+      "why": "Lets the accountant recommend and use the account.",
+      "cells": [
+        "✅ 1 / 5 / 10",
+        "✅ Core+ (\"access for co-founders, directors and accountants\")",
+        "❔",
+        "✅ unlimited, read-only",
+        "✅ unlimited team members",
+        "❔",
+        "❔",
+        "✅ up to 2 representatives included; more cost extra"
+      ]
+    },
+    {
+      "feature": "Physical debit card",
+      "why": "Expected by default; a missing free card is a deal-breaker.",
+      "cells": [
+        "✅ Starter+ (Mastercard)",
+        "✅ Core+ (Mastercard)",
+        "✅ free Debit Mastercard",
+        "✅ Basic+",
+        "✅ up to 3 per team member",
+        "✅ Basic+ (Visa)",
+        "✅ free; second card not possible (ZZP), €19.80 a year (Zakelijke)",
+        "✅ €1.50 a month per card"
+      ]
+    },
+    {
+      "feature": "Credit card",
+      "why": "Needed for car hire, hotels and some software; GoDutch has none.",
+      "cells": [
+        "❌ (\"GoDutch does not issue credit cards\")",
+        "✅ \"Credit\" card, but prepaid with no credit limit",
+        "✅ ICS Mastercard, €40 a year, limit €2,500 (€500 for starters)",
+        "❔",
+        "❔",
+        "✅ \"Prime\" card: ⚠️ €9.99 a month on the homepage, €14.99 on the pricing page",
+        "💶 Rabo BusinessCard €33–36 a year (not included). New debit card has credit-card features.",
+        "✅ Businesscard €39.95 a year"
+      ]
+    },
+    {
+      "feature": "Apple Pay / Google Pay",
+      "why": "Expected by default for mobile-first users.",
+      "cells": [
+        "✅",
+        "✅ (Free+)",
+        "✅",
+        "❔",
+        "✅ (assumption: standard Revolut, not stated)",
+        "❔",
+        "✅",
+        "✅"
+      ]
+    },
+    {
+      "feature": "Extra IBANs / sub-accounts",
+      "why": "Separating VAT, tax and buffers.",
+      "cells": [
+        "✅ 5 / 10 / 50 virtual IBANs (Starter / Pro / Max)",
+        "✅ 3 (Free) / 5 (Core) / 25 (Pro, Elite), each with its own IBAN",
+        "✅ unlimited savings pots",
+        "✅ 1 / 4 sub-accounts (Smart / Premium)",
+        "✅ unlimited currency accounts",
+        "❔ (multibanking: see other banks in Finom)",
+        "✅ free business savings account; extra current account €63.60 a year (Zakelijke); foreign-currency account €84 a year",
+        "✅ savings account; foreign-currency account €6 a month"
+      ]
+    },
+    {
+      "feature": "Payment requests and links",
+      "why": "Getting paid fast, like Tikkie.",
+      "cells": [
+        "✅ \"Tikkie\" requests + invoice links",
+        "✅ bunq.me links",
+        "✅ €0.30 per paid request",
+        "✅ from 0.7%",
+        "✅",
+        "✅ one-click payment link",
+        "✅",
+        "✅ free (link or QR code)"
+      ]
+    },
+    {
+      "feature": "Receipt scanning",
+      "why": "Saves bookkeeping time every month.",
+      "cells": [
+        "✅ 10 / 50 / 250 a month",
+        "✅ \"Facturen Scannen\" (Pro)",
+        "💶 via Boekhoudpakket",
+        "✅",
+        "✅ 💶 €8 per person",
+        "✅ photo + automatic VAT extraction",
+        "❔",
+        "❔"
+      ]
+    },
+    {
+      "feature": "English sign-up",
+      "why": "Expats are a large share of Dutch freelancers.",
+      "cells": [
+        "✅ English site",
+        "✅",
+        "❔",
+        "✅",
+        "✅",
+        "✅",
+        "✅ \"Open account with English support\"",
+        "❔ (English site exists)"
+      ]
+    },
+    {
+      "feature": "Interest on savings",
+      "why": "Used in ads (Qonto 5%, Finom 5%).",
+      "cells": [
+        "❌ (Treasury fund instead)",
+        "✅ \"earn interest from today\" (rate not stated)",
+        "✅ 1.25% flexible; fixed 2.40–2.60%",
+        "✅ 5% for 2 months, then 1.5% (Smart+)",
+        "✅ 1.25% / 1.4% / 1.75% (Basic / Grow / Scale)",
+        "✅ 0.5–1.5% + 5% promo",
+        "✅ BedrijfsSpaarRekening up to 1.60%; business deposit 2.25–3.00%",
+        "✅ savings account"
+      ]
+    },
+    {
+      "feature": "AI assistant",
+      "why": "Differentiator for GoDutch; only Qonto and Finom match it.",
+      "cells": [
+        "✅ AI agents for bookkeeping, invoices and questions",
+        "❔",
+        "❌ chatbot and voicebot for support only",
+        "✅ AI agent + Claude MCP",
+        "❌",
+        "✅ AI assistant",
+        "❌ chatbot \"Robin\"",
+        "❔"
+      ]
+    },
+    {
+      "feature": "Cashback",
+      "why": "Differentiator for GoDutch (Pro/Max); only Finom matches.",
+      "cells": [
+        "✅ 0.5% (Pro), 1% (Max)",
+        "❔ (ZeroFX: no FX markup instead)",
+        "❌",
+        "❌",
+        "❌",
+        "✅ 1% (Basic), 3% (Smart)",
+        "❌",
+        "❌"
+      ]
+    },
+    {
+      "feature": "International payments",
+      "why": "Matters for freelancers with foreign clients.",
+      "cells": [
+        "✅ 160+ countries, 20+ currencies; €5 + 0.3% per exchange",
+        "✅ 20 currencies; ZeroFX on card spending abroad (Core+)",
+        "💶 €15 per non-SEPA or foreign-currency transfer; card abroad +1.4%",
+        "✅ via Wise, 0.8–2%",
+        "✅ 30+ currencies; interbank rate up to €1k / €15k / €60k a month",
+        "✅ 150+ countries, 0.4–1%",
+        "💶 card abroad +1.4% FX markup; foreign-currency account €84 a year",
+        "💶 foreign-currency account €6 a month"
+      ]
+    },
+    {
+      "feature": "Instant transfers",
+      "why": "Now standard; a gap would stand out.",
+      "cells": [
+        "✅ €0.12, instant by default",
+        "✅ (100–250 free)",
+        "❔",
+        "✅",
+        "✅",
+        "❔",
+        "❔",
+        "✅ €0.14"
+      ]
+    },
+    {
+      "feature": "Team and expenses",
+      "why": "Matters once a business hires; less at sign-up.",
+      "cells": [
+        "✅ 10 (Pro) / 100 (Max)",
+        "✅ team cards: 3 (Pro) / 10 (Elite), extra €3.49 a month each",
+        "❌ (one director only)",
+        "✅ €10 per extra team member",
+        "✅ unlimited team members; approvals Grow+",
+        "✅ 1 / 2 / unlimited users",
+        "❔",
+        "❔"
+      ]
+    },
+    {
+      "feature": "Virtual cards",
+      "why": "Useful for online subscriptions.",
+      "cells": [
+        "✅ 1 (Free) up to 100 (Max)",
+        "✅ 1 digital card (Free); 25 (Pro)",
+        "❔",
+        "✅ 1 to 50",
+        "✅ up to 50 per team member",
+        "✅ 1 / 3 / 10",
+        "❔",
+        "❔"
+      ]
+    },
+    {
+      "feature": "Tap to Pay / card terminal",
+      "why": "Key for shops and hospitality, less for freelancers.",
+      "cells": [
+        "✅ Starter+ (€0.25 each)",
+        "✅ Tap to Pay on every plan, incl. Free",
+        "❌",
+        "✅ 0.7–1.2%",
+        "✅ Terminal (€139–189), POS app, Tap to Pay; from 0.8% + €0.02",
+        "❔",
+        "✅ Rabo SmartPin / SmartPay (Zakelijke)",
+        "✅ terminal acceptance (€3.65 a month per terminal + fees)"
+      ]
+    },
+    {
+      "feature": "Scheduled payments",
+      "why": "Expected, rarely a deciding factor.",
+      "cells": [
+        "✅ recurring orders",
+        "✅ Core+",
+        "❔",
+        "✅",
+        "✅",
+        "✅ Basic+",
+        "❔",
+        "❔"
+      ]
+    },
+    {
+      "feature": "Auto-pay incoming invoices",
+      "why": "Time saver for growing businesses.",
+      "cells": [
+        "✅ 5 / 25 / 100 a month",
+        "❔",
+        "❔",
+        "✅ OCR + Gmail import",
+        "✅ Grow+ (from accounting software)",
+        "❔",
+        "❔",
+        "❔"
+      ]
+    },
+    {
+      "feature": "Personal account in same app",
+      "why": "Convenience; banks and bunq offer it.",
+      "cells": [
+        "❌",
+        "✅ required (a verified personal bunq account is needed); Pro gives 20% off a personal plan",
+        "✅ free personal account included",
+        "❌",
+        "❌",
+        "❌",
+        "✅ shown next to the personal account in the Rabo App",
+        "✅ same ING App"
+      ]
+    },
+    {
+      "feature": "Overdraft",
+      "why": "Some businesses need a buffer; GoDutch has none.",
+      "cells": [
+        "❌",
+        "❌ (cards prepaid, \"no credit limit\")",
+        "❌ (no overdraft product)",
+        "✅ (subject to approval)",
+        "❔",
+        "✅ Basic+",
+        "💶 no overdraft on the account; Rekening Courant Krediet 3.55–13.35%",
+        "❔"
+      ]
+    },
+    {
+      "feature": "Business loans",
+      "why": "Matters later in the business's life.",
+      "cells": [
+        "❌",
+        "❔",
+        "❔",
+        "✅",
+        "❔",
+        "✅ €2k–50k revolving, repay in 6 months",
+        "✅ business loan + Rekening Courant Krediet",
+        "✅ (Financieren menu)"
+      ]
+    },
+    {
+      "feature": "Cash-flow insight",
+      "why": "Nice to have.",
+      "cells": [
+        "✅ real-time spend tracking (forecasting ❔)",
+        "✅ reports (Pro)",
+        "✅ \"Slim Saldo Beheer\"",
+        "✅ forecasting Smart+",
+        "✅ analytics Grow+",
+        "✅ real-time dashboard",
+        "✅ insight in the app",
+        "✅ \"inzicht in uitgaven\""
+      ]
+    },
+    {
+      "feature": "Batch payments",
+      "why": "Matters for businesses paying many suppliers or staff.",
+      "cells": [
+        "❔",
+        "❔",
+        "✅ €1.50 per batch + €0.10 per transaction",
+        "❔",
+        "✅ Grow+ (up to 1,000 recipients)",
+        "✅ Smart",
+        "❔",
+        "✅ €2 per batch + €0.14 per item"
+      ]
+    },
+    {
+      "feature": "Collect direct debits",
+      "why": "Matters for subscription businesses.",
+      "cells": [
+        "✅ Starter+ (€0.25 each)",
+        "❔",
+        "❔",
+        "✅ €0.10–0.40",
+        "❔",
+        "⚠️ homepage lists \"automatische incasso's\"; an ad says third-party direct debits aren't possible",
+        "❔",
+        "✅ €0.145 per item + €2 per batch"
+      ]
+    },
+    {
+      "feature": "Online checkout",
+      "why": "Matters for web shops.",
+      "cells": [
+        "✅ Starter+",
+        "❔",
+        "❌",
+        "✅ payment links",
+        "✅ plug-ins, Revolut Pay, API; from 1% + €0.20",
+        "❔",
+        "✅ iDEAL, Rabo OnlineKassa",
+        "✅ iDEAL (€20 a month)"
+      ]
+    },
+    {
+      "feature": "Investing / money-market fund",
+      "why": "Matters for businesses with spare cash.",
+      "cells": [
+        "✅ Treasury 2.84% EUR (Pro+), 4.44% GBP (Max)",
+        "✅ stock trading 0.49–0.99% per order",
+        "✅ managed investing",
+        "❌",
+        "✅ MMF EUR 1.36% net, USD and GBP; crypto",
+        "✅ MMF",
+        "✅ business investing (Beheerd Beleggen; assumption: available for business)",
+        "✅ (Beleggen menu)"
+      ]
+    },
+    {
+      "feature": "Own bookkeeping package",
+      "why": "Most use separate software.",
+      "cells": [
+        "❌ (integrates instead)",
+        "❌",
+        "💶 Knab Boekhoudpakket €16",
+        "❌ (bookkeeping prep built in)",
+        "❌",
+        "❔",
+        "❌",
+        "❌"
+      ]
+    },
+    {
+      "feature": "Account manager",
+      "why": "Matters for larger companies.",
+      "cells": [
+        "✅ Max",
+        "❔",
+        "❌",
+        "✅ onboarding help",
+        "❌ up to Scale (Enterprise only)",
+        "❌",
+        "✅ advisers",
+        "✅ free \"Zakelijk Inzicht\" meeting"
+      ]
+    },
+    {
+      "feature": "Referral reward / deals",
+      "why": "Growth lever, rarely a reason to choose.",
+      "cells": [
+        "❔",
+        "✅ €50 each; bunq Deals (Google Workspace, Sixt, SumUp)",
+        "✅ €50 \"vriendenvoordeel\"",
+        "❔",
+        "✅ partner rewards and discounts",
+        "❔",
+        "❔",
+        "✅ partner benefits for ING customers"
+      ]
+    },
+    {
+      "feature": "API access",
+      "why": "Matters for tech companies.",
+      "cells": [
+        "✅ Max",
+        "✅",
+        "❔",
+        "✅",
+        "✅ Grow+",
+        "❔",
+        "❔",
+        "✅ developer portal (payment requests)"
+      ]
+    },
+    {
+      "feature": "Business insurance",
+      "why": "Bundled by banks; rarely why people pick an account.",
+      "cells": [
+        "❌",
+        "✅ worldwide travel insurance (Elite)",
+        "✅ full range (AVB, AOV, legal aid…)",
+        "❌",
+        "❌",
+        "❌",
+        "✅ Interpolis AVB, first 6 months free",
+        "✅ AVB, first 6 months free"
+      ]
+    },
+    {
+      "feature": "Metal card",
+      "why": "Status item.",
+      "cells": [
+        "❌",
+        "❔",
+        "❌",
+        "✅ X Card",
+        "✅ €57.99",
+        "❌",
+        "❌",
+        "❌"
+      ]
+    },
+    {
+      "feature": "Pension for freelancers",
+      "why": "Separate decision from the business account.",
+      "cells": [
+        "❌",
+        "❔",
+        "✅ pension investing and saving",
+        "❌",
+        "❌",
+        "❌",
+        "✅ Rabo ToekomstSparen (pension saving) 1.60–3.15%",
+        "✅"
+      ]
+    }
+  ],
+  "business_types": {
+    "eenmanszaak": "Eenmanszaak",
+    "bv": "BV",
+    "vof": "VOF"
   },
-  {
-   "feature": "Transaction fees",
-   "why": "The hidden cost entrepreneurs check next; decides 'free' vs really free.",
-   "cells": [
-    "€0.12 per SEPA transfer on every plan",
-    "100 free instant transactions (Core), 250 (Pro); Free ❔",
-    "500 transactions/year free, then €0.10 (in and out). Transfers between Knab accounts are free.",
-    "5 / 30 / 100 / 200 transfers a month included, then €0.20 (€0.10 on Premium)",
-    "10 / 100 / 1,000 free local transfers (Basic / Grow / Scale), then €0.20",
-    "Free SEPA up to €2,500 / €25,000 / €50,000 a month",
-    "ZZP: €0.39 per euro payment, in and out (free for 6 months for starters). Zakelijke: €0.15 in / €0.12 out. BV customer-due-diligence fee €8.75 a month (Bank.nl)",
-    "€0.14 per payment, in and out (instant too); free for 6 months for starters"
-   ]
-  },
-  {
-   "feature": "Sign-up offer",
-   "why": "Tips a close decision; competitors lead with €100–250 in their ads.",
-   "cells": [
-    "€150 (Google ads); \"4x deposit bonus\" banner",
-    "30-day free trial; €50 each when you refer a friend",
-    "€250 for BVs + 6 months free",
-    "€250 welcome bonus (ads) + 5% on balance for 2 months",
-    "❔ none shown",
-    "5% savings rate for 5 months; 30-day trial",
-    "€100 + Startersvoordeel (6 months free payments and bookkeeping link, 6 months free AVB)",
-    "€200 cashback + 6 months free"
-   ]
-  },
-  {
-   "feature": "Time to open",
-   "why": "The speed promise in every competitor's ad; KYC drop-off makes this sensitive for GoDutch.",
-   "cells": [
-    "⚠️ \"A working business account within 1 day\" (homepage headline) and \"Set up in 5 minutes\" (homepage). Pricing page: \"1 working day\". Ads: \"binnen 3 min\".",
-    "\"Ready in 5 minutes\"",
-    "\"Within 5 minutes\"",
-    "\"Active within 24 hours\" / \"set up in 10 minutes\" (ads)",
-    "❔",
-    "\"Dutch IBAN in 24 hours\"",
-    "Decision within 1 working day; card in 3–5 working days",
-    "Apply in ~10 minutes; 4 letters within 5 working days of approval"
-   ]
-  },
-  {
-   "feature": "Deposit protection",
-   "why": "\"Is my money safe?\" is the first trust question for a new brand.",
-   "cells": [
-    "⚠️ E-money account, not a bank: \"Your funds are securely managed by Swan and held by BNP Paribas\" (Swan: French e-money institution, ACPR). An ad mentions cover \"tot €100.000 via het depositogarantiestelsel\": to verify.",
-    "✅ Dutch bank (DNB); \"Tot €100.000 beschermd\" via Dutch DGS",
-    "✅ Dutch bank, DGS (assumption, check)",
-    "❔ (assumption: French payment institution, no DGS)",
-    "✅ Revolut Bank UAB (Lithuanian bank), named on the page; DGS (assumption, check)",
-    "❌ no DGS: \"separate protection foundation supervised by DNB\", funds at BNP Paribas",
-    "✅ Dutch bank, DGS",
-    "✅ Dutch bank, DGS"
-   ]
-  },
-  {
-   "feature": "Who can sign up",
-   "why": "Decides whether a BV, VOF or holding can sign up at all.",
-   "cells": [
-    "BV, eenmanszaak, VOF on every plan; foundations, VvE, NV etc. on Pro+",
-    "Free: eenmanszaak only. Core+: other legal forms.",
-    "⚠️ Narrow: eenmanszaak, or a BV with **one director who owns 100%** (max holding + operating BV). No VOF, maatschap or BV with several directors.",
-    "All",
-    "All",
-    "All",
-    "⚠️ Online only for an eenmanszaak or one-owner BV (both accounts); VOF, NV, associations etc. must open by phone",
-    "All incl. associations; not a BV in formation"
-   ]
-  },
-  {
-   "feature": "24/7 support",
-   "why": "Poor support is the top complaint in competitors' bad reviews.",
-   "cells": [
-    "✅ phone, chat, email",
-    "✅ 24/7 in your language",
-    "❌ chat Mon–Sat 9–17",
-    "✅ 24/7; priority on Premium",
-    "✅ 24/7 chat in Dutch",
-    "⚠️ \"help within minutes\" (home) vs replies within 1 working day / 3 hours / 3 minutes by plan (pricing)",
-    "❌ phone weekdays 9–17; chatbot",
-    "❔"
-   ]
-  },
-  {
-   "feature": "Phone support from people",
-   "why": "GoDutch's 'care' promise; most competitors are chat or bot only.",
-   "cells": [
-    "✅ \"no bots, no tickets, no queue\"",
-    "❔",
-    "✅ Mon–Fri 9–15 (voicebot 15–17)",
-    "✅",
-    "❌ chat",
-    "❌ chat and email only",
-    "✅ weekdays 9–17 + Startersdesk",
-    "✅ \"personal contact\" (Ondernemers)"
-   ]
-  },
-  {
-   "feature": "Accounting integrations",
-   "why": "Accountants (a key partner channel) decide on this.",
-   "cells": [
-    "✅ 1 / 2 / 5 (Exact, Moneybird, e-Boekhouden, Twinfield, Yuki… 60+)",
-    "✅ 50+, Zapier (Pro)",
-    "💶 €1.50 a month",
-    "✅ Smart+",
-    "✅",
-    "❔",
-    "💶 €2 a month (free 6 months for starters)",
-    "💶 from €3.25 a month (free 6 months for starters)"
-   ]
-  },
-  {
-   "feature": "Invoicing",
-   "why": "The core freelancer job; saves a separate tool.",
-   "cells": [
-    "✅ 3 / 10 / 50 a month",
-    "❔ (only receipt scanning mentioned)",
-    "💶 via Knab Boekhoudpakket (€16 a month)",
-    "✅ unlimited on every plan",
-    "✅ incl. recurring and reminders",
-    "✅ multi-currency, in 60 seconds",
-    "✅ invoice with QR code in the app",
-    "❔"
-   ]
-  },
-  {
-   "feature": "VAT and tax pots",
-   "why": "Dutch freelancers fear the VAT bill; a common reason to switch.",
-   "cells": [
-    "✅ \"Tax agent\" Starter+; virtual IBANs for VAT",
-    "✅ savings goals + automatic sorting of income",
-    "✅ automatic VAT and tax pots",
-    "✅ automatic rules + live VAT estimate",
-    "❌",
-    "❔",
-    "❔",
-    "✅ \"Automatisch Btw Sparen\""
-   ]
-  },
-  {
-   "feature": "Dutch IBAN",
-   "why": "Dutch clients and the tax office expect an NL IBAN.",
-   "cells": [
-    "✅ local IBAN for NL, BE, DE, FR, IT, ES",
-    "✅",
-    "✅",
-    "✅",
-    "✅",
-    "✅",
-    "✅",
-    "✅"
-   ]
-  },
-  {
-   "feature": "Accountant access",
-   "why": "Lets the accountant recommend and use the account.",
-   "cells": [
-    "✅ 1 / 5 / 10",
-    "✅ Core+ (\"access for co-founders, directors and accountants\")",
-    "❔",
-    "✅ unlimited, read-only",
-    "✅ unlimited team members",
-    "❔",
-    "❔",
-    "✅ up to 2 representatives included; more cost extra"
-   ]
-  },
-  {
-   "feature": "Physical debit card",
-   "why": "Expected by default; a missing free card is a deal-breaker.",
-   "cells": [
-    "✅ Starter+ (Mastercard)",
-    "✅ Core+ (Mastercard)",
-    "✅ free Debit Mastercard",
-    "✅ Basic+",
-    "✅ up to 3 per team member",
-    "✅ Basic+ (Visa)",
-    "✅ free; second card not possible (ZZP), €19.80 a year (Zakelijke)",
-    "✅ €1.50 a month per card"
-   ]
-  },
-  {
-   "feature": "Credit card",
-   "why": "Needed for car hire, hotels and some software; GoDutch has none.",
-   "cells": [
-    "❌ (\"GoDutch does not issue credit cards\")",
-    "✅ \"Credit\" card, but prepaid with no credit limit",
-    "✅ ICS Mastercard, €40 a year, limit €2,500 (€500 for starters)",
-    "❔",
-    "❔",
-    "✅ \"Prime\" card: ⚠️ €9.99 a month on the homepage, €14.99 on the pricing page",
-    "💶 Rabo BusinessCard €33–36 a year (not included). New debit card has credit-card features.",
-    "✅ Businesscard €39.95 a year"
-   ]
-  },
-  {
-   "feature": "Apple Pay / Google Pay",
-   "why": "Expected by default for mobile-first users.",
-   "cells": [
-    "✅",
-    "✅ (Free+)",
-    "✅",
-    "❔",
-    "✅ (assumption: standard Revolut, not stated)",
-    "❔",
-    "✅",
-    "✅"
-   ]
-  },
-  {
-   "feature": "Extra IBANs / sub-accounts",
-   "why": "Separating VAT, tax and buffers.",
-   "cells": [
-    "✅ 5 / 10 / 50 virtual IBANs (Starter / Pro / Max)",
-    "✅ 3 (Free) / 5 (Core) / 25 (Pro, Elite), each with its own IBAN",
-    "✅ unlimited savings pots",
-    "✅ 1 / 4 sub-accounts (Smart / Premium)",
-    "✅ unlimited currency accounts",
-    "❔ (multibanking: see other banks in Finom)",
-    "✅ free business savings account; extra current account €63.60 a year (Zakelijke); foreign-currency account €84 a year",
-    "✅ savings account; foreign-currency account €6 a month"
-   ]
-  },
-  {
-   "feature": "Payment requests and links",
-   "why": "Getting paid fast, like Tikkie.",
-   "cells": [
-    "✅ \"Tikkie\" requests + invoice links",
-    "✅ bunq.me links",
-    "✅ €0.30 per paid request",
-    "✅ from 0.7%",
-    "✅",
-    "✅ one-click payment link",
-    "✅",
-    "✅ free (link or QR code)"
-   ]
-  },
-  {
-   "feature": "Receipt scanning",
-   "why": "Saves bookkeeping time every month.",
-   "cells": [
-    "✅ 10 / 50 / 250 a month",
-    "✅ \"Facturen Scannen\" (Pro)",
-    "💶 via Boekhoudpakket",
-    "✅",
-    "✅ 💶 €8 per person",
-    "✅ photo + automatic VAT extraction",
-    "❔",
-    "❔"
-   ]
-  },
-  {
-   "feature": "English sign-up",
-   "why": "Expats are a large share of Dutch freelancers.",
-   "cells": [
-    "✅ English site",
-    "✅",
-    "❔",
-    "✅",
-    "✅",
-    "✅",
-    "✅ \"Open account with English support\"",
-    "❔ (English site exists)"
-   ]
-  },
-  {
-   "feature": "Interest on savings",
-   "why": "Used in ads (Qonto 5%, Finom 5%).",
-   "cells": [
-    "❌ (Treasury fund instead)",
-    "✅ \"earn interest from today\" (rate not stated)",
-    "✅ 1.25% flexible; fixed 2.40–2.60%",
-    "✅ 5% for 2 months, then 1.5% (Smart+)",
-    "✅ 1.25% / 1.4% / 1.75% (Basic / Grow / Scale)",
-    "✅ 0.5–1.5% + 5% promo",
-    "✅ BedrijfsSpaarRekening up to 1.60%; business deposit 2.25–3.00%",
-    "✅ savings account"
-   ]
-  },
-  {
-   "feature": "AI assistant",
-   "why": "Differentiator for GoDutch; only Qonto and Finom match it.",
-   "cells": [
-    "✅ AI agents for bookkeeping, invoices and questions",
-    "❔",
-    "❌ chatbot and voicebot for support only",
-    "✅ AI agent + Claude MCP",
-    "❌",
-    "✅ AI assistant",
-    "❌ chatbot \"Robin\"",
-    "❔"
-   ]
-  },
-  {
-   "feature": "Cashback",
-   "why": "Differentiator for GoDutch (Pro/Max); only Finom matches.",
-   "cells": [
-    "✅ 0.5% (Pro), 1% (Max)",
-    "❔ (ZeroFX: no FX markup instead)",
-    "❌",
-    "❌",
-    "❌",
-    "✅ 1% (Basic), 3% (Smart)",
-    "❌",
-    "❌"
-   ]
-  },
-  {
-   "feature": "International payments",
-   "why": "Matters for freelancers with foreign clients.",
-   "cells": [
-    "✅ 160+ countries, 20+ currencies; €5 + 0.3% per exchange",
-    "✅ 20 currencies; ZeroFX on card spending abroad (Core+)",
-    "💶 €15 per non-SEPA or foreign-currency transfer; card abroad +1.4%",
-    "✅ via Wise, 0.8–2%",
-    "✅ 30+ currencies; interbank rate up to €1k / €15k / €60k a month",
-    "✅ 150+ countries, 0.4–1%",
-    "💶 card abroad +1.4% FX markup; foreign-currency account €84 a year",
-    "💶 foreign-currency account €6 a month"
-   ]
-  },
-  {
-   "feature": "Instant transfers",
-   "why": "Now standard; a gap would stand out.",
-   "cells": [
-    "✅ €0.12, instant by default",
-    "✅ (100–250 free)",
-    "❔",
-    "✅",
-    "✅",
-    "❔",
-    "❔",
-    "✅ €0.14"
-   ]
-  },
-  {
-   "feature": "Team and expenses",
-   "why": "Matters once a business hires; less at sign-up.",
-   "cells": [
-    "✅ 10 (Pro) / 100 (Max)",
-    "✅ team cards: 3 (Pro) / 10 (Elite), extra €3.49 a month each",
-    "❌ (one director only)",
-    "✅ €10 per extra team member",
-    "✅ unlimited team members; approvals Grow+",
-    "✅ 1 / 2 / unlimited users",
-    "❔",
-    "❔"
-   ]
-  },
-  {
-   "feature": "Virtual cards",
-   "why": "Useful for online subscriptions.",
-   "cells": [
-    "✅ 1 (Free) up to 100 (Max)",
-    "✅ 1 digital card (Free); 25 (Pro)",
-    "❔",
-    "✅ 1 to 50",
-    "✅ up to 50 per team member",
-    "✅ 1 / 3 / 10",
-    "❔",
-    "❔"
-   ]
-  },
-  {
-   "feature": "Tap to Pay / card terminal",
-   "why": "Key for shops and hospitality, less for freelancers.",
-   "cells": [
-    "✅ Starter+ (€0.25 each)",
-    "✅ Tap to Pay on every plan, incl. Free",
-    "❌",
-    "✅ 0.7–1.2%",
-    "✅ Terminal (€139–189), POS app, Tap to Pay; from 0.8% + €0.02",
-    "❔",
-    "✅ Rabo SmartPin / SmartPay (Zakelijke)",
-    "✅ terminal acceptance (€3.65 a month per terminal + fees)"
-   ]
-  },
-  {
-   "feature": "Scheduled payments",
-   "why": "Expected, rarely a deciding factor.",
-   "cells": [
-    "✅ recurring orders",
-    "✅ Core+",
-    "❔",
-    "✅",
-    "✅",
-    "✅ Basic+",
-    "❔",
-    "❔"
-   ]
-  },
-  {
-   "feature": "Auto-pay incoming invoices",
-   "why": "Time saver for growing businesses.",
-   "cells": [
-    "✅ 5 / 25 / 100 a month",
-    "❔",
-    "❔",
-    "✅ OCR + Gmail import",
-    "✅ Grow+ (from accounting software)",
-    "❔",
-    "❔",
-    "❔"
-   ]
-  },
-  {
-   "feature": "Personal account in same app",
-   "why": "Convenience; banks and bunq offer it.",
-   "cells": [
-    "❌",
-    "✅ required (a verified personal bunq account is needed); Pro gives 20% off a personal plan",
-    "✅ free personal account included",
-    "❌",
-    "❌",
-    "❌",
-    "✅ shown next to the personal account in the Rabo App",
-    "✅ same ING App"
-   ]
-  },
-  {
-   "feature": "Overdraft",
-   "why": "Some businesses need a buffer; GoDutch has none.",
-   "cells": [
-    "❌",
-    "❌ (cards prepaid, \"no credit limit\")",
-    "❌ (no overdraft product)",
-    "✅ (subject to approval)",
-    "❔",
-    "✅ Basic+",
-    "💶 no overdraft on the account; Rekening Courant Krediet 3.55–13.35%",
-    "❔"
-   ]
-  },
-  {
-   "feature": "Business loans",
-   "why": "Matters later in the business's life.",
-   "cells": [
-    "❌",
-    "❔",
-    "❔",
-    "✅",
-    "❔",
-    "✅ €2k–50k revolving, repay in 6 months",
-    "✅ business loan + Rekening Courant Krediet",
-    "✅ (Financieren menu)"
-   ]
-  },
-  {
-   "feature": "Cash-flow insight",
-   "why": "Nice to have.",
-   "cells": [
-    "✅ real-time spend tracking (forecasting ❔)",
-    "✅ reports (Pro)",
-    "✅ \"Slim Saldo Beheer\"",
-    "✅ forecasting Smart+",
-    "✅ analytics Grow+",
-    "✅ real-time dashboard",
-    "✅ insight in the app",
-    "✅ \"inzicht in uitgaven\""
-   ]
-  },
-  {
-   "feature": "Batch payments",
-   "why": "Matters for businesses paying many suppliers or staff.",
-   "cells": [
-    "❔",
-    "❔",
-    "✅ €1.50 per batch + €0.10 per transaction",
-    "❔",
-    "✅ Grow+ (up to 1,000 recipients)",
-    "✅ Smart",
-    "❔",
-    "✅ €2 per batch + €0.14 per item"
-   ]
-  },
-  {
-   "feature": "Collect direct debits",
-   "why": "Matters for subscription businesses.",
-   "cells": [
-    "✅ Starter+ (€0.25 each)",
-    "❔",
-    "❔",
-    "✅ €0.10–0.40",
-    "❔",
-    "⚠️ homepage lists \"automatische incasso's\"; an ad says third-party direct debits aren't possible",
-    "❔",
-    "✅ €0.145 per item + €2 per batch"
-   ]
-  },
-  {
-   "feature": "Online checkout",
-   "why": "Matters for web shops.",
-   "cells": [
-    "✅ Starter+",
-    "❔",
-    "❌",
-    "✅ payment links",
-    "✅ plug-ins, Revolut Pay, API; from 1% + €0.20",
-    "❔",
-    "✅ iDEAL, Rabo OnlineKassa",
-    "✅ iDEAL (€20 a month)"
-   ]
-  },
-  {
-   "feature": "Investing / money-market fund",
-   "why": "Matters for businesses with spare cash.",
-   "cells": [
-    "✅ Treasury 2.84% EUR (Pro+), 4.44% GBP (Max)",
-    "✅ stock trading 0.49–0.99% per order",
-    "✅ managed investing",
-    "❌",
-    "✅ MMF EUR 1.36% net, USD and GBP; crypto",
-    "✅ MMF",
-    "✅ business investing (Beheerd Beleggen; assumption: available for business)",
-    "✅ (Beleggen menu)"
-   ]
-  },
-  {
-   "feature": "Own bookkeeping package",
-   "why": "Most use separate software.",
-   "cells": [
-    "❌ (integrates instead)",
-    "❌",
-    "💶 Knab Boekhoudpakket €16",
-    "❌ (bookkeeping prep built in)",
-    "❌",
-    "❔",
-    "❌",
-    "❌"
-   ]
-  },
-  {
-   "feature": "Account manager",
-   "why": "Matters for larger companies.",
-   "cells": [
-    "✅ Max",
-    "❔",
-    "❌",
-    "✅ onboarding help",
-    "❌ up to Scale (Enterprise only)",
-    "❌",
-    "✅ advisers",
-    "✅ free \"Zakelijk Inzicht\" meeting"
-   ]
-  },
-  {
-   "feature": "Referral reward / deals",
-   "why": "Growth lever, rarely a reason to choose.",
-   "cells": [
-    "❔",
-    "✅ €50 each; bunq Deals (Google Workspace, Sixt, SumUp)",
-    "✅ €50 \"vriendenvoordeel\"",
-    "❔",
-    "✅ partner rewards and discounts",
-    "❔",
-    "❔",
-    "✅ partner benefits for ING customers"
-   ]
-  },
-  {
-   "feature": "API access",
-   "why": "Matters for tech companies.",
-   "cells": [
-    "✅ Max",
-    "✅",
-    "❔",
-    "✅",
-    "✅ Grow+",
-    "❔",
-    "❔",
-    "✅ developer portal (payment requests)"
-   ]
-  },
-  {
-   "feature": "Business insurance",
-   "why": "Bundled by banks; rarely why people pick an account.",
-   "cells": [
-    "❌",
-    "✅ worldwide travel insurance (Elite)",
-    "✅ full range (AVB, AOV, legal aid…)",
-    "❌",
-    "❌",
-    "❌",
-    "✅ Interpolis AVB, first 6 months free",
-    "✅ AVB, first 6 months free"
-   ]
-  },
-  {
-   "feature": "Metal card",
-   "why": "Status item.",
-   "cells": [
-    "❌",
-    "❔",
-    "❌",
-    "✅ X Card",
-    "✅ €57.99",
-    "❌",
-    "❌",
-    "❌"
-   ]
-  },
-  {
-   "feature": "Pension for freelancers",
-   "why": "Separate decision from the business account.",
-   "cells": [
-    "❌",
-    "❔",
-    "✅ pension investing and saving",
-    "❌",
-    "❌",
-    "❌",
-    "✅ Rabo ToekomstSparen (pension saving) 1.60–3.15%",
-    "✅"
-   ]
+  "year1": {
+    "_how": "Year-1 cost per business type = monthly × (12 − free_months) − bonus, for the cheapest plan that type can use that includes a debit card. Set a type to {\"available\": false, \"note\": \"…\"} if it can't sign up. Per-payment fees are NOT included (see each note). Bonuses are counted at face value; most have conditions.",
+    "costs": {
+      "GoDutch": {
+        "eenmanszaak": {
+          "plan": "Starter (card from Starter)",
+          "monthly": 12,
+          "free_months": 0,
+          "bonus": 150,
+          "note": "€150 bonus is from GoDutch's Google ads; conditions to check. Plus €0.12 per SEPA transfer."
+        },
+        "bv": {
+          "plan": "Starter (card from Starter)",
+          "monthly": 12,
+          "free_months": 0,
+          "bonus": 150,
+          "note": "€150 bonus is from GoDutch's Google ads; conditions to check. Plus €0.12 per SEPA transfer."
+        },
+        "vof": {
+          "plan": "Starter (card from Starter)",
+          "monthly": 12,
+          "free_months": 0,
+          "bonus": 150,
+          "note": "€150 bonus is from GoDutch's Google ads; conditions to check. Plus €0.12 per SEPA transfer."
+        }
+      },
+      "bunq": {
+        "eenmanszaak": {
+          "plan": "Core (Free has no card)",
+          "monthly": 7.99,
+          "free_months": 1,
+          "bonus": 0,
+          "note": "30-day free trial counted as 1 free month. Referral bonus not counted."
+        },
+        "bv": {
+          "plan": "Core (Free has no card)",
+          "monthly": 7.99,
+          "free_months": 1,
+          "bonus": 0,
+          "note": "30-day free trial counted as 1 free month. Referral bonus not counted."
+        },
+        "vof": {
+          "plan": "Core (Free has no card)",
+          "monthly": 7.99,
+          "free_months": 1,
+          "bonus": 0,
+          "note": "30-day free trial counted as 1 free month. Referral bonus not counted."
+        }
+      },
+      "Knab": {
+        "eenmanszaak": {
+          "plan": "Zakelijke rekening",
+          "monthly": 7,
+          "free_months": 6,
+          "bonus": 0,
+          "note": "500 transactions a year free, then €0.10."
+        },
+        "bv": {
+          "plan": "Zakelijke rekening",
+          "monthly": 11,
+          "free_months": 6,
+          "bonus": 250,
+          "note": "€250 bonus for BVs, conditions to check. 500 transactions a year free, then €0.10."
+        },
+        "vof": {
+          "available": false,
+          "note": "Knab does not accept a VOF."
+        }
+      },
+      "Qonto": {
+        "eenmanszaak": {
+          "plan": "Basic (Starter has no card)",
+          "monthly": 7,
+          "free_months": 0,
+          "bonus": 250,
+          "note": "€250 welcome bonus is from Qonto's ads; conditions to check. Annual billing."
+        },
+        "bv": {
+          "plan": "Basic (Starter has no card)",
+          "monthly": 7,
+          "free_months": 0,
+          "bonus": 250,
+          "note": "€250 welcome bonus is from Qonto's ads; conditions to check. Annual billing."
+        },
+        "vof": {
+          "plan": "Basic (Starter has no card)",
+          "monthly": 7,
+          "free_months": 0,
+          "bonus": 250,
+          "note": "€250 welcome bonus is from Qonto's ads; conditions to check. Annual billing."
+        }
+      },
+      "Revolut Business": {
+        "eenmanszaak": {
+          "plan": "Basic",
+          "monthly": 10,
+          "free_months": 0,
+          "bonus": 0,
+          "note": "No sign-up offer found. 10 free local transfers a month, then €0.20."
+        },
+        "bv": {
+          "plan": "Basic",
+          "monthly": 10,
+          "free_months": 0,
+          "bonus": 0,
+          "note": "No sign-up offer found. 10 free local transfers a month, then €0.20."
+        },
+        "vof": {
+          "plan": "Basic",
+          "monthly": 10,
+          "free_months": 0,
+          "bonus": 0,
+          "note": "No sign-up offer found. 10 free local transfers a month, then €0.20."
+        }
+      },
+      "Finom": {
+        "eenmanszaak": {
+          "plan": "Basic (Solo has no card)",
+          "monthly": 17,
+          "free_months": 1,
+          "bonus": 0,
+          "note": "30-day trial counted as 1 free month. The 5% savings rate is not counted as a bonus. Annual billing; prices read on the freelancer tab, BV prices to check."
+        },
+        "bv": {
+          "plan": "Basic (Solo has no card)",
+          "monthly": 17,
+          "free_months": 1,
+          "bonus": 0,
+          "note": "30-day trial counted as 1 free month. The 5% savings rate is not counted as a bonus. Annual billing; prices read on the freelancer tab, BV prices to check."
+        },
+        "vof": {
+          "plan": "Basic (Solo has no card)",
+          "monthly": 17,
+          "free_months": 1,
+          "bonus": 0,
+          "note": "30-day trial counted as 1 free month. The 5% savings rate is not counted as a bonus. Annual billing; prices read on the freelancer tab, BV prices to check."
+        }
+      },
+      "Rabobank": {
+        "eenmanszaak": {
+          "plan": "Rabo ZZP Rekening",
+          "monthly": 0,
+          "free_months": 0,
+          "bonus": 100,
+          "note": "Plus €0.39 per payment, in and out, after 6 free months for starters. €100 bonus conditions to check."
+        },
+        "bv": {
+          "plan": "Rabo ZZP Rekening (one-owner BV)",
+          "monthly": 8.75,
+          "free_months": 0,
+          "bonus": 100,
+          "note": "€8.75 a month is the BV customer-due-diligence fee (Bank.nl). Plus €0.39 per payment after 6 free months."
+        },
+        "vof": {
+          "plan": "Zakelijke Rekening (by phone)",
+          "monthly": 9.95,
+          "free_months": 0,
+          "bonus": 100,
+          "note": "Must be opened by phone. Plus €0.15 in / €0.12 out per payment."
+        }
+      },
+      "ING": {
+        "eenmanszaak": {
+          "plan": "Ondernemers + debit card",
+          "monthly": 11.4,
+          "free_months": 6,
+          "bonus": 200,
+          "note": "€9.90 account + €1.50 card. 6 months free and €200 cashback are for starters (new businesses); free months assumed to cover the card. Plus €0.14 per payment after 6 months."
+        },
+        "bv": {
+          "plan": "Ondernemers + debit card",
+          "monthly": 11.4,
+          "free_months": 6,
+          "bonus": 200,
+          "note": "€9.90 account + €1.50 card. 6 months free and €200 cashback are for starters (new businesses); free months assumed to cover the card. Plus €0.14 per payment after 6 months."
+        },
+        "vof": {
+          "plan": "Ondernemers + debit card",
+          "monthly": 11.4,
+          "free_months": 6,
+          "bonus": 200,
+          "note": "€9.90 account + €1.50 card. 6 months free and €200 cashback are for starters (new businesses); free months assumed to cover the card. Plus €0.14 per payment after 6 months."
+        }
+      }
+    }
   }
- ]
 }
