@@ -255,5 +255,91 @@
       "signal": "app_store",
       "app_id": "474495017"
     }
-  ]
+  ],
+  "ai_answers": {
+    "_help": "Questions asked to AI assistants every run (with web search on). Edit, add or remove questions freely; 'en' is the English shown in the dashboard's English view. An assistant runs only if its API key is set as a GitHub secret (key). 'brands' are the names counted in answers (regular expressions, case-insensitive; start with (?-i) for case-sensitive).",
+    "assistants": {
+      "ChatGPT": {
+        "provider": "openai",
+        "model": "gpt-6.2-sol",
+        "key": "OPENAI_API_KEY",
+        "link": "https://chatgpt.com"
+      },
+      "Gemini": {
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "key": "GEMINI_API_KEY",
+        "link": "https://gemini.google.com"
+      },
+      "Perplexity": {
+        "provider": "perplexity",
+        "model": "perplexity/sonar",
+        "key": "PERPLEXITY_API_KEY",
+        "link": "https://www.perplexity.ai"
+      },
+      "Claude": {
+        "provider": "anthropic",
+        "model": "claude-opus-5-5",
+        "key": "ANTHROPIC_API_KEY",
+        "link": "https://claude.ai"
+      }
+    },
+    "questions": [
+      {
+        "q": "Wat is de beste zakelijke rekening voor een zzp'er in Nederland?",
+        "en": "What is the best business account for a freelancer in the Netherlands?"
+      },
+      {
+        "q": "Ik start een bv. Bij welke bank open ik het beste een zakelijke rekening?",
+        "en": "I'm starting a BV. Which bank is best for a business account?"
+      },
+      {
+        "q": "Welke zakelijke rekening kan ik het snelst online openen?",
+        "en": "Which business account can I open online the fastest?"
+      },
+      {
+        "q": "Wat is de goedkoopste zakelijke rekening in Nederland?",
+        "en": "What is the cheapest business account in the Netherlands?"
+      },
+      {
+        "q": "Welke zakelijke bank heeft de beste klantenservice?",
+        "en": "Which business bank has the best customer service?"
+      },
+      {
+        "q": "Zakelijke rekening met boekhouding erin voor zzp'ers: welke raad je aan?",
+        "en": "Business account with built-in bookkeeping for freelancers: which do you recommend?"
+      },
+      {
+        "q": "Wat is een goed alternatief voor Knab zakelijk?",
+        "en": "What is a good alternative to Knab business?"
+      },
+      {
+        "q": "Zakelijke rekening voor een holding of meerdere bv's: welke bank?",
+        "en": "Business account for a holding or several BVs: which bank?"
+      },
+      {
+        "q": "What is the best business bank account for a freelancer in the Netherlands?",
+        "en": "What is the best business bank account for a freelancer in the Netherlands?"
+      },
+      {
+        "q": "Best online business account for a Dutch BV?",
+        "en": "Best online business account for a Dutch BV?"
+      }
+    ],
+    "brands": {
+      "GoDutch": "go ?dutch",
+      "bunq": "\\bbunq\\b",
+      "Knab": "\\bknab\\b",
+      "Qonto": "\\bqonto\\b",
+      "Revolut": "\\brevolut\\b",
+      "Finom": "\\bfinom\\b",
+      "Rabobank": "\\brabo(bank)?\\b",
+      "ING": "(?-i)\\bING\\b",
+      "ABN AMRO": "\\babn[ -]?amro\\b",
+      "N26": "\\bn26\\b",
+      "Wise": "(?-i)\\bWise\\b",
+      "Triodos": "\\btriodos\\b",
+      "Mollie": "\\bmollie\\b"
+    }
+  }
 }

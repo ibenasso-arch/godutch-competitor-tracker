@@ -1,0 +1,125 @@
+"""Dashboard page 'AI answers': how often AI assistants name each bank when asked about business accounts.
+
+render(...) returns the page's HTML. L(en, nl) gives a label in both languages; both(...) builds search text.
+"""
+import html
+from collections import Counter
+
+E = html.escape
+# sites that compare banks: being listed there is how a bank gets into AI answers
+COMPARISON_SITES = ("bank.nl", "geld.nl", "onderneming.nl", "zzp-rekening", "independer", "consumentenbond", "moneyview",
+                    "zakelijkerekening", "bankrekening", "vergelijk", "wijzer", "financieel", "ondernemersplein", "kvk.nl")
+
+
+def share_rows(results):
+    """{assistant: [answers]} for assistants that answered this run."""
+    return {r["competitor"]: r["data"]["answers"] for r in results.values()
+            if r["signal"] == "ai_answers" and r["status"] == "OK" and r.get("data")}
+
+
+def render(snapshot, history, cfg, L, both, fmt):
+    ai = cfg.get("ai_answers")
+    if not ai:
+        return ""
+    res = snapshot["results"]
+    by_ai = share_rows(res)
+    assistants = list(ai["assistants"])
+    broken = {r["competitor"]: r.get("reason", "") for r in res.values() if r["signal"] == "ai_answers" and r["status"] != "OK"}
+    not_set = [n for n in assistants if n not in by_ai and n not in broken]
+    en_q = {q["q"]: q.get("en", q["q"]) for q in ai["questions"]}
+    all_answers = [a for ans in by_ai.values() for a in ans]
+    total = len(all_answers)
+
+    # ---- setup status ----
+    keys = {n: ai["assistants"][n]["key"] for n in assistants}
+    setup = ""
+    if not_set:
+        names = ", ".join(not_set)
+        how = " · ".join(f"<code>{E(keys[n])}</code>" for n in not_set)
+        setup = (f"<div class='card section'><div class='ch'><h2>{L('Not set up yet', 'Nog niet ingesteld')}: {E(names)}</h2></div>"
+                 f"<p class='small' style='margin:0'>{L('Each assistant needs its API key saved as a GitHub secret (repo > Settings > Secrets and variables > Actions). The next run picks it up:', 'Elke assistent heeft een API-sleutel nodig, opgeslagen als GitHub-secret (repo > Settings > Secrets and variables > Actions). De volgende run gebruikt hem:')} {how}</p></div>")
+    if not total:
+        return setup or f"<div class='card'><p class='muted'>{L('No AI answers collected yet.', 'Nog geen AI-antwoorden verzameld.')}</p></div>"
+
+    # ---- headline numbers ----
+    named = Counter(b for a in all_answers for b in a["brands"])
+    gd = named.get("GoDutch", 0)
+    leader, lead_n = (named.most_common(1) or [("–", 0)])[0]
+    firsts = Counter(a["brands"][0] for a in all_answers if a["brands"])
+    per_ai = " · ".join(f"{E(n)} {sum('GoDutch' in a['brands'] for a in ans)}/{len(ans)}" for n, ans in by_ai.items())
+    kpis = f"""<div class='card'><div class='ch'><h2>{L('AI answers today', 'AI-antwoorden vandaag')}</h2>
+<span class='muted small'>{L(f'{total} answers from {len(by_ai)} assistant(s), {len(ai["questions"])} questions each', f'{total} antwoorden van {len(by_ai)} assistent(en), elk {len(ai["questions"])} vragen')}</span></div>
+<div class='kpis'>
+<div class='kpi'><div class='lab'>{L('GoDutch named', 'GoDutch genoemd')}</div><div class='val'>{gd}/{total}</div>
+<span class='chip {"red" if gd == 0 else "blue"}'>{round(100 * gd / total)}%</span><div class='note'>{per_ai}</div></div>
+<div class='kpi'><div class='lab'>{L('Named most often', 'Vaakst genoemd')}</div><div class='val'>{E(leader)}</div>
+<span class='chip grey'>{lead_n}/{total} · {round(100 * lead_n / total)}%</span></div>
+<div class='kpi'><div class='lab'>{L('Named first most often', 'Vaakst als eerste genoemd')}</div><div class='val'>{E(firsts.most_common(1)[0][0]) if firsts else '–'}</div>
+<span class='chip grey'>{L(f"first in {firsts.most_common(1)[0][1] if firsts else 0} answers", f"eerst in {firsts.most_common(1)[0][1] if firsts else 0} antwoorden")}</span></div>
+</div></div>"""
+
+    # ---- share per bank, per assistant ----
+    banks = [b for b, _ in named.most_common()]
+    if "GoDutch" not in banks:
+        banks.append("GoDutch")
+    head = "".join(f"<th>{E(n)}</th>" for n in by_ai)
+    rows = ""
+    for b in banks:
+        cells = "".join(f"<td>{sum(b in a['brands'] for a in ans)}/{len(ans)}</td>" for ans in by_ai.values())
+        pct = round(100 * named.get(b, 0) / total)
+        rows += (f"<tr class='{'us' if b == 'GoDutch' else ''}' data-s='{both(b)}'><td>{E(b)}</td>{cells}"
+                 f"<td style='min-width:140px'><div class='row'><span></span><b>{pct}%</b></div><div class='bar' style='margin:2px 0 0'><i style='width:{max(2, pct)}%'></i></div></td></tr>")
+    share = f"""<div class='card section'><div class='ch'><h2>{L('How often each bank is named', 'Hoe vaak elke bank wordt genoemd')}</h2>
+<span class='muted small'>{L('answers naming the bank, per assistant', 'antwoorden die de bank noemen, per assistent')}</span></div>
+<table><tr><th>{L('Bank', 'Bank')}</th>{head}<th>{L('All answers', 'Alle antwoorden')}</th></tr>{rows}</table></div>"""
+
+    # ---- trend from history ----
+    pts = [(h["run_at"], h["ai_share"]) for h in reversed(history[:30]) if h.get("ai_share")]
+    trend = ""
+    if pts:
+        top = [b for b in banks[:4]] + ([] if "GoDutch" in banks[:4] else ["GoDutch"])
+        lines = "".join(
+            f"<tr class='{'us' if b == 'GoDutch' else ''}'><td>{E(b)}</td>"
+            + "".join(f"<td>{round(100 * s.get(b, [0, 1])[0] / max(1, next(iter(s.values()))[1]))}%</td>" for _, s in pts) + "</tr>"
+            for b in top)
+        dates = "".join(f"<th>{L(fmt(t, short=True), fmt(t, nl=True))}</th>" for t, _ in pts)
+        trend = f"""<div class='card section'><div class='ch'><h2>{L('Trend', 'Trend')}</h2>
+<span class='muted small'>{L('share of AI answers naming the bank, per run', 'aandeel AI-antwoorden dat de bank noemt, per run')}</span></div>
+<div style='overflow-x:auto'><table><tr><th>{L('Bank', 'Bank')}</th>{dates}</tr>{lines}</table></div>
+<div class='note'>{L('Answers vary from day to day; look at the direction over several runs, not one number.', 'Antwoorden verschillen per dag; kijk naar de richting over meerdere runs, niet naar één getal.')}</div></div>"""
+
+    # ---- sources the assistants cite ----
+    cited = Counter(s["domain"] for a in all_answers for s in {x["domain"]: x for x in a.get("sources", [])}.values())
+    src_rows = "".join(
+        f"<tr data-s='{both(d)}'><td><a href='https://{E(d)}'>{E(d)}</a>"
+        f"{' <span class=' + chr(39) + 'chip amber' + chr(39) + '>' + L('comparison site', 'vergelijkingssite') + '</span>' if any(c in d for c in COMPARISON_SITES) else ''}</td>"
+        f"<td>{n}</td></tr>" for d, n in cited.most_common(15))
+    sources = f"""<div class='card section'><div class='ch'><h2>{L('Websites the AI assistants use', 'Websites die de AI-assistenten gebruiken')}</h2>
+<span class='muted small'>{L('answers citing each site', 'antwoorden die de site als bron noemen')}</span></div>
+<table><tr><th>{L('Website', 'Website')}</th><th>{L('Answers', 'Antwoorden')}</th></tr>{src_rows or ''}</table>
+<div class='note'>{L('Why it matters: AI assistants repeat what these sites say. Getting GoDutch listed and reviewed on them is the most direct way into AI answers.',
+                     'Waarom dit telt: AI-assistenten herhalen wat deze sites zeggen. GoDutch daar laten opnemen en beoordelen is de meest directe weg naar AI-antwoorden.')}</div></div>"""
+
+    # ---- answers per question ----
+    qrows = ""
+    for q in ai["questions"]:
+        cells = ""
+        for n, ans in by_ai.items():
+            a = next((x for x in ans if x["q"] == q["q"]), None)
+            if not a:
+                cells += "<td class='muted'>–</td>"
+                continue
+            chips = "".join(f"<span class='chip {'blue' if b == 'GoDutch' else 'grey'}' style='margin:2px 3px 2px 0'>{i + 1}. {E(b)}</span>"
+                            for i, b in enumerate(a["brands"])) or f"<span class='muted small'>{L('no bank named', 'geen bank genoemd')}</span>"
+            cells += (f"<td>{chips}<details class='small'><summary>{L('answer', 'antwoord')}</summary>"
+                      f"<div style='white-space:pre-wrap;max-height:320px;overflow:auto;margin-top:6px'>{E(a['text'])}</div>"
+                      f"<div class='muted' style='margin-top:6px'>{L('Sources', 'Bronnen')}: {', '.join(E(s['domain']) for s in a.get('sources', [])) or '–'}</div></details></td>")
+        qrows += (f"<tr data-s='{both(q['q'], q.get('en', ''))}'><td style='min-width:200px'>{L(en_q[q['q']], q['q'])}</td>{cells}</tr>")
+    per_q = f"""<div class='card section'><div class='ch'><h2>{L('Answers per question', 'Antwoorden per vraag')}</h2>
+<span class='muted small'>{L('banks in the order the assistant named them; open “answer” for the full text, as given', 'banken in de volgorde waarin de assistent ze noemde; open “antwoord” voor de volledige tekst, zoals gegeven')}</span></div>
+<table><tr><th>{L('Question', 'Vraag')}</th>{head}</tr>{qrows}</table>
+<div class='note'>{L('Asked through each assistant’s API with web search on, the same questions every run. The API is not the consumer app (no memory, location or personalisation), so treat this as a trend. Questions are in tracker/config.json.',
+                     'Gesteld via de API van elke assistent met zoeken op internet aan, elke run dezelfde vragen. De API is niet de app voor consumenten (geen geheugen, locatie of personalisatie), dus zie dit als trend. De vragen staan in tracker/config.json.')}</div></div>"""
+
+    broken_html = "".join(f"<p class='small' style='color:var(--red)'>{E(n)}: {E(r)}</p>" for n, r in broken.items())
+    return kpis + broken_html + share + trend + sources + per_q + setup

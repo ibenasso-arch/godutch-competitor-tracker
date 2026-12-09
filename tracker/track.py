@@ -49,7 +49,7 @@ ONBOARD_RE = re.compile(
     re.I,
 )
 # Order of importance for sign-ups (see README)
-KEY_TYPES = ["offer", "price", "onboarding", "ranking", "complaint", "headline", "ad"]
+KEY_TYPES = ["offer", "price", "onboarding", "ranking", "complaint", "headline", "ad", "ai"]
 
 
 def now():
@@ -286,6 +286,12 @@ def diff(src, old, new):
                 t = "complaint" if r["rating"] <= 2 else "review"
                 ch.append({"type": t, "text": f"New {r['rating']}★ review: “{r['title']}” — {r['text']}"})
         return ch
+    if src["signal"] == "ai_answers":  # GoDutch named (or no longer named) for a question
+        was = {a["q"]: "GoDutch" in a["brands"] for a in o.get("answers", [])}
+        for a in n["answers"]:
+            if a["q"] in was and was[a["q"]] != ("GoDutch" in a["brands"]):
+                ch.append({"type": "ai", "text": f"GoDutch {'now named' if not was[a['q']] else 'no longer named'} for: “{a['q']}”"})
+        return ch
     if src["signal"] == "ads":
         if not o.get("seen"):
             return ch  # first run with ads: nothing to compare against yet
@@ -333,6 +339,17 @@ def diff(src, old, new):
     return ch
 
 
+def ai_share(results):
+    """How many AI answers named each bank this run: {bank: [named, total answers]}."""
+    answers = [a for r in results.values() if r["signal"] == "ai_answers" and r["status"] == "OK"
+               for a in r["data"]["answers"]]
+    share = {}
+    for a in answers:
+        for b in a["brands"]:
+            share[b] = share.get(b, 0) + 1
+    return {b: [n, len(answers)] for b, n in share.items()} if answers else {}
+
+
 # ---------- main ----------
 
 def run():
@@ -341,6 +358,9 @@ def run():
     sources = cfg["sources"] + [  # one Google ads source per company, so a new competitor gets its ads too
         {"competitor": c, "signal": "ads", "url": ads.library_url(m["domain"]), "via": "Google Ads Transparency Center"}
         for c, m in cfg["competitors"].items() if m.get("domain") and m.get("track_ads", True)]
+    import ai_answers  # one source per AI assistant whose API key is set
+    sources += [{"competitor": n, "signal": "ai_answers", "link": a.get("link", ""), "via": f"{n} API ({a['model']}, web search on)"}
+                for n, a in ai_answers.configured(cfg)[0]] if cfg.get("ai_answers") else []
     prev = json.loads(LATEST.read_text()) if LATEST.exists() else {"results": {}}
     history = json.loads(HISTORY.read_text()) if HISTORY.exists() else []
     run_at = now()
@@ -348,6 +368,7 @@ def run():
     allowed = {s["url"]: robots_allows(s["url"]) for s in sources if "url" in s}
     pages = fetch_pages([s for s in sources if "url" in s and allowed[s["url"]] and not is_pdf(s) and s["signal"] != "ads"])
     ad_pages = ads.fetch_ads([s for s in sources if s["signal"] == "ads" and allowed[s["url"]]])
+    ai_pages = ai_answers.collect(cfg) if any(s["signal"] == "ai_answers" for s in sources) else {}
     for s in sources:
         if "url" in s and allowed[s["url"]] and is_pdf(s):
             pages[s["url"]] = fetch_pdf(s["url"])
@@ -385,6 +406,9 @@ def run():
                 merged = {r["id"]: r for r in old_data.get("reviews", [])}
                 merged.update({r["id"]: r for r in data["reviews"]})
                 data["reviews"] = sorted(merged.values(), key=lambda r: r["date"], reverse=True)[:100]
+            elif s["signal"] == "ai_answers":
+                data, err = ai_pages[s["competitor"]]
+                problem = f"AI assistant did not answer ({err})" if err else None
             elif not allowed[s["url"]]:
                 data, problem = None, "robots.txt does not allow automated visits to this page; replace the source"
             elif s["signal"] == "ads":
@@ -416,7 +440,7 @@ def run():
             elif old and old.get("status") == "BROKEN":
                 changes.append({"competitor": s["competitor"], "signal": s["signal"], "type": "fixed",
                                 "text": "Source is working again"})
-        res.update({"competitor": s["competitor"], "signal": s["signal"], "via": s.get("via"), "url": s.get("url") or
+        res.update({"competitor": s["competitor"], "signal": s["signal"], "via": s.get("via"), "url": s.get("url") or s.get("link") or
                     f"https://apps.apple.com/nl/app/id{s['app_id']}"})
         results[k] = res
         for c in diff(s, old, res):
@@ -436,6 +460,7 @@ def run():
         "broken": sum(r["status"] == "BROKEN" for r in results.values()),
         "newly_broken": newly_broken,
         "changes": changes,
+        "ai_share": ai_share(results),  # per bank: [answers naming it, answers], for the trend chart
     })
     HISTORY.write_text(json.dumps(history[:200], ensure_ascii=False, indent=1))
 

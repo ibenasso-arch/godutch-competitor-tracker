@@ -27,6 +27,7 @@ Signals, ranked by how much they move sign-ups. The dashboard sorts changes in t
 | 5 | **Complaints** (1–2★ reviews) | Reasons to switch, and material for GoDutch's messaging | Apple's App Store API; bad reviews grouped into themes (customer service, app bugs, login, payments, fees, blocked accounts, sign-up) per company and across the market |
 | 6 | **Headline** | Shows the positioning a competitor leads with | First heading on each page |
 | – | **Ads** | What competitors pay to say | Google Ads Transparency Center (NL, last 30 days): the newest 40 ads per company are screenshotted and read with OCR (Tesseract); the dashboard summarises what they push and shows the most used headlines. A headline never seen before counts as a change. Meta and LinkedIn are linked only: their robots.txt disallows automated visits |
+| – | **AI answers** | Entrepreneurs now ask ChatGPT & co. which bank to pick | Every run asks ChatGPT, Gemini, Perplexity and Claude the same 10 questions (Dutch and English, in `tracker/config.json`) through their APIs with web search on. Records which banks each answer names, in what order, and which websites it cites. GoDutch newly named or dropped for a question counts as a key change. An assistant runs only if its API key is a GitHub secret (`OPENAI_API_KEY`, `GEMINI_API_KEY`, `PERPLEXITY_API_KEY`, `ANTHROPIC_API_KEY`) |
 
 **Assumption:** this ranking is my judgment. Week-one check: compare it with the "How did you discover GoDutch" answers and ask new sign-ups which accounts they compared and what decided it.
 
@@ -65,6 +66,8 @@ Signals, ranked by how much they move sign-ups. The dashboard sorts changes in t
 - Revolut puts a version number in its fee PDF's file name, so a new version gets a new link. Week one: also track the Bank.nl page (done) and check the PDF link monthly.
 - Ads are read from images with OCR, so a character can be off, and banner or video ads without a clear headline are used for the summary only. Meta's Ad Library API (needs a verified Meta developer account) would add Facebook/Instagram ads. Ad headlines rotate often, so without an `ANTHROPIC_API_KEY` secret new ones show untranslated in the English view.
 - Change detection is text-based, so a reworded sentence counts as a change. It is good enough for a weekly review, not for automatic decisions.
+
+- AI answers come from the APIs, not the consumer apps (no memory, location or personalisation) and vary between runs: read them as a trend. Paid tools (Peec AI, Profound, Otterly.AI) sample more and could validate the numbers.
 
 ## Run locally
 ```

@@ -15,22 +15,23 @@ import re
 from collections import OrderedDict
 from urllib.parse import quote
 
+import ai_view
 from track import OFFER_RE, ONBOARD_RE
 
 E = html.escape
 GITHUB = "https://github.com/ibenasso-arch/godutch-competitor-tracker"
-ORDER = ["offer", "price", "onboarding", "ranking", "ad", "complaint", "headline"]
+ORDER = ["offer", "price", "onboarding", "ranking", "ai", "ad", "complaint", "headline"]
 
 TYPE_LABEL = {  # type: (English, Dutch)
     "offer": ("Sign-up offer", "Aanbod"), "price": ("Price", "Prijs"), "onboarding": ("Onboarding", "Openen"),
     "ranking": ("Ranking", "Ranking"), "complaint": ("Complaint", "Klacht"), "headline": ("Headline", "Kop"),
     "promo": ("Copy", "Tekst"), "promo_removed": ("Copy removed", "Tekst weg"), "rating": ("App rating", "App-score"),
-    "release": ("App release", "App-update"), "review": ("Review", "Review"), "fixed": ("Source fixed", "Bron hersteld"), "ad": ("New ad", "Nieuwe advertentie"),
+    "release": ("App release", "App-update"), "review": ("Review", "Review"), "fixed": ("Source fixed", "Bron hersteld"), "ad": ("New ad", "Nieuwe advertentie"), "ai": ("AI answers", "AI-antwoorden"),
 }
 SIGNAL_LABEL = {
     "pricing": ("pricing", "prijzen"), "homepage": ("homepage", "homepage"), "app_store": ("app store", "app store"),
     "fee_document": ("fee document", "tarievenoverzicht"), "ranking": ("ranking", "ranking"),
-    "comparison site": ("comparison site", "vergelijkingssite"), "ads": ("Google ads", "Google-advertenties"),
+    "comparison site": ("comparison site", "vergelijkingssite"), "ads": ("Google ads", "Google-advertenties"), "ai_answers": ("AI answers", "AI-antwoorden"),
 }
 OFFER_SOURCE = {  # where an offer was found, shown next to it under "Top competitor offers"
     "pricing": ("Source: pricing page", "Bron: prijspagina"), "homepage": ("Source: homepage", "Bron: homepage"),
@@ -120,7 +121,7 @@ CHANGE_PREFIX_NL = [
     (r"^Headline changed: ", "Kop gewijzigd: "), (r"^New (\d)★ review: ", r"Nieuwe \1★-review: "),
     (r"^App rating ", "App-score "), (r"^New app version ", "Nieuwe appversie "),
     (r"^(.+?) now highlighted with: ", r"\1 nu uitgelicht met: "), (r"^(.+?) offer text: ", r"\1 aanbiedingstekst: "),
-    (r"not listed", "niet vermeld"), (r"^New ad: ", "Nieuwe advertentie: "), (r"^Source is working again$", "Bron werkt weer"),
+    (r"not listed", "niet vermeld"), (r"^New ad: ", "Nieuwe advertentie: "), (r"^GoDutch now named for: ", "GoDutch nu genoemd bij: "), (r"^GoDutch no longer named for: ", "GoDutch niet meer genoemd bij: "), (r"^Source is working again$", "Bron werkt weer"),
 ]
 
 CSS = """
@@ -231,6 +232,7 @@ _ICON_PATHS = {
     "x": '<path d="M6 6l12 12"/><path d="M18 6 6 18"/>',
     "euro": '<path d="M17 6.5A7 7 0 1 0 17 17.5"/><path d="M4 10.5h9"/><path d="M4 13.5h9"/>',
     "warn": '<path d="M12 3.5 2.5 20h19Z"/><path d="M12 10v4.5"/><path d="M12 17.3h.01"/>',
+    "ai": '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/>',
     "calendar": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/>',
 }
 
@@ -369,7 +371,7 @@ FIELD_LABEL = {
     "onboarding": ("Onboarding promise", "Belofte over openen"), "prices": ("Prices on page", "Prijzen op de pagina"),
     "promo": ("Promo line", "Promotieregel"), "rating": ("App rating", "App-score"), "version": ("App version", "Appversie"),
     "review": ("Review", "Review"), "ads_total": ("Ads (30 days)", "Advertenties (30 dagen)"), "ad": ("Ad", "Advertentie"),
-    "spot": ("Comparison spot", "Plek op vergelijkingssite"),
+    "spot": ("Comparison spot", "Plek op vergelijkingssite"), "ai_answer": ("AI answer", "AI-antwoord"),
 }
 
 
@@ -395,6 +397,10 @@ def data_rows(snapshot):
             add("ads_total", f"{d.get('total', '?')} ads; {d.get('read', 0)} read, {d.get('business', 0)} about business accounts")
             for a in d.get("ads", []):
                 add("ad", (a.get("headline") or "") + (" — " + a["text"] if a.get("text") and a.get("text") != a.get("headline") else ""), a.get("url"))
+        elif r["signal"] == "ai_answers":
+            for a in d.get("answers", []):
+                add("ai_answer", f"{a['q']} → named: {', '.join(a['brands']) or 'no bank'}; sources: "
+                    + ", ".join(x["domain"] for x in a.get("sources", [])))
         elif r["signal"] == "ranking":
             for sp in d.get("ranking", []):
                 add("spot", f"#{sp.get('rank')} {sp.get('product', '')}" + (f" [{sp['badge']}]" if sp.get("badge") else "")
@@ -574,7 +580,7 @@ def render(snapshot, history, cfg, tr=None):
     recent = [(h["run_at"], c) for h in history[:10] if not h["first_run"] for c in h["changes"]]
     recent.sort(key=lambda x: x[0], reverse=True)
     recent.sort(key=lambda x: (not x[1].get("key"), ORDER.index(x[1]["type"]) if x[1]["type"] in ORDER else 9))
-    chip_cls = {"offer": "amber", "price": "", "onboarding": "blue", "ranking": "blue", "complaint": "red", "headline": "blue", "ad": "blue"}
+    chip_cls = {"offer": "amber", "price": "", "onboarding": "blue", "ranking": "blue", "complaint": "red", "headline": "blue", "ad": "blue", "ai": "blue"}
     rows = "".join(
         f"<tr data-type='{E(c['type'])}' data-s='{both(c['competitor'], c['text'], tr.get(c['text'], ''), c['type'])}'><td><b>{E(c['competitor'])}</b></td>"
         f"<td>{C(c['text'])}</td><td>{SIG(c['signal'])}</td><td class='muted'>{L(fmt(ts, short=True), fmt(ts, nl=True))}</td>"
@@ -739,6 +745,7 @@ def render(snapshot, history, cfg, tr=None):
            (icon("offer"), ("Offers & onboarding", "Aanbod en openen"), "#offers", ""),
            (icon("ranking"), ("Comparison sites", "Vergelijkingssites"), "#ranking", ""),
            (icon("ads"), ("Ads", "Advertenties"), "#ads", ""),
+           (icon("ai"), ("AI answers", "AI-antwoorden"), "#ai", ""),
            (icon("features"), ("Feature comparison", "Functievergelijking"), "features.html", ""),
            (icon("complaints"), ("Complaints", "Klachten"), "#complaints", ""),
            (icon("sources"), ("Sources", "Bronnen"), "#sources", "" if not broken else f"<span class='chip red'>{len(broken)}</span>"),
@@ -774,6 +781,7 @@ def render(snapshot, history, cfg, tr=None):
 <section class="page" data-page="offers">{oo_card}</section>
 <section class="page" data-page="ranking"><div class="section">{rank_card}</div></section>
 <section class="page" data-page="ads">{ads_card}</section>
+<section class="page" data-page="ai">{ai_view.render(snapshot, history, cfg, L, both, fmt)}</section>
 <section class="page" data-page="complaints"><div class="grid section" style="grid-template-columns:1fr 2fr">{complaints_card}{reviews_card}</div></section>
 <section class="page" data-page="sources">{sources_card}</section>
 <section class="page" data-page="data">{data_card}</section>

@@ -38,7 +38,11 @@ jobs:
         run: python tracker/track.py
         env:
           # optional: translates new Dutch text to English. Without it, new text shows in Dutch.
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # also asks Claude the AI-answers questions
+          # optional: AI answers page. Each assistant is asked only if its key is set; missing ones show "not set up".
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
 
       - name: Save results to the repo (this also updates the dashboard)
         run: |
