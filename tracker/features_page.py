@@ -49,7 +49,14 @@ tr.y1 td{background:#FBFAF7;border-bottom:2px solid var(--blue-soft)}tr.y1 td.us
 .y1v{font-size:18px;font-weight:700;letter-spacing:-.01em}.y1p{font-size:11.5px;color:var(--muted);margin:2px 0 6px}
 .gap{display:inline-block;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px}
 .gap.g{background:#E3F4EA;color:#1E7A45}.gap.r{background:#FBE5E2;color:#B5342A}.gap.s{background:#EEF1F6;color:var(--muted)}
-.y1n{font-size:11px;color:var(--muted);margin-top:6px;cursor:help;border-bottom:1px dotted #C9C6BF;display:inline}
+.y1h{position:relative;display:inline-block;margin-top:6px}
+.y1n{font-size:11px;color:var(--blue);cursor:pointer;border:0;background:none;padding:0;font:inherit;font-size:11px;border-bottom:1px dotted var(--blue)}
+.y1tip{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:20;width:240px;background:#1F2430;color:#fff;font-size:12px;line-height:1.45;
+padding:10px 12px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18);white-space:normal;font-weight:400}
+.y1tip b{display:block;margin-bottom:4px;font-size:12.5px}
+.y1h:hover .y1tip,.y1h:focus-within .y1tip,.y1h.open .y1tip{display:block}
+td.c:last-child .y1tip,td.c:nth-last-child(2) .y1tip{left:auto;right:0}
+.fwrap{padding-bottom:140px;margin-bottom:-140px}
 .sumtypes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
 .sumtypes .st{border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:#fff}
 .sumtypes .st.on{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
@@ -143,9 +150,10 @@ def render_features(data):
                 gap = f"<span class='gap r'>{L(eur(-d) + ' cheaper than GoDutch', eur(-d) + ' goedkoper dan GoDutch')}</span>"
             else:
                 gap = f"<span class='gap g'>{L('GoDutch ' + eur(d) + ' cheaper', 'GoDutch ' + eur(d) + ' goedkoper')}</span>"
-        tip = E(r["calc"] + (". " + r["note"] if r.get("note") else ""), quote=True)
+        tip = f"<b>{E(r['calc'])}</b>{E(r.get('note', ''))}"
         return (f"<div class='y1v'>{eur(r['total'])}</div><div class='y1p'>{E(r['plan'])}</div>{gap}"
-                f"<div><span class='y1n' title='{tip}'>{L('how', 'berekening')}</span></div>")
+                f"<div><span class='y1h'><button class='y1n' type='button'>{L('how', 'berekening')}</button>"
+                f"<span class='y1tip' role='tooltip'>{tip}</span></span></div>")
 
     def y1_row():
         if not types:
@@ -154,7 +162,7 @@ def render_features(data):
                       + "".join(f"<span class='tv tv-{t}'>{y1_cell(t, c)}</span>" for t in types) + "</td>" for c in companies)
         label = "".join(f"<span class='tv tv-{t}'>{E(n)}</span>" for t, n in types.items())
         return (f"<tr class='y1' data-s='year 1 cost jaar 1 kosten'><td class='f'><b>{L('Year-1 cost for a ', 'Kosten jaar 1 voor een ')}{label}</b>"
-                f"<div class='why'>{L('Cheapest plan with a debit card × 12, minus free months and cash bonus. Per-payment fees not included. Hover “how” for the sum.', 'Goedkoopste abonnement met betaalpas × 12, min gratis maanden en bonus. Kosten per betaling niet meegeteld. Hover over “berekening” voor de som.')}</div></td>{tds}</tr>")
+                f"<div class='why'>{L('Cheapest plan with a debit card × 12, minus free months and cash bonus. Per-payment fees not included. Hover or click “how” for the sum.', 'Goedkoopste abonnement met betaalpas × 12, min gratis maanden en bonus. Kosten per betaling niet meegeteld. Hover of klik op “berekening” voor de som.')}</div></td>{tds}</tr>")
 
     def summary():
         if not types:
@@ -241,6 +249,9 @@ document.getElementById('q').addEventListener('input',function(){{if(this.value)
 function setType(t){{const b=document.body;[...b.classList].filter(c=>c.startsWith('t-')).forEach(c=>b.classList.remove(c));b.classList.add('t-'+t);
 document.querySelectorAll('[data-t]').forEach(e=>e.classList.toggle('on',e.dataset.t===t));history.replaceState(null,'','#'+t)}}
 document.querySelectorAll('[data-t]').forEach(e=>e.addEventListener('click',()=>setType(e.dataset.t)));
+document.querySelectorAll('.y1n').forEach(b=>b.addEventListener('click',e=>{{const w=b.parentElement,o=w.classList.contains('open');
+document.querySelectorAll('.y1h.open').forEach(x=>x.classList.remove('open'));if(!o)w.classList.add('open');e.stopPropagation()}}));
+document.addEventListener('click',()=>document.querySelectorAll('.y1h.open').forEach(x=>x.classList.remove('open')));
 const h=location.hash.slice(1);setType(document.querySelector('.tswitch [data-t="'+h+'"]')?h:'{first_type}');</script></body></html>"""
 
 
