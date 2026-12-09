@@ -1,5 +1,74 @@
 [
  {
+  "run_at": "2026-12-09T23:35:02+00:00",
+  "first_run": false,
+  "ok": 32,
+  "broken": 0,
+  "newly_broken": [],
+  "changes": [
+   {
+    "competitor": "Qonto",
+    "signal": "app_store",
+    "key": false,
+    "type": "rating",
+    "text": "App rating 4.4 → 4.41"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "app_store",
+    "key": false,
+    "type": "release",
+    "text": "New app version 20261207.1 → 20261209.1"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Je spaargeld groeit met bunq”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “bunq Zakelijke Rekening - Geen papierwerk. 100% online”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Open je online bankrekening - NL IBAN voor je bedrijf”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Rechtsbijstandverzekering ZZP”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Aansprakelijkheid zzp'ers - Verzeker je als zzp'er”"
+   }
+  ],
+  "ai_share": {},
+  "ai_sov": {
+   "bunq": 15,
+   "ING": 14,
+   "Qonto": 14,
+   "Rabobank": 13,
+   "Knab": 12,
+   "Finom": 11,
+   "Godutch": 10,
+   "Revolut Business": 10
+  }
+ },
+ {
   "run_at": "2026-12-09T23:14:18+00:00",
   "first_run": false,
   "ok": 32,
