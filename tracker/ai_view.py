@@ -48,8 +48,8 @@ def otterly_card(snapshot, history, L, both, fmt):
 <span class='muted small'>{E(d['report'] or '')} · {E(d['country'].upper())} · {E(d['from'])} – {E(d['to'])} · {d['prompts']} prompts</span></div>{warn}
 <table><tr><th>{L('Bank', 'Bank')}</th><th>{L('Share of voice', 'Share of voice')}</th><th>{L('In % of answers', 'In % van antwoorden')}</th><th>{L('Mentions', 'Vermeldingen')}</th><th>{L('Avg. position', 'Gem. positie')}</th></tr>{rows}</table>{trend}
 <p class='small'><b>{L('Most-cited sites', 'Meest geciteerde sites')}:</b> {sites}</p>
-<div class='note'>{L('From Otterly.AI, a paid tool (free 7-day trial) that asks ChatGPT, Google AI Overviews, Perplexity and others the prompts set up in Otterly every day, through the consumer products. The section below is the tracker’s own check through the assistants’ APIs.',
-                     'Van Otterly.AI, een betaalde tool (7 dagen gratis proef) die ChatGPT, Google AI Overviews, Perplexity en anderen elke dag de in Otterly ingestelde prompts stelt, via de consumentenproducten. Het deel hieronder is de eigen controle van de tracker via de API’s van de assistenten.')}</div></div>"""
+<div class='note'>{L('From Otterly.AI, a paid tool (free 7-day trial) that asks ChatGPT, Google AI Overviews, Perplexity and others the prompts set up in Otterly every day, through the consumer products.',
+                     'Van Otterly.AI, een betaalde tool (7 dagen gratis proef) die ChatGPT, Google AI Overviews, Perplexity en anderen elke dag de in Otterly ingestelde prompts stelt, via de consumentenproducten.')}</div></div>"""
 
 
 def render(snapshot, history, cfg, L, both, fmt):
@@ -70,16 +70,10 @@ def _render_answers(snapshot, history, cfg, L, both, fmt):
     all_answers = [a for ans in by_ai.values() for a in ans]
     total = len(all_answers)
 
-    # ---- setup status ----
-    keys = {n: ai["assistants"][n]["key"] for n in assistants}
+    # Assistants without a key are simply left out (how to add one: README). Nothing collected = show nothing.
     setup = ""
-    if not_set:
-        names = ", ".join(not_set)
-        how = " · ".join(f"<code>{E(keys[n])}</code>" for n in not_set)
-        setup = (f"<div class='card section'><div class='ch'><h2>{L('Not set up yet', 'Nog niet ingesteld')}: {E(names)}</h2></div>"
-                 f"<p class='small' style='margin:0'>{L('Each assistant needs its API key saved as a GitHub secret (repo > Settings > Secrets and variables > Actions). The next run picks it up:', 'Elke assistent heeft een API-sleutel nodig, opgeslagen als GitHub-secret (repo > Settings > Secrets and variables > Actions). De volgende run gebruikt hem:')} {how}</p></div>")
     if not total:
-        return setup or f"<div class='card'><p class='muted'>{L('No AI answers collected yet.', 'Nog geen AI-antwoorden verzameld.')}</p></div>"
+        return ""
 
     # ---- headline numbers ----
     named = Counter(b for a in all_answers for b in a["brands"])
