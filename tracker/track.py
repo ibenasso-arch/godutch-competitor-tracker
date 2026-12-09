@@ -351,6 +351,29 @@ def run():
     for s in sources:
         if "url" in s and allowed[s["url"]] and is_pdf(s):
             pages[s["url"]] = fetch_pdf(s["url"])
+    # Automatic repair (repair.py): retry, find moved pages, update reworded pages, or switch to a fallback.
+    broken = []
+    for s in sources:
+        if "url" not in s or s["signal"] == "ads":
+            continue
+        if not allowed[s["url"]]:
+            broken.append((s, "robots.txt does not allow automated visits to this page"))
+        else:
+            st, text, h1, err = pages[s["url"]]
+            problem = health(s, st, text, err)
+            if problem:
+                broken.append((s, problem))
+    fixes = {}
+    if broken:
+        import repair
+        fixes = repair.repair(broken, prev["results"], run_at.date().isoformat())
+        for s, _ in broken:
+            if key(s) in fixes:
+                pages[s["url"]] = fixes[key(s)][0]
+                allowed[s["url"]] = True
+        if any(changed for _, _, changed in fixes.values()):
+            CONFIG.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n")
+
     results, changes, newly_broken = {}, [], []
     for s in sources:
         k = key(s)
@@ -386,7 +409,11 @@ def run():
                 newly_broken.append(f"{k}: {problem}")
         else:
             res = {"status": "OK", "data": data}
-            if old and old.get("status") == "BROKEN":
+            if k in fixes:
+                res["fixed_note"] = fixes[k][1]
+                changes.append({"competitor": s["competitor"], "signal": s["signal"], "type": "fixed",
+                                "text": f"Fixed automatically: {fixes[k][1]}"})
+            elif old and old.get("status") == "BROKEN":
                 changes.append({"competitor": s["competitor"], "signal": s["signal"], "type": "fixed",
                                 "text": "Source is working again"})
         res.update({"competitor": s["competitor"], "signal": s["signal"], "via": s.get("via"), "url": s.get("url") or

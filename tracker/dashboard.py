@@ -523,8 +523,8 @@ def render(snapshot, history, cfg, tr=None):
 <div class='card'><div class='ch'><h2>{L('Changes per run', 'Wijzigingen per run')}</h2><div class='legend'>
 <span>{L('Key', 'Belangrijk')}<i style='background:var(--blue)'></i></span><span>{L('Other', 'Overig')}<i style='background:#9DB8F2'></i></span></div></div>
 <div class='chart'>{''.join(cols)}</div><div class='xl'>{''.join(labels)}</div>
-<div class='note'>{L('Runs automatically at 06:17 and 18:17 UTC. A flat bar means nothing changed that run.',
-                     'Draait automatisch om 06:17 en 18:17 UTC. Een vlakke balk betekent: niets veranderd in die run.')}</div></div>"""
+<div class='note'>{L('Runs automatically every morning at 05:00 San Francisco time (14:00 Amsterdam). A flat bar means nothing changed that run.',
+                     'Draait elke ochtend automatisch om 14:00 Amsterdamse tijd (05:00 San Francisco). Een vlakke balk betekent: niets veranderd in die run.')}</div></div>"""
 
     # ---- top competitor offers ----
     offer_items = []
@@ -675,14 +675,16 @@ def render(snapshot, history, cfg, tr=None):
         if r.get("via"):
             return E(r["via"])
         return L("company website", "website van het bedrijf")
+    fixed_lbl = L('Fixed automatically this run: ', 'Deze run automatisch hersteld: ')
     src_rows = "".join(
         f"<tr data-s='{both(r['competitor'], r['signal'])}'><td>{E(r['competitor'])}</td><td>{SIG(r['signal'])}</td>"
         f"<td class='small muted'>{data_from(r)}</td>"
         f"<td><span class='chip {'' if r['status'] == 'OK' else 'red'}'>{L('Working', 'Werkt') if r['status'] == 'OK' else L('Broken', 'Kapot')}</span>"
-        f"{'<div class=small>' + E(r.get('reason', '')) + '</div>' if r['status'] != 'OK' else ''}</td>"
+        f"{'<div class=small>' + E(r.get('reason', '')) + '</div>' if r['status'] != 'OK' else ''}"
+        f"{'<div class=small muted>' + fixed_lbl + E(r.get('fixed_note', '')) + '</div>' if r.get('fixed_note') else ''}</td>"
         f"<td><a href='{E(r['url'])}'>{L('open', 'open')} ↗</a></td></tr>" for r in res.values())
     sources_card = f"""<div class='card section' id='card-sources'><div class='ch'><h2>{L('Sources', 'Bronnen')}</h2>
-<span class='muted small'>{L('robots.txt checked before every visit', 'robots.txt gecontroleerd voor elk bezoek')} · <a href='{GITHUB}/blob/main/tracker/config.json'>{L('edit list', 'lijst bewerken')}</a></span></div>
+<span class='muted small'>{L('robots.txt checked before every visit · broken sources repaired automatically', 'robots.txt gecontroleerd voor elk bezoek · kapotte bronnen automatisch hersteld')} · <a href='{GITHUB}/blob/main/tracker/config.json'>{L('edit list', 'lijst bewerken')}</a></span></div>
 <table><tr><th>{L('Company', 'Bedrijf')}</th><th>{L('Signal', 'Signaal')}</th><th>{L('Data from', 'Gegevens van')}</th><th>{L('Status', 'Status')}</th><th></th></tr>{src_rows}</table></div>"""
 
     # ---- master data ----
@@ -727,7 +729,7 @@ def render(snapshot, history, cfg, tr=None):
 <aside class="side">
 <div class="brand"><div class="logo">go<small>dutch</small></div><div class="sub">{L('Competitor', 'Concurrentie')}<br>tracker</div></div>
 <nav class="nav">{nav_html}</nav>
-<div class="foot">{status}<br>{L('Runs at 06:17 and 18:17 UTC', 'Draait om 06:17 en 18:17 UTC')}<br>
+<div class="foot">{status}<br>{L('Runs daily at 05:00 PT (14:00 Amsterdam); broken sources are repaired automatically', 'Draait dagelijks om 14:00 (05:00 PT); kapotte bronnen worden automatisch hersteld')}<br>
 {L(f"{len(history)} run(s) since {fmt(first, short=True)}", f"{len(history)} run(s) sinds {fmt(first, nl=True)}")}<br>
 <a href="{GITHUB}/actions">{L('Run history', 'Run-geschiedenis')} ↗</a></div>
 </aside>

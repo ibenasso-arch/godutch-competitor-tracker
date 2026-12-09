@@ -2,8 +2,9 @@ name: Competitor tracker
 
 on:
   schedule:
-    - cron: "17 6,18 * * *"  # twice a day: 07:17 and 19:17 Amsterdam (22:17 / 10:17 San Francisco); not on the hour, when GitHub drops scheduled runs
-  workflow_dispatch: {}       # "Run workflow" button for a manual re-run (e.g. after adding a competitor)
+    - cron: "3 13 * * *"  # every morning at 05:03 San Francisco (PST, UTC-8) = 14:03 Amsterdam. Minute 3, not :00, because GitHub
+                            # drops or delays on-the-hour runs. In summer (PDT) this becomes 06:03 SF unless changed to "3 12 * * *".
+  workflow_dispatch: {}     # the dashboard's "Run now" button opens this: GitHub > Actions > Run workflow
 
 permissions:
   contents: write
@@ -39,12 +40,12 @@ jobs:
         run: |
           git config user.name "tracker-bot"
           git config user.email "tracker-bot@users.noreply.github.com"
-          git add docs tracker/translations.json
+          git add docs tracker/translations.json tracker/config.json
           git commit -m "Tracker run $(date -u +'%Y-%m-%d %H:%M UTC')" || echo "nothing to commit"
           git pull --rebase
           git push
 
-      - name: Alert if a source broke
+      - name: Alert if a source is still broken after the automatic repair
         run: |
           if [ -f ALERT.txt ]; then
             echo "::error::Source(s) broke in this run:"

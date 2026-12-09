@@ -1,38 +1,259 @@
 {
-  "_help": "One entry per source. To add a competitor: copy a block, change name/url, save, re-run. 'expect' = words that must appear, otherwise the source is flagged BROKEN (page moved or layout changed). 'via' = where the data comes from when the company's own site blocks automated visits. Every URL must be allowed by that site's robots.txt; the tracker checks this before each visit. 'competitors' = website domain per company, used for the ad library links. A new competitor needs a source block and a line here.",
+  "_help": "One entry per source. To add a competitor: copy a block, change name/url, save, re-run. 'expect' = words that must appear, otherwise the source is flagged BROKEN (page moved or layout changed). 'via' = where the data comes from when the company's own site blocks automated visits. Every URL must be allowed by that site's robots.txt; the tracker checks this before each visit. 'competitors' = website domain per company, used for the ad library links. A new competitor needs a source block and a line here. 'fallbacks' = other places the same data can be read if this page breaks (used by the automatic repair). The tracker edits this file itself when it repairs a broken source and notes what it did under 'auto_fixed'.",
   "competitors": {
-    "GoDutch": {"domain": "godutch.com"},
-    "bunq": {"domain": "bunq.com"},
-    "Knab": {"domain": "knab.nl"},
-    "Qonto": {"domain": "qonto.com"},
-    "Revolut Business": {"domain": "revolut.com", "ad_search": "Revolut Business"},
-    "Finom": {"domain": "finom.co"},
-    "Rabobank": {"domain": "rabobank.nl"},
-    "ING": {"domain": "ing.nl", "ad_search": "ING Nederland"}
+    "GoDutch": {
+      "domain": "godutch.com"
+    },
+    "bunq": {
+      "domain": "bunq.com"
+    },
+    "Knab": {
+      "domain": "knab.nl"
+    },
+    "Qonto": {
+      "domain": "qonto.com"
+    },
+    "Revolut Business": {
+      "domain": "revolut.com",
+      "ad_search": "Revolut Business"
+    },
+    "Finom": {
+      "domain": "finom.co"
+    },
+    "Rabobank": {
+      "domain": "rabobank.nl"
+    },
+    "ING": {
+      "domain": "ing.nl",
+      "ad_search": "ING Nederland"
+    }
   },
   "sources": [
-    {"competitor": "GoDutch", "signal": "pricing", "url": "https://godutch.com/en/pricing", "expect": ["Starter", "Pro"]},
-    {"competitor": "GoDutch", "signal": "app_store", "app_id": "6745019017"},
-    {"competitor": "Bank.nl ZZP", "signal": "ranking", "url": "https://www.bank.nl/bankrekening/zzp-rekening/", "expect": ["ZZP"], "via": "Bank.nl: ZZP account comparison (featured spots)"},
-    {"competitor": "Bank.nl business", "signal": "ranking", "url": "https://www.bank.nl/bankrekening/zakelijke-rekening/", "expect": ["zakelijke"], "via": "Bank.nl: business account comparison (featured spots)"},
-    {"competitor": "bunq", "signal": "pricing", "url": "https://www.bunq.com/nl-nl/business/plans", "expect": ["Free", "Pro"]},
-    {"competitor": "bunq", "signal": "homepage", "url": "https://www.bunq.com/nl-nl/business"},
-    {"competitor": "bunq", "signal": "app_store", "app_id": "1021178150"},
-    {"competitor": "Knab", "signal": "pricing", "url": "https://www.knab.nl/zakelijk/betalen/zakelijke-rekening-openen", "expect": ["zakelijke rekening"]},
-    {"competitor": "Knab", "signal": "homepage", "url": "https://www.knab.nl/zakelijk"},
-    {"competitor": "Knab", "signal": "app_store", "app_id": "529493145"},
-    {"competitor": "Qonto", "signal": "pricing", "url": "https://qonto.com/nl/pricing", "expect": ["Basic"]},
-    {"competitor": "Qonto", "signal": "homepage", "url": "https://qonto.com/nl"},
-    {"competitor": "Qonto", "signal": "app_store", "app_id": "1214811644"},
-    {"competitor": "Revolut Business", "signal": "fee_document", "url": "https://cdn.revolut.com/terms_and_conditions/pdf/business_fees_grow_ce87765f_2.6.0_1769686732_en.pdf", "expect": ["Netherlands Branch", "Grow"], "via": "Revolut official fee PDF (Grow plan, NL branch)"},
-    {"competitor": "Revolut Business", "signal": "pricing", "url": "https://www.bank.nl/banken/revolut/", "expect": ["Revolut"], "via": "Bank.nl (comparison site)"},
-    {"competitor": "Revolut Business", "signal": "app_store", "app_id": "1436969262"},
-    {"competitor": "Finom", "signal": "pricing", "url": "https://www.bank.nl/banken/finom/", "expect": ["Finom"], "via": "Bank.nl (comparison site)"},
-    {"competitor": "Finom", "signal": "app_store", "app_id": "1483892148"},
-    {"competitor": "Rabobank", "signal": "pricing", "url": "https://www.bank.nl/banken/rabobank/rabo-zzp-rekening/", "expect": ["Rabo"], "via": "Bank.nl (comparison site)"},
-    {"competitor": "Rabobank", "signal": "app_store", "app_id": "346790636"},
-    {"competitor": "ING", "signal": "fee_document", "url": "https://assets.ing.com/m/75df98bd553f61a0/original/tarievenbrochure-zakelijk-betalingsverkeer.pdf", "expect": ["ING", "zakelijk"], "via": "ING official fee brochure (PDF)"},
-    {"competitor": "ING", "signal": "pricing", "url": "https://www.bank.nl/banken/ing/", "expect": ["ING"], "via": "Bank.nl (comparison site)"},
-    {"competitor": "ING", "signal": "app_store", "app_id": "474495017"}
+    {
+      "competitor": "GoDutch",
+      "signal": "pricing",
+      "url": "https://godutch.com/en/pricing",
+      "expect": [
+        "Starter",
+        "Pro"
+      ],
+      "fallbacks": [
+        {
+          "url": "https://www.bank.nl/banken/godutch/",
+          "expect": [
+            "GoDutch"
+          ],
+          "via": "Bank.nl (comparison site)"
+        }
+      ]
+    },
+    {
+      "competitor": "GoDutch",
+      "signal": "app_store",
+      "app_id": "6745019017"
+    },
+    {
+      "competitor": "Bank.nl ZZP",
+      "signal": "ranking",
+      "url": "https://www.bank.nl/bankrekening/zzp-rekening/",
+      "expect": [
+        "ZZP"
+      ],
+      "via": "Bank.nl: ZZP account comparison (featured spots)"
+    },
+    {
+      "competitor": "Bank.nl business",
+      "signal": "ranking",
+      "url": "https://www.bank.nl/bankrekening/zakelijke-rekening/",
+      "expect": [
+        "zakelijke"
+      ],
+      "via": "Bank.nl: business account comparison (featured spots)"
+    },
+    {
+      "competitor": "bunq",
+      "signal": "pricing",
+      "url": "https://www.bunq.com/nl-nl/business/plans",
+      "expect": [
+        "Free",
+        "Pro"
+      ],
+      "fallbacks": [
+        {
+          "url": "https://www.bank.nl/banken/bunq/",
+          "expect": [
+            "bunq"
+          ],
+          "via": "Bank.nl (comparison site)"
+        }
+      ]
+    },
+    {
+      "competitor": "bunq",
+      "signal": "homepage",
+      "url": "https://www.bunq.com/nl-nl/business",
+      "fallbacks": [
+        {
+          "url": "https://www.bank.nl/banken/bunq/",
+          "expect": [
+            "bunq"
+          ],
+          "via": "Bank.nl (comparison site)"
+        }
+      ]
+    },
+    {
+      "competitor": "bunq",
+      "signal": "app_store",
+      "app_id": "1021178150"
+    },
+    {
+      "competitor": "Knab",
+      "signal": "pricing",
+      "url": "https://www.knab.nl/zakelijk/betalen/zakelijke-rekening-openen",
+      "expect": [
+        "zakelijke rekening"
+      ],
+      "fallbacks": [
+        {
+          "url": "https://www.bank.nl/banken/knab/",
+          "expect": [
+            "Knab"
+          ],
+          "via": "Bank.nl (comparison site)"
+        }
+      ]
+    },
+    {
+      "competitor": "Knab",
+      "signal": "homepage",
+      "url": "https://www.knab.nl/zakelijk",
+      "fallbacks": [
+        {
+          "url": "https://www.bank.nl/banken/knab/",
+          "expect": [
+            "Knab"
+          ],
+          "via": "Bank.nl (comparison site)"
+        }
+      ]
+    },
+    {
+      "competitor": "Knab",
+      "signal": "app_store",
+      "app_id": "529493145"
+    },
+    {
+      "competitor": "Qonto",
+      "signal": "pricing",
+      "url": "https://qonto.com/nl/pricing",
+      "expect": [
+        "Basic"
+      ],
+      "fallbacks": [
+        {
+          "url": "https://www.bank.nl/banken/qonto/",
+          "expect": [
+            "Qonto"
+          ],
+          "via": "Bank.nl (comparison site)"
+        }
+      ]
+    },
+    {
+      "competitor": "Qonto",
+      "signal": "homepage",
+      "url": "https://qonto.com/nl",
+      "fallbacks": [
+        {
+          "url": "https://www.bank.nl/banken/qonto/",
+          "expect": [
+            "Qonto"
+          ],
+          "via": "Bank.nl (comparison site)"
+        }
+      ]
+    },
+    {
+      "competitor": "Qonto",
+      "signal": "app_store",
+      "app_id": "1214811644"
+    },
+    {
+      "competitor": "Revolut Business",
+      "signal": "fee_document",
+      "url": "https://cdn.revolut.com/terms_and_conditions/pdf/business_fees_grow_ce87765f_2.6.0_1769686732_en.pdf",
+      "expect": [
+        "Netherlands Branch",
+        "Grow"
+      ],
+      "via": "Revolut official fee PDF (Grow plan, NL branch)"
+    },
+    {
+      "competitor": "Revolut Business",
+      "signal": "pricing",
+      "url": "https://www.bank.nl/banken/revolut/",
+      "expect": [
+        "Revolut"
+      ],
+      "via": "Bank.nl (comparison site)"
+    },
+    {
+      "competitor": "Revolut Business",
+      "signal": "app_store",
+      "app_id": "1436969262"
+    },
+    {
+      "competitor": "Finom",
+      "signal": "pricing",
+      "url": "https://www.bank.nl/banken/finom/",
+      "expect": [
+        "Finom"
+      ],
+      "via": "Bank.nl (comparison site)"
+    },
+    {
+      "competitor": "Finom",
+      "signal": "app_store",
+      "app_id": "1483892148"
+    },
+    {
+      "competitor": "Rabobank",
+      "signal": "pricing",
+      "url": "https://www.bank.nl/banken/rabobank/rabo-zzp-rekening/",
+      "expect": [
+        "Rabo"
+      ],
+      "via": "Bank.nl (comparison site)"
+    },
+    {
+      "competitor": "Rabobank",
+      "signal": "app_store",
+      "app_id": "346790636"
+    },
+    {
+      "competitor": "ING",
+      "signal": "fee_document",
+      "url": "https://assets.ing.com/m/75df98bd553f61a0/original/tarievenbrochure-zakelijk-betalingsverkeer.pdf",
+      "expect": [
+        "ING",
+        "zakelijk"
+      ],
+      "via": "ING official fee brochure (PDF)"
+    },
+    {
+      "competitor": "ING",
+      "signal": "pricing",
+      "url": "https://www.bank.nl/banken/ing/",
+      "expect": [
+        "ING"
+      ],
+      "via": "Bank.nl (comparison site)"
+    },
+    {
+      "competitor": "ING",
+      "signal": "app_store",
+      "app_id": "474495017"
+    }
   ]
 }
