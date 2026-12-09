@@ -28,7 +28,7 @@
           "bv": "€11; first 6 months free",
           "vof": "❌ Not available for a VOF"
         },
-        "Starter €0 · Basic €7 · Smart €15 · Premium €25 (annual billing)",
+        "Starter €0 · Basic €7 · Smart €15 · Premium €25 (annual billing; 12-month intro prices for new customers, then €9 / €19 / €39)",
         "Basic €10 · Grow €35 · Scale €125 · Enterprise (custom)",
         "Solo €0 · Basic €17 · Smart €34 (annual billing); 30-day trial",
         {
@@ -57,18 +57,18 @@
       "feature": "Sign-up offer",
       "why": "Tips a close decision; competitors lead with €100–250 in their ads.",
       "cells": [
-        "€150 (Google ads); \"4x deposit bonus\" banner",
+        "⚠️ €150 in Google ads, but no bonus on the homepage or business account page; \"4x deposit bonus\" banner in sign-up",
         "30-day free trial; €50 each when you refer a friend",
         {
           "eenmanszaak": "6 months free",
-          "bv": "€250 for BVs + 6 months free",
+          "bv": "€250 for BVs (1–31 Dec; needs 5 transactions and €5,000 paid in within 2 months) + 6 months free",
           "vof": "❌ Not available for a VOF"
         },
-        "€250 welcome bonus (ads) + 5% on balance for 2 months",
+        "No cash bonus now: the €250 welcome bonus ended 20 Nov 2026 (it needed €800 card spend a month for 3 months). 12-month intro prices + 5% on balance for 2 months",
         "❔ none shown",
         "5% savings rate for 5 months; 30-day trial",
-        "€100 + Startersvoordeel (6 months free payments and bookkeeping link, 6 months free AVB)",
-        "€200 cashback + 6 months free"
+        "€100 for starters (4 Nov–20 Dec, paid automatically) + Startersvoordeel (6 months free payments and bookkeeping link, 6 months free AVB)",
+        "€200 cashback (2 Nov–31 Dec; needs 3 incoming payments totalling €500 in 3 months and a claim form) + 6 months free for starters (under 1 year at KVK)"
       ]
     },
     {
@@ -706,21 +706,21 @@
           "monthly": 12,
           "free_months": 0,
           "bonus": 150,
-          "note": "€150 bonus is from GoDutch's Google ads; conditions to check. Plus €0.12 per SEPA transfer."
+          "note": "€150 bonus is from GoDutch's Google ads; it is not mentioned on godutch.com, conditions to check. Plus €0.12 per SEPA transfer."
         },
         "bv": {
           "plan": "Starter (card from Starter)",
           "monthly": 12,
           "free_months": 0,
           "bonus": 150,
-          "note": "€150 bonus is from GoDutch's Google ads; conditions to check. Plus €0.12 per SEPA transfer."
+          "note": "€150 bonus is from GoDutch's Google ads; it is not mentioned on godutch.com, conditions to check. Plus €0.12 per SEPA transfer."
         },
         "vof": {
           "plan": "Starter (card from Starter)",
           "monthly": 12,
           "free_months": 0,
           "bonus": 150,
-          "note": "€150 bonus is from GoDutch's Google ads; conditions to check. Plus €0.12 per SEPA transfer."
+          "note": "€150 bonus is from GoDutch's Google ads; it is not mentioned on godutch.com, conditions to check. Plus €0.12 per SEPA transfer."
         }
       },
       "bunq": {
@@ -759,7 +759,7 @@
           "monthly": 11,
           "free_months": 6,
           "bonus": 250,
-          "note": "€250 bonus for BVs, conditions to check. 500 transactions a year free, then €0.10."
+          "note": "€250 bonus for BVs runs 1–31 Dec 2026 and needs 5 transactions and €5,000 paid in within 2 months. 500 transactions a year free, then €0.10."
         },
         "vof": {
           "available": false,
@@ -771,22 +771,22 @@
           "plan": "Basic (Starter has no card)",
           "monthly": 7,
           "free_months": 0,
-          "bonus": 250,
-          "note": "€250 welcome bonus is from Qonto's ads; conditions to check. Annual billing."
+          "bonus": 0,
+          "note": "12-month intro price (then €9). The €250 welcome bonus ended 20 Nov 2026, so it is not counted. Annual billing."
         },
         "bv": {
           "plan": "Basic (Starter has no card)",
           "monthly": 7,
           "free_months": 0,
-          "bonus": 250,
-          "note": "€250 welcome bonus is from Qonto's ads; conditions to check. Annual billing."
+          "bonus": 0,
+          "note": "12-month intro price (then €9). The €250 welcome bonus ended 20 Nov 2026, so it is not counted. Annual billing."
         },
         "vof": {
           "plan": "Basic (Starter has no card)",
           "monthly": 7,
           "free_months": 0,
-          "bonus": 250,
-          "note": "€250 welcome bonus is from Qonto's ads; conditions to check. Annual billing."
+          "bonus": 0,
+          "note": "12-month intro price (then €9). The €250 welcome bonus ended 20 Nov 2026, so it is not counted. Annual billing."
         }
       },
       "Revolut Business": {
@@ -841,21 +841,21 @@
           "monthly": 0,
           "free_months": 0,
           "bonus": 100,
-          "note": "Plus €0.39 per payment, in and out, after 6 free months for starters. €100 bonus conditions to check."
+          "note": "Plus €0.39 per payment, in and out, after 6 free months for starters. €100 is for starters only, 4 Nov–20 Dec 2026, paid automatically."
         },
         "bv": {
           "plan": "Rabo ZZP Rekening (one-owner BV)",
           "monthly": 8.75,
           "free_months": 0,
           "bonus": 100,
-          "note": "€8.75 a month is the BV customer-due-diligence fee (Bank.nl). Plus €0.39 per payment after 6 free months."
+          "note": "€8.75 a month is the BV customer-due-diligence fee (Bank.nl). Plus €0.39 per payment after 6 free months. €100 is for starters only, 4 Nov–20 Dec 2026, paid automatically."
         },
         "vof": {
           "plan": "Zakelijke Rekening (by phone)",
           "monthly": 9.95,
           "free_months": 0,
           "bonus": 100,
-          "note": "Must be opened by phone. Plus €0.15 in / €0.12 out per payment."
+          "note": "Must be opened by phone. Plus €0.15 in / €0.12 out per payment. €100 is for starters only, 4 Nov–20 Dec 2026, paid automatically."
         }
       },
       "ING": {
@@ -864,21 +864,21 @@
           "monthly": 11.4,
           "free_months": 6,
           "bonus": 200,
-          "note": "€9.90 account + €1.50 card. 6 months free and €200 cashback are for starters (new businesses); free months assumed to cover the card. Plus €0.14 per payment after 6 months."
+          "note": "€9.90 account + €1.50 card. 6 free months are for starters (under 1 year at KVK); assumed to cover the card. €200 cashback runs to 31 Dec 2026 and needs 3 incoming payments totalling €500 plus a claim form. Plus €0.14 per payment after 6 months."
         },
         "bv": {
           "plan": "Ondernemers + debit card",
           "monthly": 11.4,
           "free_months": 6,
           "bonus": 200,
-          "note": "€9.90 account + €1.50 card. 6 months free and €200 cashback are for starters (new businesses); free months assumed to cover the card. Plus €0.14 per payment after 6 months."
+          "note": "€9.90 account + €1.50 card. 6 free months are for starters (under 1 year at KVK); assumed to cover the card. €200 cashback runs to 31 Dec 2026 and needs 3 incoming payments totalling €500 plus a claim form. Plus €0.14 per payment after 6 months."
         },
         "vof": {
           "plan": "Ondernemers + debit card",
           "monthly": 11.4,
           "free_months": 6,
           "bonus": 200,
-          "note": "€9.90 account + €1.50 card. 6 months free and €200 cashback are for starters (new businesses); free months assumed to cover the card. Plus €0.14 per payment after 6 months."
+          "note": "€9.90 account + €1.50 card. 6 free months are for starters (under 1 year at KVK); assumed to cover the card. €200 cashback runs to 31 Dec 2026 and needs 3 incoming payments totalling €500 plus a claim form. Plus €0.14 per payment after 6 months."
         }
       }
     }
