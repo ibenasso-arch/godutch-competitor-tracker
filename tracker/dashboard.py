@@ -227,6 +227,10 @@ _ICON_PATHS = {
     "data": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M3 15h18"/><path d="M9 10v10"/>',
     "bolt": '<path d="M13 2 4 14h7l-1 8 9-12h-7Z"/>',
     "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    "check": '<path d="M4.5 12.5 9.5 17.5 19.5 6.5"/>',
+    "x": '<path d="M6 6l12 12"/><path d="M18 6 6 18"/>',
+    "euro": '<path d="M17 6.5A7 7 0 1 0 17 17.5"/><path d="M4 10.5h9"/><path d="M4 13.5h9"/>',
+    "warn": '<path d="M12 3.5 2.5 20h19Z"/><path d="M12 10v4.5"/><path d="M12 17.3h.01"/>',
     "calendar": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/>',
 }
 

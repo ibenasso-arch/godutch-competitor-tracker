@@ -36,13 +36,22 @@ tbody.more{display:none}body.showall tbody.more{display:table-row-group}
 body.showall .more-btn .closed,body:not(.showall) .more-btn .open{display:none}
 .keyline td{border-bottom:2px solid var(--blue-soft)}
 .qm{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#ECEAE6;color:var(--muted);font-weight:700;font-size:11px}
+.mk{display:inline-flex;vertical-align:-2px;margin-right:2px}.mk .svgi{stroke-width:2.6}.mk-y{color:#1E8E4E}.mk-n{color:#D23B2E}.mk-p,.mk-w{color:#B7791F}
 .legend2{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin:0 0 12px}
 """
+
+
+# Simple marks instead of emoji: green tick, red cross, amber euro (paid extra), amber warning (conflicting)
+MARK = {"y": f"<span class='mk mk-y'>{icon('check', 14)}</span>", "n": f"<span class='mk mk-n'>{icon('x', 14)}</span>",
+        "p": f"<span class='mk mk-p'>{icon('euro', 14)}</span>", "w": f"<span class='mk mk-w'>{icon('warn', 14)}</span>"}
 
 
 def cell_html(text):
     t = E(text)
     t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+    t = re.sub(r"⚠\ufe0f?", MARK["w"], t)
+    for k, v in (("✅", MARK["y"]), ("❌", MARK["n"]), ("💶", MARK["p"])):
+        t = t.replace(k, v)
     return t.replace("❔", "<span class='qm'>?</span>")
 
 
@@ -110,8 +119,8 @@ def render_features(data):
 <div class="head"><h1>{L('Feature comparison', 'Functievergelijking')}</h1></div>
 <p class="langnote">{L(f'Business account features of GoDutch and 7 competitors, ordered from most to least important for sign-ups. The top {k} are shown; the other {n_more} are behind the button.',
                        f'Functies van zakelijke rekeningen van GoDutch en 7 concurrenten, van belangrijkst naar minst belangrijk voor aanmeldingen. De top {k} staat open; de andere {n_more} zitten achter de knop. De tabel is een samenvatting in het Engels, geen letterlijke brontekst.')}</p>
-<div class="card"><div class="legend2"><span>✅ {L('offered', 'aanwezig')}</span><span>❌ {L('not offered', 'niet aanwezig')}</span><span>💶 {L('paid extra', 'tegen betaling')}</span>
-<span><span class='qm'>?</span> {L('not stated on the pages read (unknown, not "no")', 'niet vermeld op de gelezen pagina’s (onbekend, niet "nee")')}</span><span>⚠️ {L('conflicting information', 'tegenstrijdige informatie')}</span>
+<div class="card"><div class="legend2"><span>{MARK['y']} {L('offered', 'aanwezig')}</span><span>{MARK['n']} {L('not offered', 'niet aanwezig')}</span><span>{MARK['p']} {L('paid extra', 'tegen betaling')}</span>
+<span><span class='qm'>?</span> {L('not stated on the pages read (unknown, not "no")', 'niet vermeld op de gelezen pagina’s (onbekend, niet "nee")')}</span><span>{MARK['w']} {L('conflicting information', 'tegenstrijdige informatie')}</span>
 <span>{L('"Pro+" = from that plan up. Prices per month, excl. VAT where stated.', '"Pro+" = vanaf dat abonnement. Prijzen per maand, excl. btw waar vermeld.')}</span></div>
 <div class="fwrap"><table class="ft"><thead><tr><th class='f'>{L('Feature (why it matters)', 'Functie (waarom het telt)')}</th>{head}</tr></thead>
 <tbody>{key_rows}</tbody><tbody class="more">{more_rows}</tbody></table></div>
