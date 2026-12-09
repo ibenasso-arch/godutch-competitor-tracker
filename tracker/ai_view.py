@@ -17,7 +17,47 @@ def share_rows(results):
             if r["signal"] == "ai_answers" and r["status"] == "OK" and r.get("data")}
 
 
+def otterly_card(snapshot, history, L, both, fmt):
+    """Share of voice from Otterly.AI, if its API key is set. Empty string if it has never run."""
+    r = snapshot["results"].get("Otterly.AI|ai_sov")
+    if not r:
+        return (f"<div class='card section'><div class='ch'><h2>{L('AI share of voice (Otterly.AI): not set up', 'AI share of voice (Otterly.AI): niet ingesteld')}</h2></div>"
+                f"<p class='small' style='margin:0'>{L('Save an Otterly API key as the GitHub secret <code>OTTERLY_API_KEY</code>; the next run fills this in.', 'Sla een Otterly-API-sleutel op als GitHub-secret <code>OTTERLY_API_KEY</code>; de volgende run vult dit in.')}</p></div>")
+    d = r.get("data")
+    warn = (f"<p class='small' style='color:var(--red)'>{L('Broken', 'Kapot')}: {E(r.get('reason', ''))}"
+            f"{L(' (showing the last numbers that worked)', ' (laatste werkende cijfers)') if d else ''}</p>") if r["status"] != "OK" else ""
+    if not d:
+        return f"<div class='card section'><div class='ch'><h2>AI share of voice (Otterly.AI)</h2></div>{warn}</div>"
+    top = max([b["share_of_voice"] or 0 for b in d["brands"]] + [1])
+    rows = "".join(
+        f"<tr class='{'us' if b['main'] else ''}' data-s='{both(b['brand'])}'><td>{E(b['brand'])}</td>"
+        f"<td style='min-width:160px'><div class='row'><span></span><b>{b['share_of_voice']}%</b></div>"
+        f"<div class='bar' style='margin:2px 0 0'><i style='width:{max(2, round(100 * (b['share_of_voice'] or 0) / top))}%'></i></div></td>"
+        f"<td>{b['coverage']}%</td><td>{b['mentions']}</td><td>{b['avg_position'] if b['avg_position'] is not None else '–'}</td></tr>"
+        for b in d["brands"])
+    pts = [(h["run_at"], h["ai_sov"]) for h in reversed(history[:30]) if h.get("ai_sov")]
+    trend = ""
+    if len(pts) > 1:
+        names = [b["brand"] for b in d["brands"][:6]]
+        dates = "".join(f"<th>{L(fmt(t, short=True), fmt(t, nl=True))}</th>" for t, _ in pts)
+        lines = "".join(f"<tr><td>{E(n)}</td>" + "".join(f"<td>{s.get(n, '–')}{'%' if n in s else ''}</td>" for _, s in pts) + "</tr>" for n in names)
+        trend = (f"<h3 style='margin:14px 0 6px'>{L('Trend per run', 'Trend per run')}</h3>"
+                 f"<div style='overflow-x:auto'><table><tr><th>{L('Bank', 'Bank')}</th>{dates}</tr>{lines}</table></div>")
+    sites = ", ".join(f"{E(s['domain'])} ({s['citations']})" for s in d.get("sites", [])) or "–"
+    return f"""<div class='card section'><div class='ch'><h2>{L('AI share of voice (Otterly.AI)', 'AI share of voice (Otterly.AI)')}</h2>
+<span class='muted small'>{E(d['report'] or '')} · {E(d['country'].upper())} · {E(d['from'])} – {E(d['to'])} · {d['prompts']} prompts</span></div>{warn}
+<table><tr><th>{L('Bank', 'Bank')}</th><th>{L('Share of voice', 'Share of voice')}</th><th>{L('In % of answers', 'In % van antwoorden')}</th><th>{L('Mentions', 'Vermeldingen')}</th><th>{L('Avg. position', 'Gem. positie')}</th></tr>{rows}</table>{trend}
+<p class='small'><b>{L('Most-cited sites', 'Meest geciteerde sites')}:</b> {sites}</p>
+<div class='note'>{L('From Otterly.AI, a paid tool (free 7-day trial) that asks ChatGPT, Google AI Overviews, Perplexity and others the prompts set up in Otterly every day, through the consumer products. The section below is the tracker’s own check through the assistants’ APIs.',
+                     'Van Otterly.AI, een betaalde tool (7 dagen gratis proef) die ChatGPT, Google AI Overviews, Perplexity en anderen elke dag de in Otterly ingestelde prompts stelt, via de consumentenproducten. Het deel hieronder is de eigen controle van de tracker via de API’s van de assistenten.')}</div></div>"""
+
+
 def render(snapshot, history, cfg, L, both, fmt):
+    sov = otterly_card(snapshot, history, L, both, fmt)
+    return sov + _render_answers(snapshot, history, cfg, L, both, fmt)
+
+
+def _render_answers(snapshot, history, cfg, L, both, fmt):
     ai = cfg.get("ai_answers")
     if not ai:
         return ""

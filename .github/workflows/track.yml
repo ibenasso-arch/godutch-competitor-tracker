@@ -43,6 +43,8 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
+          # optional: AI share of voice from Otterly.AI (paid tool, 7-day free trial). Missing = "not set up".
+          OTTERLY_API_KEY: ${{ secrets.OTTERLY_API_KEY }}
 
       - name: Save results to the repo (this also updates the dashboard)
         run: |

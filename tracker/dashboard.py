@@ -32,6 +32,7 @@ SIGNAL_LABEL = {
     "pricing": ("pricing", "prijzen"), "homepage": ("homepage", "homepage"), "app_store": ("app store", "app store"),
     "fee_document": ("fee document", "tarievenoverzicht"), "ranking": ("ranking", "ranking"),
     "comparison site": ("comparison site", "vergelijkingssite"), "ads": ("Google ads", "Google-advertenties"), "ai_answers": ("AI answers", "AI-antwoorden"),
+    "ai_sov": ("AI share of voice", "AI share of voice"),
 }
 OFFER_SOURCE = {  # where an offer was found, shown next to it under "Top competitor offers"
     "pricing": ("Source: pricing page", "Bron: prijspagina"), "homepage": ("Source: homepage", "Bron: homepage"),
@@ -372,6 +373,7 @@ FIELD_LABEL = {
     "promo": ("Promo line", "Promotieregel"), "rating": ("App rating", "App-score"), "version": ("App version", "Appversie"),
     "review": ("Review", "Review"), "ads_total": ("Ads (30 days)", "Advertenties (30 dagen)"), "ad": ("Ad", "Advertentie"),
     "spot": ("Comparison spot", "Plek op vergelijkingssite"), "ai_answer": ("AI answer", "AI-antwoord"),
+    "ai_sov": ("AI share of voice (Otterly)", "AI share of voice (Otterly)"),
 }
 
 
@@ -401,6 +403,10 @@ def data_rows(snapshot):
             for a in d.get("answers", []):
                 add("ai_answer", f"{a['q']} → named: {', '.join(a['brands']) or 'no bank'}; sources: "
                     + ", ".join(x["domain"] for x in a.get("sources", [])))
+        elif r["signal"] == "ai_sov":
+            for b in d.get("brands", []):
+                add("ai_sov", f"{b['brand']}: share of voice {b['share_of_voice']}%, in {b['coverage']}% of answers, "
+                    f"{b['mentions']} mentions ({d['from']} to {d['to']}, {d['country'].upper()})")
         elif r["signal"] == "ranking":
             for sp in d.get("ranking", []):
                 add("spot", f"#{sp.get('rank')} {sp.get('product', '')}" + (f" [{sp['badge']}]" if sp.get("badge") else "")

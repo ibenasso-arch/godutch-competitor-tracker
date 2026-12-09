@@ -292,6 +292,13 @@ def diff(src, old, new):
             if a["q"] in was and was[a["q"]] != ("GoDutch" in a["brands"]):
                 ch.append({"type": "ai", "text": f"GoDutch {'now named' if not was[a['q']] else 'no longer named'} for: “{a['q']}”"})
         return ch
+    if src["signal"] == "ai_sov":  # Otterly share of voice moved by 2+ points for a bank
+        was = {b["brand"]: b["share_of_voice"] for b in o.get("brands", [])}
+        for b in n["brands"]:
+            before, now_ = was.get(b["brand"]), b["share_of_voice"]
+            if before is not None and now_ is not None and abs(now_ - before) >= 2:
+                ch.append({"type": "ai", "text": f"AI share of voice {b['brand']}: {before}% → {now_}%"})
+        return ch
     if src["signal"] == "ads":
         if not o.get("seen"):
             return ch  # first run with ads: nothing to compare against yet
@@ -361,7 +368,11 @@ def run():
     import ai_answers  # one source per AI assistant whose API key is set
     sources += [{"competitor": n, "signal": "ai_answers", "link": a.get("link", ""), "via": f"{n} API ({a['model']}, web search on)"}
                 for n, a in ai_answers.configured(cfg)[0]] if cfg.get("ai_answers") else []
-    prev = json.loads(LATEST.read_text()) if LATEST.exists() else {"results": {}}
+    import otterly  # paid AI share-of-voice tool: only when its API key is set
+    if otterly.is_set_up():
+        sources.append({"competitor": "Otterly.AI", "signal": "ai_sov", "link": "https://app.otterly.ai",
+                        "via": "Otterly.AI API (AI share of voice)"})
+    prev =json.loads(LATEST.read_text()) if LATEST.exists() else {"results": {}}
     history = json.loads(HISTORY.read_text()) if HISTORY.exists() else []
     run_at = now()
 
@@ -369,6 +380,7 @@ def run():
     pages = fetch_pages([s for s in sources if "url" in s and allowed[s["url"]] and not is_pdf(s) and s["signal"] != "ads"])
     ad_pages = ads.fetch_ads([s for s in sources if s["signal"] == "ads" and allowed[s["url"]]])
     ai_pages = ai_answers.collect(cfg) if any(s["signal"] == "ai_answers" for s in sources) else {}
+    sov = otterly.collect(cfg) if otterly.is_set_up() else (None, None)
     for s in sources:
         if "url" in s and allowed[s["url"]] and is_pdf(s):
             pages[s["url"]] = fetch_pdf(s["url"])
@@ -409,6 +421,9 @@ def run():
             elif s["signal"] == "ai_answers":
                 data, err = ai_pages[s["competitor"]]
                 problem = f"AI assistant did not answer ({err})" if err else None
+            elif s["signal"] == "ai_sov":
+                data, err = sov
+                problem = f"Otterly.AI: {err}" if err else None
             elif not allowed[s["url"]]:
                 data, problem = None, "robots.txt does not allow automated visits to this page; replace the source"
             elif s["signal"] == "ads":
@@ -461,6 +476,8 @@ def run():
         "newly_broken": newly_broken,
         "changes": changes,
         "ai_share": ai_share(results),  # per bank: [answers naming it, answers], for the trend chart
+        "ai_sov": otterly.share(sov[0]) if sov[0] and "Otterly.AI|ai_sov" in results
+                  and results["Otterly.AI|ai_sov"]["status"] == "OK" else {},  # Otterly: {bank: share of voice %}
     })
     HISTORY.write_text(json.dumps(history[:200], ensure_ascii=False, indent=1))
 
