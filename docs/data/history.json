@@ -1,5 +1,456 @@
 [
  {
+  "run_at": "2026-12-09T22:00:56+00:00",
+  "first_run": false,
+  "ok": 31,
+  "broken": 0,
+  "newly_broken": [],
+  "changes": [
+   {
+    "competitor": "bunq",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Easy for expats” — Easiest way for me to set up a bank account with only a rental contract. Easy to use and manage child account as well"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "app_store",
+    "key": false,
+    "type": "rating",
+    "text": "App rating 4.41 → 4.4"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "release",
+    "text": "New app version 6.20.1 → 6.20"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “.” — Stop met die reclame berichten op de app !!! Zeer irritant"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 3★ review: “Af en bijschrijvingen” — Ing geeft geen af en bijschrijving weer Rabo wel"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Technology” — Completed day by day difficult to open a account using app waste of time technology not suits for everywhere . Something need human hands ."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 4★ review: “Particuliere klant” — ING altijd goed"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “GoDutch: rekening - Open gratis rekening”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Open een zakelijke rekening - Zakelijk aa...”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “IPO: meaning and definition | bunq”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Geef Bedrijfspassen aan je Stel individuele limieter in en zie elke uitgave live”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Open een zakelijke rekening - Bankrekening voor zzp'ers”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Dividend: betekenis en definitie”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Een Zakelijke in 5 minuten rekering in 5 min”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Meld 5 minuten je in aan Je geld beschermd tot €100K”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Een zakel Je geld beschermd tot €100K”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke rekening aanvragen - Vraag binnen 5 minuten aan”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “€250 voor bv's”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Pensioensparen bij Knab - Slim pensioen opbouwen”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “€250 en 6 mnd gratis voor bv's”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Bedoel je misschien Knab? - Het 1e jaar gratis”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Open je bv-rekening binnen 5 minuten Da's knab kiezen voor Knab”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Nu 6 maanden gratis”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “ontvangen tijdelijk €250”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “500 gratis transacties p/j - Nu het 1e jaar gratis”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke rekening openen”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Card: de ultra-premium kaart voor ondernemers | Qonto”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Instant SEPA-overboekingen - Online overboekingen 24/7”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke rekening voor vereniging of stichting”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “De ideale rekening voor KMO's - Creëer uw IBAN in 10 minuten”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Open je gratis bankrekening - €250 welkomstbonus”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “De ideale rekening voor KMO's - Eenvoudige zakelijke rekening”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Slim starten, gratis - Slim. Digitaal. Gratis - Alle essentials. Gratis”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Facturen beheren zonder gedoe - Moeiteloze boekhouding”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Banking Online Pentru Afaceri - Cont De Business Online”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Open business account online - Business account opening”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Irish business bank account - Small business bank account”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke Rekeningen - Revolut Business”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Smart Payment Processing - All-in- one Merchant Services”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Foreign currency bank account”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Revolut Business Bank - Open an account in minutes”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Multicurrency business account - Business VISA cards”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Multi-currency Account - Foreign Currency Bank Account”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Business banking - Business account”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Creeaza Facturi Online - Emite Facturi Pentru Firma”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Prepaid Corporate Cards - Physical and Virtual Cards”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Ceska Podnikatelska Banka - Oteviete Si Uéet Do Par Minut”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Prepaid expense cards - Revolut Business Bank”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Eenvoudige Factuurgenerator - Maak Facturen In Eén Tik”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Facturatie inbegrepen”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Ligt er kapitaal van je bedrijf te slapen?”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “IBAN in slechts 72 uur - Uw financiën met de Finom-app”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “on Beleg in EUR of USD”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Hypotheek voor zzp'ers - Voor starters doorstromers”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke autoverzekering”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Nu tijdelijk €100 cadeau - Zakelijke rekening openen”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Rood staan - Zakelijk Krediet - Bereken nu je mogelijkheden”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke rekening verplicht? - ZZP rekening va € 0 per maand”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Doorlopend Krediet aanvragen - Eenvoudig online aanvragen”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Starterspakket aanvragen? - Boost je start: €150 cashback”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “ING zakelijke autoverzekering - Stap over: €40 cashback”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “ING Zakelijke Autoverzekering?”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Geen pinapparaat meer nodig - De pinoplossing voor zzp’ers”"
+   }
+  ],
+  "ai_share": {}
+ },
+ {
   "run_at": "2026-12-09T17:34:25+00:00",
   "first_run": false,
   "ok": 31,
