@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: "3 13 * * *"  # every morning at 05:03 San Francisco (PST, UTC-8) = 14:03 Amsterdam. Minute 3, not :00, because GitHub
                             # drops or delays on-the-hour runs. In summer (PDT) this becomes 06:03 SF unless changed to "3 12 * * *".
+    # Two one-off extra runs before the case deadline (10 Dec 09:00 PT), as a margin in case GitHub delays or skips one.
+    # They match only these dates; remove them after 10 Dec.
+    - cron: "17 20 9 12 *"  # 9 Dec, 20:17 UTC = 12:17 San Francisco
+    - cron: "17 3 10 12 *"  # 10 Dec, 03:17 UTC = 9 Dec 19:17 San Francisco
   workflow_dispatch: {}     # the dashboard's "Run now" button opens this: GitHub > Actions > Run workflow
 
 permissions:
