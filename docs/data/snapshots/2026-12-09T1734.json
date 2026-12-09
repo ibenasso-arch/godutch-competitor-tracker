@@ -1,0 +1,4215 @@
+{
+ "run_at": "2026-12-09T17:34:25+00:00",
+ "results": {
+  "GoDutch|pricing": {
+   "status": "OK",
+   "data": {
+    "headline": "Fair pricing for every business",
+    "prices": [
+     "€0",
+     "€0.12",
+     "€0.25",
+     "€0.40",
+     "€0.50",
+     "€1",
+     "€1.00",
+     "€100",
+     "€12",
+     "€180",
+     "€2.50",
+     "€24",
+     "€29",
+     "€49",
+     "€5",
+     "€5.00",
+     "€54"
+    ],
+    "offers": [
+     "0.5% cashback on all card spending",
+     "1.0% cashback on all card spending",
+     "Cashback on spending —",
+     "How does cashback work?"
+    ],
+    "onboarding": [
+     "Free account within 1 working day"
+    ],
+    "promo_lines": [
+     "To get started quickly and for free",
+     "Free account within 1 working day",
+     "Free virtual Mastercard",
+     "Everything in Free +",
+     "0.5% cashback on all card spending",
+     "2.84% return with Treasury",
+     "1.0% cashback on all card spending",
+     "4.44% return in GBP with Treasury",
+     "Free Starter Pro Max",
+     "Cashback on spending —",
+     "0.5% unlimited 1.0% unlimited",
+     "KYC, KYB, AML free free free free",
+     "Free virtual Mastercards 1 1 10 100",
+     "Free physical Mastercards —",
+     "Read and pay invoices automatically free to try 5 25 100",
+     "Scan and process receipts free to try 10 50 250",
+     "Store receipts and invoices free to try 10 50 250",
+     "Match receipts and transactions automatically free to try",
+     "Send invoices for free free to try 3 10 50",
+     "Payment links on the invoice free to try 3 10 50",
+     "Payment requests (“Tikkie”) free to try 3 10 50",
+     "Exchange currency at mid-market rates (per exchange) €5 + 0.3% €5 + 0.3% €5 + 0.3% €5 + 0.3%",
+     "Sole proprietorship (freelancer)",
+     "Cash withdrawals at ATMs outside the SEPA area** 2% 2% 2% 2%",
+     "Card payments for goods and services in shops or remotely outside the eurozone** 2% 2% 2% 2%",
+     "The subscriptions for foundations, HoA's, and other associations are subject to a 0% VAT rate.",
+     "Can I start with the free plan?",
+     "Yes, you can move to a different plan at any time. You keep the same account; only the features and limits change with your new plan.",
+     "Yes, all prices exclude VAT. For foundations, owners' associations (VvE) and associations, the subscription falls under the 0% VAT rate.",
+     "How does cashback work?",
+     "Freelancer account"
+    ],
+    "text_hash": "d4a73158d142",
+    "chars": 15282
+   },
+   "competitor": "GoDutch",
+   "signal": "pricing",
+   "via": null,
+   "url": "https://godutch.com/en/pricing"
+  },
+  "GoDutch|app_store": {
+   "status": "OK",
+   "data": {
+    "app_name": "GoDutch - Zakelijke Rekeningen",
+    "rating": 4.21,
+    "rating_count": 39,
+    "version": "3.0.21",
+    "reviews": [
+     {
+      "id": "14883056296",
+      "rating": 1,
+      "date": "2026-12-07",
+      "title": "Cannot access my account anymore",
+      "text": "I am unable to access my old phone number and there is no way of restoring my account even after discussing it with customer support. The fact that they still use SMS verification as a bank is shocking and quite frankly is very high risk given the fact that phone numbers can be cloned. Do not recommend."
+     },
+     {
+      "id": "14738874684",
+      "rating": 1,
+      "date": "2026-11-01",
+      "title": "Terug storten",
+      "text": "Kan niet eens knopje storten op rekening. Of geld terug storten. Alles moet handmatig. Kan niet eens op de app Iban kopiëren"
+     },
+     {
+      "id": "14661635702",
+      "rating": 5,
+      "date": "2026-10-13",
+      "title": "Gaat goed zo!",
+      "text": "Lekker snel allemaal en veilig!"
+     },
+     {
+      "id": "14301186258",
+      "rating": 5,
+      "date": "2026-07-14",
+      "title": "Goedkope bank voor zaken",
+      "text": "Goede prijs voor veel features. Ben blij."
+     },
+     {
+      "id": "14142806704",
+      "rating": 5,
+      "date": "2026-06-04",
+      "title": "I like the app",
+      "text": "Great experience with GoDutch! My personal account was opened within just 1 business day, and the entire onboarding process was smooth, straightforward, and efficient. The app is gezellig . Highly recommended!"
+     },
+     {
+      "id": "14040855362",
+      "rating": 5,
+      "date": "2026-05-08",
+      "title": "Bonnen scannen werkt top",
+      "text": "Handig. Als ik heb betaald, maak ik een foto van het bonnetje en deze wordt gelijk aan de betaling gelinkt. Vervolgens komt de betaling incl bon in Moneybird te staan. Ideaal!"
+     },
+     {
+      "id": "14040813965",
+      "rating": 5,
+      "date": "2026-05-08",
+      "title": "Billpay",
+      "text": "Billpay feature is a game changer"
+     },
+     {
+      "id": "13956755652",
+      "rating": 5,
+      "date": "2026-04-14",
+      "title": "App",
+      "text": "Very happy with my switch to GoDutch. No readers, no slow onboarding but just quick access to everything I need from an account. Great for me!"
+     },
+     {
+      "id": "13942431030",
+      "rating": 5,
+      "date": "2026-04-10",
+      "title": "Fast and great customer support",
+      "text": "Fast opening of the account and amazing human support on all questions!"
+     },
+     {
+      "id": "13942195383",
+      "rating": 5,
+      "date": "2026-04-10",
+      "title": "Fijne app!",
+      "text": "Gebruik het nu al twee jaar, ontzettend makkelijk te gebruiken en fijne lage kosten. Misde in het begin wat features maar er komen elke maand goed werkende functionaliteiten bij."
+     },
+     {
+      "id": "13638873793",
+      "rating": 2,
+      "date": "2026-01-15",
+      "title": "Fake reviews?",
+      "text": "Volgens mij zijn dit geen echte reviews. Ik heb deze bank nu net een maand en de ervaring is niet echt wauw. Heb spijt dat ik van KNAB ben overgegaan. Naast dat GoDutch de enige bank van Nederland is die geen iDEAL ondersteund (met alle gevolgen van dien) werkt de app helemaal niet fijn. Er wordt te veel geleund op sms verificatie en de functie om betalingen te laden via scan van bestand of foto heeft nog een boel ontwikkeling nodig."
+     },
+     {
+      "id": "12726552467",
+      "rating": 5,
+      "date": "2025-06-02",
+      "title": "Great experience",
+      "text": "Finally! A banking service that is quick, safe and green. This is the future of banking."
+     },
+     {
+      "id": "12653102247",
+      "rating": 5,
+      "date": "2025-05-13",
+      "title": "Nice app",
+      "text": "The app was totally worth of waiting, good job of the developers!"
+     },
+     {
+      "id": "12651331817",
+      "rating": 5,
+      "date": "2025-05-13",
+      "title": "Goede & duidelijke app!",
+      "text": "Een gebruiksvriendelijke app met de belangrijke functies duidelijk en overzichtelijk gepresenteerd. Het design ziet er goed uit en de inhoud is sterk. Kortom: uitstekend werk."
+     },
+     {
+      "id": "12651191094",
+      "rating": 5,
+      "date": "2025-05-13",
+      "title": "Amazing app",
+      "text": "Works really well, love it!"
+     }
+    ]
+   },
+   "competitor": "GoDutch",
+   "signal": "app_store",
+   "via": null,
+   "url": "https://apps.apple.com/nl/app/id6745019017"
+  },
+  "Bank.nl ZZP|ranking": {
+   "status": "OK",
+   "data": {
+    "ranking": [
+     {
+      "rank": 1,
+      "product": "ABN AMRO Zakelijke Rekening",
+      "brand": "ABN AMRO",
+      "badge": "",
+      "detail": "Nieuwe als zakelijke klant bij ABN AMRO? Dan zijn de eerste 12 maanden gratis. Er is keuze uit 3 pakketten: Volop Ondernemen Slim, Volop Ondernemen Ambitieus of Volop Ondernemen Grenzeloos."
+     },
+     {
+      "rank": 2,
+      "product": "ING Zakelijke Rekening",
+      "brand": "ING",
+      "badge": "ACTIE: Nu 6 maanden gratis + € 200 cashback",
+      "detail": "Speciaal voor startende ondernemers is er het ING Starterspakket. Profiteer de eerste 6 maanden van gratis Startersvoordelen en kom in aanmerking voor € 200 cashback."
+     },
+     {
+      "rank": 3,
+      "product": "Revolut Business Basic",
+      "brand": "Revolut",
+      "badge": "",
+      "detail": "Open tussen 15 september 2026 en 15 november 2026 een Revolut Business-account en activeer Sparen om de eerste 3 maanden in aanmerking te komen voor 5,25% rente tot € 100.000."
+     }
+    ],
+    "godutch_rank": null
+   },
+   "competitor": "Bank.nl ZZP",
+   "signal": "ranking",
+   "via": "Bank.nl: ZZP account comparison (featured spots)",
+   "url": "https://www.bank.nl/bankrekening/zzp-rekening/"
+  },
+  "Bank.nl business|ranking": {
+   "status": "OK",
+   "data": {
+    "ranking": [
+     {
+      "rank": 1,
+      "product": "ABN AMRO Volop Ondernemen Slim",
+      "brand": "ABN AMRO",
+      "badge": "Eerste 12 maanden gratis",
+      "detail": ""
+     },
+     {
+      "rank": 2,
+      "product": "Knab Zakelijk",
+      "brand": "Knab",
+      "badge": "Meest Gekozen Pakket",
+      "detail": "Open online in 5 minuten en betaal de eerste 12 maanden helemaal niets! De meest gekozen bank voor zzp’ers."
+     },
+     {
+      "rank": 3,
+      "product": "Revolut Business Basic",
+      "brand": "Revolut",
+      "badge": "",
+      "detail": "Zakelijk bankieren voor ieder project met Revolut Business. Rekeningen, kaarten, valuta, uitgaven en betalingsinfrastructuur in één platform. Om ondernemers te helpen schalen zonder limiet."
+     },
+     {
+      "rank": 4,
+      "product": "Finom Solo",
+      "brand": "Finom",
+      "badge": "",
+      "detail": "Open nu een zakelijke rekening en krijg de eerste 5 maanden 5,00% rente op de zakelijke spaarrekening."
+     }
+    ],
+    "godutch_rank": null
+   },
+   "competitor": "Bank.nl business",
+   "signal": "ranking",
+   "via": "Bank.nl: business account comparison (featured spots)",
+   "url": "https://www.bank.nl/bankrekening/zakelijke-rekening/"
+  },
+  "bunq|pricing": {
+   "status": "OK",
+   "data": {
+    "headline": "Vergelijk zakelijke bunq abonnementen",
+    "prices": [
+     "€0.00",
+     "€1.000",
+     "€13.99",
+     "€23.99",
+     "€7.99"
+    ],
+    "offers": [],
+    "onboarding": [],
+    "promo_lines": [
+     "Start gratis, of kies een abonnement vanaf €7,99 per maand.",
+     "Betaal overal met een fysieke pas · Geef geld uit in het buitenland tegen de echte Mastercard-koers + 0,5%",
+     "Free Business",
+     "Open je rekening in een paar minuten · Verdien vandaag al rente op je spaargeld",
+     "Ontdek bunq Free",
+     "Hoe je bankzaken en belastingen beheert als freelancer in Europa",
+     "Freelancen geeft je vrijheid, maar ook financiële complexiteit. Zo vereenvoudig je je bankzaken en belastingen over grenzen, klanten en valuta heen.",
+     "Voorwaarden van toepassing. Prijzen, inbegrepen functies en beschikbaarheid kunnen per land, rechtsvorm en abonnement verschillen. Check de nieuwste abonnementsvoorwaarden voordat je een zakelijke rekening opent."
+    ],
+    "text_hash": "f63be92e3d94",
+    "chars": 4458
+   },
+   "competitor": "bunq",
+   "signal": "pricing",
+   "via": null,
+   "url": "https://www.bunq.com/nl-nl/business/plans"
+  },
+  "bunq|homepage": {
+   "status": "OK",
+   "data": {
+    "headline": "Zakelijk bankieren zonder gedoe",
+    "prices": [
+     "€100.000",
+     "€13.99",
+     "€23.99",
+     "€50",
+     "€7.99"
+    ],
+    "offers": [],
+    "onboarding": [
+     "Open je rekening in 5 minuten. Meerdere IBANs, realtime teamuitgaven en geautomatiseerde boekhouding in één app."
+    ],
+    "promo_lines": [
+     "Begin gratis als eenmanszaak",
+     "Ontdek bunq voor freelancers",
+     "Verdeel je geld over 25 bankrekeningen · Betaal 20% minder op aandelenhandel**",
+     "bunq Free Business",
+     "Jouw gratis zakelijke rekening.",
+     "Open je rekening in een paar minuten · Verdien vandaag al rente op je spaargeld",
+     "Ontdek bunq Free"
+    ],
+    "text_hash": "fbc81226d7ee",
+    "chars": 8241
+   },
+   "competitor": "bunq",
+   "signal": "homepage",
+   "via": null,
+   "url": "https://www.bunq.com/nl-nl/business"
+  },
+  "bunq|app_store": {
+   "status": "OK",
+   "data": {
+    "app_name": "bunq",
+    "rating": 4.39,
+    "rating_count": 38170,
+    "version": "32.10.0",
+    "reviews": [
+     {
+      "id": "14879544904",
+      "rating": 3,
+      "date": "2026-12-06",
+      "title": "Rente",
+      "text": "Er wordt veel reclame gemaakt met de hoge rente, maar in de praktijk heb je gewoon iets van 1,5% rente, helemaal niet zo veel meer dan bij andere banken (was paar jaar terug wel echt meer 2,5%). Verder is contact met de klantenservice erg moeizaam. Een echt mens spreken lukt lastig. \nDe app werkt verder wel prima maar waar ik de bank vroeger vanwege de hoge rente en de makkelijke app zou aanraden weet ik niet of ik dat nu nog steeds zou doen.\n\nVerder zit er ook een soort rad van fortuin in de app waarmee je geld kan terugkrijgen ofzo. Echt why? Geef me gewoon rente en plant bomen als ik geld uitgeef, maar als ik wil gokken doe ik dat wel ergens anders."
+     },
+     {
+      "id": "14879410695",
+      "rating": 5,
+      "date": "2026-12-06",
+      "title": "Super",
+      "text": "Bunq is het beste bank van Nederland vind ik"
+     },
+     {
+      "id": "14866627806",
+      "rating": 3,
+      "date": "2026-12-03",
+      "title": "Er gaat nog teveel fout hier en daar",
+      "text": "Regelmatig problemen met fysieke kaart als met apple pay, aangezien beiden regelmatig geweigerd worden op apparayen van CCV"
+     },
+     {
+      "id": "14861607489",
+      "rating": 5,
+      "date": "2026-12-02",
+      "title": "Excelente",
+      "text": "Es el mejor banco que eh tenido"
+     },
+     {
+      "id": "14858493630",
+      "rating": 5,
+      "date": "2026-12-01",
+      "title": "Account",
+      "text": "It’s real my account got opened less than 5 min"
+     },
+     {
+      "id": "14846848538",
+      "rating": 1,
+      "date": "2026-11-28",
+      "title": "Shame, 305 euro for withdrawing 300 dollars that’s about 30 euro fee",
+      "text": "Shame, 305 euro for withdrawing 300 dollars that’s about 30 euro fee"
+     },
+     {
+      "id": "14840235217",
+      "rating": 1,
+      "date": "2026-11-27",
+      "title": "Support",
+      "text": "Most stupid app and service. I try to open the account. Looking for some help because have some questions. But help you can get only from the app which is not working before registration ???? How is it possible??? Phone calls, online chat or whatever thru the app.  On email they not answering…."
+     },
+     {
+      "id": "14836503859",
+      "rating": 5,
+      "date": "2026-11-26",
+      "title": "Great",
+      "text": "Een echte aanrader"
+     },
+     {
+      "id": "14832831206",
+      "rating": 1,
+      "date": "2026-11-25",
+      "title": "Login impossible",
+      "text": "Besides the icky idea of “verification” with a selfie, this doesn’t even work anymore. The app only takes half the face, no manual adjustment possible, because, intelligent features, and consequently fails."
+     },
+     {
+      "id": "14824782609",
+      "rating": 2,
+      "date": "2026-11-23",
+      "title": "Transacties via app te traag om adequaat te reageren bij beleggingen",
+      "text": "Kopen en verkopen in de app gaat veel te langzaam. Zit minuten tussen, niet geschikt om te speculeren."
+     },
+     {
+      "id": "14821165062",
+      "rating": 5,
+      "date": "2026-11-22",
+      "title": "banca perfecta",
+      "text": "top top top"
+     },
+     {
+      "id": "14815925057",
+      "rating": 3,
+      "date": "2026-11-21",
+      "title": "Goed app, maar…!!",
+      "text": "Ik ben al een jaar of 7 tevreden bunq gebruiker, maar wat zeer vervelend blijft is dat je bij elke auto incasso moet aangeven of je de betaling eenmalig wilt accepteren of automatisch. Maak aub een menu optie waarbij je automatisch betalen in of uit kunt schakelen. Ik doe automatische incasso’s altijd handmatig accepteren, dus ik moet nu altijd extra keuzes maken omdat Bunq mij bij elke betaling blijft vragen of ik eenmalig wil accepteren of automatisch"
+     },
+     {
+      "id": "14815426939",
+      "rating": 5,
+      "date": "2026-11-20",
+      "title": "Zeker een aanrader!!",
+      "text": "Zeer handig en snel. Ben erg tevreden met deze diensten"
+     },
+     {
+      "id": "14799267209",
+      "rating": 5,
+      "date": "2026-11-16",
+      "title": "Snel en makkelijk",
+      "text": "Zeer tevreden over de app en de bunq bank zelf hoe ze werken! Aanrader"
+     },
+     {
+      "id": "14790641123",
+      "rating": 1,
+      "date": "2026-11-14",
+      "title": "Rente?",
+      "text": "Ik zet geld op de spaarrekening en krijg geen rente?"
+     },
+     {
+      "id": "14785290795",
+      "rating": 1,
+      "date": "2026-11-13",
+      "title": "Waardeloos",
+      "text": "Tijdens aanmelden onmogelijk om je gegevens aan te passen of ergens vanaf te zien. Je moet heel de mallemolen invullen om pas daarna te kunnen annuleren"
+     },
+     {
+      "id": "14781566275",
+      "rating": 5,
+      "date": "2026-11-12",
+      "title": "Best Bank Ever!!!",
+      "text": "Niets op aan te merken, bij deze bank is privacy ècht belangrijk en kan je makkelijk geld verdienen.\nHoe laag je inzet ook is….🙏🏻❤️"
+     },
+     {
+      "id": "14768628656",
+      "rating": 5,
+      "date": "2026-11-08",
+      "title": "Leuk !!",
+      "text": "Top app"
+     },
+     {
+      "id": "14765824020",
+      "rating": 5,
+      "date": "2026-11-08",
+      "title": "M",
+      "text": "Makkelijker en sneller kan niet"
+     },
+     {
+      "id": "14761145437",
+      "rating": 2,
+      "date": "2026-11-07",
+      "title": "Reken je rijk",
+      "text": "Hele mooie Applicatie. Het uitloggen zit wat te diep weg.  Dit zou nog op de homepage kunnen."
+     },
+     {
+      "id": "14760671061",
+      "rating": 2,
+      "date": "2026-11-07",
+      "title": "GRATIS",
+      "text": "Ik heb dus toch maar een Bunq rekening geopend, want 3.11% rente is veel, ik wil de rekening alleen maar sparen gebruiken, maar je wordt gedwongen om BUNQ CORE te gebruiken, kosten € 3,99 dus het is NIET GRATIS?                    Of is het mogelijk om wel gratis te sparen ? Voel mij een beetje bedonderd"
+     },
+     {
+      "id": "14749556910",
+      "rating": 1,
+      "date": "2026-11-04",
+      "title": "Gelokt",
+      "text": "Ik werd gelokt met 15 euro en u krijgt pas maar direct had ik een verzekering afgesloten 😳"
+     },
+     {
+      "id": "14745617595",
+      "rating": 1,
+      "date": "2026-11-03",
+      "title": "Get rid of addictive UX",
+      "text": "I’m a client for a long time, and it really makes me reconsider if I should stay a client due to the addictive user experience with the wheel and then the incentives to increase your savings by depositing an x amount etc. You’re a bank and your job is to behave like a bank, we don’t need another addictive app. We need a transparent easy to use bank app. It feels like Bunq doesn’t really care about its customers with these “new features”. 1 star for disappointment."
+     },
+     {
+      "id": "14744730579",
+      "rating": 1,
+      "date": "2026-11-02",
+      "title": "Waardeloze klantenservice",
+      "text": "Rekening bevroren omdat ik er een groot bedrag op had gestort. Onmogelijk om een mens te spreken. Je wordt van chatbot naar chatbot gestuurd die met allemaal emojis je proberen te helpen. Het werkt voor geen meter. Ben in de problemen met mijn huurbaas gekomen hierdoor. Nooit meer bunq"
+     },
+     {
+      "id": "14742980401",
+      "rating": 3,
+      "date": "2026-11-02",
+      "title": "Excellent",
+      "text": "Good i enjoyed"
+     },
+     {
+      "id": "14740977692",
+      "rating": 2,
+      "date": "2026-11-02",
+      "title": "Too good to be true",
+      "text": "Ze locken je in met beloftes over rente etc. ze sturen het pasje maar niemand vertelt je dat ze deze dienst voor 18€ per maand verlenen pas dan kom je erachter dat je ook gratis account kan hebben en dat je het pasje dus niet meer kan gebruiken maar is ook niet nodig dus ja eerlijk zijn ze niet geweest."
+     },
+     {
+      "id": "14731540628",
+      "rating": 4,
+      "date": "2026-10-30",
+      "title": "Esthetisch geweldig, maar laat qua service wensen te over.",
+      "text": "Bunq staat qua gebruikersgemak en interface stijf aan kop. Echter…. Het rentepercentage van 3,11 is ondoorgrondelijk, de cashback spins creëren fomo irritatie en de aankoop van coins zijn ronduit schandalig duur met niet vermelde 3,5% kosten bovenop de wel netjes gemelde 0,25% kosten. Dus tsja hoeveel sterren geef je dan!? Nou vooruit we ronden de 3,5 af naar boven."
+     },
+     {
+      "id": "14730755146",
+      "rating": 1,
+      "date": "2026-10-30",
+      "title": "Geef NOOIT je data aan Bunq: je komt er nooit meer weg!",
+      "text": "I want Bunq to close my account forever, to delete all my data also my selfie and to write me that everything I ask for is done, Helaas dit is technisch niet mogelijk. Bunq maakt t heel makkelijk om toe te treden but ‘you can never leave’…"
+     },
+     {
+      "id": "14723299005",
+      "rating": 1,
+      "date": "2026-10-28",
+      "title": "Net wealth",
+      "text": "Make this an option to turn off. It’s so confronting, we aren’t all stock traders and crypto bros"
+     },
+     {
+      "id": "14716578003",
+      "rating": 5,
+      "date": "2026-10-26",
+      "title": "Zeer tevreden",
+      "text": "Je kunt alles zelf regelen en lage kosten. Automatisch afschrijven zelf bepalen op het moment of het schikt."
+     },
+     {
+      "id": "14710325465",
+      "rating": 5,
+      "date": "2026-10-25",
+      "title": "De juiste bank",
+      "text": "Gemakkelijk geld overmaken en sparen. Goede rente 👍"
+     },
+     {
+      "id": "14707113431",
+      "rating": 5,
+      "date": "2026-10-24",
+      "title": "Love it",
+      "text": "Honestly, really easy and reliable bank. I have bunq elite for students and I’ve won a few back and it’s clearer than my old bank sooo loving it"
+     },
+     {
+      "id": "14705952837",
+      "rating": 3,
+      "date": "2026-10-24",
+      "title": "Vernieuwing of juist niet",
+      "text": "Schermen met hoge rentes die uiteindelijk niet waar gemaakt worden. Wees eens duidelijker zonder dat je kleine lettertjes mag lezen."
+     },
+     {
+      "id": "14700515307",
+      "rating": 2,
+      "date": "2026-10-23",
+      "title": "Floodloads of updates upon updates",
+      "text": "Please stop updating the app so damn much. Changing the ux interface every fortnight does not help any customer. What’s more, many people nowadays have screen setting protections and third party apps that block the app store to minimize screen time. So everytime your cutesy little update needs me to access the App Store, I can’t access my own bank accounts on the go. Clearly a company with too many developers and far too many little people with any idea about the real consumer"
+     },
+     {
+      "id": "14686521700",
+      "rating": 1,
+      "date": "2026-10-19",
+      "title": "bunq is zijn identiteit kwijt",
+      "text": "Ooit was ik een groot fan van bunq. De hoge rentes en handige tools maakten het een aantrekkelijke bank. Inmiddels behoren de rentes tot de laagste, als je het ingewikkelde rentesysteem buiten beschouwing laat waarbij je telkens in een ander ‘hokje’ terechtkomt.\n\nOok andere voordelen zijn naar de achtergrond verdwenen. Bomen planten, cashback en punten sparen voor mooie kortingen: het lijkt allemaal verleden tijd. In plaats daarvan moet je nu aan een of ander rad draaien om uiteindelijk vrijwel niets te winnen. Het kost tijd, maar levert nauwelijks iets op.\n\nDaarnaast kun je via bunq beleggen in crypto en aandelen, maar tegen extreem hoge tarieven in vergelijking met bijvoorbeeld DEGIRO. Ik vind dat ronduit zorgwekkend en het voelt voor mij bijna als een scam. Veel mensen realiseren zich niet hoeveel impact al die kleine kosten op de lange termijn hebben op hun rendement.\n\nOok de beloofde 24/7 hulp stelt teleur. Je kunt gebruikmaken van een AI-tool en een SOS-knop, maar daadwerkelijk 24/7 een medewerker kunnen spreken is er niet bij. Dat is niet de service die je van een bank mag verwachten.\n\nHet is jammer om te zien hoe bunq zijn identiteit lijkt te hebben verloren. Wat ooit een innovatieve bank was met aantrekkelijke voordelen, voelt nu steeds meer als een platform dat vooral probeert geld te verdienen aan zijn eigen klanten."
+     },
+     {
+      "id": "14685284779",
+      "rating": 1,
+      "date": "2026-10-19",
+      "title": "wilde een rekening openen maar het wordt je zo moeilijk gemaakt ben er drie uur mee bezig geweest",
+      "text": "alles met alles een schijt bank niemand die je kan  helpen niks werkt bar bare bare jammer was graag klant geworden"
+     },
+     {
+      "id": "14685147437",
+      "rating": 5,
+      "date": "2026-10-19",
+      "title": "Ideale bank voor ons hele gezin!!!",
+      "text": "Wij gebruiken bunq inmiddels al jaren met het complete gezin en zijn ontzettend tevreden. Ik kan dan ook niet begrijpen dat ik zoveel negatieve reviews er tussen zie staan De app werkt snel, overzichtelijk en maakt het beheren van gezamenlijke rekeningen en spaarpotjes super eenvoudig. Het geeft rust en overzicht in onze dagelijkse financiën. Zeker een aanrader voor gezinnen die gemak zoeken!"
+     },
+     {
+      "id": "14679522813",
+      "rating": 5,
+      "date": "2026-10-17",
+      "title": "Good",
+      "text": "Good"
+     },
+     {
+      "id": "14674220952",
+      "rating": 1,
+      "date": "2026-10-16",
+      "title": "Do Not Use! Most atrocious service I have ever come across.",
+      "text": "Absolutely horrendous service. Forcibly took money out of my account after I returned an item, leaving me without the item and without my money. Locked me out of my account, rendering me unable to log in on a new device, and if you have any complaints you’ll get to talk to a chatbot who doesn’t know diddly squat. Absolutely useless."
+     },
+     {
+      "id": "14674217152",
+      "rating": 2,
+      "date": "2026-10-16",
+      "title": "Forced update tijdens ideal",
+      "text": "Komop, dit soort forced app updates in een ideal flow is invasief en hinderlijk. Het is niet alsof ik erg achterloop."
+     },
+     {
+      "id": "14664258823",
+      "rating": 1,
+      "date": "2026-10-13",
+      "title": "Een gok bedrijf, geen bank",
+      "text": "Stop met dat spin wiel, verwerpelijk dat alles een skinner box word."
+     },
+     {
+      "id": "14662116599",
+      "rating": 5,
+      "date": "2026-10-13",
+      "title": "Simpele bank",
+      "text": "Ben overgestapt naar Bunq omdat het heel eenvoudig is."
+     },
+     {
+      "id": "14661691327",
+      "rating": 1,
+      "date": "2026-10-13",
+      "title": "Why promote gambling?",
+      "text": "The bank platform itself is fine, but I can’t wrap my head around wanting to promote gambling through that obviously rigged “wheel spin” bs. Really wish the Dutch government would block such actions from banks.\n\nUpdate, the gambling is still going strong and has only increased.. now I’m forced to gamble if I want to get rid of a notification badge on the app every time my savings account gets its weekly rent paid out. No way to disable this badge notification just for this now-mandatory gambling notification that I do not want.\n\nUpdated score from 2 to 1 star. Seriously considering switching to a different, real, bank"
+     },
+     {
+      "id": "14653783052",
+      "rating": 3,
+      "date": "2026-10-11",
+      "title": "Simpel een rekening  openen.",
+      "text": "Verwarrend dat je “stiekum” een abonnement met kosten wordt ingerommeld als je niet uitkijkt…….."
+     },
+     {
+      "id": "14647912506",
+      "rating": 5,
+      "date": "2026-10-09",
+      "title": "Zeer tevreden",
+      "text": "⭐⭐⭐⭐⭐\n\nEen uitstekende bankapp De app is duidelijk snel en gebruiksvriendelijk Alles is makkelijk te vinden en werkt goed Ik ben erg tevreden!"
+     },
+     {
+      "id": "14645837877",
+      "rating": 5,
+      "date": "2026-10-09",
+      "title": "Moderne gave app",
+      "text": "Andy"
+     },
+     {
+      "id": "14642829596",
+      "rating": 5,
+      "date": "2026-10-08",
+      "title": "Perfect banking app",
+      "text": "Absolutely kicks all the other banks straight into the corner, none other Dutch banks provide this level of service, ease and features. Superb!"
+     },
+     {
+      "id": "14638782917",
+      "rating": 5,
+      "date": "2026-10-07",
+      "title": "Zeer makkelijk in gebruik",
+      "text": "Zeer goede service"
+     },
+     {
+      "id": "14637558054",
+      "rating": 5,
+      "date": "2026-10-07",
+      "title": "Best",
+      "text": "Love this bank…..I no longer want to spend my money anymore 🤣🤣"
+     },
+     {
+      "id": "14636427897",
+      "rating": 4,
+      "date": "2026-10-06",
+      "title": "Gemak !",
+      "text": "Makkelijk modern hoe je hier een rekening opent.  Hopelijk gaat de creditcard aanvraag net zo ."
+     }
+    ]
+   },
+   "competitor": "bunq",
+   "signal": "app_store",
+   "via": null,
+   "url": "https://apps.apple.com/nl/app/id1021178150"
+  },
+  "Knab|pricing": {
+   "status": "OK",
+   "data": {
+    "headline": "Zakelijke rekening openen",
+    "prices": [
+     "€11",
+     "€16",
+     "€250",
+     "€50",
+     "€7"
+    ],
+    "offers": [
+     "Actie extra rente",
+     "De eerste 6 maanden gratis, inclusief 500 transacties per jaar én een privérekening.",
+     "De eerste 6 maanden:",
+     "*Actie: ontvang nu € 250"
+    ],
+    "onboarding": [
+     "Open binnen 5 minuten je zakelijke rekening en regel alles eenvoudig in de Knab app."
+    ],
+    "promo_lines": [
+     "Actie extra rente",
+     "Actuele hypotheekrente",
+     "Kan jouw hypotheekrente omlaag?",
+     "De eerste 6 maanden gratis, inclusief 500 transacties per jaar én een privérekening.",
+     "De eerste 6 maanden:",
+     "Na 6 maanden: € 7 p.m.",
+     "Na 6 maanden: € 11 p.m. per bv.",
+     "*Actie: ontvang nu € 250",
+     "500 gratis transacties",
+     "500 transacties per jaar inbegrepen. Ruim genoeg voor de meeste zzp’ers.",
+     "Spaar (automatisch) voor btw, belasting en buffers met 1,25% rente.",
+     "Gratis Debit Mastercard",
+     "Gratis privérekening",
+     "Van freelancers tot groeiende bedrijven: ondernemers kiezen Knab voor slimme tools, duidelijke prijzen en een gebruiksvriendelijke app.",
+     "Verdeel automatisch inkomsten over potjes voor btw, belasting en buffers. Ontvang 1,25% rente en houd direct inzicht in je beschikbare saldo.",
+     "Rente & tarieven",
+     "Welkom op knab.nl!"
+    ],
+    "text_hash": "6ac3fdba8aab",
+    "chars": 6100
+   },
+   "competitor": "Knab",
+   "signal": "pricing",
+   "via": null,
+   "url": "https://www.knab.nl/zakelijk/betalen/zakelijke-rekening-openen"
+  },
+  "Knab|homepage": {
+   "status": "OK",
+   "data": {
+    "headline": "Welkom bij de bank voor zzp’ers",
+    "prices": [
+     "€250",
+     "€50"
+    ],
+    "offers": [
+     "Actie extra rente",
+     "Steeds meer ondernemers starten met een bv. Als je nu een zakelijke rekening opent, ontvang je 250 euro. En de eerste 6 maanden zijn gratis! Da's een lekker begin."
+    ],
+    "onboarding": [
+     "Open je zakelijke rekening in 5 minuten. Minder administratie, méér ondernemen. Da's knab.",
+     "Open vandaag nog je zakelijke rekening bij dé bank voor zzp'ers."
+    ],
+    "promo_lines": [
+     "Actie extra rente",
+     "Actuele hypotheekrente",
+     "Kan jouw hypotheekrente omlaag?",
+     "Welkom bij de bank voor zzp’ers",
+     "KORTINGSACTIE",
+     "Steeds meer ondernemers starten met een bv. Als je nu een zakelijke rekening opent, ontvang je 250 euro. En de eerste 6 maanden zijn gratis! Da's een lekker begin.",
+     "*Actievoorwaarden",
+     "Toegang tot gratis kennis en slimme tools",
+     "Rente & tarieven",
+     "Welkom op knab.nl!"
+    ],
+    "text_hash": "ac0ee8745eb0",
+    "chars": 5028
+   },
+   "competitor": "Knab",
+   "signal": "homepage",
+   "via": null,
+   "url": "https://www.knab.nl/zakelijk"
+  },
+  "Knab|app_store": {
+   "status": "OK",
+   "data": {
+    "app_name": "Knab",
+    "rating": 4.69,
+    "rating_count": 54467,
+    "version": "4.11.1",
+    "reviews": [
+     {
+      "id": "14881623838",
+      "rating": 1,
+      "date": "2026-12-06",
+      "title": "Onderhoud",
+      "text": "Slecht, ga zo snel mogelijk weg, tijdens inderhoud kan ik geen betaling maken, lekker sta ik bij tankstation kan ik niet betalen"
+     },
+     {
+      "id": "14869869068",
+      "rating": 3,
+      "date": "2026-12-04",
+      "title": "Fout in update",
+      "text": "Altijd heel tevreden, maar sinds de laatste versie 4.11 werken de knoppen betaalverzoek sturen en overmaken niet meer. Loopt niemand anders hier tegenaan? Ik zie graag snel een oplossing!"
+     },
+     {
+      "id": "14844661823",
+      "rating": 1,
+      "date": "2026-11-28",
+      "title": "Needs an update every time",
+      "text": "Almost every time I open it, it needs an update. So annoying. As a customer, I care more if the experience is frictionless than if it has 1000 features. Maybe for a new user it matters when they pick and choose, but not for an existing one!!!!"
+     },
+     {
+      "id": "14823785243",
+      "rating": 2,
+      "date": "2026-11-23",
+      "title": "Toch niet helemaal",
+      "text": "De beveiliging van slechts 4 cijfers is niet meer van deze tijd. Te simpel \n\nEen overboeking van meer dan 100K moet met een computer ter verificatie op zich veilig maar onbruikbaar in het weekend \nEn de rente ! Veel te laag , er zijn banken wie al meer dan 2.5% geven \nIk zeg binnenkort wel mijn rekeningen op"
+     },
+     {
+      "id": "14811797461",
+      "rating": 2,
+      "date": "2026-11-20",
+      "title": "Hoeveelheid updates",
+      "text": "Prima app maar hoe vaak die geupdate moet worden is wel oprecht irritant"
+     },
+     {
+      "id": "14802389107",
+      "rating": 1,
+      "date": "2026-11-17",
+      "title": "Telefoon gesprek",
+      "text": "Ik heb gebeld wordt niet goed behandeld"
+     },
+     {
+      "id": "14797446729",
+      "rating": 2,
+      "date": "2026-11-16",
+      "title": "Overboeken",
+      "text": "Al ruim 2 weken werkt de overboeken knop niet in de app"
+     },
+     {
+      "id": "14772522801",
+      "rating": 2,
+      "date": "2026-11-09",
+      "title": "Werkt te vaak niet",
+      "text": "Prima app als die het doet, maar helaas doet ‘ie het heel vaak niet. Ik zit veel in het buitenland en dan is de app om de haverklap niet bereikbaar en moet je alles weer ontkoppelen en opnieuw koppelen. Ongetwijfeld uit veiligheidsoverwegingen gedaan, maar niet elke klant is achterlijk. Ik ben inmiddels serieus aan het overwegen over te stappen naar een andere bank, want dit is inmiddels echt irritant."
+     },
+     {
+      "id": "14718959721",
+      "rating": 4,
+      "date": "2026-10-27",
+      "title": "Wero werkt niet",
+      "text": "Krijg een betaalverzoek van iemand met een ING rekening. \n\nMaar als ik op het linkje klik opent de app-store in plaats van de Knab-app.\n\nEn da’s Knab lastig"
+     },
+     {
+      "id": "14688412899",
+      "rating": 1,
+      "date": "2026-10-20",
+      "title": "Storingbank",
+      "text": "Als je achter je eigen geld wilt rennen en altijd storing wilt wanneer je met spoed geld nodig hebt moet je hier zijn"
+     },
+     {
+      "id": "14677852134",
+      "rating": 1,
+      "date": "2026-10-17",
+      "title": "App werkt alleen in de Nederlandse tijdzone",
+      "text": "Op vakantie is de app onbruikbaar en via de website inloggen is ook niet mogelijk. Erg irritant om geen bankzaken te kunnen regelen buiten Nederland. Heb tig keer met paspoort opnieuw moeten koppelen maar telkens bij het inloggen gooit hij je eruit. Uiteindelijk lukte het door de tijdzone van telefoon op Amsterdam in te stellen en te laten tot na het inloggen en overmaken.\n\nDaarnaast is de paspoort scan ook beïnvloedbaar door de tijdzone. Nu in Amerika scant het mijn geboortedatum als de 22e terwijl het de 23e moet zijn. 6 uur tijdverschil en hele app is onbruikbaar."
+     },
+     {
+      "id": "14615406915",
+      "rating": 2,
+      "date": "2026-10-01",
+      "title": "Rente versus updates",
+      "text": "Zo druk met updates, dat legitieme renteverhogingen ergens achter in de rij worden gezet?"
+     },
+     {
+      "id": "14542330890",
+      "rating": 2,
+      "date": "2026-09-12",
+      "title": "Constant Bug problemen in de feed bij bij/ afschrijvingen.",
+      "text": "Constant Bug problemen in de feed bij bij/ afschrijvingen."
+     },
+     {
+      "id": "14495449806",
+      "rating": 1,
+      "date": "2026-08-31",
+      "title": "Sinds nieuwe update",
+      "text": "Sinds de nieuwe update kom ik niet meer in de app. Alles gedaan wat gedaan moest worden maar de app werkt helaas niet meer valt constant uit en telkens wanneer ik probeer te koppelen zegt ie dat t niet kan. \n\nIk heb n iphone 17 pro dus wat gaat er mis?\n\nOp mn ipad van 10 jaar oud kan de app wel erg vreemd ik denk dat het aan jullie nieuwe update ligt."
+     },
+     {
+      "id": "14457752046",
+      "rating": 1,
+      "date": "2026-08-22",
+      "title": "Cash Ged Storten",
+      "text": "Wel heel flauw dat ik de Rabobank en Geldmaat nodig heb om cash stortingen over te boeken op mijn KNAB rekeningen. Commentaar KNAB: Ja we hebben geen fysieke kantoren. Ja en?! De Rabo toch ook niet kom oppppp"
+     },
+     {
+      "id": "14397957295",
+      "rating": 1,
+      "date": "2026-08-07",
+      "title": "prima app",
+      "text": "Knab blijft maar mailen met reclame terwijl ik me echt al meer dan 15 keer heb afgemeld minstens 10 handmatige mails heb gestuurd met het verzoek om me uit de mailinglijst te halen. fix je data handling!!! tot die tijd 1 ster"
+     },
+     {
+      "id": "14388387639",
+      "rating": 1,
+      "date": "2026-08-04",
+      "title": "Goeie app, waardeloze bank",
+      "text": "Zolang alles goed gaat prima app en bank. Maat er gaan hier te vaak (basis) dingen mis en support is een ware hell. Komt erop neer dat ze geen raad weten en eigenlijk zeggen, niet ons probleem. App is vrij goed, maar heeft veel te vaak issues met inloggen of traagheid. Best irritant als dat op een belangrijk moment gebeurt. Het is dat ze in het digitale landschap weinig concurrentie hebben die 't beter doen, maar ik kijk daar wel naar uit. Of dan toch maar weer een traditionele bank."
+     },
+     {
+      "id": "14381290852",
+      "rating": 1,
+      "date": "2026-08-02",
+      "title": "Opnieuw installeren",
+      "text": "Weet niet of het aan de update ligt maar moest sinds gister weer helemaal opnieuw aanmelden met id etc . Niet handig dit !"
+     },
+     {
+      "id": "14361538028",
+      "rating": 4,
+      "date": "2026-07-29",
+      "title": "Gewoon goed",
+      "text": "De app werkt goed. Mijn enige feedback is dat ik graag uitlog na gebruik en deze optie zou ik graag op het dashboard/homepage willen zien zoals bijvoorbeeld de ING app dat heeft."
+     },
+     {
+      "id": "14341072859",
+      "rating": 3,
+      "date": "2026-07-23",
+      "title": "Irritante ‘nieuws’ berichten",
+      "text": "Sinds kort komen op je overzicht pagina ook een soort van nieuwsberichten. Vaak een soort van reclame voor eigen producten of website. En geen enkele mogelijkheid om berichten te verwijderen of nog beter om aan te geven dat je dit soort spul niet wil zien. Zou gewaardeerd worden als hier een optie voor komt of als de functionaliteit in zijn geheel wordt verwijderd."
+     },
+     {
+      "id": "14302095515",
+      "rating": 1,
+      "date": "2026-07-14",
+      "title": "Boos.",
+      "text": "Ik ben boos omdat ik de app alleen nog kan gebruiken met een iOS 16 of hoger, en dat heb ik (nog) niet. \nConsequenties voor mij hiervan zijn dat ik niet meer bij mijn geld kan en niet meer kan bankieren, dus ook anderen hun geld niet krijgen. \nHet is mijn geld en ik betaal de bank ook nog es maandelijks voor hun service!\nKNAB zegt hier niks aan te kunnen doen. \nIk vind dat geen service.\nEn als ontwerper kan je toch ook iets ontwerpen wat voor alle klanten toegankelijk is? \n\nTijdje later: inmiddels nog bozer omdat KNAB en de app je steeds dwingt tot iets, zoals dat je niet eens verder kan met bankieren tot je de app hebt bijgewerkt. Ik wil zelf bepalen wanneer ik wat doe, en er zijn app die de klant dar prima de gelegenheid toe bieden.  Nu Knab nog! \nEr wordt niet gebouwd of gekeken vanuit klantperspectief, Niet de app, niet de site, nee zelfs niet de klantenservice. Dat vind ik kwalijk."
+     },
+     {
+      "id": "14194097356",
+      "rating": 1,
+      "date": "2026-06-17",
+      "title": "Knab",
+      "text": "Nu al de 2e keer storting ik kom niet bij mn geld zodra de storing verholpen is ben ik direct weg bij knab"
+     },
+     {
+      "id": "14158998160",
+      "rating": 4,
+      "date": "2026-06-08",
+      "title": "Export boekhiuding",
+      "text": "App werkt goed. Klein puntje van aandacht zou fijn zijn als je ook export kan maken voor de boekhouding. Aangezien bijna alles voorzien is van apps wel zo handig. Ben je niet verplicht de laptop te openen."
+     },
+     {
+      "id": "14112230265",
+      "rating": 1,
+      "date": "2026-05-27",
+      "title": "Probeerde over te stappen. Nooit meer",
+      "text": "Als je een zakelijke rekening hebt. Krijg je de optie in de app om een privé rekening voor 12 maanden gratis te nemen, daarna 1 euro per maand. Nou, het is een ramp. Kreeg gelijk een mail dat door een technische storing de overstapservice NIET beschikbaar is voor mij. Een betaalverzoek sturen kost €0,30 én bij een klein bedrag overboeken moet je een heel 3D gezichtsscan uitvoeren waardoor je voor schud staat in een winkel. Geen fijne bank. Voor zakelijk prima maar privé zou ik dit niet aanraden. Ook bestaat de optie niet bij de belasting om automatisch incasso te laten verlopen via Knab, waarschijnlijk omdat Knab ruzie heeft met andere instanties (zoals met Moneybird)."
+     },
+     {
+      "id": "14078458098",
+      "rating": 3,
+      "date": "2026-05-18",
+      "title": "Inkomstenverdeler",
+      "text": "Zo’n mooie functie, de inkomstenverdeler. Jammer alleen dat het bij de derde binnenkomende transactie al niet meer werkt 😕"
+     },
+     {
+      "id": "14077467925",
+      "rating": 1,
+      "date": "2026-05-17",
+      "title": "Heel veel bugs",
+      "text": "Veel bugs in de app!! Rekeningnummer en omschrijving invoeren is niet mogelijk, even iets bewerken tijdens invoeren ook niet. Rekeningnummer aanpassen tijdens overboeken ook niet mogelijk vanwege bugs. Graag snel fixen!!"
+     },
+     {
+      "id": "14070756055",
+      "rating": 3,
+      "date": "2026-05-16",
+      "title": "Goed maar wel gezeik",
+      "text": "Lijkt een handige app, maar is langzaam. Voornaamste is dat je tijdens een overboeking niet even snel wat kan opzoeken, want dan ben je al je ingevulde gegevens kwijt. Telkens weer."
+     },
+     {
+      "id": "14063038001",
+      "rating": 1,
+      "date": "2026-05-14",
+      "title": "Slecht!",
+      "text": "Sinds Knab AEGON heeft overgenomen, heb ik meerdere keren geprobeerd me te registreren via de app, maar dat lukt elke keer niet."
+     },
+     {
+      "id": "14059489211",
+      "rating": 1,
+      "date": "2026-05-13",
+      "title": "App werkt niet bij overzetten naar nieuwe telefoon",
+      "text": "Nieuwe iPhone, app opnieuw laten verbinden met mijn rekening. Beide methodes geprobeerd. Via paspoort: foutmelding na laatste stap. Via oude telefoon: gelukt! Maar daarna 100 keer pincode vragen en bij opnieuw opstarten kan ik weer van vooraf aan beginnen"
+     },
+     {
+      "id": "14053252923",
+      "rating": 1,
+      "date": "2026-05-11",
+      "title": "Valuta calculator calculeert niet",
+      "text": "De wisselkoers gedeelte was altijd erg handig… het calculeerde. Nu geeft het alleen de wisselkoers aan…"
+     },
+     {
+      "id": "14048157622",
+      "rating": 1,
+      "date": "2026-05-10",
+      "title": "AVG overtreding",
+      "text": "Hou op met jullie reclames en acties in de app nog boven mijn bankzaken zelfs. Ik heb me expres al niet geabonneerd op de nieuwsbrief, krijg je iedere dag van dit soort illegale onzin wat helemaal niet hoort bij een BANK."
+     },
+     {
+      "id": "14012335667",
+      "rating": 3,
+      "date": "2026-04-30",
+      "title": "Onlogisch",
+      "text": "Je kunt geen geld overboeken op een apparaat dat je zojuist hebt geregistreerd (pas na 24 uur). Prima. Geef dat dan aan VOOR een gebruiker alle gegevens voor het overboeken invult en er pas achterkomt nadat er op Overboeken is gedrukt??!"
+     },
+     {
+      "id": "13998264873",
+      "rating": 3,
+      "date": "2026-04-26",
+      "title": "Verschillende potjes werkt niet",
+      "text": "Wat is het nut van de zgn potjes bv btw als je verschuldigde btw niet van die rekening kan overmaken. Moet nu eerst van de btw rekening geld overmaken naar de normale rekening en dan overmaken aan de belastingdienst?\n\nVoor de rest net als andere bankapps dus dat is wel ok"
+     },
+     {
+      "id": "13974083743",
+      "rating": 1,
+      "date": "2026-04-19",
+      "title": "Flexibel sparen verdwenen uit de app!?",
+      "text": "Nu maar hopen dat mijn geld nog op mijn rekening staat. \n“Ja zal wel een storing zijn kijk straks anders even of we uw geld nog hebben…” \nZeldzame klasse dit."
+     },
+     {
+      "id": "13952816814",
+      "rating": 1,
+      "date": "2026-04-13",
+      "title": "Altijd wat",
+      "text": "Als je een betrouwbare bank wilt, met een online omgeving die probleemloos werkt, dan zou ik nog even verder zoeken. Er is altijd wel iets aan de hand bij KNAB en daar wordt je als klant niet blij van. Ze zijn wellicht goedkoper dan andere banken, maar dat is in de service terug te vinden."
+     },
+     {
+      "id": "13948615663",
+      "rating": 1,
+      "date": "2026-04-11",
+      "title": "Waardeloos",
+      "text": "Sinds gisteren overgestapt en sinds gisteren (nu bijna richting de 2 dagen) storing dat ik mijn rekeningen niet kan inzien. Nergens via enig kanaal wordt je op de hoogte gehouden van hoe lang de storing nog kan duren. Ik stap weer over."
+     },
+     {
+      "id": "13930000472",
+      "rating": 3,
+      "date": "2026-04-06",
+      "title": "Widgets",
+      "text": "Widgets werken niet goed. Foutmeldingen en telkens opnieuw moeten inloggen. Daarna is het saldo weer even te zien. \nTenslotte zou het fijn zijn als de app opent met de rekening van het widget waar je op klikte (zakelijk dan wel prive)"
+     },
+     {
+      "id": "13926042297",
+      "rating": 1,
+      "date": "2026-04-05",
+      "title": "Veel storingen",
+      "text": "Al weken veel storingen, erg irritant en de helpdesk schuift het steeds af op allerlei onzin, het lijkt meer op een Mickey Mouse bankrekening, gauw naar andere bank zoeken want kan hier niet mee werken.."
+     },
+     {
+      "id": "13913066244",
+      "rating": 1,
+      "date": "2026-04-01",
+      "title": "Veel storing",
+      "text": "De afgelopen 2 weken veel storingen. - Saldo ineens op 0 van privé rekening. - zzp rekening al 2 weken verdwenen waardoor ik geen betalingen kan doen. - ze kunnen niet aangeven hoelang het nog duurt voordat de rekening terug is. - Als ik niet net was overgestapt zou ik snel een andere bank kiezen."
+     },
+     {
+      "id": "13901019335",
+      "rating": 1,
+      "date": "2026-03-29",
+      "title": "Not reliable service",
+      "text": "Update: it’s been 6 days, and still no news of Knab, I still can’t access my account.\n\nIt’s been now 3 days I don’t have access to my account due to a big bug on Knab’s system. I wasn’t informed of anything. No error message shows in the app nor on the website, and this because « it only affects a part of the users ». To understand what is happening I needed to call customer service, only to be told « I am sorry, we don’t have more information than you ». This is highly unprofessional"
+     },
+     {
+      "id": "13886648858",
+      "rating": 1,
+      "date": "2026-03-25",
+      "title": "iPad app crash",
+      "text": "Na dat ik de hele koppeling heb gedaan om via mijn iPad ook de bank zaken te doen crasht hij steeds als ik de app opstart of als ik mijn pincode invoer sluit hij de hele app af. Met andere woorden ik kan de app helemaal niet gebruiken via mijn iPad."
+     },
+     {
+      "id": "13861064928",
+      "rating": 5,
+      "date": "2026-03-18",
+      "title": "Van deze tijd",
+      "text": "Geweldige app"
+     },
+     {
+      "id": "13852535483",
+      "rating": 1,
+      "date": "2026-03-15",
+      "title": "Storing",
+      "text": "Telkens storingen en onderhoud zonder aankondiging"
+     },
+     {
+      "id": "13796521054",
+      "rating": 3,
+      "date": "2026-02-27",
+      "title": "Vastlopen",
+      "text": "Knap loopt soms vast en kan geen overboekingen doen vanuit spaarrekening naar de normale rekening"
+     },
+     {
+      "id": "13794763664",
+      "rating": 1,
+      "date": "2026-02-27",
+      "title": "Update installeert niet!",
+      "text": "Update gaat niet verder en kan de App dus niet gebruiken"
+     },
+     {
+      "id": "13769683748",
+      "rating": 1,
+      "date": "2026-02-20",
+      "title": "Loopt er achter",
+      "text": "Alles loopt nog erg achter op de concurrenten. Is dan een bank voor ondernemers. Laat a.u.b. links als je ondernemer bent. Downloaden van afschriften is een drama, maanden achter en datum in het verleden. Elke keer alles opnieuw aanklikken om in te kunnen lezen en wordt ook steeds duurder. Maar de service is nog steeds slecht. Dit probleem zijn nu al een jaar bezig"
+     },
+     {
+      "id": "13718991578",
+      "rating": 1,
+      "date": "2026-02-06",
+      "title": "Waardeloos",
+      "text": "Na dat je tientallen vragen hebt beantwoord en id  en een selfie hebt ingescand geven ze aan niet de bank voor jouw te zijn???\nZou wel fijn zijn dat dit eerder word aangegeven ipv na dat we alle persoonsgegevens hebben geüpload. \nHeel vreemd en ik heb er ook geen vertrouwen meer in"
+     },
+     {
+      "id": "13718609772",
+      "rating": 3,
+      "date": "2026-02-06",
+      "title": "Duur en mist zzp functies",
+      "text": "Wist je dat elk betaalverzoek betaling er 0.30ct wordt ingehouden? En wist je dat je niet eens gebruik kan maken van de automatische incasso digitaal van de Belastingdienst? En wist je dat je niet eens kan zien per betaling wat in je overzicht wat op dat moment je nieuwe saldo was? Zo zijn er nog tal van matige en onhandige functies. Als zzp’er zal ik nooit iemand adviseren hier heen te gaan. Er zijn veel betere banken die hun diensten veel beter op orde hebben rondom de betaalapp."
+     },
+     {
+      "id": "13705310552",
+      "rating": 4,
+      "date": "2026-02-02",
+      "title": "Bankpas",
+      "text": "Zou het in een volgende update mogelijk zijn dat de bankpasjes wat duidelijker te onderscheiden zijn? Verder een fijne app om mee te werken"
+     },
+     {
+      "id": "13695873226",
+      "rating": 4,
+      "date": "2026-01-30",
+      "title": "Liquid Glass widget = wit",
+      "text": "Prima app. Enige puntje van kritiek is dat het widget in transparante modus (Liquid Glass) wit blijft en dus niet te gebruiken is."
+     },
+     {
+      "id": "13677005142",
+      "rating": 1,
+      "date": "2026-01-26",
+      "title": "Overboeken word niet uitgevoerd of vertraagd",
+      "text": "Bij het overboeken word niks overgemaakt van spaar naar normaal en andersom. Ook normale betalingen lukken niet. Alles is vertraagd of word niet uitgevoerd. Zo krijg je dubbele betalingen om dat je niet weet of het eraf is gegaan in realtime."
+     }
+    ]
+   },
+   "competitor": "Knab",
+   "signal": "app_store",
+   "via": null,
+   "url": "https://apps.apple.com/nl/app/id529493145"
+  },
+  "Qonto|pricing": {
+   "status": "OK",
+   "data": {
+    "headline": "",
+    "prices": [
+     "€0",
+     "€0.10",
+     "€0.20",
+     "€0.40",
+     "€1",
+     "€10",
+     "€100.000",
+     "€12",
+     "€144",
+     "€15",
+     "€180",
+     "€2",
+     "€20",
+     "€200.000",
+     "€240",
+     "€25",
+     "€300",
+     "€42.57",
+     "€5",
+     "€50.000",
+     "€500",
+     "€7",
+     "€82.52",
+     "€84"
+    ],
+    "offers": [
+     "Tarief verhoogd naar 5% gedurende de eerste 2 maanden.",
+     "Als je bedrijf al bestond voordat je je inschreef voor een Qonto-abonnement, wordt je eerste betaling afgeschreven aan het einde van de 30-daagse gratis proefperiode."
+    ],
+    "onboarding": [
+     "Open een account binnen 5 minuten"
+    ],
+    "promo_lines": [
+     "Voor freelancers en zelfstandigen",
+     "Voor freelancers en zelfstandigen: een gratis zakelijke rekening met ingebouwde facturatie, slimme boekhoudtools en 24/7 support.",
+     "Uploaden van bonnetjes en facturen, automatisch gekoppeld aan transacties",
+     "1 maand gratis testen",
+     "Rekening met vergoeding: 5% vergoeding gedurende 2 maanden, daarna 1,5% vergoeding",
+     "Goedkopere internationale wisselkoers (0,56%)",
+     "Maak van offertes getekende deals met ingebouwde e-handtekening",
+     "Geef klanten een eigen plek voor offertes en facturen",
+     "Orden offertes en facturen per project of klant",
+     "Claim je beloning door maandelijks minimaal 5 in aanmerking komende transacties uit te voeren.",
+     "5% gedurende 2 maanden, daarna 1,5%",
+     "Daarna €0,20 (excl. btw) per extra transactie",
+     "Daarna €0,10 (excl. btw) per extra transactie",
+     "Genereer betaallinks voor 3x snellere betalingen. Voeg ze toe aan facturen of verstuur ze apart. Tarieven vanaf 0,7% per transactie.",
+     "Gratis overboekingen onder €500",
+     "Verstuur geld wereldwijd in USD, GBP of CHF. Aangedreven door Wise. Overboekingen in EUR buiten de SEPA-zone kosten €5 per transactie.",
+     "1.2% /overboeking",
+     "0,8% /overboeking",
+     "2% /overboeking",
+     "1,8% /overboeking",
+     "1,56% /overboeking",
+     "Accepteer betalingen met Tap to Pay of onze terminals. Transacties worden automatisch gekoppeld aan je facturen en de volgende dag uitbetaald. Snel en voordelig.",
+     "1.2% /transactie",
+     "Niet-EU & zakelijke kaarten: 2,6% per transactie",
+     "0.7% /transactie",
+     "Krijg toegang tot een rekeningkrediet wanneer je saldo nul bereikt. Profiteer van een persoonlijke limiet en een vast tarief. Onder voorbehoud van goedkeuring, JKP 13%.",
+     "Verwachte transacties",
+     "Volg aankomende transacties om je kasstroom te optimaliseren.",
+     "Automatische transactiecategorisering",
+     "Krijg inzicht in je uitgavenpatronen met aanpasbare categorieën die leren van je transacties.",
+     "Volg de geschatte btw in realtime terwijl facturen en transacties worden verwerkt.",
+     "Interactieve kasstroomtabel",
+     "Voorgestelde slimme acties",
+     "Automatiseer transactiecategorisatie met aangepaste regels, zodat je kasstroom georganiseerd blijft.",
+     "Onbeperkte offertes & facturen",
+     "Stel klantoffertes en -facturen op, pas met één klik kortingen toe en deel ze met klanten vanaf je favoriete apparaat.",
+     "Deel je offertes en facturen met klanten via e-mail en automatiseer het volgen van je binnenkomende betalingen.",
+     "Herbruikbare sjablonen voor facturen, offertes en e-mails",
+     "Upload foto’s van kastickets; wij koppelen ze automatisch aan de juiste transacties, zodat ze gedigitaliseerd en juridisch gecertificeerd zijn.",
+     "Stuur je bonnen door naar Qonto via e-mail en wij matchen ze automatisch met de juiste transacties.",
+     "Automatiseer je boekhoudvoorbereiding door labels aan je transacties toe te voegen (zoals klantcodes, land, teamnamen, projecten, etc.).",
+     "Ontdek hoeveel je kunt verdienen door een jaar lang actief te blijven met Qonto. Voer minimaal 5 geschikte betalingen per maand uit om te kwalificeren.",
+     "Tarief verhoogd naar 5% gedurende de eerste 2 maanden.",
+     "5% voor 2 maanden, daarna het jaarlijkse tarief van 2,5%",
+     "Voor nieuw opgerichte bedrijven die zich inschrijven voor een van onze ondernemerspakketten, vindt de eerste betaling plaats bij de registratie van het gekozen pakket.",
+     "Als je bedrijf al bestond voordat je je inschreef voor een Qonto-abonnement, wordt je eerste betaling afgeschreven aan het einde van de 30-daagse gratis proefperiode.",
+     "Er is geen transactievergoeding bovenop de abonnementsprijs.",
+     "Met andere woorden, zolang je het toegestane transactievolume en de inbegrepen diensten binnen je abonnement niet overschrijdt, betaal je alleen voor de maandelijkse of jaarlijkse abonnementsprijs.",
+     "Bestel je extra betaalkaarten of voer je meer transacties uit dan inbegrepen in je abonnement? Dan worden er extra kosten in rekening gebracht. Je vindt een overzicht van de kosten voor extra kaarten en diensten hier."
+    ],
+    "text_hash": "c5af43b33765",
+    "chars": 22222
+   },
+   "competitor": "Qonto",
+   "signal": "pricing",
+   "via": null,
+   "url": "https://qonto.com/nl/pricing"
+  },
+  "Qonto|homepage": {
+   "status": "OK",
+   "data": {
+    "headline": "Zakelijk bankieren dat al je cijfers verbindt.",
+    "prices": [],
+    "offers": [],
+    "onboarding": [
+     "Accepteer betaalkaarten en ontvang geld binnen 24 uur op je rekening."
+    ],
+    "promo_lines": [
+     "Tot 2,5%* vergoeding op het saldo van al je Qonto-rekeningen.",
+     "Een gratis rekening voor zzp'ers en bv, geopend in enkele minuten.",
+     "Importeer in één stap en laat transacties automatisch koppelen."
+    ],
+    "text_hash": "ae82f83db48c",
+    "chars": 5722
+   },
+   "competitor": "Qonto",
+   "signal": "homepage",
+   "via": null,
+   "url": "https://qonto.com/nl"
+  },
+  "Qonto|app_store": {
+   "status": "OK",
+   "data": {
+    "app_name": "Qonto: Zakelijke Financiën app",
+    "rating": 4.41,
+    "rating_count": 224,
+    "version": "20261207.1",
+    "reviews": [
+     {
+      "id": "14872298064",
+      "rating": 1,
+      "date": "2026-12-04",
+      "title": "Zou nooit in zee gaan met deze bank,je word van kasje naar muur gestuurd",
+      "text": "Is geen bank,maar meer een slager.\nWeten niet waar ze het over hebben.\nSpeld in hooi zoeken.!!!!!"
+     },
+     {
+      "id": "14849345766",
+      "rating": 1,
+      "date": "2026-11-29",
+      "title": "Zeggen zo je rekeningnummer op",
+      "text": "Zonder reden"
+     },
+     {
+      "id": "14744832767",
+      "rating": 1,
+      "date": "2026-11-03",
+      "title": "Bad",
+      "text": "Expensive for what you get. My plan only lets me create three extra pots in the app, which makes it difficult to organise my money for things like taxes, a baby, an emergency buffer and other savings goals. Such a basic feature shouldn’t feel so limited, especially at this price. Very frustrating, and I’m already looking to switch banks."
+     },
+     {
+      "id": "14560197807",
+      "rating": 1,
+      "date": "2026-09-17",
+      "title": "Onvoldoende",
+      "text": "Heeft niet eens een QR code scanner"
+     },
+     {
+      "id": "14534435162",
+      "rating": 5,
+      "date": "2026-09-10",
+      "title": "Super",
+      "text": "Alleen nog bij sommige winkels wordt hij geweigerd"
+     },
+     {
+      "id": "14509788312",
+      "rating": 4,
+      "date": "2026-09-04",
+      "title": "Qonto",
+      "text": "Fijne omgeving, veel opties, goede koppelingen, scherpe prijzen, snelle service."
+     },
+     {
+      "id": "14329593536",
+      "rating": 1,
+      "date": "2026-07-21",
+      "title": "Not a bank but a scam!",
+      "text": "Do not use Ronto. They take your money hostage without reason. Their support team ignores you or is super super hard to reach. Irying to get back your money is a horror. Qonto constantly makes up new excuses, is not transparant, is hard to contact and if you're lucky enough that they communicate: they constantly tell you something totally different than before and shift deadlines and promises about payout dates back and forth every other email."
+     },
+     {
+      "id": "14138547855",
+      "rating": 1,
+      "date": "2026-06-03",
+      "title": "Klantenservice doet het niet",
+      "text": "De 24 uurs chat wordt automatisch afgesloten en vervolgens krijg je niemand te pakken. Probeer al 4 dagen een probleem opgelost te krijgen."
+     },
+     {
+      "id": "13871700008",
+      "rating": 1,
+      "date": "2026-03-21",
+      "title": "Bad service",
+      "text": "Bad support service !!!!"
+     },
+     {
+      "id": "13714238040",
+      "rating": 2,
+      "date": "2026-02-04",
+      "title": "Naam en nr kloppen niet",
+      "text": "Uitvoering van de app ziet er goed uit, mooie interface, klantenservice was via contactknop te bereiken als chat waarna je vaak werd teruggebeld. Enige probleem is dat als klanten proberen over te maken ze steeds de melding krijgen dat naam en IBAN niet overeenkomen. Dit paar keer nagevraagd en de bank zelf zegt dat gegevens wel overeenkomen maar klanten blijven dezelfde melding krijgen. \n\nWeer geprobeerd contact te krijgen met klantenservice maar nu werkt de contact knop niet meer. Iemand anders ervaring hiermee? Is het mogelijk een storing?"
+     },
+     {
+      "id": "13609136013",
+      "rating": 1,
+      "date": "2026-01-08",
+      "title": "Account blocked and no reaction",
+      "text": "Very bad. Reaction of support “ sorry for the inconvenience” and no other reaction or possibility"
+     },
+     {
+      "id": "13581759223",
+      "rating": 5,
+      "date": "2026-01-01",
+      "title": "Qonto",
+      "text": "💐"
+     },
+     {
+      "id": "13473670179",
+      "rating": 1,
+      "date": "2025-12-04",
+      "title": "Costs I did not expect",
+      "text": "Costs I did not expect"
+     },
+     {
+      "id": "13444565612",
+      "rating": 5,
+      "date": "2025-11-26",
+      "title": "Amazing bank",
+      "text": "Compared to other banks, I find Qonto to be a great value for money bank. The UI and UX are great I love it."
+     },
+     {
+      "id": "13381137905",
+      "rating": 2,
+      "date": "2025-11-10",
+      "title": "Opstartfase",
+      "text": "Communicatie is niet heel erg duidelijk en traag"
+     },
+     {
+      "id": "13114993690",
+      "rating": 5,
+      "date": "2025-09-08",
+      "title": "Highly recommended",
+      "text": "Excellent, great support, app works very well, five stars *****"
+     },
+     {
+      "id": "12730079345",
+      "rating": 5,
+      "date": "2025-06-02",
+      "title": "Weg",
+      "text": "Ik hoop , Op zegen"
+     },
+     {
+      "id": "12519334662",
+      "rating": 1,
+      "date": "2025-04-08",
+      "title": "Slechtse bank ooit!",
+      "text": "Veel gezeik, niks is duidelijk. Geld overmaken duurt eeuwen voor het aankomt, ik krijg me geld er niet af nu, ik ga nooit meer werken met qonto raad het niemand aan dit te gebruiken!! Slechte bank slechtste ooit"
+     },
+     {
+      "id": "12151206301",
+      "rating": 5,
+      "date": "2025-01-06",
+      "title": "Super practic",
+      "text": "Un cont complet cu tot ce ai nevoie pentru firma si pentru privat"
+     },
+     {
+      "id": "12130981422",
+      "rating": 1,
+      "date": "2025-01-01",
+      "title": "Criminelen en liegen alles bij elkaar maken afspraken die ze niet nakomen",
+      "text": "Het zijn criminelen ze maken afspraken die ze niet nakomen ik wacht al een half jaar op me geld ik zou echt niemand maar dan ook echt niemand deze bank aanraden als je ze bericht kan je ook gerust een maand wachten op reactie dit is absurd NO-GO"
+     },
+     {
+      "id": "11898590276",
+      "rating": 1,
+      "date": "2024-11-01",
+      "title": "Very bad service",
+      "text": "Very bad customer service and very slow, not for recommendation people, don’t make an account here! They are scammers!"
+     },
+     {
+      "id": "11844679795",
+      "rating": 2,
+      "date": "2024-10-17",
+      "title": "Slecht contact met support",
+      "text": "Ik heb wel 20 berichten gestuurd nergens reactie op"
+     },
+     {
+      "id": "10757959965",
+      "rating": 5,
+      "date": "2023-12-29",
+      "title": "Profesionales y eficientes",
+      "text": "Feliz con Qonto .\nReaccionan inmediatamente y ayudan a un 100%"
+     },
+     {
+      "id": "9614207578",
+      "rating": 5,
+      "date": "2023-02-13",
+      "title": "Great online banking",
+      "text": "Very easy, simple. Even from 2 different countries."
+     }
+    ]
+   },
+   "competitor": "Qonto",
+   "signal": "app_store",
+   "via": null,
+   "url": "https://apps.apple.com/nl/app/id1214811644"
+  },
+  "Revolut Business|fee_document": {
+   "status": "OK",
+   "data": {
+    "headline": "This page consists of two Parts:",
+    "prices": [
+     "€0.02",
+     "€0.10",
+     "€0.2",
+     "€0.20",
+     "€0.5",
+     "€3",
+     "€35",
+     "€360",
+     "€475",
+     "€5",
+     "€5.99",
+     "€8"
+    ],
+    "offers": [],
+    "onboarding": [],
+    "promo_lines": [
+     "1 free plastic card",
+     "1 free Metal card",
+     "2% fee on all",
+     "new lower plan.",
+     "Your plan comes with the following free allowances for payments. If you use up your",
+     "always free)",
+     "your free allowance.",
+     "0,2% of the transfer",
+     "are payable on all transactions and there is no free allowance.",
+     "Type of Payment Variable fee (% of thepayment) Flat fee in your countryand Base Currency",
+     "1% of the transaction",
+     "1.7% of the transaction",
+     "2.8% of the transaction",
+     "0,8% of the transaction",
+     "2,6% of the transaction",
+     "0.5% of the transaction",
+     "0.8% for USD, GBP, EUR paired with",
+     "1.5% for USD, GBP, EUR paired with",
+     "Your plan comes with the following free FX allowance. You will pay the stated fees if",
+     "0.6% fee where",
+     "1% if you’re",
+     "New York time",
+     "your allowances will be reset according to your new plan immediately. We won’t refund",
+     "0.2% of the transfer",
+     "0.8% of the transaction",
+     "2.6% of the transaction",
+     "The Cryptocurrency products are offered by Revolut Digital Assets Europe Limited"
+    ],
+    "text_hash": "fbb8e5365480",
+    "chars": 22055
+   },
+   "competitor": "Revolut Business",
+   "signal": "fee_document",
+   "via": "Revolut official fee PDF (Grow plan, NL branch)",
+   "url": "https://cdn.revolut.com/terms_and_conditions/pdf/business_fees_grow_ce87765f_2.6.0_1769686732_en.pdf"
+  },
+  "Revolut Business|pricing": {
+   "status": "OK",
+   "data": {
+    "headline": "Revolut",
+    "prices": [
+     "€0.00",
+     "€1.500.00",
+     "€100.000",
+     "€120.00",
+     "€131.88",
+     "€239.88",
+     "€300.00",
+     "€420.00",
+     "€47.88",
+     "€780.00",
+     "€84.00"
+    ],
+    "offers": [],
+    "onboarding": [],
+    "promo_lines": [
+     "Naam rekening Soort rekening Rente Kosten",
+     "Revolut Mastercard Creditcard 0,00% €0,00 Meer info",
+     "Revolut Standard Betaalrekening 0,00% €0,00 Meer info",
+     "Revolut Premium Betaalrekening 0,00% €131,88 Meer info",
+     "Revolut Business Basic Betaalrekening 0,00% €120,00 Meer info",
+     "Revolut Freelancer Free Betaalrekening 0,00% €0,00 Meer info",
+     "Revolut Freelancer Professional Betaalrekening 0,00% €84,00 Meer info",
+     "Revolut Business Grow Betaalrekening 0,00% €420,00 Meer info",
+     "Revolut Business Scale Betaalrekening 0,00% €1.500,00 Meer info",
+     "Revolut Freelancer Ultimate Betaalrekening 0,00% €300,00 Meer info",
+     "Revolut Business Sparen Spaarrekening 1,25% t/m 2,50% €0,00 Meer info",
+     "Revolut Plus Betaalrekening 0,00% €47,88 Meer info",
+     "Revolut Ultra Betaalrekening 0,00% €780,00 Meer info",
+     "Revolut Metal Betaalrekening 0,00% €239,88 Meer info",
+     "Revolut <18 Kinderrekening 0,00% €0,00 Meer info",
+     "Revolut Joint Accounts Gezamenlijke betaalrekening 0,00% €0,00 Meer info",
+     "Revolut Dagelijkse Spaarrekening Spaarrekening 1,25% t/m 2,75% €0,00 Meer info"
+    ],
+    "text_hash": "39f46b2a3387",
+    "chars": 3398
+   },
+   "competitor": "Revolut Business",
+   "signal": "pricing",
+   "via": "Bank.nl (comparison site)",
+   "url": "https://www.bank.nl/banken/revolut/"
+  },
+  "Revolut Business|app_store": {
+   "status": "OK",
+   "data": {
+    "app_name": "Revolut Business",
+    "rating": 4.88,
+    "rating_count": 5325,
+    "version": "6.20.1",
+    "reviews": [
+     {
+      "id": "14865537969",
+      "rating": 5,
+      "date": "2026-12-03",
+      "title": "Smooth!",
+      "text": "Works very smooth, happy with it."
+     },
+     {
+      "id": "14751442983",
+      "rating": 1,
+      "date": "2026-11-04",
+      "title": "Getting error messages non stop",
+      "text": "Error messages all over."
+     },
+     {
+      "id": "14692835111",
+      "rating": 5,
+      "date": "2026-10-21",
+      "title": "Best bank for international SaaS",
+      "text": "This bank is a step further in comparison to your national banks. The benefits for international business is really good and trustworthy."
+     },
+     {
+      "id": "14689037288",
+      "rating": 1,
+      "date": "2026-10-20",
+      "title": "Costumer service",
+      "text": "Their costumer is like my girlfriend: non-existent. \n\nCostumer service, more like service in costume? 🤡"
+     },
+     {
+      "id": "14654295028",
+      "rating": 1,
+      "date": "2026-10-11",
+      "title": "Account frozen, no reason given",
+      "text": "Business account restricted since 9 October 2026 \"for routine security checks\". Card frozen, €7,364 Apple payment declined, 3D Secure prompt never arrived. Support says the review cannot be sped up and gives no reason, no reference, no date. The support button on our plan even asks us to upgrade. A business cannot operate like this."
+     },
+     {
+      "id": "14629574547",
+      "rating": 5,
+      "date": "2026-10-04",
+      "title": "Van deze tijd!!",
+      "text": "De dames en heren van Revolut bedankt voor de fijne app en samenwerking ben super blij met de app alles is tot nu toe heel duidelijk en simpel!"
+     },
+     {
+      "id": "14471306413",
+      "rating": 5,
+      "date": "2026-08-25",
+      "title": "Best bank",
+      "text": "Meerdere banken gehad maar Revolut springt er bovenuit. Zeer tevreden!"
+     },
+     {
+      "id": "14447579091",
+      "rating": 5,
+      "date": "2026-08-19",
+      "title": "Top",
+      "text": "Geweldig"
+     },
+     {
+      "id": "14430034716",
+      "rating": 1,
+      "date": "2026-08-15",
+      "title": "Banking made hard",
+      "text": "Good job!"
+     },
+     {
+      "id": "14400447499",
+      "rating": 5,
+      "date": "2026-08-07",
+      "title": "Love this bank",
+      "text": "Love it"
+     },
+     {
+      "id": "14386265807",
+      "rating": 4,
+      "date": "2026-08-04",
+      "title": "Een feedback punt",
+      "text": "Alles top, modern, goed. Alleen waneer een betaling op de laptop gedaan wordt. Moet het geautoriseerd worden via mobiel. \n\nMaar als je al in de app zit, komt de autorisatie prompt niet live omhoog. Hiervoor moet je de app opnieuw opstarten. \n\nDit soms 2x per betaling."
+     },
+     {
+      "id": "14379179276",
+      "rating": 1,
+      "date": "2026-08-02",
+      "title": "Waardeloos bedrijf",
+      "text": "Als de bedrijfsnaam ze niet aanstaat kan je helaas geen klant worden omdat er dus blijkbaar onderscheid gemaakt word. Je moet uiteraard wel eerst betalen voordat ze je meedelen racistisch te zijn om vervolgens te moeten betalen om het abonnement te stoppen. Absoluut ver van weg blijven. UPDATE ze claimen dat ze je fair behandelen, realiteit is dat de als crimineel weggezet word zonder dat er ook maar iemand het gesprek aan eil. Ja hun chatbot waar je niks aan hebt."
+     },
+     {
+      "id": "14224588946",
+      "rating": 1,
+      "date": "2026-06-25",
+      "title": "Marketing spam via pushes",
+      "text": "Stop spamming with your pushups about merchant account. I’m not interested and won’t be."
+     },
+     {
+      "id": "14214126565",
+      "rating": 5,
+      "date": "2026-06-22",
+      "title": "what banking should be like",
+      "text": "it's so easy with revolut, you're left to wonder why other banks make it so hard - switching everything!\n\nthe app can be confusing tho"
+     },
+     {
+      "id": "14155461628",
+      "rating": 5,
+      "date": "2026-06-07",
+      "title": "Better pricing than Swedbank",
+      "text": "Much better pricing than swedbank for all transactions"
+     },
+     {
+      "id": "14135830775",
+      "rating": 5,
+      "date": "2026-06-02",
+      "title": "Toppp",
+      "text": "Toppp"
+     },
+     {
+      "id": "14107158311",
+      "rating": 1,
+      "date": "2026-05-26",
+      "title": "Waardeloze bank",
+      "text": "Zonder uitleg zeggen ze jouw rekening op"
+     },
+     {
+      "id": "13991198745",
+      "rating": 1,
+      "date": "2026-04-24",
+      "title": "It’s a disgrace,",
+      "text": "If you want to take contactless payments then stay away. I stated that I wanted it for uber and submitted my documents for the merchant account and they approved it. A few months later with zero disputed payments they froze my account. I submitted all the uber rides, including the times and routes but they I insisted to hold my funds for up to 6 months. Their employee started looking through my LinkedIn profile and later tried to add me on Instagram."
+     },
+     {
+      "id": "13877745605",
+      "rating": 1,
+      "date": "2026-03-23",
+      "title": "Black screen",
+      "text": "After logging in I see my personal overview for 1 sec followed by a black screen on the app. The only way to log in is via laptop QR code daling for comfirmation with the pop up screen. Then I can log in. Very inconvenient"
+     },
+     {
+      "id": "13842711903",
+      "rating": 5,
+      "date": "2026-03-12",
+      "title": "Goede app",
+      "text": "Makkelijk en vooral heel snel"
+     },
+     {
+      "id": "13804875264",
+      "rating": 1,
+      "date": "2026-03-01",
+      "title": "Useless",
+      "text": "Useless customer service\n\nThe meaning of incompetent\n((Do not get trapped ))"
+     },
+     {
+      "id": "13779737030",
+      "rating": 5,
+      "date": "2026-02-23",
+      "title": "Dit is modern bankieren!",
+      "text": "Ik zit zowel zakelijk als privé bij Revolut sinds dit jaar en wat een verademing is het platform dat ze bieden. Alles in hand bereik, gemakkelijk te gebruiken, goede snelheid en erg overzichtelijk. Traditionele banken kunnen hier nog van leren!"
+     },
+     {
+      "id": "13763291975",
+      "rating": 5,
+      "date": "2026-02-18",
+      "title": "Beste zakelijke bank in NL",
+      "text": "Zeer tevreden met revolut altijd persoonlijk contact en een gebruiksvriendelijk interface"
+     },
+     {
+      "id": "13712335787",
+      "rating": 5,
+      "date": "2026-02-04",
+      "title": "Top",
+      "text": "Top bank"
+     },
+     {
+      "id": "13445381528",
+      "rating": 5,
+      "date": "2025-11-26",
+      "title": "Awesome",
+      "text": "This is a great app. Especially because some other payment companies make it so unnecessary complicated."
+     },
+     {
+      "id": "13432594002",
+      "rating": 5,
+      "date": "2025-11-23",
+      "title": "Top",
+      "text": "Top"
+     },
+     {
+      "id": "13356396129",
+      "rating": 5,
+      "date": "2025-11-04",
+      "title": "Profesjonalna obsługa",
+      "text": "Przelewy natychmiastowe, bardzo szeroka opcja zarządzania i dająca tym samym wiele opcji współprac w przełożeniu na rozwój."
+     },
+     {
+      "id": "13355487777",
+      "rating": 1,
+      "date": "2025-11-04",
+      "title": "Unreliable bank",
+      "text": "The app itself is good, but Revolut can close your account anytime without any warning, even if you’ve provided all required documents. I use Revolut Business, and my account was suddenly closed without notice, which seriously affected my business. Who will cover the losses? Not recommended for anyone who values stability. Give 2 stars only for good app"
+     },
+     {
+      "id": "13239934419",
+      "rating": 1,
+      "date": "2025-10-08",
+      "title": "SCAM!! Don’t use this bank.",
+      "text": "Terrible bank. They’re stealing and misleading you as a customer for their own benefit. We applied multiple referrals, and they didn’t pay us our rewards. All in all terrible app and service. Wouldn’t recommend!"
+     },
+     {
+      "id": "13203484151",
+      "rating": 5,
+      "date": "2025-09-29",
+      "title": "Top bank",
+      "text": "Hele fijne bank"
+     },
+     {
+      "id": "12982961633",
+      "rating": 5,
+      "date": "2025-08-06",
+      "title": "Great Customer Service",
+      "text": "The customer service was excellent!! They were attentive, kind, and fast. They solve my problem within a day, and I am honestly shocked of how good and responsive they were. Truly outstanding support, thank you!!!"
+     },
+     {
+      "id": "12961792409",
+      "rating": 5,
+      "date": "2025-07-31",
+      "title": "Revolut banking best Business banking experience",
+      "text": "After being with many professional/business banks this is the first one where I’m not having a feature that annoyed me yet. Been using for 2 months without any issues now!"
+     },
+     {
+      "id": "12894168940",
+      "rating": 1,
+      "date": "2025-07-15",
+      "title": "Functies ontbreken",
+      "text": "Op website staan meer functies genoemd. Sluit abonnement af en dan vind je, na bevestiging van alle stappen, in de FAQ dat bepaalde functies zoals crypto niet meer actief zijn voor NL ondernemers.\n\nChat is blijkbaar niet mogelijk tenzij je upgrade voor >700€ per maand.\n\nZorg dan dat het van te voren duidelijk is"
+     },
+     {
+      "id": "12818857184",
+      "rating": 5,
+      "date": "2025-06-26",
+      "title": "Gtvg",
+      "text": "Tu high"
+     },
+     {
+      "id": "12574000250",
+      "rating": 1,
+      "date": "2025-04-22",
+      "title": "Want to close account",
+      "text": "Want to close account and have to provide all kind of proof"
+     },
+     {
+      "id": "12527730028",
+      "rating": 5,
+      "date": "2025-04-10",
+      "title": "Strange",
+      "text": "My account is closed without a reason! Uncredible"
+     },
+     {
+      "id": "12453515091",
+      "rating": 1,
+      "date": "2025-03-23",
+      "title": "No support for GrapheneOS",
+      "text": "What a shame, closing my accounts"
+     },
+     {
+      "id": "12382121282",
+      "rating": 1,
+      "date": "2025-03-04",
+      "title": "Watch out",
+      "text": "I received a transfer once that was blocked by Revolut. They never provided me with a response and their support have now stopped answering me.\nThey kept the money"
+     },
+     {
+      "id": "12336768202",
+      "rating": 5,
+      "date": "2025-02-21",
+      "title": "Prim",
+      "text": "Niet geweldig"
+     },
+     {
+      "id": "12330255483",
+      "rating": 1,
+      "date": "2025-02-19",
+      "title": "Verification",
+      "text": "Terrible. Submitted ton of official documents. Still not accepted as ‘proof’. Think about it: Tax, regional tax, invoice Internet, health care, pension insurance…So now account is freezed. Unbelievable."
+     },
+     {
+      "id": "12323160800",
+      "rating": 5,
+      "date": "2025-02-17",
+      "title": "Quick",
+      "text": "Nice"
+     },
+     {
+      "id": "12236179096",
+      "rating": 1,
+      "date": "2025-01-26",
+      "title": "Impossible to open, no response on service requests",
+      "text": "Tried opening an account for over a month. Everything I either get a password is incorrect, check with your company owner or you’re not the owner of your company. Bit weird for a one person firm and logging in as the owner. Contacted supported on every occasion, contacted sales as well. No answer whatsoever."
+     },
+     {
+      "id": "12180737331",
+      "rating": 5,
+      "date": "2025-01-13",
+      "title": "Snel en betrouwbaar",
+      "text": "De app werkt super snel geld overschrijven van land naar land gaat binnen enkele seconden. Aanrader voor iedereen!!!"
+     },
+     {
+      "id": "12162037138",
+      "rating": 1,
+      "date": "2025-01-08",
+      "title": "Terrible customer support",
+      "text": "Customer support is just useless. The business is charged for absolutely everything. Don’t support standard statement export formats. Can’t wait to change it."
+     },
+     {
+      "id": "12121546398",
+      "rating": 1,
+      "date": "2024-12-29",
+      "title": "Doesnt work",
+      "text": "The application does not work. It constantly gives errors. It is impossible to log in via web browser with qr code. It gives qr code expired error. They could not find a solution.\n\nI could not trust. I am sorry."
+     },
+     {
+      "id": "12040317123",
+      "rating": 3,
+      "date": "2024-12-08",
+      "title": "Why isnt Revolut connected to snel start accoubting software yet?",
+      "text": "Revolut is cool but we cant connect it to iurnaccounting software so we have difficulties to use it"
+     },
+     {
+      "id": "11971476661",
+      "rating": 5,
+      "date": "2024-11-20",
+      "title": "Best bank",
+      "text": "easy , fast and reliable"
+     },
+     {
+      "id": "11950337848",
+      "rating": 5,
+      "date": "2024-11-14",
+      "title": "Er is geen betere",
+      "text": "Uitstekend! Prima online bank. Goed geschikt voor MKB. De eindige bank die accepteert klanten als Klanten."
+     },
+     {
+      "id": "11911842652",
+      "rating": 1,
+      "date": "2024-11-04",
+      "title": "Poor communication",
+      "text": "I initially signed up for a free plan but was unexpectedly upgraded to a paid plan without my consent or any notification. When I contacted customer support, they only highlighted the benefits of the paid plan and didn’t address the issue of how this was handled. I’m switching to N26 now."
+     },
+     {
+      "id": "11847143486",
+      "rating": 1,
+      "date": "2024-10-18",
+      "title": "Notifications",
+      "text": "Continuous notifications for nothing but to to increase engagement."
+     }
+    ]
+   },
+   "competitor": "Revolut Business",
+   "signal": "app_store",
+   "via": null,
+   "url": "https://apps.apple.com/nl/app/id1436969262"
+  },
+  "Finom|pricing": {
+   "status": "OK",
+   "data": {
+    "headline": "Finom",
+    "prices": [
+     "€0.00",
+     "€1.428.00",
+     "€14.99",
+     "€2.988.00",
+     "€204.00",
+     "€408.00"
+    ],
+    "offers": [],
+    "onboarding": [],
+    "promo_lines": [
+     "Naam rekening Soort rekening Rente Kosten",
+     "Finom Spaarrekening Spaarrekening 0,50% t/m 5,00%* €0,00 Meer info",
+     "Finom Grow Betaalrekening 0,00% €2.988,00 Meer info",
+     "Finom Solo Betaalrekening 0,00% €0,00 Meer info",
+     "Finom Pro Betaalrekening 0,00% €1.428,00 Meer info",
+     "Finom Smart Betaalrekening 0,00% €408,00 Meer info",
+     "Finom Basic Betaalrekening 0,00% €204,00 Meer info",
+     "Finom Prime Creditcard 0,00% €14,99 Meer info",
+     "Dit artikel is een ingezonden bericht en valt buiten de verantwoordelijkheid van de redactie. Beleggingen in effecten en andere financiële instrumenten gaan altijd gepaard met het risico van verlies van kapitaal."
+    ],
+    "text_hash": "6bade51bfdee",
+    "chars": 6618
+   },
+   "competitor": "Finom",
+   "signal": "pricing",
+   "via": "Bank.nl (comparison site)",
+   "url": "https://www.bank.nl/banken/finom/"
+  },
+  "Finom|app_store": {
+   "status": "OK",
+   "data": {
+    "app_name": "Finom • Zakelijke rekening",
+    "rating": 4.76,
+    "rating_count": 446,
+    "version": "3.14.0",
+    "reviews": [
+     {
+      "id": "14366604064",
+      "rating": 5,
+      "date": "2026-07-30",
+      "title": "Goed en snel geregeld",
+      "text": "Een app die slim in elkaar zit en doet wat het moet doen. Rekening snel geopend."
+     },
+     {
+      "id": "14350592715",
+      "rating": 5,
+      "date": "2026-07-26",
+      "title": "Finom is top!",
+      "text": "Bedankt voor alle hulp alles werkt goed top partij"
+     },
+     {
+      "id": "14197727495",
+      "rating": 5,
+      "date": "2026-06-18",
+      "title": "Uitstekend",
+      "text": "Heel anders van wat u gewend bent zover in de banking . Rente tot 5% per jaar ook op de spaarrekening! Wow"
+     },
+     {
+      "id": "14137614336",
+      "rating": 5,
+      "date": "2026-06-02",
+      "title": "Top bank",
+      "text": "Zeer tevreden met de service van Finom. Schrijf nooit reviews maar het heeft zodanig indruk gemaakt dat ik deze wel moest achterlaten. Zeer overzichtelijk en duidelijke regelgeving/tarieven."
+     },
+     {
+      "id": "13763652553",
+      "rating": 5,
+      "date": "2026-02-18",
+      "title": "Prima interface",
+      "text": "Alles werkt snel en perfect"
+     },
+     {
+      "id": "13748757260",
+      "rating": 5,
+      "date": "2026-02-14",
+      "title": "Zorg",
+      "text": "Hèle goeie App"
+     },
+     {
+      "id": "13320527661",
+      "rating": 1,
+      "date": "2025-10-27",
+      "title": "Hulp",
+      "text": "Ik ben al 4 dagen bezig om inlog problemen op te lossen helaas zonder resultaat en nu nog steeds bezig hierdoor heeft mijn bedrijf schade opgelopen waardoor ik niet op tijd mijn facturen kunnen betalen jammer tot heden altijd met plezier gewerkt samen"
+     },
+     {
+      "id": "12519639959",
+      "rating": 1,
+      "date": "2025-04-08",
+      "title": "Sneaky Charges",
+      "text": "I only use this a couple of times a month to help keep my expenses in one place. Just had an unexpected bill for 17 euro of fees! Total bill shock, I’m off to n26"
+     },
+     {
+      "id": "12439767721",
+      "rating": 5,
+      "date": "2025-03-19",
+      "title": "Bank",
+      "text": "Fijne bank"
+     },
+     {
+      "id": "12027590682",
+      "rating": 5,
+      "date": "2024-12-05",
+      "title": "Finom",
+      "text": "Super goede bank een aanrader"
+     },
+     {
+      "id": "11678314811",
+      "rating": 5,
+      "date": "2024-09-01",
+      "title": "Een bank die de ondernemer begrijpt",
+      "text": "Veilig en praktisch bankzaken doen zonder overbodige ballast; intuïtief en zorgvuldig!"
+     },
+     {
+      "id": "11663186887",
+      "rating": 1,
+      "date": "2024-08-28",
+      "title": "Kan beter qua service",
+      "text": "de bank is wel heel fijn om te gebruiken. \n\nAlleen is mijn rekening uit het niets geblokkeerd, ik had perongeluk op een linkje geklikt waardoor ze geld van me rekening wilde halen en heb uit voorzorg maatregelen mijn pasje wat ze toen wilde plunderen geblokkeerd.  \n\nHet rare is dat ze mij niet als slachtoffer hebben kunnen helpen.  Dus aan die kant van de service is het echt niet een fijne bank, voorderest vond ik het wel fijn dat ik cashback kreeg en mijn facturen elke maand overzichtelijk waren."
+     },
+     {
+      "id": "11555613844",
+      "rating": 1,
+      "date": "2024-07-31",
+      "title": "DON’T use this bank",
+      "text": "They are holding money transfer and it’s impossible to get in touch with them. The worst costumer support!!! They say they react to WhatsApp within 2 minutes our 2 minutes has passed long ago. They won’t react or support. Save yourself the frustration and stay away"
+     },
+     {
+      "id": "11555602748",
+      "rating": 1,
+      "date": "2024-07-31",
+      "title": "Very bad service!",
+      "text": "Answer after a lot of time with forwarding to other team and no answer!!!!\nMoney that was transfer to my account more then 2 weeks ago with approval for the transfer still not in my account!!!\nI suspect it’s a fraud!!!\nDon’t even think of working with Bank!!!"
+     },
+     {
+      "id": "11506789756",
+      "rating": 1,
+      "date": "2024-07-18",
+      "title": "Oplichterij",
+      "text": "Geen rekening hier openen. Grote oplichterij.!\nZe blokkeren je geld geen reden aan te geven. Daarna reageren ze niet meer op je mails, als je naar je geld vraagt.\nAls je geld wilt verliezen download de App maar."
+     },
+     {
+      "id": "11399757055",
+      "rating": 1,
+      "date": "2024-06-19",
+      "title": "Oplichterij",
+      "text": "Ze blokkeren je zonder een reden aan te geven. Je geld houden ze eeuwig vast die krijg je nooit terug. Elke maand zonder dat je gebruik van maakt betalen ze met jou saldo facturen van het service. Je kan je geld weggooien als je hier een zakelijke rekening opent.!"
+     },
+     {
+      "id": "11114831082",
+      "rating": 5,
+      "date": "2024-04-02",
+      "title": "Finom",
+      "text": "Makkelijk te bedienen en duidelijk voor elke gebruiker"
+     },
+     {
+      "id": "10996666798",
+      "rating": 5,
+      "date": "2024-03-01",
+      "title": "Top!!!",
+      "text": "Werkt goed erg handig ook alleen jammer dat het nog niet erkend wordt als betaalmiddel voor gegevens uit te wisselen. \nOf met de QR code of rechtstreeks te betalen"
+     },
+     {
+      "id": "10406861237",
+      "rating": 5,
+      "date": "2023-09-25",
+      "title": "Great awsome",
+      "text": "Unbelievable fast whouwww great bank"
+     },
+     {
+      "id": "10387489091",
+      "rating": 5,
+      "date": "2023-09-20",
+      "title": "vey good",
+      "text": "extremly convinient"
+     },
+     {
+      "id": "10162674791",
+      "rating": 2,
+      "date": "2023-07-20",
+      "title": "Service onder niveau",
+      "text": "- automatische incasso door derden kan niet\n- betalingen met digitale kaart worden vaak geweigerd want pas wordt niet herkend door pinapparaat.\n- chat wordt niet of niet snel op gereageerd\n- betalingen naar eigen rekening bij andere bank duurt paar dagen\n- structuur extra kosten te onoverzichtelijk"
+     },
+     {
+      "id": "9976763465",
+      "rating": 1,
+      "date": "2023-05-29",
+      "title": "Graaiers zijn ‘t",
+      "text": "Niet mee on zee gaan deze gasten.\nRekenen een jaar fee en daarnaast  nog een euro p.m plus een fee voor iedere ontvangen betaling.\n\nHelaas worden de kosten niet vooraf duidelijk/overzichtelijk en transparant  \nmedegedeeld."
+     },
+     {
+      "id": "9918379668",
+      "rating": 5,
+      "date": "2023-05-12",
+      "title": "Top bank",
+      "text": "Zeer vernieuwend en echt de bank van de toekomst.\nWerken mensen met kennis en brengen dat in het bedrijf in ."
+     }
+    ]
+   },
+   "competitor": "Finom",
+   "signal": "app_store",
+   "via": null,
+   "url": "https://apps.apple.com/nl/app/id1483892148"
+  },
+  "Rabobank|pricing": {
+   "status": "OK",
+   "data": {
+    "headline": "Rabo ZZP Rekening",
+    "prices": [
+     "€0.00",
+     "€0.39",
+     "€1.25",
+     "€2.75",
+     "€33.00",
+     "€4.50",
+     "€8.75",
+     "€9.50"
+    ],
+    "offers": [],
+    "onboarding": [],
+    "promo_lines": [
+     "Rente positief saldo"
+    ],
+    "text_hash": "1db2d2736f70",
+    "chars": 3904
+   },
+   "competitor": "Rabobank",
+   "signal": "pricing",
+   "via": "Bank.nl (comparison site)",
+   "url": "https://www.bank.nl/banken/rabobank/rabo-zzp-rekening/"
+  },
+  "Rabobank|app_store": {
+   "status": "OK",
+   "data": {
+    "app_name": "Rabobank",
+    "rating": 4.54,
+    "rating_count": 843864,
+    "version": "8.3.0",
+    "reviews": [
+     {
+      "id": "14883538951",
+      "rating": 1,
+      "date": "2026-12-07",
+      "title": "DeepRestCore en Godealor",
+      "text": "Deze woorden verschijnen op mijn scherm als ik de rabo app open. Wilt u zo vriendelijk zijn om deze Engelse woorden niet meer te gebruiken we wonen in Nederland en daar wordt Nederlands gesproken. Zelfs de vertaalfunctie weet er geen raad mee en kan deze woorden niet vertalen. \nKees van Raaij"
+     },
+     {
+      "id": "14882892775",
+      "rating": 2,
+      "date": "2026-12-07",
+      "title": "Te duur",
+      "text": "Wij vinden als kleine vereniging met 30 leden de maandelijkse kosten erg hoog."
+     },
+     {
+      "id": "14880484983",
+      "rating": 3,
+      "date": "2026-12-06",
+      "title": "Automatisch rekening selecteren",
+      "text": "Heel irritant dat er sinds enige weken automatisch je rekening nummer geselecteerd wordt bij overboeken.  Als ik vanuit een potje iets wil overboeken pakt hij automatisch mijn eerste rekening. Waardoor ik op een kruisje moet drukken en dan pas de overige potjes of rekeningen kan selecteren. Wanneer je even snel in een winkel wilt overboeken dan is dit een onnodige extra handeling waardoor je snel fouten maakt. \n\nExtra uitleg..\nGeld van potje 1 naar rekening 1 overmaken \nDe rekening selecteert automatisch mijn andere rekening waardoor ik die eerst moet uitvinken (kruisje)\n\nTerwijl je voorheen ook de andere opties / potjes / rekeningen zag..\nZodat je snel kon aanklikken welke je wel wilde gebruiken.."
+     },
+     {
+      "id": "14880455697",
+      "rating": 1,
+      "date": "2026-12-06",
+      "title": "Profiel uit app verdwenen",
+      "text": "Mijn privé profiel is uit de app verdwenen. Met opnieuw aanmaken van het profiel zijn mijn pas gegevens niet juist volgens de app. Nu kan ik niet verder. Geen oplosssing. Graag aangeven hoe dit weer opgelost kan worden."
+     },
+     {
+      "id": "14880412967",
+      "rating": 3,
+      "date": "2026-12-06",
+      "title": "Meestal prima",
+      "text": "Over het algemeen heel tevreden met hoe de app werkt, alleen de laatste tijd merk ik dat ik vaak een foutmelding krijg als ik opnieuw moet inloggen. Bijv. Als ik in de app al bezig ben maar toch mijn mobiel plots moet afsluiten zonder uit te loggen. Als ik mijn mobiel weer bij pak kan ik al vaak niet meer inloggen. Face-id is dan automatisch uitgeschakeld en mijn code is dan geblokkeerd, waardoor ik alsnog niet mijn bankzaken kan doen. Dat is wel erg frustrerend."
+     },
+     {
+      "id": "14874774345",
+      "rating": 1,
+      "date": "2026-12-05",
+      "title": "Wil eigenlijk mijn rekening weer direct opzeggen",
+      "text": "Zeer slechte app om mee te werken, kantoor assistentie is nog slechter."
+     },
+     {
+      "id": "14874589530",
+      "rating": 5,
+      "date": "2026-12-05",
+      "title": "Snelle en complete App",
+      "text": "Prima App, beter dan van andere NL banken."
+     },
+     {
+      "id": "14873803331",
+      "rating": 5,
+      "date": "2026-12-04",
+      "title": "Denken aan schenken",
+      "text": "Meenemen."
+     },
+     {
+      "id": "14873714248",
+      "rating": 1,
+      "date": "2026-12-04",
+      "title": "Kan niet eens rekening selecteren",
+      "text": "Op dit moment ( ik heb 4 accounts op de app) zijn de icoontjes klein en ze verspringen. Niet te gebruiken zo\n\nInderdaad 4 profielen (1 prive, 3 bedrijven) en de icoontjes zijn kleiner dan eerst en verspringen bij t aanraken"
+     },
+     {
+      "id": "14872032499",
+      "rating": 5,
+      "date": "2026-12-04",
+      "title": "FIJN !",
+      "text": "Altijd handig, snel, accuraat, handig in gebruik!"
+     },
+     {
+      "id": "14871801595",
+      "rating": 4,
+      "date": "2026-12-04",
+      "title": "Log uit",
+      "text": "Uitloggen soms moeilijk.\nOp het Verkeerde rondje geduwd."
+     },
+     {
+      "id": "14871058810",
+      "rating": 1,
+      "date": "2026-12-04",
+      "title": "Stop met vragen om een review",
+      "text": "Als je iedere keer dat ik naar een ander scherm ga weer opnieuw vraagt om een review dan krijg je uiteindelijk een 1 op je rapport"
+     },
+     {
+      "id": "14865425501",
+      "rating": 5,
+      "date": "2026-12-03",
+      "title": "Super goed",
+      "text": "Kan niet beter"
+     },
+     {
+      "id": "14865231023",
+      "rating": 3,
+      "date": "2026-12-02",
+      "title": "Alert",
+      "text": "Chulas"
+     },
+     {
+      "id": "14863026529",
+      "rating": 4,
+      "date": "2026-12-02",
+      "title": "Groot bedrag overboeken.",
+      "text": "Gaat heel soepel en vertrouwd."
+     },
+     {
+      "id": "14862838374",
+      "rating": 5,
+      "date": "2026-12-02",
+      "title": "Top",
+      "text": "Geef me pls 100 euro"
+     },
+     {
+      "id": "14862444278",
+      "rating": 5,
+      "date": "2026-12-02",
+      "title": "Het is goed app",
+      "text": "Goede app"
+     },
+     {
+      "id": "14862207917",
+      "rating": 3,
+      "date": "2026-12-02",
+      "title": "Minder digitaal",
+      "text": "Ik ben niet blij met het stoppen met het per post informeren van jaaroverzichten."
+     },
+     {
+      "id": "14862142005",
+      "rating": 5,
+      "date": "2026-12-02",
+      "title": "Fijne app",
+      "text": "Tot nu toe"
+     },
+     {
+      "id": "14861504632",
+      "rating": 5,
+      "date": "2026-12-02",
+      "title": "Top",
+      "text": "Ik ben zeer tevreden mee"
+     },
+     {
+      "id": "14859182995",
+      "rating": 4,
+      "date": "2026-12-01",
+      "title": "🍭.",
+      "text": "🏆"
+     },
+     {
+      "id": "14857748865",
+      "rating": 5,
+      "date": "2026-12-01",
+      "title": "Zooooooo fijjnnnnnn",
+      "text": "Nou ik vind het jammer dat ik geen geld heb maar het is echt een fijne app ik ben blij dat het bestaat"
+     },
+     {
+      "id": "14857153441",
+      "rating": 1,
+      "date": "2026-12-01",
+      "title": "Waardeloze app!",
+      "text": "Rabo maakt makkelijk moeilijk, doen andere banken top beter!!"
+     },
+     {
+      "id": "14857002575",
+      "rating": 5,
+      "date": "2026-12-01",
+      "title": "5 sterren review",
+      "text": "De Rabobank is een handige app om je transacties te onderhouden. Ik ben blij dat ik deze bank heb een niet een andere. Ze zijn altijd heel duidelijk en geven goed advies"
+     },
+     {
+      "id": "14856895586",
+      "rating": 5,
+      "date": "2026-11-30",
+      "title": "Recensie",
+      "text": "Graag wat minder vaak vragen om een recensie!"
+     },
+     {
+      "id": "14855875806",
+      "rating": 1,
+      "date": "2026-11-30",
+      "title": "Min",
+      "text": "Laat me altijd zien hoe skeer ik ben"
+     },
+     {
+      "id": "14851631201",
+      "rating": 2,
+      "date": "2026-11-29",
+      "title": "Pijnlijk",
+      "text": "Het is een fijne en snelwerkende app maar als ik kijk op mijn rekening doet het pijn"
+     },
+     {
+      "id": "14849301642",
+      "rating": 4,
+      "date": "2026-11-29",
+      "title": "🌊🌊🌊",
+      "text": "Rabobank is 👍"
+     },
+     {
+      "id": "14848970466",
+      "rating": 5,
+      "date": "2026-11-29",
+      "title": "App",
+      "text": "Ik vind dat de app geweldig werkt"
+     },
+     {
+      "id": "14845895428",
+      "rating": 3,
+      "date": "2026-11-28",
+      "title": "Bug report(s)?",
+      "text": "1. Wanneer ik in het menu Overzicht > Betalen of Overzicht > Sparen kies, is de *linksboven* in het Betalen- of Sparenpanel verschijnende optie/tekst \"<- Terug\" niet bruikbaar/selecteerbaar.\n\nEdit: dit is ook zo in de laatste versie, en op verschillende apparaten. Inmiddels vermoed ik dat de tekst \"<- Terug\" niet activeerbaar beoogt te zijn, maar dat in plaats daarvan enkel de ronde ⬅️-knop *rechtsboven* kan worden gebruikt om terug te navigeren. Dat is qua plaatsing van de knop dan een bijzonder onconventionele UI-designkeuze (Jakob's law).\n\n2. De Rabobankcommunicatie m.b.t. de handelingen die nodig zijn voor activering van een nieuwe (zakelijke) betaalpas zijn tweeslachtig en onduidelijk: kan het nu online en/of moet ik er voor naar een geld/betaalautomaat? Het scannen van de QR-code(sticker)op de nieuwe betaalpas leidde (via de website) in de app tot een dead end (\"Pagina niet gevonden\"). Uiteindelijk heb ik de nieuwe pas weten te \"activeren\" met de Raboreader, maar blijft de app maar melden dat ik voor het activeren naar een geld- of betaalautomaat moet (waar ik eerder al stond, maar niks kon met de pas). \n\n3. De app zelf zou een feedback optie moeten hebben."
+     },
+     {
+      "id": "14844912246",
+      "rating": 1,
+      "date": "2026-11-28",
+      "title": "Melding pas activeren",
+      "text": "De melding in Rabo App van pas activeren blijft er maar in staan, heb gepind met pincode, app opnieuw geïnstalleerd, handmatig in de app geactiveerd maar melding blijft er maar in staan, zwaar irritant vind ik dat."
+     },
+     {
+      "id": "14844660744",
+      "rating": 1,
+      "date": "2026-11-28",
+      "title": "Slechte app",
+      "text": "Echt als je een nieuwe telefoon neemt  dan krijg je toch een zooitje problemen om de kaart of app weer te activeren ongelofelijk en dit in  2026 echt 5 stappen achter uit."
+     },
+     {
+      "id": "14844241029",
+      "rating": 5,
+      "date": "2026-11-27",
+      "title": "Op zich goed!",
+      "text": "27-11-2026 Twee sterren: Helaas werkt de app momenteel niet. Doet niks. Een blauw veld en bij de puntjes in de rechterhoek staat alleen: switch to English? Zit er een bug in het systeem? 28-11-2026 De problemen zijn opgelost."
+     },
+     {
+      "id": "14842690258",
+      "rating": 2,
+      "date": "2026-11-27",
+      "title": "Partner kan er niet bij",
+      "text": "We hebben een en/of rekening geopend maar mijn vrouw kan er niet bij. ‘Aanvraag afgewezen’ volgens de app. Maar er is wel een en/of rekening. Dat vind ik gek."
+     },
+     {
+      "id": "14838726715",
+      "rating": 5,
+      "date": "2026-11-26",
+      "title": "Fijn",
+      "text": "Fijne app en hou men geld goed bij"
+     },
+     {
+      "id": "14838282440",
+      "rating": 2,
+      "date": "2026-11-26",
+      "title": "Waardeloze update",
+      "text": "Sinds de laatste update kan ik niks meer zien. Hij laadt niet"
+     },
+     {
+      "id": "14837376170",
+      "rating": 4,
+      "date": "2026-11-26",
+      "title": "Communicatie soms nogal omslachtig",
+      "text": "Ik vind het Rabobank app handig. Veel functionaliteit. Ik vind de communicatie soms nogal omslachtig. Voorbeeld: in de app zie ik dat er en nieuw bericht is. Ik klik erop. Krijg een melding dat de rente is aangepast, zonder de aanpassingen te noemen. Vervolgens moet ik een bijlage downloaden. Zouden daar de rentetarieven dan genoemd worden? Weer niet. Er wordt verwezen naar een website van de Rabobank. Daarvoor moet ik weer een webbrowser opnemen en de site opzoeken. Hoe omslachtig wil je de communicatie maken…  Waarom niet direct de rentetarieven genoemd?"
+     },
+     {
+      "id": "14836606354",
+      "rating": 3,
+      "date": "2026-11-26",
+      "title": "Nieuwe betaalpas.",
+      "text": "Mijn nieuwe betaalpas is binnen. Ik geef 2 sterren omdat het heel moeilijk was om iemand  hierover te spreken te krijgen. Terwijl ik wel ongerust was geworden door het bericht dat ik n nieuwe betaalpas kreeg, omdat mijn betaalpas in 7/27 verliep. Dat vertrouwde ik niet. \nNa van de ene chatbot naar de andere chatbot gestuurd te worden, kreeg ik n bericht met uitleg. Iemand gesproken heb ik niet, maar de mail maakte het voor mij duidelijk."
+     },
+     {
+      "id": "14833235801",
+      "rating": 1,
+      "date": "2026-11-25",
+      "title": "Ik mis spaarpotjes op betaal rekening! Waarom wordt dit niet toegevoegd?",
+      "text": "Ik mis spaarpotjes op betaal rekening! Waarom wordt dit niet toegevoegd?"
+     },
+     {
+      "id": "14833082840",
+      "rating": 2,
+      "date": "2026-11-25",
+      "title": "Even geduld a.u.b. Probeer het later opnieuw",
+      "text": "Sinds de laatste update gaat het inloggen op de app met mijn iPhone 14 plus moeizaam: 3 of meer pogingen nodig. Mijn partner, met een nieuwere iPhone ervaart dit probleem niet."
+     },
+     {
+      "id": "14832498262",
+      "rating": 5,
+      "date": "2026-11-25",
+      "title": "Ra o app",
+      "text": "Zeer goed en gebruiksvriendelijk en up to date"
+     },
+     {
+      "id": "14831855182",
+      "rating": 1,
+      "date": "2026-11-25",
+      "title": "Veel te hoge kosten",
+      "text": "Rabobank rekent veel te hoge kosten voor hun diensten"
+     },
+     {
+      "id": "14831598316",
+      "rating": 1,
+      "date": "2026-11-24",
+      "title": "Werkt niet goed op iPhone Duo",
+      "text": "De app opent altijd op z’n kop als iPhone Duo binnenscherm in portrait wordt vastgehouden. Ik wordt telkens verplicht m’n iPhone om te keren.\n\nElke andere app op de iPhone Duo kan wel 4 kanten op draaien op het binnenscherm. Alleen de Rabobank app wordt beperkt tot 3 kanten.\n\nUPDATE: \nWat is dit voor reactie? Is dit een bot ofzo? Als ik zeg dat elke andere app wel werkt, waarom vraag je me dan of ik rotatie vergrendeling aan heb staan en of Safari werkt? Dat heb ik toch al gezegd. \n\nGraag een inhoudelijke reactie."
+     },
+     {
+      "id": "14830883037",
+      "rating": 1,
+      "date": "2026-11-24",
+      "title": "Graaiers",
+      "text": "Weer prijsverhogingen, wat een enorme graaiers die Rabobank"
+     },
+     {
+      "id": "14830012079",
+      "rating": 1,
+      "date": "2026-11-24",
+      "title": "Overbodige rommel",
+      "text": "Vier of vijf handelingen doen om een bericht te moeten bekijken. Wat denkt u dat ik niks anders te doen heb!!"
+     },
+     {
+      "id": "14828398284",
+      "rating": 5,
+      "date": "2026-11-24",
+      "title": "Beleggen",
+      "text": "Top"
+     },
+     {
+      "id": "14827900185",
+      "rating": 1,
+      "date": "2026-11-24",
+      "title": "Rente",
+      "text": "Belachelijk lage rente bij Rabo"
+     },
+     {
+      "id": "14827783959",
+      "rating": 5,
+      "date": "2026-11-24",
+      "title": "Blij met RABO",
+      "text": "Al zolang wij in Liessel wonen (sinds 1 juli 1991) ben ik blij met de Rabobank. In die tijd had de bank nog een filiaal in Liessel zelf. Deze bank deed nooit moeilijk jegens mijn aanvragen om hypotheekverstrekkingen en dat heeft ons veel woongenot verschaft. Dat zal ik nooit vergeten."
+     },
+     {
+      "id": "14826960713",
+      "rating": 1,
+      "date": "2026-11-23",
+      "title": "Geen fijne app",
+      "text": "App is slecht gebouwd en werkt niet lekker. Lijkt net of je gewoon op een website zit ipv in een goed gebouwde native app.\n\nUpdate:\nOp de vraag waarom de app aanvoelt als een website: de app is vrijwel zeker gebouwd met een cross-platform framework. Daarbij worden de standaard iOS-componenten nagebootst in plaats van dat de native componenten van het systeem worden gebruikt. Dat merk je op meerdere plekken:\n\n• Swipe-back-gesture: terugvegen vanaf de linkerrand werkt op veel schermen niet, waardoor je de terugknop moet gebruiken.\n• Reactiesnelheid: bij het tikken op knoppen, zoals de tabs in de onderste navigatiebalk, zit een merkbare vertraging.\n• Tabstatus: bij het wisselen tussen tabs wordt de pagina telkens opnieuw geladen, in plaats van dat de laatste staat behouden blijft zoals bij een native tab bar standaard het geval is.\n• Terugkeren naar de app: na het wisselen naar een andere app duurt het enkele seconden voordat de app weer bruikbaar is. Ik begrijp dat om veiligheidsredenen het Rabobank-beginscherm wordt getoond, maar bij native apps zoals ING of Interpolis gaat dit vele malen sneller.\n• Navigatiebalk: in schermen zoals het berichtdetail scrollt de navigatiebalk onverwacht mee met de inhoud.\n• Liquid Glass: nergens worden native UI-componenten gebruikt, waardoor de Liquid Glass-vormgeving van iOS 26/27 volledig ontbreekt. Zelfs de tab bar is nagebouwd in plaats van de standaard tab bar te gebruiken (TabView in SwiftUI of UITabBarController in UIKit).\n\nKortom: doordat de interface is nagebouwd in plaats van gebouwd op de native iOS-componenten, werken basiszaken niet zoals je van een goede iOS-app mag verwachten. ING en Interpolis laten zien hoe het wel kan.\n\nHopelijk geeft AI meer ruimte om aparte native apps voor iOS en Android te bouwen, zodat ze gebruiksvriendelijker worden en beter aansluiten bij het platform waarop je ze gebruikt."
+     },
+     {
+      "id": "14826416292",
+      "rating": 5,
+      "date": "2026-11-23",
+      "title": "Best!",
+      "text": "Best!"
+     },
+     {
+      "id": "14826126758",
+      "rating": 1,
+      "date": "2026-11-23",
+      "title": "Storing",
+      "text": "Te vaak storing zonder informatie"
+     },
+     {
+      "id": "14825772675",
+      "rating": 2,
+      "date": "2026-11-23",
+      "title": "Opzich prima",
+      "text": "Opzich een prima app, alleen de laatste maanden geeft deze app heel veel systeemfoutmeldingen aan, dan moet de app opnieuw gestart worden, kan je 1 betaalopdracht doen en de volgende weer een systeemfout en kan je weer opnieuw beginnen. Erg frustrerend, overweg overstappen naar een andere bank. Opnieuw installeren heeft ook niet geholpen."
+     }
+    ]
+   },
+   "competitor": "Rabobank",
+   "signal": "app_store",
+   "via": null,
+   "url": "https://apps.apple.com/nl/app/id346790636"
+  },
+  "ING|fee_document": {
+   "status": "OK",
+   "data": {
+    "headline": "Tarieven zakelijk",
+    "prices": [
+     "€0.00",
+     "€0.007",
+     "€0.060",
+     "€0.065",
+     "€0.075",
+     "€0.095",
+     "€0.10",
+     "€0.14",
+     "€0.145",
+     "€0.15",
+     "€0.19",
+     "€0.20",
+     "€0.23",
+     "€0.25",
+     "€0.30",
+     "€0.32",
+     "€0.35",
+     "€0.38",
+     "€0.40",
+     "€0.50",
+     "€0.75",
+     "€0.89",
+     "€0.95",
+     "€1.00",
+     "€1.15",
+     "€1.25",
+     "€1.40",
+     "€1.50",
+     "€1.60",
+     "€1.85",
+     "€10.00",
+     "€10.50",
+     "€100.00",
+     "€11.15",
+     "€110.00",
+     "€12.00",
+     "€12.40",
+     "€125.00",
+     "€129.00",
+     "€130.00",
+     "€140.00",
+     "€145.00",
+     "€15.70",
+     "€150.00",
+     "€19.90",
+     "€2.00",
+     "€2.25",
+     "€20.00",
+     "€200.00",
+     "€22.50",
+     "€225.00",
+     "€25.00",
+     "€250.00",
+     "€275.00",
+     "€280.00",
+     "€3.00",
+     "€3.25",
+     "€3.50",
+     "€3.65",
+     "€3.70",
+     "€3.75",
+     "€335.00",
+     "€35.00",
+     "€350.00",
+     "€39.95",
+     "€4.50",
+     "€40.00",
+     "€5",
+     "€5.08",
+     "€5.25",
+     "€5.50",
+     "€5.55",
+     "€5.60",
+     "€5.90",
+     "€50.00",
+     "€500.00",
+     "€6.00",
+     "€6.25",
+     "€60.00",
+     "€600",
+     "€7.00",
+     "€7.25",
+     "€7.45",
+     "€7.50",
+     "€7.64",
+     "€75.00",
+     "€8.00",
+     "€8.48",
+     "€8.50",
+     "€80.00",
+     "€9.00",
+     "€9.30",
+     "€9.90",
+     "€90.00",
+     "€97.50"
+    ],
+    "offers": [
+     "2 Uitzondering: indien de Betaalpas kapotgaat binnen de eerste 6 maanden na aanvraag wordt deze kosteloos vervangen.",
+     "Cadeaukaarten € 0,25 + kosten"
+    ],
+    "onboarding": [],
+    "promo_lines": [
+     "brochure kan wijzigen. Dit geldt ook voor tarieven en rentepercentages.",
+     "Dit gratis zakelijke betaalpakket is speciaal bedoeld",
+     "6 maanden Startersvoordeel:",
+     "• Gratis zakelijke rekening en Betaalpas",
+     "• Gratis koppeling met je boekhoudpakket",
+     "• Geen kosten voor de meeste digitale transacties",
+     "Na 6 maanden word je Starterspakket omgezet",
+     "Alle wettelijke vertegenwoordigers/gemachtigden gratis",
+     "• Transactiekosten",
+     "Gratis. Inbegrepen in de maandelijkse kosten voor",
+     "1 Op ing.nl/zakelijk/betalen/tarieven/basis-betaalproducten vind je de rente en de wijze waarop deze berekend wordt. Ook staan",
+     "daar de rentes op de Vreemde Valutarekening en Derdengeldenrekening.",
+     "• Nieuwe CPS-connectie, implementatiefee",
+     "1,20% van de uitstaande balans",
+     "2 Uitzondering: indien de Betaalpas kapotgaat binnen de eerste 6 maanden na aanvraag wordt deze kosteloos vervangen.",
+     "1 Transacties naar niet-SEPA-landen in een verzamelbetaling kosten € 5 per post.",
+     "Met je Zakelijke Rekening kun je eurotransacties naar het binnen- en buitenland",
+     "doen. De tarieven van deze transacties vind je hieronder.",
+     "Acceptatie betaalkaarten en creditcards: transacties1, 2",
+     "Je betaalt kosten voor het accepteren van debitkaart- en creditcardtransacties van je klanten.",
+     "Transacties met Maestro, V PAY, Debit Mastercard",
+     "transacties zonder IFR tag3)",
+     "Transacties per maand",
+     "Kosten per transactie",
+     "Retourpinnen € 0,075 per transactie",
+     "Transacties met Mastercard en Visa creditcards die",
+     "Transacties met Mastercard en Visa creditcards en",
+     "Transacties met zakelijke debitkaarten of zakelijke",
+     "Transacties met debitkaarten die buiten de EER zijn",
+     "transacties zonder IFR tag3",
+     "3 Je betaalautomaat moet zijn bijgewerkt met de vereiste software updates om IFR tags correct te herkennen en transacties met de",
+     "Tot en met 10.000 transacties",
+     "Meer dan 10.000 transacties per maand",
+     "€ 0,35 per transactie",
+     "Betaalverzoek transactie via iDEAL",
+     "Kosten per transactie per betaalmethode (excl. btw)",
+     "Mastercard Debit/Credit - Consumenten EER1 € 0,15 + 1,70% € 0,15 + 1,50%",
+     "Visa Debit/Credit - Consumenten EER1 € 0,15 + 1,70% € 0,15 + 1,50%",
+     "Klarna pay later € 1,00 + 2,95% € 1,00 + 2,75%",
+     "Klarna pay in parts € 1,00 + 3,50% € 1,00 + 3,25%",
+     "Klarna pay now € 1,00 + 1,95% € 1,00 + 1,75%",
+     "Afterpay/Riverty pay in 3 € 1,25 + 3,75% € 1,25 + 3,50%",
+     "Afterpay/Riverty pay later € 1,00 + 2,50% € 1,00 + 2,25%",
+     "1,50% per transactie2",
+     "1,00% per transactie3",
+     "Mastercard - Zakelijke kaarten & buiten EER1 € 0,15 + 2,50% € 0,15 + 2,50%",
+     "Visa - Zakelijke kaarten & buiten EER1 € 0,15 + 2,50% € 0,15 + 2,50%",
+     "2 Dit transactiepercentage geldt voor de binnenlandse betaalpas. Het transactiepercentage voor creditcards en EU debit cards is",
+     "1,75% en voor kaarten uitgegeven buiten de EER, zakelijke kaarten, pre-paid kaarten en giftcards 2,50%.",
+     "3 Dit transactiepercentage geldt voor de binnenlandse betaalpas. Het transactiepercentage voor creditcards en EU debit cards is",
+     "1,25% en voor kaarten uitgegeven buiten de EER, zakelijke kaarten, pre-paid kaarten en giftcards 2,00%.",
+     "American Express € 0,25 + 2,75% € 0,20 + 2,50%",
+     "Alipay € 0,25 + 2,00% € 0,20 + 2,00%",
+     "WeChat Pay € 0,25 + 2,00% € 0,20 + 2,00%",
+     "Billink € 0,75 + 2,50% € 0,75 + 2,25%",
+     "in3 € 0,95 + 4,00% € 0,95 + 3,95%",
+     "SprayPay € 0,00 + 2,90% € 0,00 + 2,90%",
+     "Giropay € 0,25 + 1,40% € 0,20 + 1,20%",
+     "EPS € 0,25 + 1,40% € 0,20 + 1,20%",
+     "Sofort € 0,25 + 1,00% € 0,25 + 0,90%"
+    ],
+    "text_hash": "bcebb5e9743a",
+    "chars": 26827
+   },
+   "competitor": "ING",
+   "signal": "fee_document",
+   "via": "ING official fee brochure (PDF)",
+   "url": "https://assets.ing.com/m/75df98bd553f61a0/original/tarievenbrochure-zakelijk-betalingsverkeer.pdf"
+  },
+  "ING|pricing": {
+   "status": "OK",
+   "data": {
+    "headline": "ING",
+    "prices": [
+     "€0.00",
+     "€100.000",
+     "€118.80",
+     "€14.40",
+     "€191.88",
+     "€24.00",
+     "€35.00",
+     "€39.95",
+     "€42.60",
+     "€48.00",
+     "€52.20",
+     "€539.88",
+     "€57.00",
+     "€59.40",
+     "€62.40",
+     "€72.00",
+     "€84.00"
+    ],
+    "offers": [
+     "ING Actie – 0,00% €59,40 Meer info",
+     "ING OranjePakket met Korting Gezamenlijk Gezamenlijke rekening 0,00% €57,00 Meer info",
+     "ING OranjePakket met Korting Betaalrekening 0,00% €42,60 Meer info"
+    ],
+    "onboarding": [],
+    "promo_lines": [
+     "Naam rekening Soort rekening Rente Kosten",
+     "ING Studenten Creditcard More Creditcard 0,00% €14,40 Meer info",
+     "ING Vreemde Valutarekening Vreemde valutarekening 0,00% €72,00 Meer info",
+     "ING Go Gezamenlijk Gezamenlijke rekening 0,00% €62,40 Meer info",
+     "ING Actie – 0,00% €59,40 Meer info",
+     "ING OranjePakket met Korting Gezamenlijk Gezamenlijke rekening 0,00% €57,00 Meer info",
+     "ING Zakelijk Deposito Depositorekening 2,20% t/m 2,70% €0,00 Meer info",
+     "ING Corporate Card Creditcard 0,00% €35,00 Meer info",
+     "ING OranjePakket met Korting Betaalrekening 0,00% €42,60 Meer info",
+     "ING Extra Betaalrekening 0,00% €191,88 Meer info",
+     "ING Creditcard Max Creditcard 0,00% €539,88 Meer info",
+     "ING Max Betaalrekening 0,00% €539,88 Meer info",
+     "ING Go Betaalrekening 0,00% €48,00 Meer info",
+     "ING Kinderrekening Kinderrekening 0,00% €0,00 Meer info",
+     "ING Groei Groter Rekening Kinderspaarrekening 0,00% t/m 1,60% €0,00 Meer info",
+     "ING Jongerenrekening Jongerenrekening 0,00% €0,00 Meer info",
+     "ING Oranje Spaarrekening Spaarrekening 0,00% t/m 1,25% €0,00 Meer info",
+     "ING Studentenrekening Studentenrekening 0,00% €0,00 Meer info",
+     "ING More Betaalrekening 0,00% €84,00 Meer info",
+     "ING Zakelijke Oranje Spaarrekening Spaarrekening 0,00% t/m 1,25% €0,00 Meer info",
+     "ING Verenigingen en Stichtingen Pakket Betaalrekening 0,00% €118,80 Meer info",
+     "ING Starterspakket Betaalrekening 0,00% €59,40 Meer info",
+     "ING Ondernemerspakket Betaalrekening 0,00% €118,80 Meer info",
+     "ING Spaardeposito Depositorekening 1,50% t/m 1,95% €0,00 Meer info",
+     "ING Groen Spaardeposito Depositorekening 1,50% €0,00 Meer info",
+     "ING Creditcard Extra Creditcard 0,00% €52,20 Meer info",
+     "ING Businesscard Creditcard 0,00% €39,95 Meer info",
+     "ING Creditcard More Creditcard 0,00% €24,00 Meer info",
+     "Naam lening Soort lening Rente min. Rente max.",
+     "ING Persoonlijke Lening Persoonlijke lening 6,5% 11,9% Meer info",
+     "ING Doorlopend Krediet Doorlopend krediet 4,3% 8,2% Meer info",
+     "ING Rood Staan Rood staan 9,9% 9,9% Meer info"
+    ],
+    "text_hash": "09d9a730890a",
+    "chars": 4497
+   },
+   "competitor": "ING",
+   "signal": "pricing",
+   "via": "Bank.nl (comparison site)",
+   "url": "https://www.bank.nl/banken/ing/"
+  },
+  "ING|app_store": {
+   "status": "OK",
+   "data": {
+    "app_name": "ING Nederland",
+    "rating": 4.6,
+    "rating_count": 744323,
+    "version": "2026.24.2",
+    "reviews": [
+     {
+      "id": "14883762469",
+      "rating": 5,
+      "date": "2026-12-07",
+      "title": "Goed",
+      "text": "Goed"
+     },
+     {
+      "id": "14882560142",
+      "rating": 5,
+      "date": "2026-12-07",
+      "title": "Top",
+      "text": "Blij met deze appe"
+     },
+     {
+      "id": "14884538480",
+      "rating": 5,
+      "date": "2026-12-07",
+      "title": "Mijn leven",
+      "text": "Ik heb geen money en ben tata skeer dus Plz geef me 10k"
+     },
+     {
+      "id": "14879587077",
+      "rating": 5,
+      "date": "2026-12-06",
+      "title": "Tevreden met ing",
+      "text": "Heb nooit klachten gehad dat de app niet werkt zoals alle andere banken dat wel hebben bij me vrienden en kennissen."
+     },
+     {
+      "id": "14879163600",
+      "rating": 2,
+      "date": "2026-12-06",
+      "title": "Nieuwe tablet geen ING app",
+      "text": "Ondanks dat ik op alle apparaten thuis de ING app met codes, faceID en vingerafdruk heb moet je met een nieuwe tablet op hetzelfde thuisnetwerk meer dan 5x bevestigen wie of wat je bent. Ze zijn niet wijs, dus nieuwe Apple tablet geen ING app erop."
+     },
+     {
+      "id": "14882283083",
+      "rating": 1,
+      "date": "2026-12-06",
+      "title": "Sparen",
+      "text": "Als ik geld van me betaalrekening wil overschrijven naar spaarrekening zie ik nie mijn betaalrekening, dus moet ik onthouden wat ik overechrijf. En wil net als bij andere banken een incasso kunnen goedkeuren of afkeuren voordat die incasseert!!!"
+     },
+     {
+      "id": "14882202219",
+      "rating": 1,
+      "date": "2026-12-06",
+      "title": "Did you fire your UX department?",
+      "text": "Honestly, what is wrong with your app design? We login and see “your plan” with huge fonts and useless info taking half the screen. I have 1 plan. I never change it. Even if you make it bigger. Might change the bank eventually."
+     },
+     {
+      "id": "14876493352",
+      "rating": 3,
+      "date": "2026-12-05",
+      "title": "klantvriendelijk",
+      "text": "Het lukt de ING niet om een app te maken die gemakkelijk toegankelijk en intuïtief is. \nVooral als het gaat om bijvoorbeeld automatische incasso’s, maandelijkse spaaropdrachten, opnamelimiet als je meerdere rekeningen in je overzicht hebt….\nKortom, er schort echt wel wat aan. \nMaar - troost je - ook de app van AH is niet echt handig.\nEn ja, ik zou een bijdrage kunnen leveren…. maar ING wil alleen geld van mij….\nNiek Saris"
+     },
+     {
+      "id": "14876190599",
+      "rating": 1,
+      "date": "2026-12-05",
+      "title": "Accessibility issue",
+      "text": "Update - ze luisteren helemaal niet naar de feedback en duwen een slechte interface, helaas, want het was de beste app! :(\nEn die neppe 5 sterren recensies… Drama\n\n\nIk heb een groot probleem met prikkelverwerking.\nDe nieuwe interface is een nachtmerrie voor mij 😢\nTe groot verschil in contrast, te groot verschil in grote van getalen en letters, zwart en wit ipv blauw en licht oranje, geen verdeling tussen betalingen, enz. In donkere mode het is ook - een ding is zwart, een veel te vel licht.\n\nIk geloof ook niet dat ze zullen dat veranderen, ongeacht hoeveel mensen het onverzichtelijk vinden, helaas."
+     },
+     {
+      "id": "14875751855",
+      "rating": 2,
+      "date": "2026-12-05",
+      "title": "Te veel reclame",
+      "text": "De ing geeft teveel reclame voor hun producten in de ing app"
+     },
+     {
+      "id": "14875489474",
+      "rating": 5,
+      "date": "2026-12-05",
+      "title": "Tevreden.",
+      "text": "Snel en gemakkelijk.\nFijn dat er ook servicepunten zijn waar je terecht kan met vragen/ handelingen."
+     },
+     {
+      "id": "14875010298",
+      "rating": 1,
+      "date": "2026-12-05",
+      "title": "Huisstijl",
+      "text": "Ik vind de nieuwe huisstijl erg lelijk en onoverzichtelijk"
+     },
+     {
+      "id": "14874598096",
+      "rating": 1,
+      "date": "2026-12-05",
+      "title": "App update 2026.24.2 nog steeds drama",
+      "text": "Update 2026.24.2 met kletskoek over verbeteringen in de aankondiging. Helaas nog steeds de dramatische nieuwe kleuren en tekengroottes in het Overzicht.\nMijn passen en Mijn Pakket schreeuwen nog steeds totaal overbodig om aandacht waardoor de Creditkaart onder de horizon verdwijnt en nog steeds niet direct het saldo laat zien.\nZichtbaar maken van bijvoorbeeld een Spaarrekening werkt nog steeds vaak niet (grijs leeg scherm) en als het scherm wel compleet is blijft het ontzettend onhandig.\nDikke onvoldoende voor de ING App die ooit voorop liep."
+     },
+     {
+      "id": "14874527658",
+      "rating": 4,
+      "date": "2026-12-05",
+      "title": "Het werkt allemaal gewoon heel goed en het is lekker simpel",
+      "text": "."
+     },
+     {
+      "id": "14873915923",
+      "rating": 2,
+      "date": "2026-12-05",
+      "title": "Waarom ‘Jouw pakket’ en ‘Jouw passen’ zo groot in beeld",
+      "text": "Ik ben over het algemeen tevreden over de app, maar Waarom staat Jouw pakket en Jouw passen zo groot in beeld? Dit kost onnodig veel ruimte waardoor je niet alle saldi (betaalrekening, spaarrekening, creditcard) in één oogopslag kunt zien.\nLaat die twee gewoon weg of maak het optioneel"
+     },
+     {
+      "id": "14873725185",
+      "rating": 4,
+      "date": "2026-12-04",
+      "title": "Push noticcaties",
+      "text": "Na de laatste update werken ineens de push notificaties niet meer bij af en bij schrijving Ingen. Ja. Na verwijderen en herinstalleren wel weer."
+     },
+     {
+      "id": "14872575644",
+      "rating": 5,
+      "date": "2026-12-04",
+      "title": "Beste van alle banken",
+      "text": "Deze app is echt het beste van alle banken"
+     },
+     {
+      "id": "14871443052",
+      "rating": 5,
+      "date": "2026-12-04",
+      "title": "ING",
+      "text": "Very fast and safe bank."
+     },
+     {
+      "id": "14871289131",
+      "rating": 3,
+      "date": "2026-12-04",
+      "title": "Goede app maar….",
+      "text": "Zit tegenwoordig helemaal vol met reclames en andere aanbiedingen. Stop daarmee. Het overzicht van mijn financiën moet duidelijk zijn zonder onnodige afleiding."
+     },
+     {
+      "id": "14870881102",
+      "rating": 1,
+      "date": "2026-12-04",
+      "title": "Overgang naar wero",
+      "text": "Waardeloos dat er niet meer met kastje gebankierd kan worden."
+     },
+     {
+      "id": "14870823975",
+      "rating": 1,
+      "date": "2026-12-04",
+      "title": "Slechte leesbaarheid",
+      "text": "Ik vind de laatste update een enorme achteruitgang voor de gebruiksvriendelijkheid van de app. Geen omlijningen meer, waardoor verschillende saldo’s lastig te onderscheiden zijn. Buttons zijn minder goed te herkennen. Ik was erg blij met de vorige update en zou graag terugwillen, helaas moest ik de app updaten om het te blijven gebruiken, maar ik vind dit als voormalig UX-designer helaas een achteruitgang."
+     },
+     {
+      "id": "14870721232",
+      "rating": 4,
+      "date": "2026-12-04",
+      "title": "Door jullie gevraagd! 🤷‍♀️",
+      "text": "Helder=duidelijk en bijna altijd passende info! 🚢"
+     },
+     {
+      "id": "14870622106",
+      "rating": 1,
+      "date": "2026-12-04",
+      "title": "Waar zitten jullie oren??",
+      "text": "“Sinterklaas heeft zijn lijstje gecheckt, en wij ook!”…. Niet alleen een zichzelf respecterende en professionele bank onwaardige manier van schrijven, maar bovendien totaal onjuist!! Je hebt helemaal niks gecheckt, want de een na de andere app store review is ontevreden met de huidige app, en jullie gaan maar door alsof er niks aan de hand is. Dit blijft niet goed gaan! Vanmiddag zal ik eens naar een bank gaan kijken…. Die wel luistert en oog heeft voor zijn klanten!"
+     },
+     {
+      "id": "14870595475",
+      "rating": 5,
+      "date": "2026-12-04",
+      "title": "Nieuwe lay-out",
+      "text": "Sinds kort hebben we een nieuwe lay-out ziet er strak uit. Vooral overzichtelijk en niet te druk aan de ogen. Toch 1 puntje in de rechterkolom zie je netjes in oranje je saldo staan daarboven je naam netjes in zwart lettertype. Wanneer het s,avonds donker wordt het scherm wordt donker dan verandert mijn naam plotsklaps van zwarte lettertype naar roze ziet er niet uit. Misschien een bugje of zo?."
+     },
+     {
+      "id": "14870276235",
+      "rating": 1,
+      "date": "2026-12-04",
+      "title": "Alweer… Updaten…",
+      "text": "Wederom die app bijwerken. Ik wordt er gek van. Onzinnig en verplicht! Btw, sinds de update van mijn iphone naar ios26 zijn ineens al mijn eerdere reviews hier verdwenen uit de app-store blijkbaar?! APPLE??!\n\nING: de app is lelijker, onduidelijker en nog steeds werkt Face-id niet! Prima ingesteld op iphone, alleen de bank-app maakt nog steeds (al sinds mei dezelfde melding dat ik face-id opnieuw moet instellen… Wat allang is…\n\n4 dec 2026: Krijg ik op mijn iphone een melding dat ING gereageerd heeft, klik je dat aan… Kun je urenlang zelf gaan zoeken naar je eigen review (en die reactie…)… Dat is toch waardeloos?!?🧐😒 Kan me niet schelen bij wie zo’n stomme fout ligt, maar dit werkt gewoon voor geen meter. Het is net zoiets als een review aan Google of Apple willen geven; dat kan niet want dat hebben ze dichtgetimmerd."
+     },
+     {
+      "id": "14869979597",
+      "rating": 3,
+      "date": "2026-12-04",
+      "title": "Alfabet op openingsscherm",
+      "text": "Waarom staat er bij de cijfers op het inlog scherm ineens het alfabet bij? Storend, onnodig.\nEn waarom zijn de letters ineens heel dun? Liever goed zichtbaar in bold. Jammer"
+     },
+     {
+      "id": "14869810854",
+      "rating": 4,
+      "date": "2026-12-04",
+      "title": "Prima bank app",
+      "text": "Alles overzichtelijk en vindbaar. Alleen snap ik niet dat het rekeningsaldo zo groot en vetgedrukt zichtbaar moet zijn. Dat kan subtieler. Ik weet dat het saldo ook onzichtbaar gemaakt kan worden."
+     },
+     {
+      "id": "14867961270",
+      "rating": 1,
+      "date": "2026-12-03",
+      "title": "Kan er niet aan wennen, puur achteruitgang.",
+      "text": "Net een schrift zonder lijntjes. Eerste wat ik doe elke keer die linkerkolom kleiner maken. Totaal geen overzicht meer door de veel te grote letters van het bedrag boven, puur ruimteverpilling. In portrait houden van de ipad helpt, maar dat gaat me te ver.\nHet was goed, wie verzint nou zoiets."
+     },
+     {
+      "id": "14867091521",
+      "rating": 5,
+      "date": "2026-12-03",
+      "title": "Hi",
+      "text": "Like ing so mutch"
+     },
+     {
+      "id": "14866578196",
+      "rating": 1,
+      "date": "2026-12-03",
+      "title": "Het lukt keer op keer niet om de app te activeren op iPad via telefoon gegevens",
+      "text": "Moeilijk om app te reactiveren"
+     },
+     {
+      "id": "14866577983",
+      "rating": 1,
+      "date": "2026-12-03",
+      "title": "Cashback",
+      "text": "Lees nu een cashback in de App, te laat om te registreren. Afschriften gaan via brief. Waarom nu geen brief?"
+     },
+     {
+      "id": "14866096663",
+      "rating": 1,
+      "date": "2026-12-03",
+      "title": "Finding your way despite ING spam",
+      "text": "The ING app -to me- is the most desastrous banking app I have.  Why?\n\n-It is NOT intuitive at all\n-There is a lot of visual spam on the first page. Products that I am not 'waiting for'\n-It is NOT at all insightful what my actual balance is\n-I can NOT see at a glimpse what transactions gave been carried out\n\nIt resembles a puzzle. With distractions, that is. Absolutely awful!!!!"
+     },
+     {
+      "id": "14866008979",
+      "rating": 3,
+      "date": "2026-12-03",
+      "title": "Zeer lage spaarrente",
+      "text": "De spaarrente is bij jullie extreem laag, daarom haal ik al mijn spaargeld bij jullie weg en plaats het waar ik aanmerkelijk meer rente krijg"
+     },
+     {
+      "id": "14865889879",
+      "rating": 5,
+      "date": "2026-12-03",
+      "title": "Het werkt",
+      "text": "Alleen moeten ze nooit meegaan in de digitale euro dat is weer oplichten van bevolking . Op dezelfde manier als de invoer van die pleuro ."
+     },
+     {
+      "id": "14865664830",
+      "rating": 3,
+      "date": "2026-12-03",
+      "title": "Zoeken naar saldo",
+      "text": "Sinds de nieuwe update krijg je in het openingsscherm ontzettend veel informatie en reclame van wij van ING adviseren ING. Daartussen staat de informatie waar je een bank voor neemt namelijk jouw saldo. Knap irritant. Het zal commercieel best goed in elkaar geknutseld zijn maar ontzettend klantonvriendelijk."
+     },
+     {
+      "id": "14863681178",
+      "rating": 2,
+      "date": "2026-12-02",
+      "title": "Geen overzicht",
+      "text": "Het overzicht is compleet onwerkbaar geworden. Scrollen en zoeken tussen de vragen/opmerkingen, grote blokken zoals ‘jouw pakketten’ en ‘jouw passen’, etc. Ik geef 2 sterren omdat de app wel werkt, maar ik raak compleet overprikkeld als ik de app gebruik. Dat kan niet de bedoeling zijn. Breng alsjeblieft rust in het overzicht en beperk je tot de saldi. Dát geeft klanten overzicht."
+     },
+     {
+      "id": "14863230605",
+      "rating": 1,
+      "date": "2026-12-02",
+      "title": "Ongewenste spam en rommel",
+      "text": "Onbegrijpelijk dat een bank goedkeuring krijgt om bankgegevens en financiële gegevens te verbloemen met allerlei reclame producten en spam. Mensen willen zich volledig kunnen focussen op enkel en alleen hun bankzaken! Er wordt al genoeg via fraude en spam van mensen afgetroggeld. Dat een bank daaraan meedoet is onbegrijpelijk. @ING, pas dit alsjeblieft aan wees ordentelijk naar de klant!"
+     },
+     {
+      "id": "14861675723",
+      "rating": 4,
+      "date": "2026-12-02",
+      "title": "Oude",
+      "text": "Oude layout beter"
+     },
+     {
+      "id": "14861433450",
+      "rating": 5,
+      "date": "2026-12-02",
+      "title": "Functie om pro actief banksaldo te laten mailen (dus niet zelf iedere keer downloaden)",
+      "text": "Als trouwe klant maak ik met veel plezier gebruik van de ING App en Mijn ING. Toch loop ik tegen een punt aan dat mij bezighoudt, en ik wil jullie vragen om hier een oplossing voor te ontwikkelen.\nOp dit moment is het niet mogelijk om in de app of op de website in te stellen dat een dagafschrift of een totaaloverzicht van al mijn saldi automatisch en periodiek (bijvoorbeeld wekelijks of maandelijks) naar mij wordt toegestuurd.\nIn een tijd waarin digitale dreigingen en cyberaanvallen steeds vaker voorkomen, vind ik dit een kwetsbaar punt in de dienstverlening. Wanneer systemen uitvallen of er sprake is van een grootschalige hack, hebben klanten geen toegang meer tot de app of de website. Hoewel ING ongetwijfeld goede back-ups en beveiligingsmaatregelen heeft, heb ik daar als klant op het moment van een storing of aanval niets aan. Zonder een eigen, recent afschrift kan ik op dat moment niet zelf aantonen wat mijn exacte tegoeden zijn. Ik moet dan volledig blind vertrouwen op het herstel van de bank, en ik vind dat je als klant niet in die afhankelijke positie terecht zou moeten komen.\nHoe reëel dit probleem is, zagen we onlangs nog bij Albert Heijn. Na een storing maakten veel klanten zich direct zorgen of hun digitale spaarzegels — wat in feite ook gewoon geldtegoeden zijn — nog wel goed geregistreerd stonden en terug zouden komen. Dit laat heel duidelijk de kwetsbare kant van een volledig digitale dienstverlening zien.\nMijn verzoek aan jullie is dan ook om bij een eerstvolgende update van de app en Mijn ING een functie toe te voegen waarmee klanten zelf kunnen instellen dat zij automatisch en periodiek een overzicht van hun saldi en afschriften ontvangen (bijvoorbeeld per e-mail of als beveiligde download).\nEen dergelijke optie kost waarschijnlijk weinig moeite om te bouwen, maar geeft klanten enorm veel rust én weer een stukje eigen regie over hun geldzaken.\nIk hoor graag of dit signaal opgepakt kan worden en doorgezet wordt naar het ontwikkelteam. Alvast hartelijk dank voor jullie tijd en reactie.\nMet vriendelijke groet,"
+     },
+     {
+      "id": "14861107667",
+      "rating": 5,
+      "date": "2026-12-01",
+      "title": "Rente",
+      "text": "Het rente percentage zou wel iets omhoog kunnen ,    Fijne feestdagen"
+     },
+     {
+      "id": "14859369119",
+      "rating": 4,
+      "date": "2026-12-01",
+      "title": "Pas vernieuwen",
+      "text": "Ik vind het wel eng en hoop dat het bij de kassa van de supermarkt werkt."
+     },
+     {
+      "id": "14858675309",
+      "rating": 1,
+      "date": "2026-12-01",
+      "title": "Design",
+      "text": "De nieuwe look and feel is helaas erg slecht. Ook niet een kwestie van wennen. Er is weinig contrast, geen lijnen tussen elementen. Bedrag veel te groot. Snap niet dat dit is goedgekeurd."
+     },
+     {
+      "id": "14858106306",
+      "rating": 1,
+      "date": "2026-12-01",
+      "title": "Functioneel goed, design niet goed",
+      "text": "ING is functioneel een fijne bank, het design en gebruiksvriendelijkheid vind ik steeds minder worden.\nIk maak deels de overstap naar de groen gele bank voor frequente betalingen.\nIk stoor me te erg aan dat design van ING. Die app wil ik liever niet meer dagelijks openen."
+     },
+     {
+      "id": "14857636881",
+      "rating": 5,
+      "date": "2026-12-01",
+      "title": "Beste bank ooit",
+      "text": "Hele goeie app je kan beleggen en tikkies sturen wat allebei heel simpel gaat"
+     },
+     {
+      "id": "14857098461",
+      "rating": 2,
+      "date": "2026-12-01",
+      "title": "Kosten verhogingen",
+      "text": "Per 2027 gaan de prijzen voor basis betaalpaketten met 5% wederom sterk omhoog, en rood staan wordt een hele procent duurder.. \nWordt weer tijd om banken te vergelijken…"
+     },
+     {
+      "id": "14856923971",
+      "rating": 1,
+      "date": "2026-11-30",
+      "title": "App word steeds irritanter om te navigeren",
+      "text": "Nieuwe ui en blauwe balken zijn rete irritant"
+     },
+     {
+      "id": "14856795745",
+      "rating": 2,
+      "date": "2026-11-30",
+      "title": "Slechtere UI na update",
+      "text": "Ik heb nog niet eerder de drang gehad een review te schrijven tot nu. De app update is geen vooruitgang. De app is minder overzichtelijk door de UI changes. De versie hiervoor was gewoon stukken beter."
+     },
+     {
+      "id": "14856778812",
+      "rating": 5,
+      "date": "2026-11-30",
+      "title": "Heel goed",
+      "text": "Ik kan goed sparen op ing"
+     },
+     {
+      "id": "14856317107",
+      "rating": 5,
+      "date": "2026-11-30",
+      "title": "🫠🫠",
+      "text": "🫠🫠"
+     },
+     {
+      "id": "14854969200",
+      "rating": 2,
+      "date": "2026-11-30",
+      "title": "Graag oude ui terug",
+      "text": "."
+     },
+     {
+      "id": "14852915210",
+      "rating": 2,
+      "date": "2026-11-30",
+      "title": "De widgets werken niet wanneer je zowel een zakelijke als een privérekening hebt",
+      "text": "Al jaren werken de widgets bij mij niet, omdat ik ook een zakelijke rekening in de app heb staan. Ik heb dit inmiddels meerdere keren gemeld, maar na vier jaar is het probleem nog steeds niet opgelost."
+     },
+     {
+      "id": "14852718314",
+      "rating": 3,
+      "date": "2026-11-30",
+      "title": "Slechte update",
+      "text": "De app werkt zoals het hoort. Echter, Sinds de laatste update schreeuwen je de tekst en saldo tegemoet. Bij het raadplegen van je afschriften en saldo kan iemand van twee meter afstand meelezen wat je op je rekening staat. Dit moet anders een ander heeft niets met mijn saldo te maken. Dus saldo tekst kleiner maken af de mogelijkheid om het kleiner te maken."
+     },
+     {
+      "id": "14852663787",
+      "rating": 1,
+      "date": "2026-11-29",
+      "title": "Klante service is niet door te komen en chat is heeeel lang wachten",
+      "text": "Ik heb een afschrijving credit kaart en daar ben ik niet mee eens. Bellen lukt niet en wordt steeds verbroken of verwezen naar de site. Chat is heeel lang wachten om een antwoord en of vraag te stellen. Waardeloos en frustreren is het als je iemand wil spreken die je begrijpt"
+     },
+     {
+      "id": "14851397368",
+      "rating": 1,
+      "date": "2026-11-29",
+      "title": "Slecht en rommelig design",
+      "text": "aanvulling november2026:\nWeer een aanpassing/vernieuwing die de app onoverzichtelijker, lelijker en minder werkbaar maakt. Er is te veel contrast in kleuren (zwart/oranje); te veel witruimte, te veel verschillende lettertypes. De app is nog onrustiger geworden, en oogt nog kinderachtiger. De icoontjes van winkels/bedrijven zijn nog groter en talrijker geworden, waardoor de app een nog rommeliger brij geworden is, dan het al was. Maak aub een app die rustiger oogt en waarbij onnodige toeters en bellen door de gebruiker zijn uit te schakelen.\n-----\nSinds kort biedt ING \"Meer in je transacties\": locatie kaartjes en nog meer logo's van winkels. De detailoverzichten bevatten nu te veel onnodige data en ogen zeer rommelig. Daarnaast is door de vele lege ruimte de informatiedichtheid sterk afgenomen. De app wordt helaas steeds slechter wat uiterlijk betreft."
+     },
+     {
+      "id": "14849905479",
+      "rating": 1,
+      "date": "2026-11-29",
+      "title": "Waarom andere vormgeving",
+      "text": "Ik was gewoon gewend aan deze app hoe die er uitzag en nu hebben jullie alles veranderd andere lettertype andere vormgeving wat draagt dat bij aan de functionaliteit van de app echt heel storend dit!"
+     }
+    ]
+   },
+   "competitor": "ING",
+   "signal": "app_store",
+   "via": null,
+   "url": "https://apps.apple.com/nl/app/id474495017"
+  },
+  "GoDutch|ads": {
+   "status": "OK",
+   "data": {
+    "total": "~200",
+    "read": 38,
+    "business": 31,
+    "ads": [
+     {
+      "headline": "Rekening binnen 3 min geregeld",
+      "text": "Rekening binnen 3 min geregeld. Open je zakelijke rekening bij GoDutch. Al meer dan 26.000 ondernemers ginge... GoDutch Holding B.V.",
+      "search": false,
+      "id": "CR01326749834782179329",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR01326749834782179329?region=NL"
+     },
+     {
+      "headline": "Gratis zakelijke rekening",
+      "text": "Gratis zakelijke rekening GoDutch: open je rekening en ontvang IBAN kaart binnen 3 uur",
+      "search": true,
+      "id": "CR08768670592325910529",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR08768670592325910529?region=NL"
+     },
+     {
+      "headline": "Rekening binnen 3 min geregeld",
+      "text": "Rekening binnen 3 min geregeld. Krijg 1% cashback op elke betaling die je maakt. Wacht niet langer en open GoDutch Holding B.V.",
+      "search": false,
+      "id": "CR01331253434409549825",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR01331253434409549825?region=NL"
+     },
+     {
+      "headline": "Rekening binnen 3 min geregeld",
+      "text": "Rekening binnen 3 min geregeld. Open je zakelijke rekening bij GoDutch. Al meer dan 26.000 ondernemers ginge… GoDutch Holding B.V.",
+      "search": false,
+      "id": "CR13281061957621776385",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR13281061957621776385?region=NL"
+     },
+     {
+      "headline": "GoDutch: Zakelijke kaarten - Rekening binnen 3 min geregeld",
+      "text": "GoDutch GoDutch: Zakelijke kaarten - Rekening binnen 3 min geregeld GoDutch: de snelste an meest fiexibele manier om je zakelijke betalingen te regelen. Andere banken hebben chatbots. Wij hebben echte mensen die jouw problemen oplossen, Binnen 1 dag een NL IBAN, Hoe snel heb ik een IBAN? GoDutch €150 Bonus Download de app Installeren",
+      "search": true,
+      "id": "CR08797732952390762497",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR08797732952390762497?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "Slimme factuurbetalingen Alles wat je nodig hebt om je financiën als ondernemer slim te regelen.",
+      "search": false,
+      "id": "CR04142446324349927425",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR04142446324349927425?region=NL"
+     },
+     {
+      "headline": "Facturen automatisch betalen, 5x sneller",
+      "text": "Facturen automatisch betalen, 5x sneller. GoDutch: de snelste en meest flexibele manier om je zakelijke... GoDutch Holding B.V.",
+      "search": false,
+      "id": "CR17247537467490304001",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR17247537467490304001?region=NL"
+     },
+     {
+      "headline": "THIS | Al YOUR INVOICES Gratis zakelijke rekening",
+      "text": "THIS | Al YOUR INVOICES Gratis zakelijke rekening. GoDutch: open je rekening en ontvang IBAN kaart binnen 3 uur nf",
+      "search": false,
+      "id": "CR13190489713053532161",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR13190489713053532161?region=NL"
+     },
+     {
+      "headline": "GoDutch: fast transparent",
+      "text": "GoDutch: fast transparent. More than 20,000 businesses use GoDutch GoDutch Holding B.V.",
+      "search": false,
+      "id": "CR15729357512941502465",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR15729357512941502465?region=NL"
+     },
+     {
+      "headline": "GoDutch: Zakelijke - Gratis zakelijke rekening",
+      "text": "GoDutch: Zakelijke - Gratis zakelijke rekening GeDuteh €150 Bonus Ontvang 4.37% Hoe snel heb ik een IBAN? Hoe open ik een rekening?",
+      "search": true,
+      "id": "CR07153453651384598529",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR07153453651384598529?region=NL"
+     },
+     {
+      "headline": "Ontvang €150 bonus - Snel, vriendelijk én makkelijk",
+      "text": "GoDutch Ontvang €150 bonus - Snel, vriendelijk én makkelijk Sluit je aan bij 27.500+ ondernemers en ontvang €150 bonus op je zakelijke rekening. Waarom door Prijzen Hoe stap ik over? Hoe snel heb ik ee Download de app Installeren",
+      "search": true,
+      "id": "CR15911469452051349505",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR15911469452051349505?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "le. Ontdek Al oplossingen. Al meer dan 25.000+ klanten regelen hun financiën slimmer met GoDutch. GoDutch Holding B.V.",
+      "search": false,
+      "id": "CR05012735023552397313",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR05012735023552397313?region=NL"
+     },
+     {
+      "headline": "Slimme factuurbetalingen - Boekhoudkoppeling Inbegrepen",
+      "text": "Slimme factuurbetalingen - Boekhoudkoppeling Inbegrepen Met GoDutch je geld is tot €100.000 gedekt via het depositogarantiestelsel. Krijg 1% cashback op elke betaling die je... GoDutch €150 Bonus Boekhouding Integraties Prijzen",
+      "search": true,
+      "id": "CR06755939284085112833",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR06755939284085112833?region=NL"
+     },
+     {
+      "headline": "€150 op je zakelijke rekening - Open grati...",
+      "text": "€150 op je zakelijke rekening - Open grati... Andere banken: voorwaarden voor max €150 bonus. De keuze is simpel. Sluit je aa",
+      "search": true,
+      "id": "CR06879198445979041793",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR06879198445979041793?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "GoDutch Holding B.V.",
+      "search": false,
+      "id": "CR01995118867130613761",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR01995118867130613761?region=NL"
+     },
+     {
+      "headline": "IBAN en kaart binnen 5 min - Krijg 1% cashback - Goedkoper dan Revolut",
+      "text": "IBAN en kaart binnen 5 min - Krijg 1% cashback - Goedkoper dan Revolut Meer dan 20.000 ondememers gebruiken GoDutch. Open vandaag nog een rekening. Open gratis een zakelijke rekening. IBAN en kaart binnen 5 min. Gratis Gratis zakelijke rekening Zakelijke rekening",
+      "search": true,
+      "id": "CR18207546976944259073",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR18207546976944259073?region=NL"
+     },
+     {
+      "headline": "GoDutch: Zakelijke rekening - Klaar",
+      "text": "GoDutch: Zakelijke rekening - Klaar met N26? Stap nu over GoDutch: de snelste en meest flexibele manier om je zakelijke betalingen te regelen. Hoe open ik een rekening? +3 v",
+      "search": true,
+      "id": "CR06468911043509747713",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR06468911043509747713?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "GoDutch Zakelijke Rekening Zakelijke rekenin met €150 bonus Waarom door hoepels springen voor €100? Op rekening bij GoDutch en Apply now",
+      "search": false,
+      "id": "CR05276992301007110145",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR05276992301007110145?region=NL"
+     },
+     {
+      "headline": "€150 op je zakelijke rekening",
+      "text": "www.godutch.com/ €150 op je zakelijke rekening Sluit je aan bij 27.500+ ondernemers en ontvang €150 bonus op je zakelijke rekening.",
+      "search": true,
+      "id": "CR11357582560872890369",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR11357582560872890369?region=NL"
+     },
+     {
+      "headline": "Zakelijke rekening in 5 min - Pak 1% cashback op je",
+      "text": "Zakelijke rekening in 5 min - Pak 1% cashback op je in al 1% Open gratis zakelijke Acte dé zakelijke",
+      "search": true,
+      "id": "CR14529889626681769985",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR14529889626681769985?region=NL"
+     }
+    ],
+    "seen": [
+     "rekeningbinnen3mingeregeld",
+     "gratiszakelijkerekening",
+     "slimmefactuurbetalingenboekhoudkoppelinginbegrepen",
+     "godutchzakelijkekaartenrekeningbinnen3mingeregeld",
+     "facturenautomatischbetalen5xsneller",
+     "thisalyourinvoicesgratiszakelijkerekening",
+     "godutchzakelijkerekeningklaar",
+     "godutchzakelijkegratiszakelijkerekening",
+     "€150opjezakelijkerekening",
+     "openjerekeningkrijg€150zakelijkerekeningin3min",
+     "€150opjezakelijkerekeningopengrati",
+     "godutchholdingrekeninggoedkoopsteinnederland",
+     "godutchzakelijkerekeningrekeningbinnen3mingeregeld",
+     "zakelijkerekening",
+     "godutchzakelijkerekeningopengratiszakelijkerekening",
+     "godutchzakelijkerekening",
+     "godutchzakelijkerekeningcashbacktot1%opbetalingen",
+     "metonsbespaarjetijdgeldhet",
+     "€150opjezakelijkerekeningzakelijke",
+     "1rekeningvoorbedrijven",
+     "geengedoewelgroeizakelijkerekeningaanvraagklaarineenpaarminuten",
+     "437%rendementopusdzakelijkerekeningklaarin1dag",
+     "godutchzakelijkerekeninghetalternatiefvoorn26",
+     "godutchfasttransparent",
+     "ontvang€150bonussnelvriendelijknmakkelijk",
+     "ibanenkaartbinnen5minkrijg1%cashbackgoedkoperdanrevolut",
+     "zakelijkerekeningin5minpak1%cashbackopje"
+    ]
+   },
+   "competitor": "GoDutch",
+   "signal": "ads",
+   "via": "Google Ads Transparency Center",
+   "url": "https://adstransparency.google.com/?region=NL&domain=godutch.com&preset-date=Last+30+days&format=TEXT"
+  },
+  "bunq|ads": {
+   "status": "OK",
+   "data": {
+    "total": "~400",
+    "read": 38,
+    "business": 10,
+    "ads": [
+     {
+      "headline": "Een Zakelijke Bankrekening in 5minuten Je geid reken begin vand, metondernemen",
+      "text": "Een Zakelijke Bankrekening in 5minuten Je geid reken begin vand, metondernemen. bunq BV",
+      "search": false,
+      "id": "CR05742845791328796673",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR05742845791328796673?region=NL"
+     },
+     {
+      "headline": "Een zakelijke bankrekening in 5 minuten Zakelijke in 5 min",
+      "text": "Een zakelijke bankrekening in 5 minuten Zakelijke in 5 min. Banker bj een rde Eur bank gemaakt voor bunq bunq BV",
+      "search": false,
+      "id": "CR04984308249927876609",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR04984308249927876609?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "bunq BV",
+      "search": false,
+      "id": "CR16053647712955924481",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR16053647712955924481?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "bunq BV",
+      "search": false,
+      "id": "CR09794887778561949697",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR09794887778561949697?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "bunq BV",
+      "search": false,
+      "id": "CR15750228167782039553",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR15750228167782039553?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "bunq BV",
+      "search": false,
+      "id": "CR10927998866775080961",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR10927998866775080961?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "bunq BV",
+      "search": false,
+      "id": "CR16036293330660753409",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR16036293330660753409?region=NL"
+     },
+     {
+      "headline": "€100K verzekerd",
+      "text": "Verdien tot 3.16% rente - Veilig tot €100K verzekerd bunq je van hoge rente, an je Op zoek naar betere Bank? Open ja in 5 min. Gean of rekening Zakelijke Rekening Hoge rente, geen kosten Jouw bankrekening. 100% mobiel",
+      "search": true,
+      "id": "CR07348862018968879105",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR07348862018968879105?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "bunq BV",
+      "search": false,
+      "id": "CR18097473149900685313",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR18097473149900685313?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "bunq BV",
+      "search": false,
+      "id": "CR16147067933158277121",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR16147067933158277121?region=NL"
+     }
+    ],
+    "seen": [
+     "eenzakelijkebankrekeningin5minutenzakelijkein5min",
+     "eenzakelijkebankrekeningin5minutenjegeidrekenbeginvandmetondernemen",
+     "freelancersbankierengratis",
+     "trustedbyfreelancers",
+     "knoweacheurogoesusemoneypocketstoseparatetaxes",
+     "kindeenjekindopenvoorjekind",
+     "learjekindsparenleerjekindalomtesparen",
+     "overalbetalenminderkosten",
+     "wekelijkserentebeginthier",
+     "zakelijkerekeringin5min",
+     "europesebankjespaargeldwerktvoorjou",
+     "zakelijkerekeningin5min",
+     "verdienelkeweekrente",
+     "eerstebetalingbinnen7dagen",
+     "totbeschermdwekelijkserentebeginthier",
+     "€100kverzekerd"
+    ]
+   },
+   "competitor": "bunq",
+   "signal": "ads",
+   "via": "Google Ads Transparency Center",
+   "url": "https://adstransparency.google.com/?region=NL&domain=bunq.com&preset-date=Last+30+days&format=TEXT"
+  },
+  "Knab|ads": {
+   "status": "OK",
+   "data": {
+    "total": "~200",
+    "read": 35,
+    "business": 24,
+    "ads": [
+     {
+      "headline": "Het zzp boekhoudpakket - Lage alles-in-één prijs",
+      "text": "Het zzp boekhoudpakket - Lage alles-in-één prijs Alles op één plek en geautomatiseerd: de zakelijke rekening van Knab mét boekhoudpakket. Ontdek de...",
+      "search": true,
+      "id": "CR10256731856783278081",
+      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR10256731856783278081?region=NL"
+     },
+     {
+      "headline": "Open je zakelijke rekening mét boekhoudpakket Knab",
+      "text": "Open je zakelijke rekening mét boekhoudpakket Knab. De bank voor zzp'ers Da's knab.",
+      "search": false,
+      "id": "CR13949525092703666177",
+      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR13949525092703666177?region=NL"
+     },
+     {
+      "headline": "Knab - Online bank - Zakelijk en privé in één app",
+      "text": "Knab - Online bank - Zakelijk en privé in één app Regel by Knab als Moer dan de van onze Kanten sous voor lage Knab gratis van andere Alles voor Knab gratis bankrekening Boekhouden voor zzp'ers rekening bv Gratis overstapservce",
+      "search": true,
+      "id": "CR05813110331009925121",
+      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR05813110331009925121?region=NL"
+     },
+     {
+      "headline": "Alles voor de zzp'er - Nu met gratis privérekening",
+      "text": "Alles voor de zzp'er - Nu met gratis privérekening De 6 maarcen S00 par jaar én aar de 3 starters Startende zzp'er? Uurtarieven zzp 2025? Aftrekposten voor zzp'ers",
+      "search": true,
+      "id": "CR13399602024199225345",
+      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR13399602024199225345?region=NL"
+     },
+     {
+      "headline": "Knab gratis bankrekening - Ontvang €100 en 1 jaar gratis",
+      "text": "Knab Knab gratis bankrekening - Ontvang €100 en 1 jaar gratis Open een zakelijke rekening: tijdelijk het eerste jaar gratis én ontvang €100. Da's Knab. Regel bij Knab al je bankzaken eenvoudig online, zowel Automatisch geld verdelen Knab sparen Zak",
+      "search": true,
+      "id": "CR06704314833749147649",
+      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR06704314833749147649?region=NL"
+     },
+     {
+      "headline": "Dé bank voor zzp'ers - Zakelijk en privé in één app",
+      "text": "Dé bank voor zzp'ers - Zakelijk en privé in één app jaar de aan Boekhoudpakket voor zzp voor Alles voor de",
+      "search": true,
+      "id": "CR15251334868441759745",
+      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR15251334868441759745?region=NL"
+     },
+     {
+      "headline": "Knab bankrekening openen - Zakelijk en privé in één app",
+      "text": "Knab bankrekening openen - Zakelijk en privé in één app Regel bij Knab al je bankzaken eenvoudig online, zowel privé als zakelijk. Knab N.V.",
+      "search": true,
+      "id": "CR12205158279013203969",
+      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR12205158279013203969?region=NL"
+     },
+     {
+      "headline": "Knab zakelijke rekening - Nu 1 jaar gratis - Geen verborgen kosten",
+      "text": "Knab zakelijke rekening - Nu 1 jaar gratis - Geen verborgen kosten 12 gratin bij alle openen Open hier je zzp-rekening Ontvang nu €100 rokoning bv",
+      "search": true,
+      "id": "CR11696297984076546049",
+      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR11696297984076546049?region=NL"
+     },
+     {
+      "headline": "Knab zakelijke rekening - 1 jaar gratis - Binnen 5",
+      "text": "Knab zakelijke rekening - 1 jaar gratis - Binnen 5 De eerste 12 maanden gratis, inclusief 500 transacties per jaar én een privérekening. Knab - dé bank voor",
+      "search": true,
+      "id": "CR15420539846711574529",
+      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR15420539846711574529?region=NL"
+     },
+     {
+      "headline": "Alles voor de zzp'er - De bankrekening voor jou - Geen...",
+      "text": "Knab Alles voor de zzp'er - De bankrekening voor jou - Geen... Zzp'er? Open nu je zakelijke rekening bij Knab en krijg 6 maanden gratis. Zoek je een bank die met je meedenkt? Knab staat voor je klaar. Alles voor zzp'ers. Compleet bankpakket. Meerdere spaarrekeningen. Vaste lage prijs. Knab N.V.",
+      "search": true,
+      "id": "CR13779685730584363009",
+      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR13779685730584363009?region=NL"
+     },
+     {
+      "headline": "Vergelijk zakelijke rekeningen - Geen verborgen kosten",
+      "text": "Vergelijk zakelijke rekeningen - Geen verborgen kosten Benieuwd welke zakelijke rekening het goedkoopst is? Vergelijk Knab met andere banken.",
+      "search": true,
+      "id": "CR13293860960163856385",
+      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR13293860960163856385?region=NL"
+     },
+     {
+      "headline": "Alles voor de zzp'er - Nu met gratis privérekening - Knab - Online bank",
+      "text": "Alles voor de zzp'er - Nu met gratis privérekening - Knab - Online bank Regel bij Knab al je bankzaken eenvoudig online, zowel privé als zakelijk. Meer dan de helft van onze klanten...",
+      "search": true,
+      "id": "CR02782829896580202497",
+      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR02782829896580202497?region=NL"
+     },
+     {
+      "headline": "Bv met één aandeelhouder?",
+      "text": "Bv met één aandeelhouder? Bv met één aandeelhouder? Je vindt bij Knab alles wat je nodig hebt. Ontdek de voordelen.",
+      "search": true,
+      "id": "CR07292466349593329665",
+      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR07292466349593329665?region=NL"
+     },
+     {
+      "headline": "Beste zzp-rekening 2026 - Zakelijk en privé in één app",
+      "text": "Knab Beste zzp-rekening 2026 - Zakelijk en privé in één app De eerste 6 maanden gratis, inclusief 500 transacties per jaar én een privérekening. Zoek je een bank die met je meedenkt? Knab staat voor je klaar. Bank in jouw voordeel.... Aftrekposten voor zzp'ers De #1 bank voor zzp'ers",
+      "search": true,
+      "id": "CR01483960275064324097",
+      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR01483960275064324097?region=NL"
+     },
+     {
+      "headline": "Beste zzp Bank 2026 - Nu 1 jaar",
+      "text": "Beste zzp Bank 2026 - Nu 1 jaar gratis De par par voor Startende Da #1 bank voor zzg'ees Vergelijk zzp bankrekeningen te jaar € 0",
+      "search": true,
+      "id": "CR00478008402388189185",
+      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR00478008402388189185?region=NL"
+     },
+     {
+      "headline": "500 gratis transacties p/j - Zakelijk en privé in één app",
+      "text": "500 gratis transacties p/j - Zakelijk en privé in één app Regel bij Knab al je bankzaken eenvoudig online, zowel privé als zakelijk.",
+      "search": true,
+      "id": "CR09705706948778786817",
+      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR09705706948778786817?region=NL"
+     },
+     {
+      "headline": "De #1 bank voor zzp'ers - Nu het 1e jaar gratis",
+      "text": "Knab De #1 bank voor zzp'ers - Nu het 1e jaar gratis Open een zakelijke rekening: tijdelijk het eerste jaar gratis. Da's Knab. Al meer dan 350.000 ondernemers k kozen voor Knab. Bekijk alle... Uurtarieven zzp 2025? Startende zzp'er? Bo",
+      "search": true,
+      "id": "CR14175190645894807553",
+      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR14175190645894807553?region=NL"
+     },
+     {
+      "headline": "De ideale zzp-rekening - De bank voor zzp'ers",
+      "text": "De ideale zzp-rekening - De bank voor zzp'ers mat je bij Ek krijg je gratis Startende zzp'er? voor zzp'ers verdelen",
+      "search": true,
+      "id": "CR08255458877043113985",
+      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR08255458877043113985?region=NL"
+     },
+     {
+      "headline": "dek dé prijsv p ende Voor y bv",
+      "text": "dek dé prijsv p ende Voor y bv. Bv's ontvangen tijdelijk €250. Open vandaag nog een zakelijke rekening voor je bv en ontvang €250. Da's knab. Knab N.V.",
+      "search": false,
+      "id": "CR00690159780852924417",
+      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR00690159780852924417?region=NL"
+     },
+     {
+      "headline": "Open hier je zzp-rekening",
+      "text": "Open hier je zzp-rekening. Ervaar zelf waarom Knab de bank voor zzp'ers is. Open jouw zakelijke rekening online. Knab N.V.",
+      "search": false,
+      "id": "CR00427555172453974017",
+      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR00427555172453974017?region=NL"
+     }
+    ],
+    "seen": [
+     "hetzzpboekhoudpakketlageallesinnprijs",
+     "openjezakelijkerekeningmtboekhoudpakketknab",
+     "knabonlinebankzakelijkenprivinnapp",
+     "allesvoordezzpernumetgratisprivrekening",
+     "dbankvoorzzperszakelijkenprivinnapp",
+     "knabzakelijkerekeningnu1jaargratisgeenverborgenkosten",
+     "knabzakelijkerekening1jaargratisbinnen5",
+     "allesvoordezzperdebankrekeningvoorjougeen",
+     "vergelijkzakelijkerekeningengeenverborgenkosten",
+     "allesvoordezzpernumetgratisprivrekeningknabonlinebank",
+     "bvmetnaandeelhouder",
+     "500gratistransactiespjzakelijkenprivinnapp",
+     "bestezzprekening2026zakelijkenprivinnapp",
+     "bestezzpbank2026nu1jaar",
+     "de1bankvoorzzpersnuhet1ejaargratis",
+     "deidealezzprekeningdebankvoorzzpers",
+     "openhierjezzprekening",
+     "aljebankzakenonlineregelen",
+     "dekdprijsvpendevoorybv",
+     "bvontvangnu€250",
+     "enrekeningjnn",
+     "deenzakelijkebinnebinnen5minutengeopend",
+     "nbinnen5minutengeopend",
+     "popenenbininuten",
+     "eenzakelijkerekeningbinnen5minuten",
+     "eenzakelijkerekeningdiewerktvoorjebv",
+     "openeengezamenlijkerekening",
+     "deenzakelijkebinnenu6maandengratis",
+     "500gratistransactiespjnuhet1ejaargratisgeen",
+     "knabgratisbankrekeningontvang€100en1jaargratis",
+     "knabbankrekeningopenenzakelijkenprivinnapp"
+    ]
+   },
+   "competitor": "Knab",
+   "signal": "ads",
+   "via": "Google Ads Transparency Center",
+   "url": "https://adstransparency.google.com/?region=NL&domain=knab.nl&preset-date=Last+30+days&format=TEXT"
+  },
+  "Qonto|ads": {
+   "status": "OK",
+   "data": {
+    "total": "~600",
+    "read": 38,
+    "business": 20,
+    "ads": [
+     {
+      "headline": "€250 welkomstbonus - €0 Account for Freelancers",
+      "text": "x Qonto €250 welkomstbonus - €0 Account for Freelancers Alleen nieuwe zakelijke rekeningen in Nederland. Geldig t/m 30-11-2026. Voorwaarden gelden Open a free business €250 welkomstbonus +3 v",
+      "search": true,
+      "id": "CR16207824531937558529",
+      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR16207824531937558529?region=NL"
+     },
+     {
+      "headline": "€0-rekening voor zzp'ers - Gratis...",
+      "text": "com! €0-rekening voor zzp'ers - Gratis... zakelike rekening met facturatie en digitale €0-rekening voor eenmanszaken Gratis zakelijke rekening Beste bankrekening",
+      "search": true,
+      "id": "CR02347604702809554945",
+      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR02347604702809554945?region=NL"
+     },
+     {
+      "headline": "Gratis zakelijke rekening - Zakelijke rekening vanaf €0",
+      "text": "Gratis zakelijke rekening - Zakelijke rekening vanaf €0 Open een gratis zakelijke rekening, zonder contract en zonder risico. €250 welkomstbonus, Gratis... +2 v",
+      "search": true,
+      "id": "CR00551583245163036673",
+      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR00551583245163036673?region=NL"
+     },
+     {
+      "headline": "Online creditcard alternatief - Virtuele kaarten zonder kosten",
+      "text": "Qonto Online creditcard alternatief - Virtuele kaarten zonder kosten Slim alternatief voor bedrijfscreditcards: transparant, veilig en professioneel €250 welkomstbonus Betaalkaart Virtuele bankkaart",
+      "search": true,
+      "id": "CR18255069218116468737",
+      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR18255069218116468737?region=NL"
+     },
+     {
+      "headline": "€250 welkomstbonus - Alle essentials. Gratis",
+      "text": "€250 welkomstbonus - Alle essentials. Gratis Open een gratis zakelijke rekening, zonder contract en zonder risico. Zakelijke rekening vanaf €0/maand. Maak... €250 welkomstbonus Open je rekening vanaf €0",
+      "search": true,
+      "id": "CR15616445605868470273",
+      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR15616445605868470273?region=NL"
+     },
+     {
+      "headline": "Facturen beheren zonder gedoe - Zonder verborgen kosten",
+      "text": "Facturen beheren zonder gedoe - Zonder verborgen kosten Gebruik Qonto om je cashflow transparant te volgen en te plannen",
+      "search": true,
+      "id": "CR00856965117944791041",
+      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR00856965117944791041?region=NL"
+     },
+     {
+      "headline": "Spreek 24/7 een medewerker - Persoonlijk support 24/7",
+      "text": "Spreek 24/7 een medewerker - Persoonlijk support 24/7 De beste online bankrekening voor MKB's, ondernemers en freelancers. Vanaf €0/maand. €250 welkomstbonus, Dagelijkse... +4",
+      "search": true,
+      "id": "CR17282727964202500097",
+      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR17282727964202500097?region=NL"
+     },
+     {
+      "headline": "Je zakelijke rekening binnen 24 uur ac klaar",
+      "text": "Je zakelijke rekening binnen 24 uur ac klaar. Media ETA a because failed the server or because the format is not supported. MWertrouwd door ondernemers. ONTDEK MEER",
+      "search": false,
+      "id": "CR16406268238809268225",
+      "url": "https://adstransparency.google.com/advertiser/AR01182376836999413761/creative/CR16406268238809268225?region=NL"
+     },
+     {
+      "headline": "Zakelijke rekening v.a. €O/mnd - Slim. Digitaal. Gratis",
+      "text": "Gonto Zakelijke rekening v.a. €O/mnd - Slim. Digitaal. Gratis Open je zakelijke rekening v.a. €0/mnd. Incl. facturatietools digitale bonnenverwerking. Open een gratis zakelijke rekening, zonder contract en zonder risico. Services: Mobiele... €250 welkomstbonus Maak je IBAN in 10 minuten",
+      "search": true,
+      "id": "CR16877680550683344897",
+      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR16877680550683344897?region=NL"
+     },
+     {
+      "headline": "Qonto, 100% online - De neobank voor bedrijven",
+      "text": "Qonto, 100% online - De neobank voor bedrijven Qonto is de 100% online professionele rekening voor MKB's, startups en freelancers. Open je rekening...",
+      "search": true,
+      "id": "CR06444682145150533633",
+      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR06444682145150533633?region=NL"
+     },
+     {
+      "headline": "€250 welkomstbonus - Qonto: Now in the Netherlands",
+      "text": "€250 welkomstbonus - Qonto: Now in the Netherlands Alleen nieuwe zakelijke rekeningen in Nederland. Geldig t/m 30-11-2026. Voorwaarden gelden Set budgets, track spend, pay anywhere. Qonto cards grow with you.",
+      "search": true,
+      "id": "CR16992110883314335745",
+      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR16992110883314335745?region=NL"
+     },
+     {
+      "headline": "Gratis zakelijke rekening",
+      "text": "Gratis zakelijke rekening Open je zakelijke rekening v.a. €0/mnd. Incl. facturatietools digitale bonnenverwerking.",
+      "search": true,
+      "id": "CR05152103173254545409",
+      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR05152103173254545409?region=NL"
+     },
+     {
+      "headline": "Qonto Je zakelijke rekening binnen 24 uur actief",
+      "text": "Qonto Je zakelijke rekening binnen 24 uur actief. Hulp nodig? Ons team staat 24/7 voor je klaar. for ONTDEK MEER",
+      "search": false,
+      "id": "CR08838927839152570369",
+      "url": "https://adstransparency.google.com/advertiser/AR01182376836999413761/creative/CR08838927839152570369?region=NL"
+     },
+     {
+      "headline": "Je zakelijke rekening binnen 24 uur actief",
+      "text": "Je zakelijke rekening binnen 24 uur actief. nodig? Ons team staat 24/7 voor je Klaar. ONTDEK MEER",
+      "search": false,
+      "id": "CR01706495965327785985",
+      "url": "https://adstransparency.google.com/advertiser/AR01182376836999413761/creative/CR01706495965327785985?region=NL"
+     },
+     {
+      "headline": "€250 welkomstbonus",
+      "text": "€250 welkomstbonus - Gratis zakelijke rekening Maak je IBAN in 10 minuten aan",
+      "search": true,
+      "id": "CR14163476148364771329",
+      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR14163476148364771329?region=NL"
+     },
+     {
+      "headline": "€250 welkomstbonus - €0-rekening voor eenmanszaken",
+      "text": "Qonto €250 welkomstbonus - €0-rekening voor eenmanszaken Alleen nieuwe zakelijke rekeningen in Nederland. Geldig t/m 30-11-2026. Voorwaarden gelden Zakelijke rekening vanaf €0/maand. Maak offertes en facturen direct in Qonto. €250 welkomstbonus, €0-rekening...... v",
+      "search": true,
+      "id": "CR07613790410833395713",
+      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR07613790410833395713?region=NL"
+     },
+     {
+      "headline": "Onbeperkt kaarten aanvragen - Qonto nu in Nederland",
+      "text": "Onbeperkt kaarten aanvragen - Qonto nu in Nederland Alles wat je nodig hebt voor je administratie: Qonto vereenvoudigt je financiën. Onbeperkte mogelijkheden voor je team. Kaarten die je team vooruit helpen. Betaalkaart MasterCard-kaarten Online cred",
+      "search": true,
+      "id": "CR01070740414954209281",
+      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR01070740414954209281?region=NL"
+     },
+     {
+      "headline": "Open je online bankrekening - Zakelijke rekening 100% online",
+      "text": "Open je online bankrekening - Zakelijke rekening 100% online De beste online bankrekening voor MKB's, ondernemers en freelancers. Vanaf €0/maand.",
+      "search": true,
+      "id": "CR02905564496938401793",
+      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR02905564496938401793?region=NL"
+     },
+     {
+      "headline": "€250 welkomstbonus - Rekening openen in 10 min - 30 dagen gratis",
+      "text": "€250 welkomstbonus - Rekening openen in 10 min - 30 dagen gratis €250 welkomstbonus Zakelijke vanaf €0 ing voor Gratis zakelijke",
+      "search": true,
+      "id": "CR16382525556517765121",
+      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR16382525556517765121?region=NL"
+     },
+     {
+      "headline": "€250 welkomstbonus - Activeer je account snel",
+      "text": "Gonto x) €250 welkomstbonus - Activeer je account snel Beheer al je bedrijfsfinancién zonder vertragingen. Open je account online in 10 minuten. €250 welkomstbonus, Maak... +2 v",
+      "search": true,
+      "id": "CR07776805628265103361",
+      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR07776805628265103361?region=NL"
+     }
+    ],
+    "seen": [
+     "€250welkomstbonus€0accountforfreelancers",
+     "meerdan600000klanten",
+     "gratiszakelijkerekeningzakelijkerekeningvanaf€0",
+     "facturenbeherenzondergedoezonderverborgenkosten",
+     "€0rekeningvoorzzpersgratis",
+     "onlinecreditcardalternatiefvirtuelekaartenzonderkosten",
+     "€250welkomstbonusalleessentialsgratis",
+     "onlinezakelijkerekeningopenuwrekening100%online",
+     "zakelijkerekeningva€omndslimdigitaalgratis",
+     "spreek247eenmedewerkerpersoonlijksupport247",
+     "jezakelijkerekeningbinnen24uuracklaar",
+     "qonto100%onlinedeneobankvoorbedrijven",
+     "€250welkomstbonusqontonowinthenetherlands",
+     "zakelijkebetaalrekening",
+     "qontomakkelijkensnelin10minuteningesteld",
+     "qontojezakelijkerekeningbinnen24uuractief",
+     "mastercardbusinessmastercardpremiumkaart",
+     "jezakelijkerekeningbinnen24uuractief",
+     "€250welkomstbonus",
+     "onlinecreditcardalternatief€250welkomstbonus",
+     "zakelijkekredietkaartcreditcardtot€15000",
+     "lectronique",
+     "yavertrouwddoorondernemers",
+     "vertrouwddoorondernemers",
+     "bankzakeeenvoudigjevertrouwddoofondernemers",
+     "themediacouldnotbedoorondernemers",
+     "xqontonotbejezakelijkerekeninguuractief",
+     "jezakelijkerekeninguuractief",
+     "jezakelijkerekeningbinnen24uurachulprklaar",
+     "openjeonlinebankrekeningqontovoormkbsstartups",
+     "gratiszakelijkerekening",
+     "€250welkomstbonus€0rekeningvooreenmanszaken",
+     "onbeperktkaartenaanvragenqontonuinnederland",
+     "openjeonlinebankrekeningzakelijkerekening100%online",
+     "€250welkomstbonusrekeningopenenin10min30dagengratis",
+     "€250welkomstbonusactiveerjeaccountsnel"
+    ]
+   },
+   "competitor": "Qonto",
+   "signal": "ads",
+   "via": "Google Ads Transparency Center",
+   "url": "https://adstransparency.google.com/?region=NL&domain=qonto.com&preset-date=Last+30+days&format=TEXT"
+  },
+  "Revolut Business|ads": {
+   "status": "OK",
+   "data": {
+    "total": "~300",
+    "read": 40,
+    "business": 8,
+    "ads": [
+     {
+      "headline": "Revolut Business Bank - Online business bank account",
+      "text": "www.revolut.com/business Revolut Business Bank - Online business bank account Manage team spend, accept payments with ease, and more with Revolut Business. T&Cs apply",
+      "search": true,
+      "id": "CR06923124665653133313",
+      "url": "https://adstransparency.google.com/advertiser/AR07098428377224183809/creative/CR06923124665653133313?region=NL"
+     },
+     {
+      "headline": "Revolut Business Bank - Revolut Business cards - Business cards",
+      "text": "www.revolut.com/business Revolut Business Bank - Revolut Business cards - Business cards Issue physical and virtual company debit cards to your local and global teams. T&Cs apply",
+      "search": true,
+      "id": "CR07310786077327884289",
+      "url": "https://adstransparency.google.com/advertiser/AR07098428377224183809/creative/CR07310786077327884289?region=NL"
+     },
+     {
+      "headline": "Online Betalingssystemen - Revolut Business - Open Een...",
+      "text": "Online Betalingssystemen - Revolut Business - Open Een... Open vandaag nog je Business-rekening en stap over op soepel afrekenen tegen lage kosten. Verhoog je online... Elektronisch Betalingssysteem Revolut Pay",
+      "search": true,
+      "id": "CR17123085232401022977",
+      "url": "https://adstransparency.google.com/advertiser/AR07098428377224183809/creative/CR17123085232401022977?region=NL"
+     },
+     {
+      "headline": "Business account - Business",
+      "text": "R Business account - Business Account in Germany in apply one far your. Open a Business Account Make toam spend Business Account Pans Automate Accounts 3 from",
+      "search": true,
+      "id": "CR16176948776550793217",
+      "url": "https://adstransparency.google.com/advertiser/AR07098428377224183809/creative/CR16176948776550793217?region=NL"
+     },
+     {
+      "headline": "Revolut Business Bank - Startup business financing",
+      "text": "www.revolut.com/business Revolut Business Bank - Startup business financing Receive payments in 25+ currencies with Revolut Business. Open account. T&Cs apply",
+      "search": true,
+      "id": "CR07750062962856951809",
+      "url": "https://adstransparency.google.com/advertiser/AR07098428377224183809/creative/CR07750062962856951809?region=NL"
+     },
+     {
+      "headline": "Zakelijke Creditkaart - Zakelijke Debitcard Aanvragen",
+      "text": "Zakelijke Creditkaart - Zakelijke Debitcard Aanvragen Ontvang Business Rewards Valutatermijncontracten",
+      "search": true,
+      "id": "CR08306345683925860353",
+      "url": "https://adstransparency.google.com/advertiser/AR07098428377224183809/creative/CR08306345683925860353?region=NL"
+     },
+     {
+      "headline": "Revolut Business Account",
+      "text": "Revolut Business Account. Ontdek één platform voor al je bedrijfsfinanciën beheer eenvoudig je geld Revolut Ltd",
+      "search": false,
+      "id": "CR16752871146113728513",
+      "url": "https://adstransparency.google.com/advertiser/AR07098428377224183809/creative/CR16752871146113728513?region=NL"
+     },
+     {
+      "headline": "Small Business Bank Account - Business Account Opening",
+      "text": "www.revolut.com/business Small Business Bank Account - Business Account Opening Do business globally from day one with the only business account you need. T&Cs apply. Boost your team's efficiency with business cards and...",
+      "search": true,
+      "id": "CR08103333574960218113",
+      "url": "https://adstransparency.google.com/advertiser/AR07098428377224183809/creative/CR08103333574960218113?region=NL"
+     }
+    ],
+    "seen": [
+     "revolutbusinessbankonlinebusinessbankaccount",
+     "revolutcurrencyexchangerevolutsignupeasilygo",
+     "onlinebetalingssystemenrevolutbusinessopeneen",
+     "revolutbusinessaccount",
+     "revolutbusinessbankrevolutbusinesscardsbusinesscards",
+     "businessaccountbusiness",
+     "digitalbusinesscardbusinesscardsforyourteam",
+     "revolutbusinessbankstartupbusinessfinancing",
+     "zakelijkecreditkaartzakelijkedebitcardaanvragen",
+     "smallbusinessbankaccountbusinessaccountopening",
+     "exchangewithnohiddenfeestransfermoneyinmoments",
+     "vllalatibankszmlazletibankszmla",
+     "bankingonlinepentruafacericontbancaronlinedeafaceri",
+     "makeinternationalpaymentsopen25currencyaccount",
+     "elektronischbetalingssysteemeenvoudigeonlinebetalingen",
+     "zakelijkespaarrentesbedrijfsspaarrekeningen",
+     "businessaccount",
+     "businessbankaccountonlinebusinessbank"
+    ]
+   },
+   "competitor": "Revolut Business",
+   "signal": "ads",
+   "via": "Google Ads Transparency Center",
+   "url": "https://adstransparency.google.com/?region=NL&domain=revolut.com&preset-date=Last+30+days&format=TEXT"
+  },
+  "Finom|ads": {
+   "status": "OK",
+   "data": {
+    "total": "~200",
+    "read": 40,
+    "business": 29,
+    "ads": [
+     {
+      "headline": "Plafond auto-entrepreneur définition, montant, dépassement",
+      "text": "Plafond auto-entrepreneur définition, montant, dépassement Plafond auto-entrepreneur quel chiffre d'affaires faut-il respecter Montant du plafond de l'auto-entrepreneur, conséquences de son dépassement, conseils de gestion",
+      "search": true,
+      "id": "CR02880411209947938817",
+      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR02880411209947938817?region=NL"
+     },
+     {
+      "headline": "Finom | Voor ondernemers in NL - Voor",
+      "text": "Finom | Voor ondernemers in NL - Voor ondememers en start-ups Voor Ontdek Finom | 1 maand gratis Finom | Gralis zakenrekening",
+      "search": true,
+      "id": "CR06344118647010623489",
+      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR06344118647010623489?region=NL"
+     },
+     {
+      "headline": "r op Beleg in EUR of USD",
+      "text": "r op Beleg in EUR of USD. Plaats je inactieve geld vanuit je rekening in een geldmarktfonds. Kapitaal loopt risico. PNL Fintech B.V.",
+      "search": false,
+      "id": "CR03422025200361799681",
+      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR03422025200361799681?region=NL"
+     },
+     {
+      "headline": "Krediet voor ondernemers - Zakelijk krediet tot € 50.000",
+      "text": "Krediet voor ondernemers - Zakelijk krediet tot € 50.000 Open een zakelike en benut sen voor jouw bedrijf Gratis facturatieservice Flexibel krediet voor bedrijf Internationale betalingen",
+      "search": true,
+      "id": "CR00102743846877659137",
+      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR00102743846877659137?region=NL"
+     },
+     {
+      "headline": "Open a Business Account",
+      "text": "FINOM Open a Business Account Open an International business account. 20+ Currencies, Low Fees. Enjoy cashback up to 1% on all purchases. European IBAN. Grow your business with Finom Business Account",
+      "search": true,
+      "id": "CR05886858965341437953",
+      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR05886858965341437953?region=NL"
+     },
+     {
+      "headline": "inactieve geld vanuit je rekening in een geldmarktfonds",
+      "text": "inactieve geld vanuit je rekening in een geldmarktfonds. Kapitaal loopt risico. PNL Fintech B.V.",
+      "search": false,
+      "id": "CR05168577430851420161",
+      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR05168577430851420161?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "PNL Fintech B.V.",
+      "search": false,
+      "id": "CR06535670881287405569",
+      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR06535670881287405569?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "Een zakelijke finom creditcard die zichzelf terugverdient PNL Fintech B.V.",
+      "search": false,
+      "id": "CR12183784872480866305",
+      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR12183784872480866305?region=NL"
+     },
+     {
+      "headline": "Geen papierwerk",
+      "text": "Geen papierwerk. Geen finom nieuwe app om te downloaden. Creditcard voor je bedrijf. 1% cashback op je eerste transactie. Geef € 1.000 uit en je plan is betaald. Ad- PNL Fintech B.V.",
+      "search": false,
+      "id": "CR15614401888630341633",
+      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR15614401888630341633?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "finom Tekorten in je cashflow ontstaan soms, maar rekeningen gaan door Rood stoan |e bij onder ce € Wordt automatisch zodra er geld binnenkomt Niets om aan te vragen at goad te Bekijk je limiet jw Finom-rekening met roodstand. Zakelijk rood staan vanaf de eerste dag: vanaf € 500 en zonder papierwerk. Finom PNL Fintech B.V.",
+      "search": false,
+      "id": "CR04923982273159626753",
+      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR04923982273159626753?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "finom ZAKELIJKE REKENING VANAF € O/MND 5% per jaar voor 5 maanden",
+      "search": false,
+      "id": "CR12476060901666979841",
+      "url": "https://adstransparency.google.com/advertiser/AR14990546902359998465/creative/CR12476060901666979841?region=NL"
+     },
+     {
+      "headline": "Open a Business Account",
+      "text": "FINOM Open a Business Account Open an International business account. 20+ Currencies, Low Fees. Enjoy cashback up to 1% on all purchases. European IBAN. Grow your business with Finom Business Account",
+      "search": true,
+      "id": "CR09597178545457594369",
+      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR09597178545457594369?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "ZAKELIJKE KAARTEN",
+      "search": false,
+      "id": "CR14276374852708335617",
+      "url": "https://adstransparency.google.com/advertiser/AR14990546902359998465/creative/CR14276374852708335617?region=NL"
+     },
+     {
+      "headline": "Finom Corporate for Business - Corporate Business Account",
+      "text": "Finom Corporate for Business - Corporate Business Account Transform your business with unlimited cashback, transfers, and personalized support Sign Up in a Few Minutes - Free Physical Cards PNL Fintech B.V.",
+      "search": true,
+      "id": "CR03806590559091425281",
+      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR03806590559091425281?region=NL"
+     },
+     {
+      "headline": "Create a New Business Account - Instant Business Account",
+      "text": "Create a New Business Account - Instant Business Account a for powering Open Business Account Open Account Open an Aocourt Now Open Account with Finom: Account",
+      "search": true,
+      "id": "CR10832806543066398721",
+      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR10832806543066398721?region=NL"
+     },
+     {
+      "headline": "Zakelijk krediet tot € 50.000 - Krediet voor ondernemers",
+      "text": "co Zakelijk krediet tot € 50.000 - Krediet voor ondernemers Opan aan benut een geper veer IBAN in 24 uur voor downloaden",
+      "search": true,
+      "id": "CR15940699771107278849",
+      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR15940699771107278849?region=NL"
+     },
+     {
+      "headline": "Finom Prime Credit Card",
+      "text": "Finom Prime Credit Card. 1% cashback from your first transaction. At a €1,000 monthly spend, it covers the... PNL Fintech B.V.",
+      "search": false,
+      "id": "CR11982530264132747265",
+      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR11982530264132747265?region=NL"
+     },
+     {
+      "headline": "Een zakelijke roodstand zonder Rood staan vanaf € 500",
+      "text": "Een zakelijke roodstand zonder Rood staan vanaf € 500. Zakelijk rood staan vanaf de eerste dag: vanaf € 500 en zonder papierwerk. PNL Fintech B.V.",
+      "search": false,
+      "id": "CR02121758142516690945",
+      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR02121758142516690945?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "cashback op jecerste transacte Geet PNL Fintech B.V.",
+      "search": false,
+      "id": "CR09941273733027069953",
+      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR09941273733027069953?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "VOLLEDIG TERUGBETALEN PNL Fintech B.V.",
+      "search": false,
+      "id": "CR00179721540701519873",
+      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR00179721540701519873?region=NL"
+     }
+    ],
+    "seen": [
+     "europeanibanforbusinessesunlimitedcashbacksepa",
+     "oneaccountforyourteambusinessbankingforsmes",
+     "ropbelegineurofusd",
+     "inactievegeldvanuitjerekeningineengeldmarktfonds",
+     "geenpapierwerk",
+     "openabusinessaccount",
+     "stillon0%try5%pasomepay2%wepay5%pa",
+     "instantbusinessaccountopenbusinessaccount",
+     "createanewbusinessaccountinstantbusinessaccount",
+     "eenzakelijkeroodstandzonderroodstaanvanaf€500",
+     "zakelijkkrediettot€50000kredietvoorondernemers",
+     "menfinomprimecreditcard",
+     "finomsoloplanvoor€0finomvoorondernemersinnl",
+     "voorondernemersenstartupsfinommeerdanalleeneenzakelijkerekening",
+     "internationalsepafinomcorporatetor",
+     "internationalsepaeubusinessaccount",
+     "europeanibantransparentlowfees",
+     "openeenbedrijfsrekeningspecialerekeningmanager",
+     "plafondautoentrepreneurdfinitionmontantdpassement",
+     "finomvoorondernemersinnlvoor",
+     "kredietvoorondernemerszakelijkkrediettot€50000",
+     "finomcorporateforbusinesscorporatebusinessaccount",
+     "finomprimecreditcard"
+    ]
+   },
+   "competitor": "Finom",
+   "signal": "ads",
+   "via": "Google Ads Transparency Center",
+   "url": "https://adstransparency.google.com/?region=NL&domain=finom.co&preset-date=Last+30+days&format=TEXT"
+  },
+  "Rabobank|ads": {
+   "status": "OK",
+   "data": {
+    "total": "~700",
+    "read": 39,
+    "business": 4,
+    "ads": [
+     {
+      "headline": "Wij kijken wat er wél kan - Hypotheek voor zzp'ers",
+      "text": "Wij kijken wat er wél kan - Hypotheek voor zzp'ers Waar en wanneer het jou uit komt. Via videogesprek, telefonisch, of op kantoor.",
+      "search": true,
+      "id": "CR14456660399925231617",
+      "url": "https://adstransparency.google.com/advertiser/AR04663175340502286337/creative/CR14456660399925231617?region=NL"
+     },
+     {
+      "headline": "Vast bedrag per transactie - Kosten Zakelijke Rekening",
+      "text": "Vast bedrag per transactie - Kosten Zakelijke Rekening boekhoudfuncties Een zakelijke rekening? Voor starters 6 maanden gratis Dagelijks opzegbaar Rabobank SmartPin",
+      "search": true,
+      "id": "CR09801884349006610433",
+      "url": "https://adstransparency.google.com/advertiser/AR04663175340502286337/creative/CR09801884349006610433?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "Zakelijke verzekeringen voor ZZP'ers Verkrijgbaar via 110.000 ondernemers gingen je voor het aanbod TRKKN Netherlands B.V",
+      "search": false,
+      "id": "CR04844410169980878849",
+      "url": "https://adstransparency.google.com/advertiser/AR09357280784907501569/creative/CR04844410169980878849?region=NL"
+     },
+     {
+      "headline": "Rabobank Zakelijk Financieren",
+      "text": "Rabobank Zakelijk Financieren Bekijk wat je kunt lenen en welke rente je betaalt. Start je berekening.",
+      "search": true,
+      "id": "CR01458309278673666049",
+      "url": "https://adstransparency.google.com/advertiser/AR04663175340502286337/creative/CR01458309278673666049?region=NL"
+     }
+    ],
+    "seen": [
+     "wijkijkenwaterwlkanhypotheekvoorzzpers",
+     "nterpoliszakelijkeutoverzekeringviaberekenpremiein2min",
+     "rabobankzakelijkfinancieren",
+     "rabobankzakelijkeverzekering",
+     "verzekeringzzpbouwvoorzzpbekijkalleverzekeringen",
+     "hypotheekadviseurvoorstarters",
+     "bedrijfsaansprakelijkheidzzpeerstehalfjaargratis",
+     "nieuwengebruiktleasetot100%vandeprijs",
+     "rabobankzakelijkeleaseleasenvoorondernemers",
+     "voorstartersdoorstromersinzichtinjeleenbedrag",
+     "vastbedragpertransactiekostenzakelijkerekening"
+    ]
+   },
+   "competitor": "Rabobank",
+   "signal": "ads",
+   "via": "Google Ads Transparency Center",
+   "url": "https://adstransparency.google.com/?region=NL&domain=rabobank.nl&preset-date=Last+30+days&format=TEXT"
+  },
+  "ING|ads": {
+   "status": "OK",
+   "data": {
+    "total": "~2K",
+    "read": 38,
+    "business": 3,
+    "ads": [
+     {
+      "headline": "Beleggen met bedrijfsvermogen - Beleggen zonder omkijken",
+      "text": "Beleggen met bedrijfsvermogen - Beleggen zonder omkijken Beleggen brengt risico's en kosten met zich mee. Je kunt jouw inleg of een deel verliezen. Begin...",
+      "search": true,
+      "id": "CR00071334261415739393",
+      "url": "https://adstransparency.google.com/advertiser/AR17836999730043813889/creative/CR00071334261415739393?region=NL"
+     },
+     {
+      "headline": "Open een Zakelijke rekening - ING Zakelijke rekening",
+      "text": "ING Open een Zakelijke rekening - ING Zakelijke rekening Vraag nu een Zakelijke rekening aan vanaf €9,90 per maand bij ING. Van btw sparen tot verzekeren: alles...",
+      "search": true,
+      "id": "CR17222549622640082945",
+      "url": "https://adstransparency.google.com/advertiser/AR17836999730043813889/creative/CR17222549622640082945?region=NL"
+     },
+     {
+      "headline": "ING Vrachtwagen Leasen - Bereken snel je maandbedrag",
+      "text": "ING Vrachtwagen Leasen - Bereken snel je maandbedrag Bereken in een paar minuten je maandbedrag en vraag een offerte voor zwaar materieel aan. Benieuwd wat zakelijk...",
+      "search": true,
+      "id": "CR13434319335774486529",
+      "url": "https://adstransparency.google.com/advertiser/AR17836999730043813889/creative/CR13434319335774486529?region=NL"
+     }
+    ],
+    "seen": [
+     "openeenzakelijkerekeningingzakelijkerekening",
+     "ingvrachtwagenleasenberekensneljemaandbedrag",
+     "benieuwdwathoeveelwiljefinancieren",
+     "alsjezelfverzekerdwilondernemen",
+     "beleggenmetbedrijfsvermogenbeleggenzonderomkijken"
+    ]
+   },
+   "competitor": "ING",
+   "signal": "ads",
+   "via": "Google Ads Transparency Center",
+   "url": "https://adstransparency.google.com/?region=NL&domain=ing.nl&preset-date=Last+30+days&format=TEXT"
+  }
+ }
+}

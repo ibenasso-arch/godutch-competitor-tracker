@@ -1,5 +1,204 @@
 [
  {
+  "run_at": "2026-12-09T17:34:25+00:00",
+  "first_run": false,
+  "ok": 31,
+  "broken": 0,
+  "newly_broken": [],
+  "changes": [
+   {
+    "competitor": "Bank.nl ZZP",
+    "signal": "ranking",
+    "type": "fixed",
+    "text": "Source is working again"
+   },
+   {
+    "competitor": "Bank.nl business",
+    "signal": "ranking",
+    "type": "fixed",
+    "text": "Source is working again"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "app_store",
+    "key": false,
+    "type": "release",
+    "text": "New app version 20261202.0 → 20261207.1"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "pricing",
+    "type": "fixed",
+    "text": "Source is working again"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "release",
+    "text": "New app version 6.20 → 6.20.1"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "pricing",
+    "type": "fixed",
+    "text": "Source is working again"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "pricing",
+    "type": "fixed",
+    "text": "Source is working again"
+   },
+   {
+    "competitor": "ING",
+    "signal": "pricing",
+    "type": "fixed",
+    "text": "Source is working again"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “GoDutch: fast transparent”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Ontvang €150 bonus - Snel, vriendelijk én makkelijk”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “IBAN en kaart binnen 5 min - Krijg 1% cashback - Goedkoper dan Revolut”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke rekening in 5 min - Pak 1% cashback op je”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “€100K verzekerd”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Knab gratis bankrekening - Ontvang €100 en 1 jaar gratis”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Knab bankrekening openen - Zakelijk en privé in één app”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Gratis zakelijke rekening”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “€250 welkomstbonus - €0-rekening voor eenmanszaken”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Onbeperkt kaarten aanvragen - Qonto nu in Nederland”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Open je online bankrekening - Zakelijke rekening 100% online”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “€250 welkomstbonus - Rekening openen in 10 min - 30 dagen gratis”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “€250 welkomstbonus - Activeer je account snel”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Plafond auto-entrepreneur définition, montant, dépassement”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Finom | Voor ondernemers in NL - Voor”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Krediet voor ondernemers - Zakelijk krediet tot € 50.000”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Finom Corporate for Business - Corporate Business Account”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Finom Prime Credit Card”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Vast bedrag per transactie - Kosten Zakelijke Rekening”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Beleggen met bedrijfsvermogen - Beleggen zonder omkijken”"
+   }
+  ]
+ },
+ {
   "run_at": "2026-12-09T03:43:35+00:00",
   "first_run": false,
   "ok": 25,
