@@ -30,12 +30,14 @@ def otterly_card(snapshot, history, L, both, fmt):
     if not d:
         return f"<div class='card section'><div class='ch'><h2>AI share of voice (Otterly.AI)</h2></div>{warn}</div>"
     top = max([b["share_of_voice"] or 0 for b in d["brands"]] + [1])
+    has_vis = any(b.get("visibility") for b in d["brands"])  # Otterly sends 0 for all when it has no score
+    vis_th = f"""<th title="{L('Otterly’s combined score for how visible the bank is in AI answers', 'Otterly’s gecombineerde score voor hoe zichtbaar de bank is in AI-antwoorden')}">{L('Visibility score', 'Zichtbaarheidsscore')}</th>"""
     rows = "".join(
         f"<tr class='{'us' if b['main'] else ''}' data-s='{both(b['brand'])}'><td>{E(b['brand'])}</td>"
         f"<td style='min-width:160px'><div class='row'><span></span><b>{b['share_of_voice']}%</b></div>"
         f"<div class='bar' style='margin:2px 0 0'><i style='width:{max(2, round(100 * (b['share_of_voice'] or 0) / top))}%'></i></div></td>"
         f"<td>{b['coverage']}%</td><td>{b['mentions']}</td>"
-        f"<td>{num(b.get('visibility'))}</td><td>{sentiment(b)}</td></tr>"
+        + (f"<td>{num(b.get('visibility'))}</td>" if has_vis else "") + f"<td>{sentiment(b)}</td></tr>"
         for b in d["brands"])
     pts = [(h["run_at"], h["ai_sov"]) for h in reversed(history[:30]) if h.get("ai_sov")]
     trend = ""
@@ -48,7 +50,7 @@ def otterly_card(snapshot, history, L, both, fmt):
     sites = ", ".join(f"{E(s['domain'])} ({s['citations']})" for s in d.get("sites", [])) or "–"
     return f"""<div class='card section'><div class='ch'><h2>{L('AI share of voice (Otterly.AI)', 'AI share of voice (Otterly.AI)')}</h2>
 <span class='muted small'>{E(d['report'] or '')} · {E(d['country'].upper())} · {E(d['from'])} – {E(d['to'])} · {d['prompts']} prompts</span></div>{warn}
-<table><tr><th>{L('Bank', 'Bank')}</th><th>{L('Share of voice', 'Share of voice')}</th><th>{L('In % of answers', 'In % van antwoorden')}</th><th>{L('Mentions', 'Vermeldingen')}</th><th title="{L('Otterly’s combined score for how visible the bank is in AI answers', 'Otterly’s gecombineerde score voor hoe zichtbaar de bank is in AI-antwoorden')}">{L('Visibility score', 'Zichtbaarheidsscore')}</th><th title="{L('Net sentiment: positive minus negative mentions', 'Netto sentiment: positieve min negatieve vermeldingen')}">{L('Sentiment', 'Sentiment')}</th></tr>{rows}</table>{trend}
+<table><tr><th>{L('Bank', 'Bank')}</th><th>{L('Share of voice', 'Share of voice')}</th><th>{L('In % of answers', 'In % van antwoorden')}</th><th>{L('Mentions', 'Vermeldingen')}</th>{vis_th if has_vis else ''}<th title="{L('Otterly’s net sentiment score: higher is more positive. Hover a score for the positive/negative split.', 'Netto sentimentscore van Otterly: hoger is positiever. Ga over een score voor de verdeling positief/negatief.')}">{L('Sentiment', 'Sentiment')}</th></tr>{rows}</table>{trend}
 <p class='small'><b>{L('Most-cited sites', 'Meest geciteerde sites')}:</b> {sites}</p>
 <div class='note'>{L('From Otterly.AI, a paid tool (free 7-day trial) that asks ChatGPT, Google AI Overviews, Perplexity and others the prompts set up in Otterly every day, through the consumer products.',
                      'Van Otterly.AI, een betaalde tool (7 dagen gratis proef) die ChatGPT, Google AI Overviews, Perplexity en anderen elke dag de in Otterly ingestelde prompts stelt, via de consumentenproducten.')}</div></div>"""
@@ -90,6 +92,12 @@ def recs_card(snapshot, L, both):
     if rec.get("error") and not rec["items"]:
         return (f"<div class='card section'><div class='ch'><h2>{L('Otterly recommendations', 'Aanbevelingen van Otterly')}</h2></div>"
                 f"<p class='small' style='color:var(--red)'>{L('Could not load', 'Niet geladen')}: {E(rec['error'])}</p></div>")
+    if not rec["items"]:
+        raw = rec.get("raw") or {}
+        why = (L(f"Otterly returned {raw['returned']}, none usable (states: {raw.get('states')}).", f"Otterly gaf er {raw['returned']}, geen bruikbaar (status: {raw.get('states')}).")
+               if raw.get("returned") else L("Otterly has none for this report yet; it builds them from a few days of answers.", "Otterly heeft er nog geen voor dit rapport; die komen na een paar dagen antwoorden."))
+        return (f"<div class='card section'><div class='ch'><h2>{L('Otterly recommendations', 'Aanbevelingen van Otterly')}</h2></div>"
+                f"<p class='small muted' style='margin:0'>{why}</p></div>")
     out = ""
     for g in ("off_page", "on_page", "general"):
         items = [i for i in rec["items"] if i.get("group") == g] or []

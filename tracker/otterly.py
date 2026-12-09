@@ -105,6 +105,9 @@ def recommendations(key, report_id, country, pages=4):
                 break
     except RuntimeError as e:
         return {"error": str(e).splitlines()[0][:200], "items": []}
+    from collections import Counter  # what Otterly sent, so an empty list can be explained
+    raw = {"returned": len(items), "states": dict(Counter(str(it.get("state")) for it in items)),
+           "without_text": sum(not it.get("copy") for it in items)}
     merged = {}
     for it in items:
         if it.get("state") in ("archived", "removed") or not it.get("copy"):
@@ -123,7 +126,7 @@ def recommendations(key, report_id, country, pages=4):
         eng = it.get("engine") or d.get("service")
         if eng and eng not in m["engines"]:
             m["engines"].append(eng)
-    return {"error": None, "items": sorted(merged.values(), key=lambda m: -m["score"])[:30]}
+    return {"error": None, "raw": raw, "items": sorted(merged.values(), key=lambda m: -m["score"])[:30]}
 
 
 def share(data):
