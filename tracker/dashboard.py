@@ -620,12 +620,32 @@ def render(snapshot, history, cfg, tr=None):
     # ---- offers & onboarding table ----
     oo_rows = []
     none = f"<li class='muted'>{L('none found', 'niets gevonden')}</li>"
+    ad_bonus_re = re.compile(r"[^.!?|\-–]*(€\s?\d+[^.!?|\-–]{0,30}(bonus|welkomst|cadeau)|(bonus|welkomst)[^.!?|\-–]{0,30}€\s?\d+)[^.!?|\-–]*", re.I)
+
+    def ad_offers(comp, site_offers):
+        """Bonus offers a company runs in its Google ads but doesn't show on its own pages: one line per amount."""
+        best = {}
+        for a in ((res.get(f"{comp}|ads") or {}).get("data") or {}).get("ads", []):
+            for t in (a.get("headline", ""), a.get("text", "")):
+                m = ad_bonus_re.search(t or "")
+                if not m:
+                    continue
+                s = m.group(0).strip()
+                amt = re.search(r"€\s?\d+", s).group(0).replace(" ", "")
+                if any(amt in o.replace(" ", "") for o in site_offers):
+                    continue  # already on the website
+                if amt not in best or len(s) < len(best[amt]):
+                    best[amt] = s
+        return list(best.values())
+
+    ads_tag = f" <span class='chip amber'>{L('in ads only, not on website', 'alleen in advertenties, niet op de website')}</span>"
     for comp in ["GoDutch"] + competitors:
         offs = collect(comp, "offers")[:6]
+        ad_offs = ad_offers(comp, collect(comp, "offers"))
         onb = collect(comp, "onboarding")[:3]
         oo_rows.append(
-            f"<tr class='{'us' if comp == 'GoDutch' else ''}' data-s='{both(comp, *offs, *onb, *(tr.get(x, '') for x in offs + onb))}'><td>{E(comp)}</td>"
-            f"<td><ul class='clean'>{''.join(f'<li>{S(o)}</li>' for o in offs) or none}</ul></td>"
+            f"<tr class='{'us' if comp == 'GoDutch' else ''}' data-s='{both(comp, *offs, *ad_offs, *onb, *(tr.get(x, '') for x in offs + ad_offs + onb))}'><td>{E(comp)}</td>"
+            f"<td><ul class='clean'>{''.join(f'<li>{S(o)}{ads_tag}</li>' for o in ad_offs)}{''.join(f'<li>{S(o)}</li>' for o in offs) or ('' if ad_offs else none)}</ul></td>"
             f"<td><ul class='clean'>{''.join(f'<li>{S(o)}</li>' for o in onb) or none}</ul></td></tr>")
     oo_card = f"""
 <div class='card section' id='card-offers'><div class='ch'><h2>{L('Sign-up offers and onboarding promises', 'Aanbiedingen en beloftes over openen')}</h2>
