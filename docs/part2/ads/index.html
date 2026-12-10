@@ -160,12 +160,17 @@ const live = () => DATA.ad_groups.filter(g => !g.draft);
 const launchable = () => live().filter(g => status(g)[0] === "green");
 
 // Every ad group gets its own lines first, then the shared ones.
-function lines(g){
-  const sh = DATA.shared;
-  const H = [...g.headlines, ...sh.headlines.map(h => ({...h, shared: true}))];
-  const D = [...g.descriptions, ...sh.descriptions.map(d => ({...d, shared: true}))];
+// Ad A ("named") leads with the lines that name the competitor, pinned first; ad B ("plain") is the version without the name.
+function lines(g, v = "plain"){
+  const sh = DATA.shared, N = v === "named" && g.named ? g.named : null;
+  const own = N ? g.headlines.map(h => ({...h, pin: undefined})) : g.headlines;
+  const H = [...(N ? N.headlines.map(h => ({...h, pin: 1, named: true})) : []), ...own, ...sh.headlines.map(h => ({...h, shared: true}))];
+  const D = [...(N ? N.descriptions.map(d => ({...d, named: true})) : []), ...(N ? g.descriptions.slice(0, 1) : g.descriptions), ...sh.descriptions.map(d => ({...d, shared: true}))];
   return {H, D, Hu: H.filter(usable), Du: D.filter(usable)};
 }
+const VARS = g => g.named ? ["named", "plain"] : ["plain"];
+let VAR = {};
+const variant = g => VAR[g.id] || VARS(g)[0];
 
 // ---- tracker evidence: is the fact behind this ad still on the competitor's page? ----
 function check(c){
@@ -190,7 +195,7 @@ function ev(e){
   return {cls: "red", txt: "no longer on the page: re-check this ad group", bad: true};
 }
 function overCount(g){
-  const {H, D} = lines(g);
+  const H = [...(g.named?.headlines || []), ...lines(g).H], D = [...(g.named?.descriptions || []), ...lines(g).D];
   return H.filter(h => len(h.text) > LIMIT.headline).length + D.filter(x => len(x.text) > LIMIT.description).length
        + [g.path1, g.path2].filter(p => len(p) > LIMIT.path).length;
 }
@@ -223,20 +228,21 @@ function lineRow(x, lim){
   const n = len(x.text), over = n > lim, held = !usable(x);
   return `<tr class="${over ? "over" : ""} ${held ? "held" : ""} ${x.shared ? "sh" : ""}"><td>${E(t(x))}<span class="en">${E(o(x))}</span></td>
     <td class="cnt"><span class="bar"><i style="width:${Math.min(100, n / lim * 100)}%"></i></span>${n}/${lim}</td>
-    <td>${x.pin ? `<span class="chip blue">pinned to position ${x.pin}</span>` : ""}${x.shared ? `<span class="chip">shared</span>` : ""}
+    <td>${x.named ? `<span class="chip red">ad A only · names ${E(x.comp)}</span>` : ""}${x.pin ? `<span class="chip blue">pinned to position ${x.pin}${x.named ? "" : x.comp ? " in ad B" : ""}</span>` : ""}${x.shared ? `<span class="chip">shared</span>` : ""}
         ${held ? `<span class="chip amber">waits for bonus check</span>` : ""}${over ? `<span class="chip red">too long</span>` : ""}</td></tr>`;
 }
 
 function serp(g){
   // the way Google shows a responsive search ad: 3 headlines, 2 descriptions; a pinned headline always comes first
-  const {Hu, Du} = lines(g), r = ROT[g.id] || 0;
+  const v = variant(g), {Hu, Du} = lines(g, v), r = ROT[g.id] || 0;
   const pinned = Hu.filter(h => h.pin === 1), rest = Hu.filter(h => h.pin !== 1);
   const h1 = pinned.length ? pinned[r % pinned.length] : rest[r % rest.length];
   const others = rest.filter(h => h !== h1);
   const hs = [...new Set([h1, others[(r * 2) % others.length], others[(r * 2 + 1) % others.length]])];
   const ds = [...new Set([Du[r % Du.length], Du[(r + 1) % Du.length]])];
   const path = ["godutch.com", g.path1, g.path2].filter(Boolean).join(" › ");
-  return `<div class="serp"><div class="spons">${LANG === "en" ? "Sponsored" : "Gesponsord"}</div>
+  const tabs = g.named ? `<div class="lang" style="margin:0 0 10px">${VARS(g).map(x => `<button class="${x === v ? "on" : ""}" onclick="VAR['${g.id}']='${x}';render()">${x === "named" ? `Ad A: names ${E(g.competitor)}` : "Ad B: no name"}</button>`).join("")}</div>` : "";
+  return `${tabs}<div class="serp"><div class="spons">${LANG === "en" ? "Sponsored" : "Gesponsord"}</div>
     <div class="site"><div class="fav">gd</div><div><div class="nm">GoDutch</div><div class="url">https://www.${E(path)}</div></div></div>
     <div class="hl">${hs.map(h => E(t(h))).join(" | ")}</div>
     <div class="ds">${ds.map(d => E(t(d))).join(" ")}</div>
@@ -247,6 +253,8 @@ function serp(g){
 
 function group(g, i){
   const L = lines(g), st = status(g), chg = changesSince(g), over = overCount(g);
+  const nm = g.named ? {H: g.named.headlines.map(h => ({...h, named: true, pin: 1, comp: g.competitor})), D: g.named.descriptions.map(d => ({...d, named: true, comp: g.competitor}))} : {H: [], D: []};
+  const ownH = L.H.map(h => h.shared ? h : {...h, comp: g.named ? g.competitor : ""});
   const kws = g.keywords.map(k => `<tr><td><span class="kw">"${E(kwText(k))}"</span></td>
       <td class="small"><a href="${E(kwUrl(g, k))}" target="_blank" rel="noopener">${E(kwUrl(g, k).replace("https://godutch.com", ""))}</a></td></tr>`).join("");
   const extra = L.Du.length > 4 ? `<p class="small" style="color:var(--amber)">${L.Du.length} usable descriptions: Google takes 4, so the CSV leaves out the last ${L.Du.length - 4}.</p>` : "";
@@ -272,10 +280,11 @@ function group(g, i){
       <div><h3>Negative keywords</h3>${g.negatives.map(n => `<span class="kw neg">−${E(n)}</span>`).join("")}
         <p class="small muted">Plus ${DATA.shared.negatives.length} shared negatives on the whole campaign (see Campaign settings).</p></div>
     </div>
-    <h3>Headlines (${L.Hu.length} of max 15: ${g.headlines.length} own, ${DATA.shared.headlines.length} shared)</h3>
-    <div class="tw"><table><tr><th>${LANG === "en" ? "English (Dutch below)" : "Dutch (EN below)"}</th><th>Length (Dutch)</th><th></th></tr>${L.H.map(h => lineRow(h, LIMIT.headline)).join("")}</table></div>
-    <h3>Descriptions (${Math.min(L.Du.length, 4)} of max 4)</h3>${extra}
-    <div class="tw"><table><tr><th>${LANG === "en" ? "English (Dutch below)" : "Dutch (EN below)"}</th><th>Length (Dutch)</th><th></th></tr>${L.D.map(d => lineRow(d, LIMIT.description)).join("")}</table></div>
+    ${g.named ? `<p class="small muted" style="margin:14px 0 0"><b>Two ads in this group.</b> Ad A uses the lines marked "names ${E(g.competitor)}" in first position, plus the rest; ad B is the same without them. Google rotates the two evenly.</p>` : ""}
+    <h3>Headlines (${g.named ? `ad A ${lines(g, "named").Hu.length}, ad B ${L.Hu.length}` : L.Hu.length} of max 15)</h3>
+    <div class="tw"><table><tr><th>${LANG === "en" ? "English (Dutch below)" : "Dutch (EN below)"}</th><th>Length (Dutch)</th><th></th></tr>${[...nm.H, ...ownH].map(h => lineRow(h, LIMIT.headline)).join("")}</table></div>
+    <h3>Descriptions (max 4 per ad)</h3>${extra}
+    <div class="tw"><table><tr><th>${LANG === "en" ? "English (Dutch below)" : "Dutch (EN below)"}</th><th>Length (Dutch)</th><th></th></tr>${[...nm.D, ...L.D].map(d => lineRow(d, LIMIT.description)).join("")}</table></div>
   </div>`;
 }
 
@@ -296,7 +305,7 @@ function banner(){
 
 function overview(){
   const rows = DATA.ad_groups.map((g, i) => {
-    const st = status(g), L = lines(g), pin = L.Hu.find(h => h.pin === 1) || L.Hu[0];
+    const st = status(g), L = lines(g, VARS(g)[0]), pin = L.Hu.find(h => h.pin === 1) || L.Hu[0];
     return `<tr class="${g.draft ? "draft" : ""}"><td>${i + 1}</td><td><a href="#${g.id}">${E(g.competitor || g.targets)}</a></td>
       <td>${E(t(pin))}<span class="en small muted" style="display:block">${E(o(pin))}</span></td>
       <td class="cnt">${g.keywords.length}</td><td class="small">${E(g.landing.final_url.replace("https://godutch.com", ""))}</td><td><span class="chip ${st[0]}">${E(st[1])}</span></td></tr>`;
@@ -320,7 +329,7 @@ function settings(){
       <div><b>Budget</b>€${s.daily_budget} a day for the whole campaign</div>
       <div><b>Bonus lines</b>${s.bonus_confirmed ? `<span class="chip green">included</span>` : `<span class="chip amber">held back</span>`} <span class="small muted">${E(s.bonus_note)}</span></div>
     </div>
-    <p class="small muted"><b>Bidding:</b> ${E(s.bid_strategy)}<br><b>Match type:</b> ${E(s.match_type)} for every keyword.<br>
+    <p class="small muted"><b>Bidding:</b> ${E(s.bid_strategy)}<br><b>Ad rotation:</b> ${E(s.ad_rotation)}<br><b>Match type:</b> ${E(s.match_type)} for every keyword.<br>
       <b>Competitor names:</b> ${E(s.trademark_note)}<br><b>Tracking template:</b> <span class="kw">${E(s.tracking_template)}</span></p>
     <div class="grid2"><div><h3>Sitelinks (every ad group)</h3><div class="tw"><table><tr><th>Link</th><th>Description lines</th><th>Goes to</th><th>Length</th></tr>${sl}</table></div></div>
       <div><h3>Callouts (every ad group)</h3>${co}<h3>Shared negative keywords</h3>${sh.negatives.map(n => `<span class="kw neg">−${E(n)}</span>`).join("")}
@@ -469,10 +478,13 @@ function csv(){
     g.keywords.forEach(k => row({"Campaign": C, "Ad Group": A, "Keyword": kwText(k), "Criterion Type": s.match_type,
       "Final URL": typeof k === "object" && k.final_url ? k.final_url : "", "Status": "Paused"}));
     g.negatives.forEach(n => row({"Campaign": C, "Ad Group": A, "Keyword": n, "Criterion Type": "Negative Phrase"}));
-    const ad = {"Campaign": C, "Ad Group": A, "Ad type": "Responsive search ad", "Final URL": g.landing.final_url, "Path 1": g.path1, "Path 2": g.path2, "Status": "Paused"};
-    L.Hu.slice(0, H).forEach((h, i) => { ad[`Headline ${i + 1}`] = h.text; if (h.pin) ad[`Headline ${i + 1} position`] = h.pin; });
-    L.Du.slice(0, D).forEach((d, i) => { ad[`Description ${i + 1}`] = d.text; if (d.pin) ad[`Description ${i + 1} position`] = d.pin; });
-    row(ad);
+    for (const v of VARS(g)) {   // ad A (names the competitor) and ad B (no name)
+      const V = lines(g, v);
+      const ad = {"Campaign": C, "Ad Group": A, "Ad type": "Responsive search ad", "Final URL": g.landing.final_url, "Path 1": g.path1, "Path 2": g.path2, "Status": "Paused"};
+      V.Hu.slice(0, H).forEach((h, i) => { ad[`Headline ${i + 1}`] = h.text; if (h.pin) ad[`Headline ${i + 1} position`] = h.pin; });
+      V.Du.slice(0, D).forEach((d, i) => { ad[`Description ${i + 1}`] = d.text; if (d.pin) ad[`Description ${i + 1} position`] = d.pin; });
+      row(ad);
+    }
   }
   const q = v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
   return "﻿" + [cols, ...rows].map(r => r.map(q).join(",")).join("\r\n");
