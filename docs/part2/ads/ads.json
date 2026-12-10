@@ -548,12 +548,12 @@
           "kind": "named",
           "headlines": [
             {
-              "text": "Rabo: €0,39/overboeking",
-              "en": "Rabo: €0.39/transfer"
-            },
-            {
               "text": "GoDutch: €0,12/overboeking",
               "en": "GoDutch: €0.12/transfer"
+            },
+            {
+              "text": "Rabo: €0,39/overboeking",
+              "en": "Rabo: €0.39/transfer"
             },
             {
               "text": "Zakelijke rekening vanaf €0",
@@ -772,12 +772,12 @@
           "kind": "named",
           "headlines": [
             {
-              "text": "ING: €9,90 na 6 maanden",
-              "en": "ING: €9.90 after 6 months"
-            },
-            {
               "text": "GoDutch: altijd gratis",
               "en": "GoDutch: always free"
+            },
+            {
+              "text": "ING: €9,90 na 6 maanden",
+              "en": "ING: €9.90 after 6 months"
             },
             {
               "text": "Geen proefperiode die afloopt",
@@ -801,12 +801,12 @@
           "kind": "difference",
           "headlines": [
             {
-              "text": "Waarom na 6 maanden €9,90?",
-              "en": "Why pay €9.90 after 6 months?"
-            },
-            {
               "text": "GoDutch: altijd gratis",
               "en": "GoDutch: always free"
+            },
+            {
+              "text": "Waarom na 6 maanden €9,90?",
+              "en": "Why pay €9.90 after 6 months?"
             },
             {
               "text": "Online geopend, niet per post",
@@ -1188,16 +1188,16 @@
           "kind": "named",
           "headlines": [
             {
+              "text": "GoDutch: altijd €0 p/m",
+              "en": "GoDutch: always €0 a month"
+            },
+            {
               "text": "Qonto duurder na 12 maanden?",
               "en": "Qonto pricier after 12 months?"
             },
             {
               "text": "Geen introprijs die stijgt",
               "en": "No intro price that goes up"
-            },
-            {
-              "text": "Altijd €0 per maand",
-              "en": "Always €0 a month"
             }
           ],
           "descriptions": [
