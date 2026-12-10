@@ -463,6 +463,7 @@ def run():
                             "key": c["type"] in KEY_TYPES, **c})
 
     snapshot = {"run_at": run_at.isoformat(), "results": results}
+    ads.drop_foreign(snapshot, [{"changes": changes}])  # ads in other languages aren't aimed at Dutch entrepreneurs
     SNAPS.mkdir(parents=True, exist_ok=True)
     (SNAPS / f"{run_at.strftime('%Y-%m-%dT%H%M')}.json").write_text(json.dumps(snapshot, ensure_ascii=False, indent=1))
     LATEST.write_text(json.dumps(snapshot, ensure_ascii=False, indent=1))
@@ -479,6 +480,7 @@ def run():
         "ai_sov": otterly.share(sov[0]) if sov[0] and "Otterly.AI|ai_sov" in results
                   and results["Otterly.AI|ai_sov"]["status"] == "OK" else {},  # Otterly: {bank: share of voice %}
     })
+    ads.drop_foreign({}, history)  # also clears foreign ads that older runs stored
     HISTORY.write_text(json.dumps(history[:200], ensure_ascii=False, indent=1))
 
     from dashboard import displayed_texts, render

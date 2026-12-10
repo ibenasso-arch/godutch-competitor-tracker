@@ -49,13 +49,6 @@
     "text": "New ad: “Knab bankrekening openen - 6”"
    },
    {
-    "competitor": "Qonto",
-    "signal": "ads",
-    "key": true,
-    "type": "ad",
-    "text": "New ad: “Votre facturation électronique - Facturation simple et gratuite”"
-   },
-   {
     "competitor": "Revolut Business",
     "signal": "ads",
     "key": true,
@@ -269,21 +262,7 @@
     "signal": "ads",
     "key": true,
     "type": "ad",
-    "text": "New ad: “Convertidor de divisas gratis y tipos de cambio en tiempo real”"
-   },
-   {
-    "competitor": "bunq",
-    "signal": "ads",
-    "key": true,
-    "type": "ad",
     "text": "New ad: “Open je gezamenlijke rekening”"
-   },
-   {
-    "competitor": "bunq",
-    "signal": "ads",
-    "key": true,
-    "type": "ad",
-    "text": "New ad: “Convertidor de divisas gratis y tipos de cambio en tiempo real | bunq”"
    },
    {
     "competitor": "bunq",
@@ -381,13 +360,6 @@
     "signal": "ads",
     "key": true,
     "type": "ad",
-    "text": "New ad: “Transferencias Internacionales - Envía Pagos Internacionales”"
-   },
-   {
-    "competitor": "Revolut Business",
-    "signal": "ads",
-    "key": true,
-    "type": "ad",
     "text": "New ad: “Revolut Business”"
    },
    {
@@ -409,21 +381,7 @@
     "signal": "ads",
     "key": true,
     "type": "ad",
-    "text": "New ad: “Przelewy Pieniezne Dla Firm - Firmowe Przelewy Pieniezne”"
-   },
-   {
-    "competitor": "Revolut Business",
-    "signal": "ads",
-    "key": true,
-    "type": "ad",
     "text": "New ad: “Online business bank - Bank For”"
-   },
-   {
-    "competitor": "Revolut Business",
-    "signal": "ads",
-    "key": true,
-    "type": "ad",
-    "text": "New ad: “Wystawiaj faktury firmowe - Proste wystawianie faktur”"
    },
    {
     "competitor": "Revolut Business",
@@ -1015,13 +973,6 @@
     "signal": "ads",
     "key": true,
     "type": "ad",
-    "text": "New ad: “Banking Online Pentru Afaceri - Cont De Business Online”"
-   },
-   {
-    "competitor": "Revolut Business",
-    "signal": "ads",
-    "key": true,
-    "type": "ad",
     "text": "New ad: “Open business account online - Business account opening”"
    },
    {
@@ -1085,21 +1036,7 @@
     "signal": "ads",
     "key": true,
     "type": "ad",
-    "text": "New ad: “Creeaza Facturi Online - Emite Facturi Pentru Firma”"
-   },
-   {
-    "competitor": "Revolut Business",
-    "signal": "ads",
-    "key": true,
-    "type": "ad",
     "text": "New ad: “Prepaid Corporate Cards - Physical and Virtual Cards”"
-   },
-   {
-    "competitor": "Revolut Business",
-    "signal": "ads",
-    "key": true,
-    "type": "ad",
-    "text": "New ad: “Ceska Podnikatelska Banka - Oteviete Si Uéet Do Par Minut”"
    },
    {
     "competitor": "Revolut Business",
@@ -1363,13 +1300,6 @@
     "key": true,
     "type": "ad",
     "text": "New ad: “€250 welkomstbonus - Activeer je account snel”"
-   },
-   {
-    "competitor": "Finom",
-    "signal": "ads",
-    "key": true,
-    "type": "ad",
-    "text": "New ad: “Plafond auto-entrepreneur définition, montant, dépassement”"
    },
    {
     "competitor": "Finom",
@@ -1742,13 +1672,6 @@
     "signal": "ads",
     "key": true,
     "type": "ad",
-    "text": "New ad: “électronique”"
-   },
-   {
-    "competitor": "Qonto",
-    "signal": "ads",
-    "key": true,
-    "type": "ad",
     "text": "New ad: “ya Vertrouwd door ondernemers”"
    },
    {
@@ -1820,20 +1743,6 @@
     "key": true,
     "type": "ad",
     "text": "New ad: “Exchange With No Hidden Fees - Transfer Money In Moments”"
-   },
-   {
-    "competitor": "Revolut Business",
-    "signal": "ads",
-    "key": true,
-    "type": "ad",
-    "text": "New ad: “Vállalati Bankszámla - Üzleti Bankszámla”"
-   },
-   {
-    "competitor": "Revolut Business",
-    "signal": "ads",
-    "key": true,
-    "type": "ad",
-    "text": "New ad: “Banking Online Pentru Afaceri - Cont Bancar Online De Afaceri”"
    },
    {
     "competitor": "Revolut Business",

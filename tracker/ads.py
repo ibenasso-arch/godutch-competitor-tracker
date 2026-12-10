@@ -19,8 +19,34 @@ BUSINESS_RE = re.compile(r"zakelijk|business|ondernem|zzp|freelanc|\bbv\b|b\.v\.
                          r"administratie|startup|starter|eenmanszaak|entrepreneur|company|invoice", re.I)
 
 # Ads in other languages (the library also lists ads shown elsewhere in Europe): not aimed at Dutch entrepreneurs
-OTHER_LANG_RE = re.compile(r"\b(konto|karta|biznesow\w*|conta|empresa\w*|cuenta|eröffne|währung\w*|fremd\w+|geschäft\w*|"
-                           r"firmen\w*|compte|ouvrez|paiement|entreprise|carte|checking account|zł|r\$)", re.I)
+OTHER_LANG_RE = re.compile(
+    r"\b(konto|karta|biznesow\w*|przelew\w*|firmow\w*|pieni\w*|wystaw\w*|faktury|dla|"       # Polish
+    r"conta|empresa\w*|cuenta|transferencias|env[ií]a|pagos|convertidor|divisas|tipos de cambio|tiempo real|"  # Spanish/Portuguese
+    r"aziend\w*|fatture|gratuit[oa]|apri|"                                                         # Italian
+    r"facturi|creeaz\w*|emite|pentru|firma|"                                                       # Romanian
+    r"podnikatel\w*|banka|ote[vw]\w*|u[cč]et|"                                                     # Czech
+    r"v[aá]llalati|banksz[aá]ml\w*|[uü]zleti|"                                                     # Hungarian
+    r"er[oö]ffne|w[aä]hrung\w*|fremd\w+|gesch[aä]ft\w*|firmen\w*|"                                  # German
+    r"compte|ouvrez|paiement|entreprise|carte|définition|montant|d[ée]passement|[ée]lectronique|"  # French
+    r"auto-entrepreneur|plafond|checking account|z[lł]|r\$)",
+    re.I)
+# Letters Dutch and English never use: a sure sign of another language
+OTHER_LETTERS_RE = re.compile(r"[ñãõçłńśźżőűășțčřžůěßåøœ]", re.I)
+
+
+def is_foreign(text):
+    """True if an ad is in a language other than Dutch or English (not aimed at Dutch entrepreneurs)."""
+    return bool(OTHER_LANG_RE.search(text) or OTHER_LETTERS_RE.search(text))
+
+
+def drop_foreign(snapshot, history):
+    """Remove foreign-language ads from stored data, including "New ad" changes in the run history."""
+    for r in snapshot.get("results", {}).values():
+        d = r.get("data") or {}
+        if r.get("signal") == "ads" and d.get("ads"):
+            d["ads"] = [a for a in d["ads"] if not is_foreign(a.get("headline", "") + " " + a.get("text", ""))]
+    for h in history:
+        h["changes"][:] = [c for c in h["changes"] if not (c.get("type") == "ad" and is_foreign(c.get("text", "")))]
 
 
 def library_url(domain):
@@ -171,7 +197,7 @@ def fetch_ads(sources):
                     if ad["headline"] or ad["text"]:
                         ads.append(ad)
                 business = [a for a in ads if BUSINESS_RE.search(a["headline"] + " " + a["text"])
-                            and not OTHER_LANG_RE.search(a["headline"] + " " + a["text"])]
+                            and not is_foreign(a["headline"] + " " + a["text"])]
                 out[s["url"]] = ({"total": total, "read": len(ads), "business": len(business), "ads": business[:KEEP]}, None)
             except Exception as e:
                 out[s["url"]] = (None, str(e).splitlines()[0][:200])
