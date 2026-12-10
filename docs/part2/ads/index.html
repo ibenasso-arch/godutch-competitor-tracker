@@ -81,22 +81,6 @@ tr.sh td:first-child{color:#454a57}
 .fb .bot b{font-size:15px}.fb .bot small{display:block;color:#65676b;font-size:12px}
 .fb .cta{background:#E4E6EB;border-radius:6px;padding:7px 12px;font-weight:700;font-size:13px}
 .lbl{font-weight:700;margin-bottom:8px}
-.exp{display:grid;grid-template-columns:170px 1fr;gap:0}
-.exp>div{padding:10px 0;border-bottom:1px solid var(--line)}
-.exp .k{font-weight:700;color:var(--blue)}
-.exp ul{margin:0;padding-left:18px}
-.calc{background:var(--bg);border-radius:12px;padding:14px 16px;margin-top:8px}
-.sliders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.sliders label{display:block;font-size:12px;color:var(--muted);font-weight:600}
-.sliders label b{color:var(--ink);font-size:15px;display:block;font-variant-numeric:tabular-nums}
-.sliders input{width:100%;accent-color:var(--blue)}
-.sliders .rg{font-size:11.5px;color:var(--muted)}
-.funnel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-variant-numeric:tabular-nums}
-.funnel span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
-.funnel span b{font-size:16px}
-.funnel .arr{border:0;background:none;padding:0;color:var(--muted)}
-.big{font-size:17px;margin:12px 0 4px}
-.big b{color:var(--blue)}
 .cl{list-style:none;padding:0;margin:0}
 .cl li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
 .cl li:last-child{border-bottom:0}
@@ -140,7 +124,7 @@ tr.sh td:first-child{color:#454a57}
 .nav a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;font-weight:700;color:var(--ink);font-size:13px}
 .nav a .d{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px}
 .nav a .d.red{background:var(--red)}.nav a .d.none{background:#C9C6BE}
-@media (max-width:860px){.wrap{padding:24px 16px 60px}.grid2,.meta,.settings,.sliders{grid-template-columns:1fr}.exp{grid-template-columns:1fr}.exp .k{border:0;padding-bottom:0}.lang{margin-left:0}}
+@media (max-width:860px){.wrap{padding:24px 16px 60px}.grid2,.meta,.settings{grid-template-columns:1fr}.lang{margin-left:0}}
 </style>
 </head>
 <body>
@@ -170,7 +154,7 @@ const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 const fmtDay = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", {day: "numeric", month: "short"});
 const fmtRun = iso => new Date(iso).toLocaleString("en-GB", {weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC"}) + " UTC";
 
-let DATA, TR = null, HIST = [], TR_ERR = "", ROT = {}, CALC = null;
+let DATA, TR = null, HIST = [], TR_ERR = "", ROT = {};
 let LANG = "nl";
 try { LANG = localStorage.getItem("adsLang") || "nl"; } catch (e) {}
 const QL = new URLSearchParams(location.search).get("lang");
@@ -349,7 +333,7 @@ function banner(){
   const cls = bad ? "err" : chg ? "warn" : "ok";
   const head = bad ? `${bad} of ${all.length} facts behind these ads need a re-check.` : `All ${all.length} facts the tracker can see are still on the competitors' pages.`;
   return `<div class="banner ${cls}"><span class="dot"></span><div><b>${head}</b>
-    Checked against the tracker run of ${E(fmtRun(TR.run_at))}. ${soon.length ? `${soon.length} competitor offers end within ${Math.max(...soon.map(e => days(today(), e.ends)))} days, which is why the test starts in January.` : ""}
+    Checked against the tracker run of ${E(fmtRun(TR.run_at))}. ${soon.length ? `${soon.length} competitor offers end within ${Math.max(...soon.map(e => days(today(), e.ends)))} days.` : ""}
     ${chg ? `${chg} competitor change${chg > 1 ? "s" : ""} since the ads were last reviewed: see the ad groups marked in amber.` : "No competitor changes since the ads were last reviewed."}
     <span class="muted small" style="display:block;margin-top:4px">Facts marked "read by hand" come from the Feature comparison and research notes, which the scheduled runs don't update.</span></div></div>`;
 }
@@ -406,56 +390,6 @@ function running(){
     <p class="small muted">${note}</p></div>`;
 }
 
-function calcState(){
-  const a = DATA.experiment.assumptions;
-  return {budget: a.daily_budget, cpc: a.cpc.mid, start: a.start_rate.mid, open: a.open_rate.mid};
-}
-function project(v){
-  const a = DATA.experiment.assumptions, spend = v.budget * a.days, clicks = spend / v.cpc,
-        starts = clicks * v.start / 100, opened = starts * v.open / 100, perMonth = opened / a.days * 30;
-  return {spend, clicks, starts, opened, cpa: opened ? spend / opened : 0, perMonth, lift: perMonth / a.baseline_accounts_per_month * 100};
-}
-function slider(id, label, val, min, max, step, rg, unit){
-  return `<label for="s-${id}">${E(label)}<b id="v-${id}">${unit === "€" ? "€" + val : val + unit}</b>
-    <input id="s-${id}" type="range" min="${min}" max="${max}" step="${step}" value="${val}" oninput="CALC['${id}']=+this.value;calc()">
-    <span class="rg">${E(rg)}</span></label>`;
-}
-function calc(){
-  const a = DATA.experiment.assumptions, p = project(CALC);
-  for (const [k, u] of [["budget", "€"], ["cpc", "€"], ["start", "%"], ["open", "%"]]) {
-    const el = document.getElementById("v-" + k);
-    if (el) el.textContent = u === "€" ? "€" + CALC[k] : CALC[k] + "%";
-  }
-  const lo = project({budget: CALC.budget, cpc: a.cpc.high, start: a.start_rate.low, open: a.open_rate.low});
-  const hi = project({budget: CALC.budget, cpc: a.cpc.low, start: a.start_rate.high, open: a.open_rate.high});
-  document.getElementById("calc-out").innerHTML = `
-    <div class="funnel"><span>${eur(p.spend)} <span class="muted small">over ${a.days} days</span></span><span class="arr">→</span>
-      <span><b>${num(p.clicks)}</b> clicks</span><span class="arr">→</span><span><b>${num(p.starts)}</b> sign-ups started</span><span class="arr">→</span>
-      <span><b>${num(p.opened)}</b> accounts opened</span></div>
-    <p class="big">Cost per opened account: <b>${eur(p.cpa)}</b> · about <b>${num(p.perMonth)}</b> extra accounts a month (+${p.lift.toFixed(1)}% on ~${num(a.baseline_accounts_per_month)} a month)</p>
-    <p class="small muted" style="margin:0">With every assumption at its worst: ${num(lo.opened)} accounts at ${eur(lo.cpa)} each. At its best: ${num(hi.opened)} at ${eur(hi.cpa)}. ${E(a.baseline_note)}</p>`;
-}
-
-function testPlan(){
-  const x = DATA.experiment, a = x.assumptions, v = CALC;
-  return `<div class="card" id="test"><div class="ch"><h2>The test</h2><span class="small muted">What the case asks for, for the idea that was built</span></div><div class="exp">
-    <div class="k">Hypothesis</div><div>${E(x.hypothesis)}</div>
-    <div class="k">Metric to watch</div><div>${E(x.metric)}</div>
-    <div class="k">Must not get worse</div><div>${E(x.guardrail)}</div>
-    <div class="k">Also watch</div><div><ul>${x.also_watch.map(w => `<li>${E(w)}</li>`).join("")}</ul></div>
-    <div class="k">Expected effect</div><div>${E(x.expected_note)} Move the sliders to try other numbers.
-      <div class="calc"><div class="sliders">
-        ${slider("budget", "Budget a day", v.budget, 30, 300, 10, `planned €${a.daily_budget}`, "€")}
-        ${slider("cpc", a.cpc.label, v.cpc, 1, 6, 0.5, `assumed €${a.cpc.low}–${a.cpc.high}`, "€")}
-        ${slider("start", a.start_rate.label, v.start, 2, 25, 1, `assumed ${a.start_rate.low}–${a.start_rate.high}%`, "%")}
-        ${slider("open", a.open_rate.label, v.open, 10, 80, 5, `assumed ${a.open_rate.low}–${a.open_rate.high}%`, "%")}
-      </div><div id="calc-out"></div></div></div>
-    <div class="k">How long</div><div>${E(x.duration)}</div>
-    <div class="k">When to stop</div><div>${E(x.stop)}</div></div>
-    <h3>Assumptions to check in week 1</h3>
-    <div class="tw"><table><tr><th>Assumption</th><th>How to check</th></tr>${x.checks.map(c => `<tr><td>${E(c[0])}</td><td class="small">${E(c[1])}</td></tr>`).join("")}</table></div></div>`;
-}
-
 function checklist(){
   const L = DATA.launch_checklist, done = L.filter(c => c.done).length;
   return `<div class="card"><div class="ch"><h2>Before it goes live</h2><span class="small muted">${done} of ${L.length} done</span></div>
@@ -496,10 +430,9 @@ function render(){
   document.getElementById("tnote").textContent = LANG === "en" ? "Showing English translations to read along. The ads run in Dutch: character limits and the CSV always use the Dutch text." : "Showing the ads as they run, in Dutch. Switch to EN for translations.";
   document.getElementById("app").innerHTML = `${banner()}${nav()}
   ${DATA.ad_groups.map(group).join("")}
-  ${overview()}${testPlan()}${settings()}
+  ${overview()}${settings()}
   ${running()}
   ${how()}`;
-  calc();
 }
 
 // ---- CSV for Google Ads Editor (column names from Google's "CSV file columns" help page). Everything starts Paused. ----
@@ -554,7 +487,7 @@ document.getElementById("dl").onclick = () => {
 // Load the ads, then the tracker's data. If the tracker files fail, the page still shows the ads and says so.
 const get = u => fetch(u, {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); });
 get("ads.json").then(d => {
-  DATA = d; CALC = calcState();
+  DATA = d;
   return Promise.all([get("../../data/latest.json"), get("../../data/history.json")])
     .then(([l, h]) => { TR = l; HIST = h; })
     .catch(e => { TR_ERR = e.message; });
