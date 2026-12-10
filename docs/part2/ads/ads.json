@@ -548,12 +548,12 @@
           "kind": "named",
           "headlines": [
             {
-              "text": "Rabo na 6 maanden: €0,39",
-              "en": "Rabo after 6 months: €0.39"
+              "text": "Rabo na 6 mnd: €0,39/betaling",
+              "en": "Rabo after 6 months: €0.39/payment"
             },
             {
-              "text": "GoDutch: €0,12 per overboeking",
-              "en": "GoDutch: €0.12 per transfer"
+              "text": "GoDutch: €0,12/overboeking",
+              "en": "GoDutch: €0.12/transfer"
             },
             {
               "text": "Zakelijke rekening vanaf €0",
