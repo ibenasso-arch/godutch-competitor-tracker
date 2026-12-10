@@ -12,7 +12,9 @@
     },
     "Qonto": {
       "domain": "qonto.com",
-      "expired_ad_offers": ["€250"],
+      "expired_ad_offers": [
+        "€250"
+      ],
       "expired_ad_offers_note": "Qonto's €250 welcome bonus ended 20 Nov (checked by hand 10 Dec); older ads still show it."
     },
     "Revolut Business": {
@@ -110,6 +112,20 @@
       "app_id": "1021178150"
     },
     {
+      "competitor": "bunq",
+      "signal": "support",
+      "url": "https://www.bunq.com/nl-nl/contact",
+      "expect": [
+        "bunq"
+      ],
+      "watch": [
+        "24/7",
+        "Bel \\+31",
+        "SOS"
+      ],
+      "via": "bunq contact page (support channels, used by the switcher ads)"
+    },
+    {
       "competitor": "Knab",
       "signal": "pricing",
       "url": "https://www.knab.nl/zakelijk/betalen/zakelijke-rekening-openen",
@@ -144,6 +160,19 @@
       "competitor": "Knab",
       "signal": "app_store",
       "app_id": "529493145"
+    },
+    {
+      "competitor": "Knab",
+      "signal": "support",
+      "url": "https://www.knab.nl/contact",
+      "expect": [
+        "Service Expert"
+      ],
+      "watch": [
+        "Bel met",
+        "Chat met"
+      ],
+      "via": "Knab contact page (phone and chat hours, used by the switcher ads)"
     },
     {
       "competitor": "Qonto",
@@ -226,7 +255,11 @@
       "expect": [
         "Rabo"
       ],
-      "via": "Bank.nl (comparison site)"
+      "via": "Bank.nl (comparison site)",
+      "watch": [
+        "eerste 6 maanden gratis",
+        "€ ?0,39"
+      ]
     },
     {
       "competitor": "Rabobank",

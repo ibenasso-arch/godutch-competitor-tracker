@@ -58,6 +58,9 @@ def now():
 
 # ---------- fetching ----------
 
+WATCH_TEXT = {}  # url -> all text on the page, including collapsed FAQ answers, for sources with 'watch'
+
+
 def fetch_pages(sources):
     """Load all web pages in one headless Chromium session. Returns {url: (status, text, h1, error)}."""
     from playwright.sync_api import sync_playwright
@@ -77,6 +80,8 @@ def fetch_pages(sources):
                     pass
                 page.wait_for_timeout(2000)
                 text = page.inner_text("body")
+                if s.get("watch"):  # facts often sit in collapsed FAQ answers, which inner_text skips
+                    WATCH_TEXT[url] = page.evaluate("document.body.textContent")
                 h1 = page.eval_on_selector_all("h1", "els => els.map(e => e.innerText.trim()).filter(Boolean)")
                 out[url] = (resp.status if resp else None, text, (h1 or [""])[0], None)
             except Exception as e:  # network error, timeout, protocol error
@@ -173,7 +178,17 @@ def norm_price(p):
     return re.sub(r"\s", "", p).replace(",", ".")
 
 
-def extract_page(text, h1):
+def extract_watched(text, patterns):
+    """Sentences that contain a fact an ad relies on (config 'watch'), word for word, so a change shows up."""
+    out = []
+    for raw in text.splitlines():
+        for sent in re.split(r"(?<=[.!?])\s+", re.sub(r"\s+", " ", raw).strip()):
+            if 8 <= len(sent) <= 400 and any(re.search(w, sent, re.I) for w in patterns) and sent not in out:
+                out.append(sent)
+    return out[:20]
+
+
+def extract_page(text, h1, watch=None, watch_text=None):
     lines = [re.sub(r"\s+", " ", l).strip() for l in text.splitlines()]
     lines = [l for l in lines if 12 <= len(l) <= 220]
     promos, seen = [], set()
@@ -186,7 +201,7 @@ def extract_page(text, h1):
     for l in lines:
         if ONBOARD_RE.search(l) and l.lower() not in {o.lower() for o in onboarding}:
             onboarding.append(l)
-    return {
+    data = {
         "headline": h1[:200],
         "prices": sorted({norm_price(p) for p in PRICE_RE.findall(text)}),
         "offers": [p for p in promos if OFFER_RE.search(p)][:20],
@@ -195,6 +210,9 @@ def extract_page(text, h1):
         "text_hash": hashlib.sha1(re.sub(r"\s+", " ", text).encode()).hexdigest()[:12],
         "chars": len(text),
     }
+    if watch:
+        data["watched"] = extract_watched(watch_text or text, watch)
+    return data
 
 
 TRACKED = ["GoDutch", "bunq", "Knab", "Qonto", "Revolut", "Finom", "Rabobank", "ING", "ABN AMRO", "Triodos", "N26", "Wise"]
@@ -245,6 +263,8 @@ def health(source, status, text, error):
         snippet = re.sub(r"\s+", " ", text).strip()[:80]
         return f"page almost empty ({len(text)} characters: “{snippet}”), likely blocked or moved"
     missing = [w for w in source.get("expect", []) if w.lower() not in text.lower()]
+    if not missing and source.get("watch") and not any(re.search(w, WATCH_TEXT.get(source.get("url"), text), re.I) for w in source["watch"]):
+        missing = ["any of the watched facts"]
     if missing:
         return f"expected text missing: {', '.join(missing)} (page changed or moved)"
     if source["signal"] in ("pricing", "fee_document") and not PRICE_RE.search(text):
@@ -323,6 +343,13 @@ def diff(src, old, new):
             if r.get("detail") and r["detail"] != prev.get("detail") and OFFER_RE.search(r["detail"]):
                 ch.append({"type": "offer", "text": f"{r['brand']} offer text: “{r['detail']}”"})
         return ch
+    if "watched" in o and "watched" in n:  # facts an ad relies on (config 'watch')
+        for l in n["watched"]:
+            if l not in o["watched"]:
+                ch.append({"type": "offer" if OFFER_RE.search(l) else "fact", "text": f"Watched fact, new wording: “{l}”"})
+        for l in o["watched"]:
+            if l not in n["watched"]:
+                ch.append({"type": "offer" if OFFER_RE.search(l) else "fact", "text": f"Watched fact gone: “{l}”"})
     if o["headline"] != n["headline"]:
         ch.append({"type": "headline", "text": f"Headline changed: “{o['headline']}” → “{n['headline']}”"})
     for p in sorted(set(n["prices"]) - set(o["prices"])):
@@ -436,7 +463,7 @@ def run():
             else:
                 status, text, h1, err = pages[s["url"]]
                 problem = health(s, status, text, err)
-                data = None if problem else (extract_ranking(text) if s["signal"] == "ranking" else extract_page(text, h1))
+                data = None if problem else (extract_ranking(text) if s["signal"] == "ranking" else extract_page(text, h1, s.get("watch"), WATCH_TEXT.get(s["url"])))
         except Exception as e:
             data, problem = None, f"error: {str(e)[:200]}"
 

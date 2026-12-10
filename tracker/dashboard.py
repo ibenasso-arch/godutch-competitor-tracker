@@ -34,17 +34,17 @@ ORDER = ["offer", "price", "onboarding", "ranking", "ai", "ad", "complaint", "he
 TYPE_LABEL = {  # type: (English, Dutch)
     "offer": ("Sign-up offer", "Aanbod"), "price": ("Price", "Prijs"), "onboarding": ("Onboarding", "Openen"),
     "ranking": ("Ranking", "Ranking"), "complaint": ("Complaint", "Klacht"), "headline": ("Headline", "Kop"),
-    "promo": ("Copy", "Tekst"), "promo_removed": ("Copy removed", "Tekst weg"), "rating": ("App rating", "App-score"),
+    "promo": ("Copy", "Tekst"), "fact": ("Watched fact", "Gevolgd feit"), "promo_removed": ("Copy removed", "Tekst weg"), "rating": ("App rating", "App-score"),
     "release": ("App release", "App-update"), "review": ("Review", "Review"), "fixed": ("Source fixed", "Bron hersteld"), "ad": ("New ad", "Nieuwe advertentie"), "ai": ("AI share of voice", "AI share of voice"),
 }
 SIGNAL_LABEL = {
-    "pricing": ("pricing", "prijzen"), "homepage": ("homepage", "homepage"), "app_store": ("app store", "app store"),
+    "pricing": ("pricing", "prijzen"), "support": ("support", "klantenservice"), "homepage": ("homepage", "homepage"), "app_store": ("app store", "app store"),
     "fee_document": ("fee document", "tarievenoverzicht"), "ranking": ("ranking", "ranking"),
     "comparison site": ("comparison site", "vergelijkingssite"), "ads": ("Google ads", "Google-advertenties"), "ai_answers": ("AI answers", "AI-antwoorden"),
     "ai_sov": ("AI share of voice", "AI share of voice"),
 }
 OFFER_SOURCE = {  # where an offer was found, shown next to it under "Top competitor offers"
-    "pricing": ("Source: pricing page", "Bron: prijspagina"), "homepage": ("Source: homepage", "Bron: homepage"),
+    "pricing": ("Source: pricing page", "Bron: prijspagina"), "support": ("Source: contact page", "Bron: contactpagina"), "homepage": ("Source: homepage", "Bron: homepage"),
     "comparison site": ("Source: Bank.nl", "Bron: Bank.nl"),
 }
 MONTHS_NL =["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"]

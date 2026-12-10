@@ -191,6 +191,14 @@
             "contains": "ontvang nu € 250"
           },
           "ends": "2026-12-31"
+        },
+        {
+          "text": "Knab's phone line is open Monday to Friday, 9:00–15:00; chat Monday to Saturday, 9:00–17:00.",
+          "source": "Tracker: Knab contact page (knab.nl/contact)",
+          "check": {
+            "in": "Knab|support",
+            "contains": "vrijdag van 9.00 tot 15.00"
+          }
         }
       ],
       "landing": {
@@ -381,13 +389,13 @@
           "kind": "named",
           "text": "Na 15u bellen? Niet bij Knab | 24/7 een mens aan de lijn | Ook in het weekend een mens",
           "en": "Calling after 3pm? Not at Knab | A real person on the phone 24/7 | A real person at the weekend too",
-          "note": "New tracker source needed: knab.nl/contact (phone Mon–Fri 9:00–15:00)"
+          "note": "Tracked: knab.nl/contact (phone Mon–Fri 9:00–15:00)"
         },
         {
           "kind": "named",
           "text": "Knab: bellen tot 15.00 uur | Bellen na 15.00? Wij nemen op | Geen bot, geen wachtrij",
           "en": "Knab: calls until 3pm | Calling after 3pm? We answer | No bot, no queue",
-          "note": "New tracker source needed: knab.nl/contact"
+          "note": "Tracked: knab.nl/contact"
         },
         {
           "kind": "difference",
@@ -418,7 +426,11 @@
         },
         {
           "text": "Rabo ZZP account and card are free; starters pay nothing for euro payments for the first 6 months ('Rabo Startersvoordeel'), then €0.39 each.",
-          "source": "Rabo ZZP Rekening page, read 10 Dec. New tracker source needed: rabobank.nl/bedrijven/betalen/rekening-openen/rabo-zzp-rekening"
+          "source": "Tracker: Rabobank pricing (Bank.nl), watched sentence. Rabobank's own page blocks automated visits; read by hand 10 Dec.",
+          "check": {
+            "in": "Rabobank|pricing",
+            "contains": "de eerste 6 maanden gratis"
+          }
         },
         {
           "text": "Rabobank opens a VOF or a multi-owner BV by phone only, not online.",
@@ -844,6 +856,14 @@
         {
           "text": "A bunq business account needs a verified personal bunq account first.",
           "source": "bunq FAQ, read 9 Dec (Feature comparison: Personal account in same app)"
+        },
+        {
+          "text": "bunq support is 24/7 in-app chat; its only phone number is automated (to block a card or freeze an account). Paid plans also get an in-app emergency call.",
+          "source": "Tracker: bunq contact page (bunq.com/nl-nl/contact)",
+          "check": {
+            "in": "bunq|support",
+            "contains": "voor 24/7 chat"
+          }
         }
       ],
       "landing": {
@@ -992,7 +1012,7 @@
           "kind": "named",
           "text": "Bij bunq chat je, hier bel je | Bellen met een mens, 24/7 | Geen privérekening nodig",
           "en": "At bunq you chat, here you call | Call a real person, 24/7 | No personal account needed",
-          "note": "New tracker source needed: bunq.com/nl-nl/contact. Paid bunq plans get an in-app emergency call."
+          "note": "Tracked: bunq.com/nl-nl/contact. Paid bunq plans get an in-app emergency call."
         },
         {
           "kind": "difference",

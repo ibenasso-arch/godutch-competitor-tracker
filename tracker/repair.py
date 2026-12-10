@@ -27,6 +27,7 @@ MAX_CANDIDATES = 8       # pages tried per moved source
 PAGE_WORDS = {
     "pricing": ["pricing", "prijzen", "tarieven", "kosten", "plans", "plannen", "abonnement", "price", "fees", "zakelijke-rekening"],
     "homepage": ["business", "zakelijk", "bedrijven"],
+    "support": ["contact", "klantenservice", "support"],
     "ranking": ["vergelijk", "zakelijke-rekening", "zzp", "rekening", "bankrekening"],
     "fee_document": ["tarieven", "fees", "kosten", "pdf"],
 }
