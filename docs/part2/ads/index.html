@@ -298,7 +298,7 @@ function adCard(g, a, preview){
       <div class="ds">${a.descriptions.map(d => E(t(d))).join(" ")}</div>
       <div class="en">${LANG === "en" ? "Runs in Dutch as" : "EN"}: ${a.headlines.map(h => E(o(h))).join(" | ")}</div></div>
     <div class="cnts">Headline length (Dutch): ${cnt}</div>
-    ${a.note ? `<div class="note">${E(a.note)}</div>` : ""}</div>`;
+  </div>`;
 }
 function ideaAd(g, i){
   const x = g.ideas[i], hs = x.text.split(" | "), es = x.en.split(" | ");
