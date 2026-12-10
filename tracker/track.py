@@ -81,7 +81,7 @@ def fetch_pages(sources):
                 page.wait_for_timeout(2000)
                 text = page.inner_text("body")
                 if s.get("watch"):  # facts often sit in collapsed FAQ answers, which inner_text skips
-                    WATCH_TEXT[url] = page.evaluate("document.body.textContent")
+                    WATCH_TEXT[url] = text + "\n" + page.evaluate("document.body.textContent")
                 h1 = page.eval_on_selector_all("h1", "els => els.map(e => e.innerText.trim()).filter(Boolean)")
                 out[url] = (resp.status if resp else None, text, (h1 or [""])[0], None)
             except Exception as e:  # network error, timeout, protocol error

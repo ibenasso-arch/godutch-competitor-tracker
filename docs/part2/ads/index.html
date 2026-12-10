@@ -403,7 +403,7 @@ function running(){
       if (c.competitor === "GoDutch" && c.type === "ad") add((c.text.match(/“(.*)”/) || [])[1], {first: run.run_at});
   const first = HIST.length ? fmtDay(HIST[HIST.length - 1].run_at.slice(0, 10)) : "";
   return `<div class="card"><div class="ch"><h2>What GoDutch already runs against competitors</h2><span class="small muted">Tracker: GoDutch's Google ads since ${E(first)}</span></div>
-    <p class="muted" style="margin-top:-6px">${hits.length ? `The tracker has seen ${hits.length} GoDutch ad${hits.length > 1 ? "s" : ""} that mention a competitor or switching. This campaign extends that to every competitor the tracker watches, with a checkable reason to switch in each ad. Fix the current ${hits.length > 1 ? "lines" : "line"} first (see "Fix in the current ads first").` : "The tracker hasn't seen a GoDutch ad that mentions a competitor or switching."}</p>
+    <p class="muted" style="margin-top:-6px">${hits.length ? `The tracker has seen ${hits.length} GoDutch ad${hits.length > 1 ? "s" : ""} that mention a competitor or switching. This campaign extends that to every competitor the tracker watches, with a checkable reason to switch in each ad.` : "The tracker hasn't seen a GoDutch ad that mentions a competitor or switching."}</p>
     <ul class="ev">${hits.map(a => `<li>${E(a.txt.slice(0, 140))} ${a.now ? `<span class="chip green">in the latest run</span><a class="small" href="${E(a.url)}" target="_blank" rel="noopener">see the ad ↗</a>` : `<span class="chip">first seen ${E(fmtRun(a.first))}</span>`}</li>`).join("")}</ul>
     <p class="small muted">${note}</p></div>`;
 }
@@ -496,18 +496,11 @@ function render(){
   document.title = LANG === "en" ? "GoDutch · Switcher search ads (English)" : "GoDutch · Switcher search ads";
   document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.l === LANG));
   document.getElementById("tnote").textContent = LANG === "en" ? "Showing English translations to read along. The ads run in Dutch: character limits and the CSV always use the Dutch text." : "Showing the ads as they run, in Dutch. Switch to EN for translations.";
-  const m = DATA.meta_test;
   document.getElementById("app").innerHTML = `${banner()}${nav()}
   ${DATA.ad_groups.map(group).join("")}
   ${overview()}${testPlan()}${settings()}
   ${running()}
-  <div class="card"><div class="ch"><h2>Fix in the current ads first</h2><span class="small muted">Found in GoDutch's live Google and Meta ads (tracker and Meta Ad Library, Dec 2026)</span></div>
-    <div class="tw"><table><tr><th>Current ad</th><th>Problem</th><th>Fix</th></tr>
-    ${DATA.claim_fixes.map(c => `<tr><td>${E(c.ad)}</td><td class="small">${E(c.issue)}</td><td class="small">${E(c.fix)}</td></tr>`).join("")}</table></div></div>
-  <div class="card"><div class="ch"><h2>Side test on Meta: honest speed</h2></div><p class="muted" style="margin-top:-6px">${E(m.what)}</p>
-    <div class="meta">${fbAd(m.control)}${fbAd(m.variant)}</div>
-    <p><b>Judge on:</b> ${E(m.judge_on)}</p></div>
-  ${checklist()}${how()}`;
+  ${how()}`;
   calc();
 }
 

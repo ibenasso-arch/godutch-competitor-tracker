@@ -172,16 +172,8 @@
           "source": "Knab account page, read 9 Dec (Feature comparison: Who can sign up)"
         },
         {
-          "text": "Knab's own Google ad targets the one case it does accept: \"Bv met één aandeelhouder?\"",
-          "source": "Tracker: Knab's Google ads",
-          "check": {
-            "in": "Knab|ads",
-            "contains": "één aandeelhouder"
-          }
-        },
-        {
-          "text": "Knab's chat is open Mon–Sat 9–17 and its phone line Mon–Fri 9–15.",
-          "source": "Feature comparison: 24/7 support"
+          "text": "Knab's own Google ads targeted the one BV it does accept: \"Bv met één aandeelhouder?\" (seen 9 Dec; not in the 10 Dec run). Context only: no GoDutch ad relies on it.",
+          "source": "Tracker: Knab's Google ads, history"
         },
         {
           "text": "Knab's €250 bonus is for BVs only, needs €5,000 paid in within 2 months, and ends 31 Dec. When it goes, the tracker flags it here.",
