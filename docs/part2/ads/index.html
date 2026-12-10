@@ -409,8 +409,7 @@ function render(){
   document.getElementById("tnote").textContent = LANG === "en" ? "Showing English translations to read along. The ads run in Dutch: character limits and the CSV always use the Dutch text." : "Showing the ads as they run, in Dutch. Switch to EN for translations.";
   document.getElementById("app").innerHTML = `${banner()}${nav()}
   ${DATA.ad_groups.map(group).join("")}
-  ${overview()}${settings()}
-  ${running()}`;
+  ${overview()}`;
 }
 
 // ---- CSV for Google Ads Editor (column names from Google's "CSV file columns" help page). Everything starts Paused. ----
