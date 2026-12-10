@@ -147,7 +147,7 @@ tr.sh td:first-child{color:#454a57}
 <div class="wrap">
   <div class="crumb"><a href="../../index.html">Competitor tracker</a> · Part 2 · Ads</div>
   <h1>Search ads for people comparing or leaving a competitor</h1>
-  <p class="lead">One Google Search ad group per competitor the tracker watches. Each shows the one checkable thing GoDutch does that this competitor doesn't, and lands on GoDutch's own "GoDutch vs" page. Every fact is re-checked against the tracker's latest run each time this page loads.</p>
+  <p class="lead">One Google Search ad group per competitor the tracker watches. Each shows the one checkable thing GoDutch does that this competitor doesn't. Every fact is re-checked against the tracker's latest run each time this page loads.</p>
   <div class="btns">
     <button class="btn primary" id="dl">⇩ Download CSV for Google Ads Editor</button>
     <a class="btn" href="https://github.com/ibenasso-arch/godutch-competitor-tracker/edit/main/docs/part2/ads/ads.json">✎ Edit the ads (ads.json on GitHub)</a>
@@ -182,7 +182,6 @@ const t = (x, k = "text", ek = "en") => LANG === "en" && x[ek] ? x[ek] : x[k];
 const o = (x, k = "text", ek = "en") => LANG === "en" ? x[k] : (x[ek] || "");
 const usable = x => !(x.needs === "bonus" && !DATA.settings.bonus_confirmed);
 const kwText = k => typeof k === "string" ? k : k.text;
-const kwUrl = (g, k) => (typeof k === "object" && k.final_url) || g.landing.final_url;
 const live = () => DATA.ad_groups.filter(g => !g.draft);
 // What goes in the CSV: live groups whose facts still hold and whose lines fit (red groups wait for a re-check)
 const launchable = () => live().filter(g => status(g)[0] === "green");
@@ -306,8 +305,7 @@ function ideaAd(g, i){
 }
 function group(g, i){
   const st = status(g), chg = changesSince(g);
-  const kws = g.keywords.map(k => `<tr><td><span class="kw">"${E(kwText(k))}"</span></td>
-      <td class="small"><a href="${E(kwUrl(g, k))}" target="_blank" rel="noopener">${E(kwUrl(g, k).replace("https://godutch.com", ""))}</a></td></tr>`).join("");
+  const kws = g.keywords.map(k => `<tr><td><span class="kw">"${E(kwText(k))}"</span></td></tr>`).join("");
   const ads = g.ads ? g.ads.map(a => adCard(g, a)).join("") + (PV[g.id] != null ? adCard(g, ideaAd(g, PV[g.id]), true) : "")
                     : `<div class="adc"><div class="lab"><span>One ad, Google mixes its lines</span></div>${serp(g)}</div>`;
   const ideas = (g.ideas || []).map((x, k) => `<div class="idea"><div><div class="t">${E(LANG === "en" ? x.en : x.text)}</div>
@@ -318,7 +316,7 @@ function group(g, i){
   const allLines = g.ads ? "" : `<details class="dd"><summary>All headlines and descriptions <span class="n">${L.H.length + L.D.length}</span></summary><div class="body">
       <div class="tw"><table><tr><th>${LANG === "en" ? "English (Dutch below)" : "Dutch (EN below)"}</th><th>Length (Dutch)</th><th></th></tr>${L.H.map(h => lineRow(h, LIMIT.headline)).join("")}${L.D.map(d => lineRow(d, LIMIT.description)).join("")}</table></div></div></details>`;
   return `<section class="comp ${g.draft ? "isdraft" : ""}" id="${g.id}">
-    <div class="comp-h"><div><div class="eyebrow">Ad group ${i + 1} · ${g.keywords.length} keywords · lands on <a href="${E(g.landing.final_url)}" target="_blank" rel="noopener">${E(g.landing.final_url.replace("https://godutch.com", ""))}</a></div>
+    <div class="comp-h"><div><div class="eyebrow">Ad group ${i + 1} · ${g.keywords.length} keywords</div>
       <h2>${E(g.competitor || t(g, "name", "name_en"))}</h2></div>
       <div><span class="chip ${st[0]}">${E(st[1])}</span>${g.ads ? `<span class="chip">${g.ads.length} ads, rotated evenly</span>` : ""}${chg.length ? `<span class="chip amber">${chg.length} change${chg.length > 1 ? "s" : ""} since review</span>` : ""}</div></div>
     ${g.draft ? `<div class="draftnote"><b>Draft.</b> ${E(g.draft_note)}</div>` : ""}
@@ -330,8 +328,8 @@ function group(g, i){
         <ul>${chg.slice(0, 6).map(c => `<li>${E(fmtRun(c.run_at))}: ${E(c.text)}</li>`).join("")}</ul></div>` : ""}</div></details>
     ${ideas ? `<details class="dd"><summary>Other ad ideas <span class="n">${g.ideas.length}</span></summary><div class="body">
       <p class="small muted" style="margin:0 0 4px">Press Preview to see an idea as a live ad above. To run it, move it into "ads" in ads.json.</p>${ideas}</div></details>` : ""}
-    <details class="dd"><summary>Keywords, negatives and landing page <span class="n">${g.keywords.length}</span></summary><div class="body"><div class="grid2">
-      <div><div class="tw"><table class="kwt">${kws}</table></div><p class="small muted">${E(g.landing.note)}</p></div>
+    <details class="dd"><summary>Keywords and negatives <span class="n">${g.keywords.length}</span></summary><div class="body"><div class="grid2">
+      <div><div class="tw"><table class="kwt">${kws}</table></div></div>
       <div>${g.negatives.map(n => `<span class="kw neg">−${E(n)}</span>`).join("")}<p class="small muted">Plus ${DATA.shared.negatives.length} shared negatives on the whole campaign.</p></div></div></div></details>
     ${allLines}
   </section>`;
@@ -361,11 +359,11 @@ function overview(){
     const st = status(g), L = lines(g, VARS(g)[0]), pin = g.ads ? {text: g.ads[0].headlines.map(h => h.text).join(" | "), en: g.ads[0].headlines.map(h => h.en).join(" | ")} : (L.Hu.find(h => h.pin === 1) || L.Hu[0]);
     return `<tr class="${g.draft ? "draft" : ""}"><td>${i + 1}</td><td><a href="#${g.id}">${E(g.competitor || g.targets)}</a></td>
       <td>${E(t(pin))}<span class="en small muted" style="display:block">${E(o(pin))}</span></td>
-      <td class="cnt">${g.keywords.length}</td><td class="small">${E(g.landing.final_url.replace("https://godutch.com", ""))}</td><td><span class="chip ${st[0]}">${E(st[1])}</span></td></tr>`;
+      <td class="cnt">${g.keywords.length}</td><td><span class="chip ${st[0]}">${E(st[1])}</span></td></tr>`;
   }).join("");
   const held = live().length - launchable().length;
   return `<div class="card"><div class="ch"><h2>The ads at a glance</h2><span class="small muted">${launchable().length} ad groups in the CSV${DATA.ad_groups.length > live().length ? ` · ${DATA.ad_groups.length - live().length} draft` : ""}${held ? ` · <b style="color:var(--red)">${held} left out until re-checked</b>` : ""}</span></div>
-    <div class="tw"><table class="ov"><tr><th>#</th><th>Searches for</th><th>First ad</th><th>Keywords</th><th>Lands on</th><th>Status</th></tr>${rows}</table></div></div>`;
+    <div class="tw"><table class="ov"><tr><th>#</th><th>Searches for</th><th>First ad</th><th>Keywords</th><th>Status</th></tr>${rows}</table></div></div>`;
 }
 
 function settings(){
@@ -523,11 +521,11 @@ function csv(){
     const L = lines(g), A = g.name;
     row({"Campaign": C, "Ad Group": A, "Ad Group Status": "Paused"});
     g.keywords.forEach(k => row({"Campaign": C, "Ad Group": A, "Keyword": kwText(k), "Criterion Type": s.match_type,
-      "Final URL": typeof k === "object" && k.final_url ? k.final_url : "", "Status": "Paused"}));
+      "Status": "Paused"}));
     g.negatives.forEach(n => row({"Campaign": C, "Ad Group": A, "Keyword": n, "Criterion Type": "Negative Phrase"}));
     if (g.ads) {   // the picked ads, each shown exactly as written: headlines pinned to 1, 2, 3
       for (const x of g.ads) {
-        const ad = {"Campaign": C, "Ad Group": A, "Ad type": "Responsive search ad", "Final URL": g.landing.final_url, "Path 1": g.path1, "Path 2": g.path2, "Status": "Paused"};
+        const ad = {"Campaign": C, "Ad Group": A, "Ad type": "Responsive search ad", "Final URL": s.final_url, "Path 1": g.path1, "Path 2": g.path2, "Status": "Paused"};
         x.headlines.forEach((h, i) => { ad[`Headline ${i + 1}`] = h.text; ad[`Headline ${i + 1} position`] = i + 1; });
         x.descriptions.forEach((d, i) => { ad[`Description ${i + 1}`] = d.text; });
         row(ad);
@@ -536,7 +534,7 @@ function csv(){
     }
     for (const v of VARS(g)) {   // ad A (names the competitor) and ad B (no name)
       const V = lines(g, v);
-      const ad = {"Campaign": C, "Ad Group": A, "Ad type": "Responsive search ad", "Final URL": g.landing.final_url, "Path 1": g.path1, "Path 2": g.path2, "Status": "Paused"};
+      const ad = {"Campaign": C, "Ad Group": A, "Ad type": "Responsive search ad", "Final URL": s.final_url, "Path 1": g.path1, "Path 2": g.path2, "Status": "Paused"};
       V.Hu.slice(0, H).forEach((h, i) => { ad[`Headline ${i + 1}`] = h.text; if (h.pin) ad[`Headline ${i + 1} position`] = h.pin; });
       V.Du.slice(0, D).forEach((d, i) => { ad[`Description ${i + 1}`] = d.text; if (d.pin) ad[`Description ${i + 1} position`] = d.pin; });
       row(ad);

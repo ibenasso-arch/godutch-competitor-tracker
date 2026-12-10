@@ -7,6 +7,7 @@
     "location": "Netherlands",
     "language": "Dutch",
     "match_type": "Phrase",
+    "final_url": "https://start.godutch.com/signup",
     "daily_budget": 120,
     "bid_strategy": "Maximize conversions. Conversion = sign-up started for the first 2 weeks (enough volume to learn from), then account opened once 30+ opened accounts are recorded.",
     "tracking_template": "{lpurl}?utm_source=google&utm_medium=cpc&utm_campaign=overstappers&utm_content={adgroupid}&utm_term={keyword}",
@@ -73,15 +74,6 @@
         "d2": "Geen proefperiode die afloopt",
         "d2_en": "No trial that runs out",
         "final_url": "https://godutch.com/prijzen"
-      },
-      {
-        "text": "Vergelijk rekeningen",
-        "en": "Compare accounts",
-        "d1": "GoDutch naast je huidige bank",
-        "d1_en": "GoDutch next to your current bank",
-        "d2": "Kosten en functies op een rij",
-        "d2_en": "Costs and features side by side",
-        "final_url": "https://godutch.com/zakelijke-rekening/vergelijken"
       },
       {
         "text": "Zo stap je over",
@@ -200,10 +192,6 @@
           }
         }
       ],
-      "landing": {
-        "final_url": "https://godutch.com/zakelijke-rekening/vergelijken/godutch-vs-knab",
-        "note": "The 'GoDutch vs Knab' page has the VOF and multi-director fact only near the bottom: move it to the top (website idea). VOF and BV searches go to GoDutch's own VOF and BV pages."
-      },
       "path1": "overstappen",
       "path2": "",
       "keywords": [
@@ -211,22 +199,10 @@
         "knab zakelijk alternatief",
         "knab zakelijke rekening kosten",
         "knab zakelijk ervaringen",
-        {
-          "text": "knab vof",
-          "final_url": "https://godutch.com/zakelijke-rekening/vof"
-        },
-        {
-          "text": "knab zakelijke rekening vof",
-          "final_url": "https://godutch.com/zakelijke-rekening/vof"
-        },
-        {
-          "text": "knab bv meerdere bestuurders",
-          "final_url": "https://godutch.com/zakelijke-rekening/bv"
-        },
-        {
-          "text": "knab zakelijke rekening bv",
-          "final_url": "https://godutch.com/zakelijke-rekening/bv"
-        }
+        "knab vof",
+        "knab zakelijke rekening vof",
+        "knab bv meerdere bestuurders",
+        "knab zakelijke rekening bv"
       ],
       "negatives": [
         "sparen",
@@ -422,10 +398,6 @@
           "ends": "2026-12-20"
         }
       ],
-      "landing": {
-        "final_url": "https://godutch.com/zakelijke-rekening/vergelijken/godutch-vs-rabobank",
-        "note": "Existing GoDutch page (in the sitemap, checked 10 Dec). VOF searches go to GoDutch's VOF page."
-      },
       "path1": "overstappen",
       "path2": "",
       "keywords": [
@@ -435,14 +407,8 @@
         "rabobank zakelijk alternatief",
         "rabo zzp rekening",
         "rabo zzp rekening kosten",
-        {
-          "text": "rabobank vof rekening",
-          "final_url": "https://godutch.com/zakelijke-rekening/vof"
-        },
-        {
-          "text": "rabobank zakelijke rekening vof",
-          "final_url": "https://godutch.com/zakelijke-rekening/vof"
-        }
+        "rabobank vof rekening",
+        "rabobank zakelijke rekening vof"
       ],
       "negatives": [
         "rabo app",
@@ -628,10 +594,6 @@
           "source": "ING account page, read 9 Dec (research/part2-inputs.md)"
         }
       ],
-      "landing": {
-        "final_url": "https://godutch.com/zakelijke-rekening/vergelijken/godutch-vs-ing",
-        "note": "Existing GoDutch page (in the sitemap, checked 10 Dec)."
-      },
       "path1": "overstappen",
       "path2": "",
       "keywords": [
@@ -821,10 +783,6 @@
           }
         }
       ],
-      "landing": {
-        "final_url": "https://godutch.com/zakelijke-rekening/vergelijken/godutch-vs-bunq",
-        "note": "Existing GoDutch page (in the sitemap, checked 10 Dec)."
-      },
       "path1": "overstappen",
       "path2": "",
       "keywords": [
@@ -1010,10 +968,6 @@
           "source": "Feature comparison: Cashback"
         }
       ],
-      "landing": {
-        "final_url": "https://godutch.com/zakelijke-rekening/vergelijken/godutch-vs-qonto",
-        "note": "Existing GoDutch page (in the sitemap, checked 10 Dec)."
-      },
       "path1": "overstappen",
       "path2": "",
       "keywords": [
@@ -1207,10 +1161,6 @@
           "source": "Feature comparison: VAT and tax pots"
         }
       ],
-      "landing": {
-        "final_url": "https://godutch.com/zakelijke-rekening/vergelijken/godutch-vs-revolut",
-        "note": "Existing GoDutch page (in the sitemap, checked 10 Dec)."
-      },
       "path1": "overstappen",
       "path2": "",
       "keywords": [
@@ -1379,10 +1329,6 @@
           "source": "Tracker: Reviews and ratings"
         }
       ],
-      "landing": {
-        "final_url": "https://godutch.com/zakelijke-rekening/vergelijken/godutch-vs-finom",
-        "note": "Existing GoDutch page (in the sitemap, checked 10 Dec)."
-      },
       "path1": "overstappen",
       "path2": "",
       "keywords": [
@@ -1520,13 +1466,13 @@
     "match": "finom|revolut|knab|bunq|qonto|rabobank|\\bing\\b|abn|stap over|overstap|alternatief|goedkoper dan"
   },
   "experiment": {
-    "hypothesis": "People who search for a competitor by name, or for how to leave it, are already comparing or leaving. If the ad shows the one checkable thing GoDutch does that their bank doesn't (found by the tracker) and lands on the matching 'GoDutch vs' page, they open a GoDutch account at a lower cost than GoDutch's other non-brand search ads. Because every ad also says what to have ready (KVK number, ID) and the real time to an IBAN, more of the sign-ups they start get through the identity check.",
+    "hypothesis": "People who search for a competitor by name, or for how to leave it, are already comparing or leaving. If the ad shows the one checkable thing GoDutch does that their bank doesn't (found by the tracker) and takes them straight to the sign-up page, they open a GoDutch account at a lower cost than GoDutch's other non-brand search ads. Because every ad also says what to have ready (KVK number, ID) and the real time to an IBAN, more of the sign-ups they start get through the identity check.",
     "metric": "Cost per opened account: ad spend ÷ accounts that pass the identity check. Read for the whole campaign and per ad group.",
     "guardrail": "Activation: the share of these new accounts with a first payment in or out within 30 days must not be lower than for accounts from GoDutch's other search campaigns. It catches the bad way to win the main metric: cheap accounts opened to have a look and never used. Early read from week 2: first money in within 7 days.",
     "also_watch": [
       "Ad A (names the competitor) against ad B (doesn't), per ad group: cost per opened account and click-through rate. Google rotates them evenly. If a competitor gets ad A blocked, ad B keeps running.",
       "Identity-check completion per ad group. It is already inside the main metric, so it is a diagnosis, not the guardrail: it shows whether honest ads really bring better-prepared people.",
-      "Sign-ups from the same landing pages without an ad click. If they fall when the ads start, the ads are buying visits GoDutch already got for free.",
+      "Sign-ups that don't come from an ad click. If they fall when the ads start, the ads are buying visits GoDutch already got for free.",
       "Cost per click on GoDutch's own name. If competitors bid back, it rises."
     ],
     "assumptions": {
@@ -1563,7 +1509,7 @@
       ],
       [
         "10% of clicks start a sign-up",
-        "Sign-up starts ÷ visits on the 'GoDutch vs' pages today (web analytics)"
+        "Sign-up starts ÷ visits to the sign-up page from search ads today (web analytics)"
       ],
       [
         "40% of started sign-ups pass the ID check",
@@ -1611,8 +1557,8 @@
     },
     {
       "done": true,
-      "text": "Keywords, negative keywords, landing pages, sitelinks and callouts",
-      "who": "All landing pages are existing godutch.com pages (sitemap, 10 Dec)"
+      "text": "Keywords, negative keywords, sitelinks and callouts",
+      "who": "Every ad links straight to the sign-up page (start.godutch.com/signup)"
     },
     {
       "done": true,
