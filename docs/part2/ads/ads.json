@@ -946,16 +946,16 @@
           "kind": "named",
           "headlines": [
             {
-              "text": "BV? Bij bunq vanaf €7,99",
-              "en": "BV? From €7.99 at bunq"
-            },
-            {
-              "text": "€0 p/m voor je BV",
-              "en": "€0 a month for your BV"
+              "text": "GoDutch €0 p/m, bunq €7,99",
+              "en": "GoDutch €0 a month, bunq €7.99"
             },
             {
               "text": "Geen privérekening nodig",
               "en": "No personal account needed"
+            },
+            {
+              "text": "Voor je BV of VOF",
+              "en": "For your BV or VOF"
             }
           ],
           "descriptions": [
@@ -967,7 +967,8 @@
               "text": "Open direct je zakelijke rekening, online. Tot 1% cashback op je kaartbetalingen.",
               "en": "Open your business account directly, online. Up to 1% cashback on your card payments."
             }
-          ]
+          ],
+          "note": "bunq's €7.99 applies to a BV or VOF; bunq Free is €0 for an eenmanszaak. The third headline keeps the comparison true, and stays because all three headlines are pinned."
         },
         {
           "label": "B1",
