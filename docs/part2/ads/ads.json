@@ -304,8 +304,8 @@
               "en": "Knab turns down your VOF? We don't"
             },
             {
-              "text": "VOF? Gewoon online geopend",
-              "en": "VOF? Simply opened online"
+              "text": "Je VOF gewoon online geopend",
+              "en": "Your VOF, simply opened online"
             },
             {
               "text": "Elke rechtsvorm welkom",
@@ -328,8 +328,8 @@
           "kind": "difference",
           "headlines": [
             {
-              "text": "VOF? Gewoon online geopend",
-              "en": "VOF? Simply opened online"
+              "text": "Je VOF gewoon online geopend",
+              "en": "Your VOF, simply opened online"
             },
             {
               "text": "Elke rechtsvorm, elk plan",
