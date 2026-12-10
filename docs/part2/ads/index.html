@@ -329,7 +329,7 @@ function settings(){
       <div><b>Budget</b>€${s.daily_budget} a day for the whole campaign</div>
       <div><b>Bonus lines</b>${s.bonus_confirmed ? `<span class="chip green">included</span>` : `<span class="chip amber">held back</span>`} <span class="small muted">${E(s.bonus_note)}</span></div>
     </div>
-    <p class="small muted"><b>Bidding:</b> ${E(s.bid_strategy)}<br><b>Match type:</b> ${E(s.match_type)} for every keyword.<br>
+    <p class="small muted"><b>Bidding:</b> ${E(s.bid_strategy)}<br><b>Ad rotation:</b> ${E(s.ad_rotation)}<br><b>Match type:</b> ${E(s.match_type)} for every keyword.<br>
       <b>Competitor names:</b> ${E(s.trademark_note)}<br><b>Tracking template:</b> <span class="kw">${E(s.tracking_template)}</span></p>
     <div class="grid2"><div><h3>Sitelinks (every ad group)</h3><div class="tw"><table><tr><th>Link</th><th>Description lines</th><th>Goes to</th><th>Length</th></tr>${sl}</table></div></div>
       <div><h3>Callouts (every ad group)</h3>${co}<h3>Shared negative keywords</h3>${sh.negatives.map(n => `<span class="kw neg">−${E(n)}</span>`).join("")}
