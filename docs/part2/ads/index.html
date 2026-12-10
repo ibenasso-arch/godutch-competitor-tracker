@@ -290,7 +290,7 @@ function adCard(g, a, preview){
   const named = a.kind === "named";
   const cnt = a.headlines.map(h => { const n = len(h.text); return n > LIMIT.headline ? `<span class="x">${n}/30</span>` : `${n}/30`; }).join(" · ");
   const lab = preview ? `<span class="chip blue">Idea preview · not in the CSV</span><button class="btn small" style="margin-left:auto" onclick="delete PV['${g.id}'];render()">✕ Close</button>`
-    : `<span>Ad ${E(a.label)}</span><span class="chip ${named ? "amber" : ""}">${named ? `names ${E(g.competitor)}` : "our difference, no name"}</span>`;
+    : `<span>Ad ${E(a.label)}</span><span class="chip ${named ? "amber" : a.kind === "upgrade" ? "blue" : ""}">${named ? `names ${E(g.competitor)}` : a.kind === "upgrade" ? "upgrade: yield and cashback (Pro, Max)" : "our difference, no name"}</span>`;
   return `<div class="adc ${preview ? "pv" : ""}"><div class="lab">${lab}</div>
     <div class="serp"><div class="spons">${LANG === "en" ? "Sponsored" : "Gesponsord"}</div>
       <div class="site"><div class="fav">gd</div><div><div class="nm">GoDutch</div><div class="url">https://www.${E(path)}</div></div></div>
@@ -302,7 +302,7 @@ function adCard(g, a, preview){
 }
 function ideaAd(g, i){
   const x = g.ideas[i], hs = x.text.split(" | "), es = x.en.split(" | ");
-  return {label: "", kind: x.kind, headlines: hs.map((h, k) => ({text: h, en: es[k] || ""})), descriptions: g.descriptions.slice(0, 2), note: x.note};
+  return {label: "", kind: x.kind, headlines: hs.map((h, k) => ({text: h, en: es[k] || ""})), descriptions: x.kind === "upgrade" ? (DATA.ad_groups.flatMap(z => z.ads || []).find(z => z.kind === "upgrade")?.descriptions || g.descriptions.slice(0, 2)) : g.descriptions.slice(0, 2), note: x.note};
 }
 function group(g, i){
   const st = status(g), chg = changesSince(g);
@@ -312,7 +312,7 @@ function group(g, i){
                     : `<div class="adc"><div class="lab"><span>One ad, Google mixes its lines</span></div>${serp(g)}</div>`;
   const ideas = (g.ideas || []).map((x, k) => `<div class="idea"><div><div class="t">${E(LANG === "en" ? x.en : x.text)}</div>
       <div class="e">${E(LANG === "en" ? x.text : x.en)}</div>${x.note ? `<div class="nt">${E(x.note)}</div>` : ""}</div>
-      <div style="display:flex;gap:6px;align-items:center;flex-shrink:0"><span class="chip ${x.kind === "named" ? "amber" : ""}">${x.kind === "named" ? "names " + E(g.competitor) : "difference"}</span>
+      <div style="display:flex;gap:6px;align-items:center;flex-shrink:0"><span class="chip ${x.kind === "named" ? "amber" : x.kind === "upgrade" ? "blue" : ""}">${x.kind === "named" ? "names " + E(g.competitor) : x.kind === "upgrade" ? "upgrade" : "difference"}</span>
       <button class="btn small" onclick="PV['${g.id}']=${k};render();document.getElementById('${g.id}').scrollIntoView({behavior:'smooth'})">Preview</button></div></div>`).join("");
   const L = lines(g);
   const allLines = g.ads ? "" : `<details class="dd"><summary>All headlines and descriptions <span class="n">${L.H.length + L.D.length}</span></summary><div class="body">
