@@ -1411,15 +1411,11 @@
       "competitor": "Finom",
       "name": "Finom: bellen met een mens",
       "name_en": "Finom: a person on the phone",
-      "beat": "Finom's support is chat and email only, and a card starts at €17 a month. GoDutch answers the phone 24/7, and a card starts at €12.",
+      "beat": "Finom's support is chat and email only, with replies taking up to a working day on cheaper plans. GoDutch answers the phone 24/7. (Cards are not a GoDutch advantage here: Finom's free Solo plan includes a virtual card, and a physical Prime card costs €14.99 extra.)",
       "evidence": [
         {
-          "text": "Finom Solo is €0 but has no card; Basic with a card is €17 a month (€204 a year on Bank.nl).",
-          "source": "Tracker: Finom pricing (Bank.nl)",
-          "check": {
-            "in": "Finom|pricing",
-            "contains": "Finom Basic Betaalrekening 0,00% €204,00"
-          }
+          "text": "Finom Solo (€0) includes 1 free virtual Visa card; a physical Prime card costs €14.99 extra. Basic (€17 a month, annual billing) includes 1 physical card. So the ads don't claim a cheaper card.",
+          "source": "Finom pricing page (finom.co/nl-nl/pricing, Freelancers tab), read by hand 10 Dec. The tracker reads Finom via Bank.nl, which lists no card on Solo."
         },
         {
           "text": "Finom's support is by chat and email only; reply times depend on the plan (3 minutes to 1 working day).",
@@ -1461,10 +1457,6 @@
           "pin": 1
         },
         {
-          "text": "Kaart vanaf €12 per maand",
-          "en": "Card from €12 a month"
-        },
-        {
           "text": "Stap over naar GoDutch",
           "en": "Switch to GoDutch"
         }
@@ -1475,8 +1467,8 @@
           "en": "At GoDutch you call a real person 24/7. No tickets, no bot, no queue."
         },
         {
-          "text": "Fysieke kaart vanaf Starter, €12 per maand. Of begin gratis met €0 per maand.",
-          "en": "Physical card from Starter, €12 a month. Or start free at €0 a month."
+          "text": "Begin gratis met €0 per maand. Je opent je zakelijke rekening gewoon online.",
+          "en": "Start free at €0 a month. You simply open your business account online."
         }
       ],
       "reviewed": "2026-12-10",
@@ -1512,8 +1504,8 @@
               "en": "Just call us, 24/7"
             },
             {
-              "text": "Pas vanaf €12, niet €17",
-              "en": "Card from €12, not €17"
+              "text": "Een echt mens aan de lijn",
+              "en": "A real person on the phone"
             }
           ],
           "descriptions": [
@@ -1522,11 +1514,10 @@
               "en": "At Finom you can only chat or email. At GoDutch you call a real person 24/7."
             },
             {
-              "text": "Fysieke kaart vanaf Starter, €12 per maand. Of begin gratis met €0 per maand.",
-              "en": "Physical card from Starter, €12 a month. Or start free at €0 a month."
+              "text": "Begin gratis met €0 per maand. Je opent je zakelijke rekening gewoon online.",
+              "en": "Start free at €0 a month. You simply open your business account online."
             }
-          ],
-          "note": "Finom's €17 is its annual-billing price; GoDutch's €12 is Starter per month."
+          ]
         },
         {
           "label": "B9",
@@ -1551,8 +1542,8 @@
               "en": "At GoDutch you call a real person 24/7. No tickets, no bot, no queue."
             },
             {
-              "text": "Fysieke kaart vanaf Starter, €12 per maand. Of begin gratis met €0 per maand.",
-              "en": "Physical card from Starter, €12 a month. Or start free at €0 a month."
+              "text": "Begin gratis met €0 per maand. Je opent je zakelijke rekening gewoon online.",
+              "en": "Start free at €0 a month. You simply open your business account online."
             }
           ]
         }
@@ -1564,24 +1555,9 @@
           "en": "Finom: chat. GoDutch: call | You can call us 24/7 | No ticket, a real person"
         },
         {
-          "kind": "named",
-          "text": "Kaart €17 bij Finom, hier €12 | Kaart vanaf €12 per maand | Je kunt ons 24/7 bellen",
-          "en": "Card €17 at Finom, €12 here | Card from €12 a month | You can call us 24/7"
-        },
-        {
-          "kind": "difference",
-          "text": "Om 23u een vraag? Bel gewoon | Bel, en een mens neemt op | Kaart vanaf €12 per maand",
-          "en": "A question at 11pm? Just call | Call, and a person picks up | Card from €12 a month"
-        },
-        {
           "kind": "difference",
           "text": "Zondagavond een vraag? | Er neemt altijd iemand op | Zakelijke rekening vanaf €0",
           "en": "A question on Sunday evening? | Someone always picks up | Business account from €0"
-        },
-        {
-          "kind": "difference",
-          "text": "Een vraag om middernacht? | Wij zijn er, dag en nacht | Kaart vanaf €12 per maand",
-          "en": "A question at midnight? | We're here, day and night | Card from €12 a month"
         }
       ]
     },
