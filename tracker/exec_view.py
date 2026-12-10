@@ -250,20 +250,27 @@ def render(snapshot, history, cfg, L, H, C, fmt, *, apps, rank_rows, competitors
     key = [c for c in last.get("changes", []) if c.get("key")]
     order = ["offer", "price", "onboarding", "ranking", "complaint", "ai", "headline"]
     singles = sorted([c for c in key if c["type"] != "ad"], key=lambda c: (c["competitor"] == "GoDutch",
-                     order.index(c["type"]) if c["type"] in order else 9))[:6]
+                     order.index(c["type"]) if c["type"] in order else 9))
     ads_by = {}
     for c in key:
         if c["type"] == "ad":
             ads_by.setdefault(c["competitor"], []).append(c["text"])
     chip = lambda t: f"<span class='chip grey'>{L(*type_label.get(t, (t, t)))}</span>"
-    ch_rows = "".join(f"<tr><td><b>{E(c['competitor'])}</b></td><td>{C(c['text'])}</td><td>{chip(c['type'])}</td></tr>" for c in singles)
+    ch_rows = "".join(f"<tr data-type='{E(c['type'])}'><td><b>{E(c['competitor'])}</b></td><td>{C(c['text'])}</td><td>{chip(c['type'])}</td></tr>" for c in singles)
     ch_rows += "".join(
-        f"<tr><td><b>{E(comp)}</b></td><td>{L(f'{len(t)} new Google ad(s), e.g. ', f'{len(t)} nieuwe Google-advertentie(s), bijv. ')}"
+        f"<tr data-type='ad'><td><b>{E(comp)}</b></td><td>{L(f'{len(t)} new Google ad(s), e.g. ', f'{len(t)} nieuwe Google-advertentie(s), bijv. ')}"
         f"<span class='muted'>{E(next((x for x in t if re.search(r'€|gratis|free|bonus|cashback', x, re.I)), t[0]).replace('New ad: ', ''))}</span></td><td>{chip('ad')}</td></tr>"
         for comp, t in sorted(ads_by.items(), key=lambda x: (x[0] == "GoDutch", -len(x[1]))))
+    ch_types = [t for t in order + ["ad"] + sorted({c["type"] for c in key} - set(order) - {"ad"})
+                if any(c["type"] == t for c in key)]
+    n_rows = lambda t: len(ads_by) if t == "ad" else sum(c["type"] == t for c in singles)
+    ch_filters = (f"<div class='filters'><span class='small muted'>{L('Filter by type:', 'Filter op soort:')}</span> "
+                  f"<button class='fbtn on' data-f=''>{L('All', 'Alles')} · {len(singles) + len(ads_by)}</button>"
+                  + "".join(f"<button class='fbtn' data-f='{E(t)}'>{L(*type_label.get(t, (t, t)))} · {n_rows(t)}</button>" for t in ch_types)
+                  + "</div>") if len(ch_types) > 1 else ""
     changed = (f"<div class='card section'><div class='ch'><h2>{L('What changed since the last run', 'Wat is er veranderd sinds de vorige run')}</h2>"
                f"<a class='btn' href='#changes'>{L('All changes', 'Alle wijzigingen')}</a></div>"
-               + (f"<table>{ch_rows}</table>" if ch_rows else f"<p class='muted small'>{L('No key changes in the latest run.', 'Geen belangrijke wijzigingen in de laatste run.')}</p>")
+               + (f"{ch_filters}<table>{ch_rows}</table>" if ch_rows else f"<p class='muted small'>{L('No key changes in the latest run.', 'Geen belangrijke wijzigingen in de laatste run.')}</p>")
                + f"<div class='note'>{L('Offers, prices, onboarding promises and rankings first; new ads grouped per company.', 'Aanbod, prijzen, beloftes over openen en rankings eerst; nieuwe advertenties per bedrijf gegroepeerd.')}</div></div>")
 
     asof = L(f"Data from the run of {fmt(snapshot['run_at'], short=True)} UTC", f"Gegevens uit de run van {fmt(snapshot['run_at'], nl=True)} UTC")

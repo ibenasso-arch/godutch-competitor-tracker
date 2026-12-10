@@ -152,8 +152,8 @@ let act=null;document.querySelectorAll('.nav a[data-nav]').forEach(a=>{const on=
 const t=document.getElementById('ptitle');if(t&&act)t.innerHTML=act.querySelector('.l').innerHTML.replace(/<span class="ico">[\s\S]*?<\/span>/,'');setTimeout(()=>window.scrollTo(0,0),0)}
 window.addEventListener('hashchange',showPage);showPage();
 document.querySelectorAll('.fbtn').forEach(b=>b.addEventListener('click',function(){
-document.querySelectorAll('.fbtn').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;
-document.querySelectorAll('#ctable tr[data-type]').forEach(r=>r.classList.toggle('fhide',!!f&&r.dataset.type!==f))}));
+const card=b.closest('.card');card.querySelectorAll('.fbtn').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;
+card.querySelectorAll('tr[data-type]').forEach(r=>r.classList.toggle('fhide',!!f&&r.dataset.type!==f))}));
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='f'){e.preventDefault();document.getElementById('q').focus()}});
 
 document.getElementById('q').addEventListener('input',function(){if(this.value)document.body.classList.add('showall')});
