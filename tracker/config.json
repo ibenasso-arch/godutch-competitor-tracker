@@ -11,7 +11,9 @@
       "domain": "knab.nl"
     },
     "Qonto": {
-      "domain": "qonto.com"
+      "domain": "qonto.com",
+      "expired_ad_offers": ["€250"],
+      "expired_ad_offers_note": "Qonto's €250 welcome bonus ended 20 Nov (checked by hand 10 Dec); older ads still show it."
     },
     "Revolut Business": {
       "domain": "revolut.com",

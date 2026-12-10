@@ -634,6 +634,8 @@ def render(snapshot, history, cfg, tr=None):
                 amt = re.search(r"€\s?\d+", s).group(0).replace(" ", "")
                 if any(amt in o.replace(" ", "") for o in site_offers):
                     continue  # already on the website
+                if amt in cfg.get("competitors", {}).get(comp, {}).get("expired_ad_offers", []):
+                    continue  # confirmed expired by hand (see config.json)
                 if amt not in best or len(s) < len(best[amt]):
                     best[amt] = s
         return list(best.values())
