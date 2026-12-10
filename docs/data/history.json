@@ -1,5 +1,109 @@
 [
  {
+  "run_at": "2026-12-10T18:06:41+00:00",
+  "first_run": false,
+  "ok": 32,
+  "broken": 0,
+  "newly_broken": [],
+  "changes": [
+   {
+    "competitor": "Bank.nl business",
+    "signal": "ranking",
+    "key": true,
+    "type": "offer",
+    "text": "Knab offer text: “Open online in 5 minuten en betaal de eerste 6 maanden helemaal niets! De meest gekozen bank voor zzp’ers.”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Krijg 4,17% Rendement per jaar”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Business Account in 5 minutes”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “One app for every trip”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Business Accountin 5 minutes”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Knab bankrekening openen - 6”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Votre facturation électronique - Facturation simple et gratuite”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Revolut Business Bank - Revolut Business cards”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Compare Revolut Business”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Business Account Pricing”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Finom | Beleg je beschikbare bedrijfskapitaal - Beleg in EUR of...”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Regel het eenvoudig online - Eenvoudig online openen”"
+   }
+  ],
+  "ai_share": {},
+  "ai_sov": {
+   "bunq": 15,
+   "ING": 14,
+   "Qonto": 14,
+   "Rabobank": 13,
+   "Knab": 12,
+   "Finom": 11,
+   "Godutch": 10,
+   "Revolut Business": 10
+  }
+ },
+ {
   "run_at": "2026-12-10T08:52:57+00:00",
   "first_run": false,
   "ok": 32,
