@@ -158,13 +158,6 @@
         }
       },
       {
-        "text": "Pro: 2.84% Treasury yield (EUR)",
-        "check": {
-          "in": "GoDutch|pricing",
-          "contains": "2.84% return with Treasury"
-        }
-      },
-      {
         "text": "Pro: 0.5% cashback on card spend; Max: 1%",
         "check": {
           "in": "GoDutch|pricing",
@@ -350,43 +343,13 @@
               "en": "Start free at €0 a month, with no trial that runs out. Card from Starter."
             }
           ]
-        },
-        {
-          "label": "Y1",
-          "kind": "upgrade",
-          "headlines": [
-            {
-              "text": "2,84% rendement met Pro",
-              "en": "2.84% yield with Pro"
-            },
-            {
-              "text": "Tot 1% cashback met Max",
-              "en": "Up to 1% cashback with Max"
-            },
-            {
-              "text": "Elke rechtsvorm welkom",
-              "en": "Every legal form welcome"
-            }
-          ],
-          "descriptions": [
-            {
-              "text": "Pro: 0,5% cashback en 2,84% rendement via Treasury. Rendement niet gegarandeerd.",
-              "en": "Pro: 0.5% cashback and 2.84% yield through Treasury. Yield not guaranteed."
-            },
-            {
-              "text": "Pro kost €29 p/m en betaalt zich terug bij genoeg saldo of kaartgebruik.",
-              "en": "Pro costs €29 a month and pays for itself with enough balance or card spend."
-            }
-          ],
-          "note": "Upgrade ad: sells Pro and Max, so it lands people on a €29–49 plan. Watch 30-day activation for this ad separately. Compliance checks the yield wording (and whether the AFM risk warning is needed) before launch."
         }
       ],
       "ideas": [
         {
           "kind": "difference",
           "text": "24/7 een mens aan de lijn | Geen bot, geen wachtrij | Eenmanszaak, VOF of BV: online",
-          "en": "A real person on the phone 24/7 | No bot, no queue | Eenmanszaak, VOF or BV: online",
-          "note": "Was ad B3; replaced by the yield ad Y1 (Google allows 3 ads per ad group)."
+          "en": "A real person on the phone 24/7 | No bot, no queue | Eenmanszaak, VOF or BV: online"
         },
         {
           "kind": "named",
@@ -600,35 +563,6 @@
             }
           ],
           "note": "Rewritten from your pick 'Waarom na 6 maanden betalen? | Gratis, ook na 6 maanden', for the same reason. In the first 6 months a Rabo starter pays €0 per payment and GoDutch €0.12, so the ad only wins from month 7."
-        },
-        {
-          "label": "Y1",
-          "kind": "upgrade",
-          "headlines": [
-            {
-              "text": "2,84% rendement met Pro",
-              "en": "2.84% yield with Pro"
-            },
-            {
-              "text": "Tot 1% cashback met Max",
-              "en": "Up to 1% cashback with Max"
-            },
-            {
-              "text": "Hulp 24/7, niet alleen 9 tot 5",
-              "en": "Help 24/7, not just 9 to 5"
-            }
-          ],
-          "descriptions": [
-            {
-              "text": "Pro: 0,5% cashback en 2,84% rendement via Treasury. Rendement niet gegarandeerd.",
-              "en": "Pro: 0.5% cashback and 2.84% yield through Treasury. Yield not guaranteed."
-            },
-            {
-              "text": "Pro kost €29 p/m en betaalt zich terug bij genoeg saldo of kaartgebruik.",
-              "en": "Pro costs €29 a month and pays for itself with enough balance or card spend."
-            }
-          ],
-          "note": "Upgrade ad: sells Pro and Max, so it lands people on a €29–49 plan. Watch 30-day activation for this ad separately. Compliance checks the yield wording (and whether the AFM risk warning is needed) before launch."
         }
       ],
       "ideas": [
@@ -824,43 +758,13 @@
             }
           ],
           "note": "'Altijd gratis' means the Free plan's €0 monthly fee; transfers still cost €0.12, and it promises GoDutch's future prices. Legal should read it; safer wording: 'GoDutch: altijd €0 p/m'."
-        },
-        {
-          "label": "Y1",
-          "kind": "upgrade",
-          "headlines": [
-            {
-              "text": "2,84% rendement met Pro",
-              "en": "2.84% yield with Pro"
-            },
-            {
-              "text": "Tot 1% cashback met Max",
-              "en": "Up to 1% cashback with Max"
-            },
-            {
-              "text": "Online geopend, geen brieven",
-              "en": "Opened online, no letters"
-            }
-          ],
-          "descriptions": [
-            {
-              "text": "Pro: 0,5% cashback en 2,84% rendement via Treasury. Rendement niet gegarandeerd.",
-              "en": "Pro: 0.5% cashback and 2.84% yield through Treasury. Yield not guaranteed."
-            },
-            {
-              "text": "Pro kost €29 p/m en betaalt zich terug bij genoeg saldo of kaartgebruik.",
-              "en": "Pro costs €29 a month and pays for itself with enough balance or card spend."
-            }
-          ],
-          "note": "Upgrade ad: sells Pro and Max, so it lands people on a €29–49 plan. Watch 30-day activation for this ad separately. Compliance checks the yield wording (and whether the AFM risk warning is needed) before launch."
         }
       ],
       "ideas": [
         {
           "kind": "difference",
           "text": "Overstappen van je grootbank? | Geen brieven, gewoon de app | €0 p/m, ook na 6 maanden",
-          "en": "Switching from your big bank? | No letters, just the app | €0 a month, after 6 months too",
-          "note": "Was ad B2; replaced by the yield ad Y1 (Google allows 3 ads per ad group)."
+          "en": "Switching from your big bank? | No letters, just the app | €0 a month, after 6 months too"
         },
         {
           "kind": "named",
@@ -1240,35 +1144,6 @@
             }
           ],
           "note": "'IBAN in 1 werkdag' is a firm promise (no 'doorgaans')."
-        },
-        {
-          "label": "Y1",
-          "kind": "upgrade",
-          "headlines": [
-            {
-              "text": "2,84% rendement met Pro",
-              "en": "2.84% yield with Pro"
-            },
-            {
-              "text": "Tot 1% cashback met Max",
-              "en": "Up to 1% cashback with Max"
-            },
-            {
-              "text": "Geen introprijs die stijgt",
-              "en": "No intro price that goes up"
-            }
-          ],
-          "descriptions": [
-            {
-              "text": "Pro: 0,5% cashback en 2,84% rendement via Treasury. Rendement niet gegarandeerd.",
-              "en": "Pro: 0.5% cashback and 2.84% yield through Treasury. Yield not guaranteed."
-            },
-            {
-              "text": "Pro kost €29 p/m en betaalt zich terug bij genoeg saldo of kaartgebruik.",
-              "en": "Pro costs €29 a month and pays for itself with enough balance or card spend."
-            }
-          ],
-          "note": "Upgrade ad: sells Pro and Max, so it lands people on a €29–49 plan. Watch 30-day activation for this ad separately. Compliance checks the yield wording (and whether the AFM risk warning is needed) before launch."
         }
       ],
       "ideas": [
@@ -1459,35 +1334,6 @@
               "en": "Separate IBANs for your VAT, and up to 1% cashback on your card payments."
             }
           ]
-        },
-        {
-          "label": "Y1",
-          "kind": "upgrade",
-          "headlines": [
-            {
-              "text": "2,84% rendement met Pro",
-              "en": "2.84% yield with Pro"
-            },
-            {
-              "text": "Tot 1% cashback met Max",
-              "en": "Up to 1% cashback with Max"
-            },
-            {
-              "text": "Je kunt ons 24/7 bellen",
-              "en": "You can call us 24/7"
-            }
-          ],
-          "descriptions": [
-            {
-              "text": "Pro: 0,5% cashback en 2,84% rendement via Treasury. Rendement niet gegarandeerd.",
-              "en": "Pro: 0.5% cashback and 2.84% yield through Treasury. Yield not guaranteed."
-            },
-            {
-              "text": "Pro kost €29 p/m en betaalt zich terug bij genoeg saldo of kaartgebruik.",
-              "en": "Pro costs €29 a month and pays for itself with enough balance or card spend."
-            }
-          ],
-          "note": "Upgrade ad: sells Pro and Max, so it lands people on a €29–49 plan. Watch 30-day activation for this ad separately. Compliance checks the yield wording (and whether the AFM risk warning is needed) before launch."
         }
       ],
       "ideas": [
@@ -1678,7 +1524,6 @@
     "metric": "Cost per opened account: ad spend ÷ accounts that pass the identity check. Read for the whole campaign and per ad group.",
     "guardrail": "Activation: the share of these new accounts with a first payment in or out within 30 days must not be lower than for accounts from GoDutch's other search campaigns. It catches the bad way to win the main metric: cheap accounts opened to have a look and never used. Early read from week 2: first money in within 7 days.",
     "also_watch": [
-      "Upgrade ads (Y1, yield and cashback) against the €0 ads: cost per opened account, share of accounts on Pro or Max, and 30-day activation, per ad.",
       "Ad A (names the competitor) against ad B (doesn't), per ad group: cost per opened account and click-through rate. Google rotates them evenly. If a competitor gets ad A blocked, ad B keeps running.",
       "Identity-check completion per ad group. It is already inside the main metric, so it is a diagnosis, not the guardrail: it shows whether honest ads really bring better-prepared people.",
       "Sign-ups from the same landing pages without an ad click. If they fall when the ads start, the ads are buying visits GoDutch already got for free.",
@@ -1755,10 +1600,6 @@
       [
         "The €150 bonus and its conditions",
         "Marketing and finance. Until then the bonus lines stay held back"
-      ],
-      [
-        "The yield wording passes compliance: 'rendement' not 'rente', euro rate only, 'niet gegarandeerd', and whether the AFM risk warning is required",
-        "GoDutch compliance or legal, before the upgrade ads (Y1) go live"
       ]
     ]
   },
