@@ -730,12 +730,12 @@
           "kind": "named",
           "headlines": [
             {
-              "text": "ING kost na 6 maanden €9,90",
-              "en": "ING costs €9.90 after 6 months"
+              "text": "ING: €9,90 na 6 maanden",
+              "en": "ING: €9.90 after 6 months"
             },
             {
-              "text": "GoDutch is na 6 mnd nog gratis",
-              "en": "GoDutch is still free after 6 months"
+              "text": "GoDutch: altijd gratis",
+              "en": "GoDutch: always free"
             },
             {
               "text": "Geen proefperiode die afloopt",
@@ -751,7 +751,8 @@
               "text": "Gratis plan voor €0 per maand, zonder proefperiode die na 6 maanden afloopt.",
               "en": "Free plan at €0 a month, with no trial that runs out after 6 months."
             }
-          ]
+          ],
+          "note": "'Altijd gratis' means the Free plan's €0 monthly fee; transfers still cost €0.12, and it promises GoDutch's future prices. Legal should read it; safer wording: 'GoDutch: altijd €0 p/m'."
         },
         {
           "label": "B1",
@@ -762,12 +763,12 @@
               "en": "Why pay €9.90 after 6 months?"
             },
             {
-              "text": "Gratis, ook na 6 maanden",
-              "en": "Free, after 6 months too"
+              "text": "GoDutch: altijd gratis",
+              "en": "GoDutch: always free"
             },
             {
-              "text": "Online geopend, geen brieven",
-              "en": "Opened online, no letters"
+              "text": "Online geopend, niet per post",
+              "en": "Opened online, not by mail"
             }
           ],
           "descriptions": [
@@ -779,7 +780,8 @@
               "text": "Gratis plan voor €0 per maand, zonder proefperiode die na 6 maanden afloopt.",
               "en": "Free plan at €0 a month, with no trial that runs out after 6 months."
             }
-          ]
+          ],
+          "note": "'Altijd gratis' means the Free plan's €0 monthly fee; transfers still cost €0.12, and it promises GoDutch's future prices. Legal should read it; safer wording: 'GoDutch: altijd €0 p/m'."
         },
         {
           "label": "B2",
