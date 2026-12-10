@@ -548,8 +548,8 @@
           "kind": "named",
           "headlines": [
             {
-              "text": "Rabo na 6 mnd: €0,39/betaling",
-              "en": "Rabo after 6 months: €0.39/payment"
+              "text": "Rabo: €0,39/overboeking",
+              "en": "Rabo: €0.39/transfer"
             },
             {
               "text": "GoDutch: €0,12/overboeking",
@@ -562,8 +562,8 @@
           ],
           "descriptions": [
             {
-              "text": "Rabo ZZP rekent €0,39 per betaling. Bij GoDutch betaal je €0,12 per overboeking.",
-              "en": "Rabo ZZP charges €0.39 per payment. At GoDutch you pay €0.12 per transfer."
+              "text": "Rabo ZZP rekent €0,39 per overboeking. Bij GoDutch betaal je €0,12 per overboeking.",
+              "en": "Rabo ZZP charges €0.39 per transfer. At GoDutch you pay €0.12 per transfer."
             },
             {
               "text": "Echte mensen helpen je 24/7, ook 's avonds en in het weekend. Geen chatbot.",
