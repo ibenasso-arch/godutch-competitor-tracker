@@ -124,7 +124,7 @@ tr.sh td:first-child{color:#454a57}
     <button class="btn primary" id="dl">⇩ Download CSV for Google Ads Editor</button>
     <a class="btn" href="https://github.com/ibenasso-arch/godutch-competitor-tracker/edit/main/docs/part2/ads/ads.json">✎ Edit the ads (ads.json on GitHub)</a>
     <a class="btn" href="ads.json">{ } ads.json</a>
-    <div class="lang" role="group" aria-label="Ad language"><button data-l="nl" onclick="setLang('nl')">NL</button><button data-l="en" onclick="setLang('en')">EN</button></div>
+    <div class="lang" role="tablist" aria-label="Ad language"><button role="tab" data-l="nl" onclick="setLang('nl')">Dutch (as they run)</button><button role="tab" data-l="en" onclick="setLang('en')">English version</button></div>
   </div>
   <p class="tnote" id="tnote"></p>
   <div id="app"><div class="card muted">Loading ads.json…</div></div>
@@ -145,7 +145,10 @@ const fmtRun = iso => new Date(iso).toLocaleString("en-GB", {weekday: "short", d
 let DATA, TR = null, HIST = [], TR_ERR = "", ROT = {}, CALC = null;
 let LANG = "nl";
 try { LANG = localStorage.getItem("adsLang") || "nl"; } catch (e) {}
-function setLang(l){ LANG = l; try { localStorage.setItem("adsLang", l); } catch (e) {} render(); }
+const QL = new URLSearchParams(location.search).get("lang");
+if (QL === "en" || QL === "nl") LANG = QL;   // ?lang=en opens the English version directly (its own link and sidebar tab)
+function setLang(l){ LANG = l; try { localStorage.setItem("adsLang", l); } catch (e) {}
+  const u = new URL(location.href); if (l === "en") u.searchParams.set("lang", "en"); else u.searchParams.delete("lang"); history.replaceState(null, "", u); render(); }
 // t(): the ad text in the chosen language. Dutch is what runs; English is a translation to read along.
 const t = (x, k = "text", ek = "en") => LANG === "en" && x[ek] ? x[ek] : x[k];
 const o = (x, k = "text", ek = "en") => LANG === "en" ? x[k] : (x[ek] || "");
@@ -306,10 +309,10 @@ function overview(){
 function settings(){
   const s = DATA.settings, sh = DATA.shared;
   const sl = sh.sitelinks.map(x => { const n = Math.max(len(x.text) - LIMIT.sitelink, len(x.d1) - LIMIT.sitedesc, len(x.d2) - LIMIT.sitedesc);
-    return `<tr class="${n > 0 ? "over" : ""}"><td><b>${E(t(x))}</b><span class="en">${E(o(x))}</span></td><td class="small">${E(x.d1)}<br>${E(x.d2)}</td>
+    return `<tr class="${n > 0 ? "over" : ""}"><td><b>${E(t(x))}</b><span class="en">${E(o(x))}</span></td><td class="small">${E(t(x, "d1", "d1_en"))}<br>${E(t(x, "d2", "d2_en"))}<span class="en">${E(o(x, "d1", "d1_en"))} · ${E(o(x, "d2", "d2_en"))}</span></td>
       <td class="small"><a href="${E(x.final_url)}" target="_blank" rel="noopener">${E(x.final_url.replace("https://godutch.com", ""))}</a></td>
       <td class="cnt">${len(x.text)}/${LIMIT.sitelink}${n > 0 ? ` <span class="chip red">too long</span>` : ""}</td></tr>`; }).join("");
-  const co = sh.callouts.map(x => `<span class="chip ${len(x.text) > LIMIT.callout ? "red" : ""}" title="${E(o(x))}">${E(t(x))} · ${len(x.text)}/${LIMIT.callout}</span>`).join("");
+  const co = sh.callouts.map(x => `<span class="chip ${len(x.text) > LIMIT.callout ? "red" : ""}" title="${E(o(x))}">${E(t(x))} · ${len(x.text)}/${LIMIT.callout}${LANG === "en" ? ` <span style="font-weight:400">(${E(x.text)})</span>` : ""}</span>`).join("");
   return `<div class="card"><div class="ch"><h2>Campaign settings</h2><span class="small muted">ads.json updated ${E(DATA.updated)}</span></div>
     <div class="settings">
       <div><b>Campaign</b>${E(s.campaign)}</div>
@@ -428,6 +431,7 @@ function how(){
 }
 
 function render(){
+  document.title = LANG === "en" ? "GoDutch · Switcher search ads (English)" : "GoDutch · Switcher search ads";
   document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.l === LANG));
   document.getElementById("tnote").textContent = LANG === "en" ? "Showing English translations to read along. The ads run in Dutch: character limits and the CSV always use the Dutch text." : "Showing the ads as they run, in Dutch. Switch to EN for translations.";
   const m = DATA.meta_test;

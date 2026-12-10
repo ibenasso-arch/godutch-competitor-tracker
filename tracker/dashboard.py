@@ -796,7 +796,8 @@ def render(snapshot, history, cfg, tr=None):
            (icon("complaints"), ("Reviews and ratings", "Reviews en beoordelingen"), "#complaints", ""),
            (icon("sources"), ("Sources", "Bronnen"), "#sources", "" if not broken else f"<span class='chip red'>{len(broken)}</span>"),
            (icon("data"), ("Data", "Gegevens"), "#data", ""),
-           (icon("bolt"), ("Part 2: switcher ads", "Deel 2: overstapadvertenties"), "part2/ads/", "")]
+           (icon("bolt"), ("Part 2: switcher ads", "Deel 2: overstapadvertenties"), "part2/ads/", ""),
+           (icon("bolt"), ("Part 2: switcher ads (English)", "Deel 2: overstapadvertenties (Engels)"), "part2/ads/?lang=en", "")]
     nav_html = "".join(f"<a href='{h}' data-nav='{h.lstrip('#') if h.startswith('#') else ''}' class='{'active' if i == 0 else ''}'><span class='l'><span class='ico'>{ic}</span>{L(*t)}</span>{x}</a>"
                        for i, (ic, t, h, x) in enumerate(nav))
     period = L(f"{fmt(first, short=True)} – {fmt(last['run_at'], short=True)} UTC", f"{fmt(first, nl=True)} – {fmt(last['run_at'], nl=True)} UTC")

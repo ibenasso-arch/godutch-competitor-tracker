@@ -30,10 +30,10 @@
     ],
     "negatives": ["inloggen", "login", "storing", "vacature", "hypotheek", "particulier", "telefoonnummer", "klantenservice", "app downloaden"],
     "sitelinks": [
-      {"text": "Prijzen", "en": "Pricing", "d1": "Vier plannen, vanaf €0 per maand", "d2": "€0,12 per overboeking, elk plan", "final_url": "https://godutch.com/prijzen"},
-      {"text": "Vergelijk rekeningen", "en": "Compare accounts", "d1": "GoDutch naast je huidige bank", "d2": "Kosten en functies op een rij", "final_url": "https://godutch.com/zakelijke-rekening/vergelijken"},
-      {"text": "Zo stap je over", "en": "How to switch", "d1": "Stappenplan voor je overstap", "d2": "Eerst openen, dan opzeggen", "final_url": "https://godutch.com/blog/overstappen-van-bank"},
-      {"text": "Wat heb je nodig?", "en": "What do you need?", "d1": "KVK-nummer en identiteitsbewijs", "d2": "Checklist per rechtsvorm", "final_url": "https://godutch.com/veelgestelde-vragen/aanmelden"}
+      {"text": "Prijzen", "en": "Pricing", "d1": "Vier plannen, vanaf €0 per maand", "d1_en": "Four plans, from €0 a month", "d2": "€0,12 per overboeking, elk plan", "d2_en": "€0.12 per transfer, every plan", "final_url": "https://godutch.com/prijzen"},
+      {"text": "Vergelijk rekeningen", "en": "Compare accounts", "d1": "GoDutch naast je huidige bank", "d1_en": "GoDutch next to your current bank", "d2": "Kosten en functies op een rij", "d2_en": "Costs and features side by side", "final_url": "https://godutch.com/zakelijke-rekening/vergelijken"},
+      {"text": "Zo stap je over", "en": "How to switch", "d1": "Stappenplan voor je overstap", "d1_en": "Step-by-step plan for switching", "d2": "Eerst openen, dan opzeggen", "d2_en": "Open first, then close", "final_url": "https://godutch.com/blog/overstappen-van-bank"},
+      {"text": "Wat heb je nodig?", "en": "What do you need?", "d1": "KVK-nummer en identiteitsbewijs", "d1_en": "KVK number and ID", "d2": "Checklist per rechtsvorm", "d2_en": "Checklist per legal form", "final_url": "https://godutch.com/veelgestelde-vragen/aanmelden"}
     ],
     "callouts": [
       {"text": "24/7 telefonische hulp", "en": "24/7 phone help"},
