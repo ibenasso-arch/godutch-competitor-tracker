@@ -1,5 +1,109 @@
 [
  {
+  "run_at": "2026-12-10T20:25:49+00:00",
+  "first_run": false,
+  "ok": 34,
+  "broken": 0,
+  "newly_broken": [],
+  "changes": [
+   {
+    "competitor": "bunq",
+    "signal": "support",
+    "key": false,
+    "type": "fact",
+    "text": "Watched fact, new wording: “We zijn 24/7/365 bereikbaar via verschillende kanalen.”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "support",
+    "key": false,
+    "type": "fact",
+    "text": "Watched fact, new wording: “SOS Hotline”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "support",
+    "key": false,
+    "type": "fact",
+    "text": "Watched fact, new wording: “Als je veiligheid of toegang tot je account direct in gevaar is, gebruik dan onze SOS Hotline.”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "support",
+    "key": false,
+    "type": "fact",
+    "text": "Watched fact, new wording: “Contact opnemen met SOS Support”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "support",
+    "key": false,
+    "type": "fact",
+    "text": "Watched fact, new wording: “Bel +31 20 808 3666 om je kaart meteen te blokkeren of je account direct te bevriezen.”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "support",
+    "key": false,
+    "type": "fact",
+    "text": "Watched fact, new wording: “Open Profiel → Support in de bunq app voor 24/7 chat.”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "support",
+    "key": false,
+    "type": "fact",
+    "text": "Watched fact, new wording: “Open Profiel → Support voor 24/7 in-app chat.”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "support",
+    "key": false,
+    "type": "fact",
+    "text": "Watched fact, new wording: “Chat met een Service Expert op maandag t/m zaterdag van 9.00 tot 17.00”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "support",
+    "key": false,
+    "type": "fact",
+    "text": "Watched fact, new wording: “Bel met een Service Expert op maandag t/m vrijdag van 9.00 tot 15.00”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “D ontvangen tijdelijk €250”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke Autoverzekering? - Premie berekenen cashback”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Tot 100% van de aanschafwaarde - Vanaf € 10.000 aanschafwaarde”"
+   }
+  ],
+  "ai_share": {},
+  "ai_sov": {
+   "bunq": 15,
+   "ING": 14,
+   "Qonto": 14,
+   "Rabobank": 13,
+   "Knab": 12,
+   "Finom": 11,
+   "Godutch": 10,
+   "Revolut Business": 10
+  }
+ },
+ {
   "run_at": "2026-12-10T20:16:27+00:00",
   "first_run": false,
   "ok": 34,
