@@ -12,8 +12,7 @@
     "tracking_template": "{lpurl}?utm_source=google&utm_medium=cpc&utm_campaign=overstappers&utm_content={adgroupid}&utm_term={keyword}",
     "bonus_confirmed": false,
     "bonus_note": "The €150 bonus runs in GoDutch's current ads, but its conditions are not on godutch.com. Bonus lines stay out of the CSV until the conditions are confirmed and the landing page shows them.",
-    "trademark_note": "Each ad group has two ads. Ad A names the competitor in the text; ad B doesn't. Google allows a competitor's name as a keyword, but the name's owner can file a trademark complaint and have it blocked in a competitor's ad text (Google Ads trademark policy, read 10 Dec 2026). If that happens, ad B keeps the ad group running. Dutch law allows comparative advertising when the claim is factual and checkable (art. 6:194a BW), so every named line states a fact from the tracker or the feature comparison.",
-    "ad_rotation": "Rotate evenly (don't optimise) for the 4 weeks, so ad A and ad B get a fair comparison."
+    "trademark_note": "Competitor names are keywords only, never ad text. Google allows a trademark as a keyword, but can restrict it in the text of a direct competitor's ad once the owner complains (Google Ads trademark policy, read 10 Dec 2026). The keyword already picks the audience, so the ad only has to state GoDutch's fact."
   },
   "shared": {
     "note": "Added to every ad group. Change a line here once and all ad groups change.",
@@ -261,25 +260,7 @@
           "en": "Start free at €0 a month, with no trial that runs out. Card from Starter."
         }
       ],
-      "reviewed": "2026-12-10",
-      "named": {
-        "headlines": [
-          {
-            "text": "Knab weigert je VOF? Wij niet",
-            "en": "Knab turns down your VOF? We don't"
-          },
-          {
-            "text": "Bij Knab geen VOF, bij ons wel",
-            "en": "No VOF at Knab, yes at GoDutch"
-          }
-        ],
-        "descriptions": [
-          {
-            "text": "Knab opent geen rekening voor een VOF of bv met meerdere bestuurders. GoDutch wel, online.",
-            "en": "Knab won't open an account for a VOF or a BV with several directors. GoDutch will, online."
-          }
-        ]
-      }
+      "reviewed": "2026-12-10"
     },
     {
       "id": "rabobank",
@@ -374,25 +355,7 @@
           "en": "Real people help you 24/7, evenings and weekends too. No chatbot."
         }
       ],
-      "reviewed": "2026-12-10",
-      "named": {
-        "headlines": [
-          {
-            "text": "Rabo €0,39, GoDutch €0,12",
-            "en": "Rabo €0.39, GoDutch €0.12"
-          },
-          {
-            "text": "Rabobank 9 tot 5, wij 24/7",
-            "en": "Rabobank 9 to 5, us 24/7"
-          }
-        ],
-        "descriptions": [
-          {
-            "text": "Rabo ZZP rekent €0,39 per betaling. Bij GoDutch betaal je €0,12 per overboeking.",
-            "en": "Rabo ZZP charges €0.39 per payment. At GoDutch you pay €0.12 per transfer."
-          }
-        ]
-      }
+      "reviewed": "2026-12-10"
     },
     {
       "id": "ing",
@@ -476,25 +439,7 @@
           "en": "Free plan at €0 a month, with no trial that runs out after 6 months."
         }
       ],
-      "reviewed": "2026-12-10",
-      "named": {
-        "headlines": [
-          {
-            "text": "Gratis stopt bij ING na 6 mnd",
-            "en": "Free stops at ING after 6 months"
-          },
-          {
-            "text": "Geen 4 brieven zoals bij ING",
-            "en": "No 4 letters like at ING"
-          }
-        ],
-        "descriptions": [
-          {
-            "text": "ING's startpakket is 6 maanden gratis, daarna vanaf €9,90. GoDutch Free: €0 per maand.",
-            "en": "ING's starter package is free for 6 months, then from €9.90. GoDutch Free: €0 a month."
-          }
-        ]
-      }
+      "reviewed": "2026-12-10"
     },
     {
       "id": "bunq",
@@ -569,25 +514,7 @@
           "en": "Open your business account directly, online. Up to 1% cashback on your card payments."
         }
       ],
-      "reviewed": "2026-12-10",
-      "named": {
-        "headlines": [
-          {
-            "text": "bunq vraagt een privérekening",
-            "en": "bunq asks for a personal account"
-          },
-          {
-            "text": "bunq Free: alleen eenmanszaak",
-            "en": "bunq Free: eenmanszaak only"
-          }
-        ],
-        "descriptions": [
-          {
-            "text": "bunq vraagt eerst een privérekening en Free is alleen voor een eenmanszaak. Bij ons niet.",
-            "en": "bunq asks for a personal account first and Free is for an eenmanszaak only. Not here."
-          }
-        ]
-      }
+      "reviewed": "2026-12-10"
     },
     {
       "id": "qonto",
@@ -674,25 +601,7 @@
           "needs": "bonus"
         }
       ],
-      "reviewed": "2026-12-10",
-      "named": {
-        "headlines": [
-          {
-            "text": "Qonto's prijs stijgt na 12 mnd",
-            "en": "Qonto's price rises after 12 months"
-          },
-          {
-            "text": "Qonto 0% cashback, wij tot 1%",
-            "en": "Qonto 0% cashback, us up to 1%"
-          }
-        ],
-        "descriptions": [
-          {
-            "text": "Qonto's introprijs stijgt na 12 maanden. GoDutch: geen introprijs, en tot 1% cashback.",
-            "en": "Qonto's intro price rises after 12 months. GoDutch: no intro price, and up to 1% cashback."
-          }
-        ]
-      }
+      "reviewed": "2026-12-10"
     },
     {
       "id": "revolut",
@@ -778,25 +687,7 @@
           "en": "Separate IBANs for your VAT, and up to 1% cashback on your card payments."
         }
       ],
-      "reviewed": "2026-12-10",
-      "named": {
-        "headlines": [
-          {
-            "text": "Bij Revolut chat, hier bellen",
-            "en": "Chat at Revolut, call here"
-          },
-          {
-            "text": "Geen btw-potjes bij Revolut",
-            "en": "No VAT pots at Revolut"
-          }
-        ],
-        "descriptions": [
-          {
-            "text": "Revolut Business heeft alleen chat. Bij GoDutch bel je 24/7 met een echt mens.",
-            "en": "Revolut Business only has chat. At GoDutch you call a real person 24/7."
-          }
-        ]
-      }
+      "reviewed": "2026-12-10"
     },
     {
       "id": "finom",
@@ -871,25 +762,7 @@
           "en": "Physical card from Starter, €12 a month. Or start free at €0 a month."
         }
       ],
-      "reviewed": "2026-12-10",
-      "named": {
-        "headlines": [
-          {
-            "text": "Finom: chat. GoDutch: bellen",
-            "en": "Finom: chat. GoDutch: call"
-          },
-          {
-            "text": "Kaart €17 bij Finom, hier €12",
-            "en": "Card €17 at Finom, €12 here"
-          }
-        ],
-        "descriptions": [
-          {
-            "text": "Bij Finom kun je alleen chatten of mailen. Bij GoDutch bel je 24/7 met een echt mens.",
-            "en": "At Finom you can only chat or email. At GoDutch you call a real person 24/7."
-          }
-        ]
-      }
+      "reviewed": "2026-12-10"
     },
     {
       "id": "leaving",
@@ -1062,21 +935,7 @@
           "en": "Free plan at €0 a month, after your first year too. Opened online, with no appointment."
         }
       ],
-      "reviewed": "2026-12-10",
-      "named": {
-        "headlines": [
-          {
-            "text": "ABN AMRO gratis? Maar 12 mnd",
-            "en": "ABN AMRO free? Only 12 months"
-          }
-        ],
-        "descriptions": [
-          {
-            "text": "ABN AMRO is alleen het eerste jaar gratis. GoDutch Free kost €0 per maand, ook daarna.",
-            "en": "ABN AMRO is free for the first year only. GoDutch Free costs €0 a month, after that too."
-          }
-        ]
-      }
+      "reviewed": "2026-12-10"
     }
   ],
   "already_running": {
@@ -1088,7 +947,6 @@
     "metric": "Cost per opened account: ad spend ÷ accounts that pass the identity check. Read for the whole campaign and per ad group.",
     "guardrail": "Activation: the share of these new accounts with a first payment in or out within 30 days must not be lower than for accounts from GoDutch's other search campaigns. It catches the bad way to win the main metric: cheap accounts opened to have a look and never used. Early read from week 2: first money in within 7 days.",
     "also_watch": [
-      "Ad A (names the competitor) against ad B (doesn't), per ad group: cost per opened account and click-through rate. Google rotates them evenly. If a competitor gets ad A blocked, ad B keeps running.",
       "Identity-check completion per ad group. It is already inside the main metric, so it is a diagnosis, not the guardrail: it shows whether honest ads really bring better-prepared people.",
       "Sign-ups from the same landing pages without an ad click. If they fall when the ads start, the ads are buying visits GoDutch already got for free.",
       "Cost per click on GoDutch's own name. If competitors bid back, it rises."
@@ -1144,10 +1002,6 @@
       [
         "Paid clicks on closing terms are extra, not clicks GoDutch already gets for free",
         "Search Console rank per term; where GoDutch is top 3, run the ad on alternate weeks and compare total sign-ups"
-      ],
-      [
-        "Every line that names a competitor is factual and fair (comparative advertising, art. 6:194a BW)",
-        "Compliance or legal reads the ad A lines once before launch"
       ],
       [
         "GoDutch's €0.12 is per outgoing transfer, and incoming payments are free",
