@@ -128,13 +128,11 @@ tr.sh td:first-child{color:#454a57}
 <body>
 <div class="wrap">
   <div class="crumb"><a href="../../index.html">Competitor tracker</a> · Part 2 · Ads</div>
-  <h1>Search ads for people comparing or leaving a competitor</h1>
-  <p class="lead">One Google Search ad group per competitor the tracker watches. Each shows the one checkable thing GoDutch does that this competitor doesn't. Every fact is re-checked against the tracker's latest run each time this page loads.</p>
+  <h1>Competitor switching ads</h1>
+  <p class="lead">One Google Search ad group per competitor, each built on one thing GoDutch does that they don't.</p>
   <div class="btns">
-    <button class="btn primary" id="dl">⇩ Download CSV for Google Ads Editor</button>
-    <a class="btn" href="https://github.com/ibenasso-arch/godutch-competitor-tracker/edit/main/docs/part2/ads/ads.json">✎ Edit the ads (ads.json on GitHub)</a>
-    <a class="btn" href="ads.json">{ } ads.json</a>
-    <div class="lang" role="tablist" aria-label="Ad language"><button role="tab" data-l="nl" onclick="setLang('nl')">Dutch (as they run)</button><button role="tab" data-l="en" onclick="setLang('en')">English version</button></div>
+    <button class="btn primary" id="dl">⇩ Download Google Ads CSV</button>
+    <div class="lang" role="tablist" aria-label="Ad language"><button role="tab" data-l="nl" onclick="setLang('nl')">Dutch</button><button role="tab" data-l="en" onclick="setLang('en')">English</button></div>
   </div>
   <p class="tnote" id="tnote"></p>
   <div id="app"><div class="card muted">Loading ads.json…</div></div>
@@ -322,18 +320,16 @@ function nav(){
 }
 
 function banner(){
-  if (!TR) return `<div class="banner err"><span class="dot"></span><div><b>Couldn't load the tracker's latest run (${E(TR_ERR)}).</b>
-    The ads below are as written in ads.json, but the facts behind them were not re-checked. Open the <a href="../../index.html">dashboard</a> to see whether the tracker is running.</div></div>`;
+  if (!TR) return `<div class="banner err"><span class="dot"></span><div><b>Couldn't load the tracker's latest run (${E(TR_ERR)}).</b> Facts not re-checked.</div></div>`;
   const all = [...DATA.shared.claims, ...live().flatMap(g => g.evidence)].filter(e => e.check);
   const states = all.map(ev), bad = states.filter(s => s.bad).length;
   const soon = live().flatMap(g => g.evidence.filter(e => e.ends && e.ends >= today()));
   const chg = live().reduce((n, g) => n + changesSince(g).length, 0);
   const cls = bad ? "err" : chg ? "warn" : "ok";
-  const head = bad ? `${bad} of ${all.length} facts behind these ads need a re-check.` : `All ${all.length} facts the tracker can see are still on the competitors' pages.`;
+  const head = bad ? `${bad} of ${all.length} facts need a re-check.` : `All ${all.length} facts still hold.`;
   return `<div class="banner ${cls}"><span class="dot"></span><div><b>${head}</b>
-    Checked against the tracker run of ${E(fmtRun(TR.run_at))}. ${soon.length ? `${soon.length} competitor offers end within ${Math.max(...soon.map(e => days(today(), e.ends)))} days.` : ""}
-    ${chg ? `${chg} competitor change${chg > 1 ? "s" : ""} since the ads were last reviewed: see the ad groups marked in amber.` : "No competitor changes since the ads were last reviewed."}
-    <span class="muted small" style="display:block;margin-top:4px">Facts marked "read by hand" come from the Feature comparison and research notes, which the scheduled runs don't update.</span></div></div>`;
+    Tracker run: ${E(fmtRun(TR.run_at))}. ${soon.length ? `${soon.length} competitor offers end within ${Math.max(...soon.map(e => days(today(), e.ends)))} days.` : ""}
+    ${chg ? `${chg} competitor change${chg > 1 ? "s" : ""} since last review, marked in amber.` : "No competitor changes since last review."}</div></div>`;
 }
 
 function overview(){
@@ -406,7 +402,7 @@ function fbAd(v){
 function render(){
   document.title = LANG === "en" ? "GoDutch · Switcher search ads (English)" : "GoDutch · Switcher search ads";
   document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.l === LANG));
-  document.getElementById("tnote").textContent = LANG === "en" ? "Showing English translations to read along. The ads run in Dutch: character limits and the CSV always use the Dutch text." : "Showing the ads as they run, in Dutch. Switch to EN for translations.";
+  document.getElementById("tnote").textContent = LANG === "en" ? "English translation. The ads run in Dutch." : "";
   document.getElementById("app").innerHTML = `${banner()}${nav()}
   ${DATA.ad_groups.map(group).join("")}
   ${overview()}`;
