@@ -87,8 +87,6 @@ tr.sh td:first-child{color:#454a57}
 .cl .box{width:20px;height:20px;border-radius:6px;border:1.5px solid #C9C6BE;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;margin-top:1px}
 .cl .box.on{background:var(--green);border-color:var(--green);color:#fff}
 .cl .who{display:block;font-size:12px;color:var(--muted)}
-.how ol{margin:6px 0 0;padding-left:20px}.how li{margin-bottom:6px}
-.how code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:var(--bg);padding:1px 5px;border-radius:5px}
 .lang{display:inline-flex;background:#F1F0EC;border-radius:10px;padding:3px;margin-left:auto}
 .lang button{border:0;background:none;font:inherit;font-size:13px;font-weight:700;padding:6px 14px;border-radius:8px;cursor:pointer;color:var(--muted)}
 .lang button.on{background:#fff;color:var(--blue);box-shadow:0 1px 2px rgba(0,0,0,.08)}
@@ -405,25 +403,6 @@ function fbAd(v){
     ${o(v, "primary", "en") ? `<p class="small muted">${LANG === "en" ? "Runs in Dutch as" : "EN"}: ${E(o(v, "primary", "en"))}</p>` : ""}</div>`;
 }
 
-function how(){
-  return `<div class="card how"><div class="ch"><h2>How this page works, and how to change it</h2></div>
-    <p class="muted" style="margin-top:-6px">Everything on this page comes from three files: <code>ads.json</code> (the ads, written by hand) and the tracker's <code>data/latest.json</code> and <code>data/history.json</code> (written by every scheduled run).</p>
-    <div class="grid2"><div><b>Change a headline</b><ol>
-      <li>Click <i>Edit the ads</i> at the top. GitHub opens ads.json.</li>
-      <li>Find the line (Ctrl+F) and change its <code>"text"</code>, and its <code>"en"</code> translation.</li>
-      <li>Commit. GitHub Pages republishes in about a minute; reload this page. Over 30 characters turns red.</li></ol>
-      <b>Add a competitor</b><ol>
-      <li>Copy any ad group block and change <code>id</code>, <code>competitor</code>, keywords and its ads (three headlines and two descriptions each).</li>
-      <li>The shared headlines, descriptions, sitelinks and callouts are added automatically.</li></ol></div>
-      <div><b>How the facts stay true</b><ol>
-      <li>Each fact with a check names a tracker source and a piece of text. On every load this page looks for that text in the latest run.</li>
-      <li>If the text is gone, or the source broke, the ad group turns red ("re-check"). Competitor changes after an ad group's "reviewed" date are listed under it.</li>
-      <li>The tracker runs every day at 05:03 PT, so the check is never more than a day old.</li></ol>
-      <b>Launch</b><ol>
-      <li>Download the CSV. In Google Ads Editor: Account › Import › From file.</li>
-      <li>Everything arrives paused. Bonus lines, draft groups and any group marked red are left out.</li></ol></div></div></div>`;
-}
-
 function render(){
   document.title = LANG === "en" ? "GoDutch · Switcher search ads (English)" : "GoDutch · Switcher search ads";
   document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.l === LANG));
@@ -431,8 +410,7 @@ function render(){
   document.getElementById("app").innerHTML = `${banner()}${nav()}
   ${DATA.ad_groups.map(group).join("")}
   ${overview()}${settings()}
-  ${running()}
-  ${how()}`;
+  ${running()}`;
 }
 
 // ---- CSV for Google Ads Editor (column names from Google's "CSV file columns" help page). Everything starts Paused. ----
