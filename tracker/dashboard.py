@@ -771,7 +771,7 @@ def render(snapshot, history, cfg, tr=None):
            (icon("ads"), ("Ads", "Advertenties"), "#ads", ""),
            (icon("ai"), ("AI share of voice", "AI share of voice"), "#ai", ""),
            (icon("features"), ("Feature comparison", "Functievergelijking"), "features.html", ""),
-           (icon("complaints"), ("Complaints", "Klachten"), "#complaints", ""),
+           (icon("complaints"), ("Reviews and ratings", "Reviews en beoordelingen"), "#complaints", ""),
            (icon("sources"), ("Sources", "Bronnen"), "#sources", "" if not broken else f"<span class='chip red'>{len(broken)}</span>"),
            (icon("data"), ("Data", "Gegevens"), "#data", "")]
     nav_html = "".join(f"<a href='{h}' data-nav='{h.lstrip('#') if h.startswith('#') else ''}' class='{'active' if i == 0 else ''}'><span class='l'><span class='ico'>{ic}</span>{L(*t)}</span>{x}</a>"
