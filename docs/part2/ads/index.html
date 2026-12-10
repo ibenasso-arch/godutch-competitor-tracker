@@ -147,7 +147,7 @@ tr.sh td:first-child{color:#454a57}
 <div class="wrap">
   <div class="crumb"><a href="../../index.html">Competitor tracker</a> · Part 2 · Ads</div>
   <h1>Search ads for people comparing or leaving a competitor</h1>
-  <p class="lead">One Google Search ad group per competitor the tracker watches, plus one for people closing their account. Each shows the one checkable thing GoDutch does that this competitor doesn't, and lands on GoDutch's own "GoDutch vs" or closing page. Every fact is re-checked against the tracker's latest run each time this page loads.</p>
+  <p class="lead">One Google Search ad group per competitor the tracker watches. Each shows the one checkable thing GoDutch does that this competitor doesn't, and lands on GoDutch's own "GoDutch vs" page. Every fact is re-checked against the tracker's latest run each time this page loads.</p>
   <div class="btns">
     <button class="btn primary" id="dl">⇩ Download CSV for Google Ads Editor</button>
     <a class="btn" href="https://github.com/ibenasso-arch/godutch-competitor-tracker/edit/main/docs/part2/ads/ads.json">✎ Edit the ads (ads.json on GitHub)</a>
@@ -364,7 +364,7 @@ function overview(){
       <td class="cnt">${g.keywords.length}</td><td class="small">${E(g.landing.final_url.replace("https://godutch.com", ""))}</td><td><span class="chip ${st[0]}">${E(st[1])}</span></td></tr>`;
   }).join("");
   const held = live().length - launchable().length;
-  return `<div class="card"><div class="ch"><h2>The ads at a glance</h2><span class="small muted">${launchable().length} ad groups in the CSV · ${DATA.ad_groups.length - live().length} draft${held ? ` · <b style="color:var(--red)">${held} left out until re-checked</b>` : ""}</span></div>
+  return `<div class="card"><div class="ch"><h2>The ads at a glance</h2><span class="small muted">${launchable().length} ad groups in the CSV${DATA.ad_groups.length > live().length ? ` · ${DATA.ad_groups.length - live().length} draft` : ""}${held ? ` · <b style="color:var(--red)">${held} left out until re-checked</b>` : ""}</span></div>
     <div class="tw"><table class="ov"><tr><th>#</th><th>Searches for</th><th>First ad</th><th>Keywords</th><th>Lands on</th><th>Status</th></tr>${rows}</table></div></div>`;
 }
 
@@ -481,7 +481,7 @@ function how(){
       <li>Find the line (Ctrl+F) and change its <code>"text"</code>, and its <code>"en"</code> translation.</li>
       <li>Commit. GitHub Pages republishes in about a minute; reload this page. Over 30 characters turns red.</li></ol>
       <b>Add a competitor</b><ol>
-      <li>The ABN AMRO block is ready: set <code>"draft": false</code>. Or copy any block and change <code>id</code>, <code>competitor</code>, keywords and 2–5 headlines.</li>
+      <li>Copy any ad group block and change <code>id</code>, <code>competitor</code>, keywords and its ads (three headlines and two descriptions each).</li>
       <li>The shared headlines, descriptions, sitelinks and callouts are added automatically.</li></ol></div>
       <div><b>How the facts stay true</b><ol>
       <li>Each fact with a check names a tracker source and a piece of text. On every load this page looks for that text in the latest run.</li>

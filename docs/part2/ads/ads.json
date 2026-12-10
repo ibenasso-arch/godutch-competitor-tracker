@@ -1667,193 +1667,6 @@
           "en": "A question on Sunday evening? | Someone always picks up | Business account from €0"
         }
       ]
-    },
-    {
-      "id": "leaving",
-      "competitor": null,
-      "name": "Overstappen en opzeggen",
-      "name_en": "Switching and closing an account",
-      "targets": "All banks",
-      "beat": "Someone searching how to close their business account has already decided to leave. GoDutch has a step-by-step 'close your account at X' page for 14 banks, so the ad lands on exactly what they searched for, with the tip to open the new account first.",
-      "evidence": [
-        {
-          "text": "GoDutch has a closing page for 14 banks, including all 7 tracked competitors and ABN AMRO.",
-          "source": "godutch.com sitemap, checked 10 Dec"
-        },
-        {
-          "text": "Check GoDutch's organic rank per term first: where it is already in the top 3 without an ad, the ad may mostly buy clicks GoDutch would get anyway.",
-          "source": "Week-1 check (Search Console)"
-        }
-      ],
-      "landing": {
-        "final_url": "https://godutch.com/zakelijke-rekening/opzeggen",
-        "note": "Each bank's search goes to that bank's closing page; general switching searches go to the comparison overview."
-      },
-      "path1": "opzeggen",
-      "path2": "",
-      "keywords": [
-        {
-          "text": "knab zakelijke rekening opzeggen",
-          "final_url": "https://godutch.com/zakelijke-rekening/knab/opzeggen"
-        },
-        {
-          "text": "ing zakelijke rekening opzeggen",
-          "final_url": "https://godutch.com/zakelijke-rekening/ing/opzeggen"
-        },
-        {
-          "text": "rabobank zakelijke rekening opzeggen",
-          "final_url": "https://godutch.com/zakelijke-rekening/rabobank/opzeggen"
-        },
-        {
-          "text": "abn amro zakelijke rekening opzeggen",
-          "final_url": "https://godutch.com/zakelijke-rekening/abn-amro/opzeggen"
-        },
-        {
-          "text": "bunq zakelijk opzeggen",
-          "final_url": "https://godutch.com/zakelijke-rekening/bunq/opzeggen"
-        },
-        {
-          "text": "qonto opzeggen",
-          "final_url": "https://godutch.com/zakelijke-rekening/qonto/opzeggen"
-        },
-        {
-          "text": "revolut business opzeggen",
-          "final_url": "https://godutch.com/zakelijke-rekening/revolut/opzeggen"
-        },
-        {
-          "text": "finom opzeggen",
-          "final_url": "https://godutch.com/zakelijke-rekening/finom/opzeggen"
-        },
-        "zakelijke rekening opzeggen",
-        {
-          "text": "zakelijke rekening overstappen",
-          "final_url": "https://godutch.com/zakelijke-rekening/vergelijken"
-        },
-        {
-          "text": "overstappen zakelijke bank",
-          "final_url": "https://godutch.com/zakelijke-rekening/vergelijken"
-        }
-      ],
-      "negatives": [
-        "privérekening",
-        "spaarrekening",
-        "creditcard",
-        "overlijden",
-        "abonnement"
-      ],
-      "headlines": [
-        {
-          "text": "Zakelijke rekening opzeggen?",
-          "en": "Closing your business account?",
-          "pin": 1
-        },
-        {
-          "text": "Overstappen? Zo doe je het",
-          "en": "Switching? Here's how",
-          "pin": 1
-        },
-        {
-          "text": "Eerst openen, dan opzeggen",
-          "en": "Open first, then close"
-        },
-        {
-          "text": "Stappenplan om op te zeggen",
-          "en": "Step-by-step guide to closing"
-        },
-        {
-          "text": "Stap over naar GoDutch",
-          "en": "Switch to GoDutch"
-        }
-      ],
-      "descriptions": [
-        {
-          "text": "Zo zeg je je zakelijke rekening op, stap voor stap. Open eerst GoDutch, dan mis je niets.",
-          "en": "How to close your business account, step by step. Open GoDutch first so you miss nothing."
-        },
-        {
-          "text": "Begin gratis met €0 per maand, zonder proefperiode die afloopt. Kaart vanaf Starter.",
-          "en": "Start free at €0 a month, with no trial that runs out. Card from Starter."
-        }
-      ],
-      "reviewed": "2026-12-10"
-    },
-    {
-      "id": "abn-amro",
-      "competitor": "ABN AMRO",
-      "draft": true,
-      "draft_note": "Not launched: ABN AMRO isn't a tracker source yet. Add its pricing page to tracker/config.json, read its 2027 fee change, then set \"draft\" to false. The group then joins the CSV.",
-      "name": "ABN AMRO: gratis zonder einddatum",
-      "name_en": "ABN AMRO: free with no end date",
-      "beat": "ABN AMRO is free for the first 12 months only, and changes its business fees on 1 Jan 2027. GoDutch's Free plan has no end date.",
-      "evidence": [
-        {
-          "text": "ABN AMRO tops Bank.nl's business ranking with \"Eerste 12 maanden gratis\".",
-          "source": "Tracker: Bank.nl business ranking",
-          "check": {
-            "in": "Bank.nl business|ranking",
-            "contains": "Eerste 12 maanden gratis"
-          }
-        },
-        {
-          "text": "ABN AMRO changes its business fees and account names on 1 Jan 2027. Its announcement page hasn't been read in detail yet.",
-          "source": "research/growth-playbooks.md"
-        }
-      ],
-      "landing": {
-        "final_url": "https://godutch.com/zakelijke-rekening/vergelijken/godutch-vs-abn-amro",
-        "note": "Existing GoDutch page (in the sitemap, checked 10 Dec)."
-      },
-      "path1": "overstappen",
-      "path2": "",
-      "keywords": [
-        "abn amro zakelijke rekening",
-        "abn amro zakelijke rekening kosten",
-        "abn amro zakelijk alternatief",
-        "abn amro zakelijke rekening overstappen"
-      ],
-      "negatives": [
-        "sparen",
-        "creditcard",
-        "beleggen",
-        "verzekering"
-      ],
-      "headlines": [
-        {
-          "text": "Overstappen van je grootbank?",
-          "en": "Switching from your big bank?",
-          "pin": 1
-        },
-        {
-          "text": "Gratis, ook na 12 maanden",
-          "en": "Free, after 12 months too",
-          "pin": 1
-        },
-        {
-          "text": "Online geopend, geen afspraak",
-          "en": "Opened online, no appointment"
-        }
-      ],
-      "descriptions": [
-        {
-          "text": "Gratis plan voor €0 per maand, ook na je eerste jaar. Online geopend, zonder afspraak.",
-          "en": "Free plan at €0 a month, after your first year too. Opened online, with no appointment."
-        }
-      ],
-      "reviewed": "2026-12-10",
-      "named": {
-        "headlines": [
-          {
-            "text": "ABN AMRO gratis? Maar 12 mnd",
-            "en": "ABN AMRO free? Only 12 months"
-          }
-        ],
-        "descriptions": [
-          {
-            "text": "ABN AMRO is alleen het eerste jaar gratis. GoDutch Free kost €0 per maand, ook daarna.",
-            "en": "ABN AMRO is free for the first year only. GoDutch Free costs €0 a month, after that too."
-          }
-        ]
-      }
     }
   ],
   "already_running": {
@@ -1905,7 +1718,7 @@
       ],
       [
         "10% of clicks start a sign-up",
-        "Sign-up starts ÷ visits on the 'GoDutch vs' and closing pages today (web analytics)"
+        "Sign-up starts ÷ visits on the 'GoDutch vs' pages today (web analytics)"
       ],
       [
         "40% of started sign-ups pass the ID check",
@@ -1918,10 +1731,6 @@
       [
         "GoDutch doesn't already bid on these keywords",
         "Search terms report and Auction insights. The tracker saw 'Klaar met Finom? Stap over' and 'Goedkoper dan Revolut' in GoDutch's live ads"
-      ],
-      [
-        "Paid clicks on closing terms are extra, not clicks GoDutch already gets for free",
-        "Search Console rank per term; where GoDutch is top 3, run the ad on alternate weeks and compare total sign-ups"
       ],
       [
         "Every line that names a competitor is factual and fair (comparative advertising, art. 6:194a BW)",
