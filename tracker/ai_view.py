@@ -42,9 +42,10 @@ def otterly_card(snapshot, history, L, both, fmt):
     pts = [(h["run_at"], h["ai_sov"]) for h in reversed(history[:30]) if h.get("ai_sov")]
     trend = ""
     if len(pts) > 1:
-        names = [b["brand"] for b in d["brands"][:6]]
+        main = [b["brand"] for b in d["brands"] if b["main"]]  # GoDutch always shown, highlighted, wherever it ranks
+        names = [b["brand"] for b in d["brands"] if not b["main"]][:5] + main
         dates = "".join(f"<th>{L(fmt(t, short=True), fmt(t, nl=True))}</th>" for t, _ in pts)
-        lines = "".join(f"<tr><td>{E(n)}</td>" + "".join(f"<td>{s.get(n, '–')}{'%' if n in s else ''}</td>" for _, s in pts) + "</tr>" for n in names)
+        lines = "".join(f"<tr class='{'us' if n in main else ''}'><td>{E(n)}</td>" + "".join(f"<td>{s.get(n, '–')}{'%' if n in s else ''}</td>" for _, s in pts) + "</tr>" for n in names)
         trend = (f"<h3 style='margin:14px 0 6px'>{L('Trend per run', 'Trend per run')}</h3>"
                  f"<div style='overflow-x:auto'><table><tr><th>{L('Bank', 'Bank')}</th>{dates}</tr>{lines}</table></div>")
     sites = ", ".join(f"{E(s['domain'])} ({s['citations']})" for s in d.get("sites", [])) or "–"
