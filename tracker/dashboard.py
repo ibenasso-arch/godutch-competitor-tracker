@@ -16,9 +16,18 @@ from collections import OrderedDict
 from urllib.parse import quote
 
 import ai_view
+import exec_view
+import json as _json
+from pathlib import Path as _Path
 from track import OFFER_RE, ONBOARD_RE
 
 E = html.escape
+def trustpilot():
+    """Trustpilot scores read by hand (Trustpilot's robots.txt blocks automated visits): tracker/trustpilot.json."""
+    f = _Path(__file__).parent / "trustpilot.json"
+    return _json.loads(f.read_text()) if f.exists() else {"companies": {}}
+
+
 GITHUB = "https://github.com/ibenasso-arch/godutch-competitor-tracker"
 ORDER = ["offer", "price", "onboarding", "ranking", "ai", "ad", "complaint", "headline"]
 
@@ -676,6 +685,7 @@ def render(snapshot, history, cfg, tr=None):
     market = OrderedDict((t, 0) for t in THEMES)
     market_bad = 0
     rv_rows = []
+    tpd = trustpilot()
     for c, a in sorted(apps.items(), key=lambda x: -x[1]["rating"]):
         bad, themes = complaint_themes(a["reviews"])
         if c != "GoDutch":
@@ -686,9 +696,13 @@ def render(snapshot, history, cfg, tr=None):
                         for i, (t, n) in enumerate(themes[:3])) or "<span class='muted'>–</span>"
         n_ratings = f"{a['rating_count']:,}"
         n_latest = len(a["reviews"][:100])
+        tp = tpd["companies"].get(c)
+        tp_n = f"{tp['reviews']:,} reviews" if tp else ""
+        tp_cell = (f"<td><a href='{E(tp['url'])}'>{tp['score']}★</a><div class='small muted'>{E(tp_n)}"
+                   f"{(' · ' + E(tp['note'])) if tp.get('note') else ''}</div></td>") if tp else "<td class='muted'>–</td>"
         rv_rows.append(
             f"<tr class='{'us' if c == 'GoDutch' else ''}' data-s='{both(c, *(t for t, _ in themes), *(THEMES_NL[t] for t, _ in themes))}'>"
-            f"<td>{E(c)}</td><td>{a['rating']}★<div class='small muted'>{L(n_ratings + ' ratings', n_ratings + ' beoordelingen')}</div></td>"
+            f"<td>{E(c)}</td><td>{a['rating']}★<div class='small muted'>{L(n_ratings + ' ratings', n_ratings + ' beoordelingen')}</div></td>{tp_cell}"
             f"<td>{L(f'{len(bad)} of {n_latest}', f'{len(bad)} van {n_latest}')}</td>"
             f"<td>{chips}</td><td class='small'>{L(summary_sentence(bad, themes), summary_sentence(bad, themes, nl=True))}</td></tr>")
     mk = sorted([(t, n) for t, n in market.items() if n], key=lambda x: -x[1])
@@ -703,8 +717,10 @@ def render(snapshot, history, cfg, tr=None):
                      'Gebruik: dit zijn de frustraties die GoDutch kan oplossen (bijv. echte menselijke support, zorg) in advertenties en e-mails. Let op: reviews van ING en Rabobank gaan over hun hele app, niet alleen zakelijke rekeningen.')}</div></div>"""
     reviews_card = f"""<div class='card' id='reviews'><div class='ch'><h2>{L('Bad reviews by company', 'Slechte reviews per bedrijf')}</h2>
 <span class='muted small'>{L('latest App Store reviews, summarised by theme', 'laatste App Store-reviews, samengevat per thema')}</span></div>
-<table><tr><th>{L('Company', 'Bedrijf')}</th><th>{L('Rating', 'Score')}</th><th>{L('1–2★ reviews', '1–2★-reviews')}</th>
-<th>{L('Main complaints', 'Belangrijkste klachten')}</th><th>{L('Summary', 'Samenvatting')}</th></tr>{''.join(rv_rows)}</table></div>"""
+<div style='overflow-x:auto'><table><tr><th>{L('Company', 'Bedrijf')}</th><th>{L('App Store rating', 'App Store-score')}</th><th>{L('Trustpilot score', 'Trustpilot-score')}</th><th>{L('1–2★ reviews', '1–2★-reviews')}</th>
+<th>{L('Main complaints', 'Belangrijkste klachten')}</th><th style='min-width:220px'>{L('Summary', 'Samenvatting')}</th></tr>{''.join(rv_rows)}</table></div>
+<div class='note'>{L(f"Trustpilot scores (out of 5) were read by hand from nl.trustpilot.com on {tpd.get('checked_on', '?')}: Trustpilot does not allow automated visits. Update them in tracker/trustpilot.json. Complaint themes come from the App Store reviews.",
+                     f"Trustpilot-scores (op 5) zijn met de hand overgenomen van nl.trustpilot.com op {tpd.get('checked_on', '?')}: Trustpilot staat geen automatische bezoeken toe. Bijwerken in tracker/trustpilot.json. Klachtthema’s komen uit de App Store-reviews.")}</div></div>"""
 
     # ---- sources ----
     def data_from(r):
@@ -743,10 +759,12 @@ def render(snapshot, history, cfg, tr=None):
 <div class='dwrap'><table class='dt'><thead><tr><th>{L('Company', 'Bedrijf')}</th><th>{L('Source', 'Bron')}</th><th>{L('Field', 'Veld')}</th><th>{L('Value', 'Waarde')}</th><th></th></tr></thead>
 <tbody>{data_tr}</tbody></table></div></div>"""
 
+    exec_html = exec_view.render(snapshot, history, cfg, L, H, C, fmt, apps=apps, rank_rows=rank_rows, competitors=competitors,
+                                 with_offer=with_offer, fast=fast, gd_onb=gd_onb, type_label=TYPE_LABEL)
     status = (f"<span class='dot'></span>{L(f'All {len(res)} sources working', f'Alle {len(res)} bronnen werken')}" if not broken
               else f"<span class='dot red'></span>{L(f'{len(broken)} of {len(res)} sources broken', f'{len(broken)} van {len(res)} bronnen kapot')}")
     first = history[-1]["run_at"]
-    nav = [(icon("home"), ("Dashboard", "Dashboard"), "#top", f"<span class='chip blue'>{n_key}</span>" if n_key else ""),
+    nav = [(icon("home"), ("Executive summary", "Managementsamenvatting"), "#top", f"<span class='chip blue'>{n_key}</span>" if n_key else ""),
            (icon("changes"), ("Recent changes", "Recente wijzigingen"), "#changes", ""),
            (icon("offer"), ("Offers & onboarding", "Aanbod en openen"), "#offers", ""),
            (icon("ranking"), ("Comparison sites", "Vergelijkingssites"), "#ranking", ""),
@@ -764,7 +782,7 @@ def render(snapshot, history, cfg, tr=None):
 <title>GoDutch competitor tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>{CSS}</style></head><body class="l-en"><div class="app" id="top">
+<style>{CSS}{exec_view.CSS}</style></head><body class="l-en"><div class="app" id="top">
 <aside class="side">
 <div class="brand"><div class="logo">go<small>dutch</small></div><div class="sub">{L('Competitor', 'Concurrentie')}<br>tracker</div></div>
 <nav class="nav">{nav_html}</nav>
@@ -777,18 +795,17 @@ def render(snapshot, history, cfg, tr=None):
 <div class="right"><div class="lang" role="group" aria-label="Language"><button class="b-en" onclick="setLang('en')">EN</button><button class="b-nl" onclick="setLang('nl')">NL</button></div>
 <a class="pill" href="{GITHUB}">{L('How it works', 'Hoe het werkt')} ↗</a><div class="avatar">G</div>
 <div class="who">{L('Prepared for', 'Gemaakt voor')}<b>GoDutch Growth</b></div></div></div>
-<div class="head"><h1 id="ptitle">Dashboard</h1><span class="pill">{icon("calendar", 14)} {period}</span>
+<div class="head"><h1 id="ptitle">{L('Executive summary', 'Managementsamenvatting')}</h1><span class="pill">{icon("calendar", 14)} {period}</span>
 <a class="pill" href="{GITHUB}/actions/workflows/track.yml">↻ {L('Run now', 'Nu draaien')}</a></div>
 <p class="langnote">{L('English view: collected text is translated. Switch to NL to see it exactly as on the source.',
                        'Nederlandse weergave: alle verzamelde tekst staat er woord voor woord zoals op de bron (niet vertaald, niet ingekort).')}</p>
-<section class="page" data-page="top"><div class="grid g-main">{summary}{position}</div>
-<div class="grid g-half section">{chart}{offers_card}</div></section>
+<section class="page" data-page="top">{exec_html}</section>
 <section class="page" data-page="changes">{changes_card}</section>
 <section class="page" data-page="offers">{oo_card}</section>
 <section class="page" data-page="ranking"><div class="section">{rank_card}</div></section>
 <section class="page" data-page="ads">{ads_card}</section>
 <section class="page" data-page="ai">{ai_view.render(snapshot, history, cfg, L, both, fmt)}</section>
-<section class="page" data-page="complaints"><div class="grid section" style="grid-template-columns:1fr 2fr">{complaints_card}{reviews_card}</div></section>
+<section class="page" data-page="complaints"><div class="grid section" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr)">{complaints_card}{reviews_card}</div></section>
 <section class="page" data-page="sources">{sources_card}</section>
 <section class="page" data-page="data">{data_card}</section>
 <p class="note" style="margin-top:24px">{L("Built for the GoDutch Growth Associate case. Data: public pricing and home pages, comparison sites and official fee PDFs (robots.txt respected), Apple's App Store API. English view: Dutch text translated with Claude and cached.",

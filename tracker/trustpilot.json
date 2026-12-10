@@ -1,0 +1,14 @@
+{
+  "_how_to_edit": "Trustpilot does not allow automated visits (robots.txt: Disallow / for all bots except search engines), so these are read by hand from each company's page header on nl.trustpilot.com. To update: open the link, copy the score and review count, change checked_on. Revolut, ING and Rabobank pages cover the whole company, not only business accounts.",
+  "checked_on": "2026-12-10",
+  "companies": {
+    "GoDutch": {"score": 4.4, "reviews": 332, "url": "https://nl.trustpilot.com/review/godutch.com"},
+    "bunq": {"score": 3.5, "reviews": 19123, "url": "https://nl.trustpilot.com/review/bunq.com"},
+    "Knab": {"score": 4.1, "reviews": 6351, "url": "https://nl.trustpilot.com/review/knab.nl"},
+    "Qonto": {"score": 4.8, "reviews": 63228, "url": "https://nl.trustpilot.com/review/qonto.com"},
+    "Revolut Business": {"score": 4.7, "reviews": 507471, "url": "https://nl.trustpilot.com/review/www.revolut.com", "note": "all of Revolut"},
+    "Finom": {"score": 4.8, "reviews": 17098, "url": "https://nl.trustpilot.com/review/finom.co"},
+    "Rabobank": {"score": 1.4, "reviews": 2323, "url": "https://nl.trustpilot.com/review/www.rabobank.nl", "note": "whole bank"},
+    "ING": {"score": 3.2, "reviews": 5382, "url": "https://nl.trustpilot.com/review/www.ing.nl", "note": "ING Nederland, whole bank"}
+  }
+}
