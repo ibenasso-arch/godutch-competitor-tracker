@@ -13,7 +13,7 @@
     "bonus_confirmed": false,
     "bonus_note": "The €150 bonus runs in GoDutch's current ads, but its conditions are not on godutch.com. Bonus lines stay out of the CSV until the conditions are confirmed and the landing page shows them.",
     "trademark_note": "Each ad group has two ads. Ad A names the competitor in the text; ad B doesn't. Google allows a competitor's name as a keyword, but the name's owner can file a trademark complaint and have it blocked in a competitor's ad text (Google Ads trademark policy, read 10 Dec 2026). If that happens, ad B keeps the ad group running. Dutch law allows comparative advertising when the claim is factual and checkable (art. 6:194a BW), so every named line states a fact from the tracker or the feature comparison.",
-    "ad_rotation": "Rotate evenly (don't optimise) for the 4 weeks, so ad A and ad B get a fair comparison."
+    "ad_rotation": "Rotate evenly (don't optimise) for the 4 weeks, so each picked ad gets a fair comparison. Every ad pins its three headlines to positions 1–3, so it always shows exactly as written; Google will rate ad strength 'Poor' for that, which is the trade-off."
   },
   "shared": {
     "note": "Added to every ad group. Change a line here once and all ad groups change.",
@@ -279,14 +279,134 @@
             "en": "Knab won't open an account for a VOF or a BV with several directors. GoDutch will, online."
           }
         ]
-      }
+      },
+      "ads": [
+        {
+          "label": "A1",
+          "kind": "named",
+          "headlines": [
+            {
+              "text": "Knab weigert je VOF? Wij niet",
+              "en": "Knab turns down your VOF? We don't"
+            },
+            {
+              "text": "VOF? Gewoon online geopend",
+              "en": "VOF? Simply opened online"
+            },
+            {
+              "text": "Elke rechtsvorm welkom",
+              "en": "Every legal form welcome"
+            }
+          ],
+          "descriptions": [
+            {
+              "text": "Knab opent geen rekening voor een VOF of bv met meerdere bestuurders. GoDutch wel, online.",
+              "en": "Knab won't open an account for a VOF or a BV with several directors. GoDutch will, online."
+            },
+            {
+              "text": "Begin gratis met €0 per maand, zonder proefperiode die afloopt. Kaart vanaf Starter.",
+              "en": "Start free at €0 a month, with no trial that runs out. Card from Starter."
+            }
+          ]
+        },
+        {
+          "label": "B1",
+          "kind": "difference",
+          "headlines": [
+            {
+              "text": "VOF? Gewoon online geopend",
+              "en": "VOF? Simply opened online"
+            },
+            {
+              "text": "Elke rechtsvorm, elk plan",
+              "en": "Every legal form, every plan"
+            },
+            {
+              "text": "€0 p/m, geen proefperiode",
+              "en": "€0 a month, no trial period"
+            }
+          ],
+          "descriptions": [
+            {
+              "text": "VOF of BV met meerdere bestuurders? Bij GoDutch open je de rekening gewoon online.",
+              "en": "VOF or BV with several directors? At GoDutch you simply open the account online."
+            },
+            {
+              "text": "Begin gratis met €0 per maand, zonder proefperiode die afloopt. Kaart vanaf Starter.",
+              "en": "Start free at €0 a month, with no trial that runs out. Card from Starter."
+            }
+          ]
+        },
+        {
+          "label": "B3",
+          "kind": "difference",
+          "headlines": [
+            {
+              "text": "24/7 een mens aan de lijn",
+              "en": "A real person on the phone 24/7"
+            },
+            {
+              "text": "Geen bot, geen wachtrij",
+              "en": "No bot, no queue"
+            },
+            {
+              "text": "Eenmanszaak, VOF of BV: online",
+              "en": "Eenmanszaak, VOF or BV: online"
+            }
+          ],
+          "descriptions": [
+            {
+              "text": "VOF of BV met meerdere bestuurders? Bij GoDutch open je de rekening gewoon online.",
+              "en": "VOF or BV with several directors? At GoDutch you simply open the account online."
+            },
+            {
+              "text": "Begin gratis met €0 per maand, zonder proefperiode die afloopt. Kaart vanaf Starter.",
+              "en": "Start free at €0 a month, with no trial that runs out. Card from Starter."
+            }
+          ]
+        }
+      ],
+      "ideas": [
+        {
+          "kind": "named",
+          "text": "Bij Knab geen VOF, bij ons wel | Eenmanszaak, VOF of BV: online | Gratis plan, ook voor je VOF",
+          "en": "No VOF at Knab, yes at GoDutch | Eenmanszaak, VOF or BV: online | Free plan, for your VOF too"
+        },
+        {
+          "kind": "named",
+          "text": "2 bestuurders? Knab zegt nee | BV met meerdere bestuurders? | Bij GoDutch gewoon online",
+          "en": "2 directors? Knab says no | BV with several directors? | Simply online at GoDutch"
+        },
+        {
+          "kind": "named",
+          "text": "Na 15u bellen? Niet bij Knab | 24/7 een mens aan de lijn | Ook in het weekend een mens",
+          "en": "Calling after 3pm? Not at Knab | A real person on the phone 24/7 | A real person at the weekend too",
+          "note": "New tracker source needed: knab.nl/contact (phone Mon–Fri 9:00–15:00)"
+        },
+        {
+          "kind": "named",
+          "text": "Knab: bellen tot 15.00 uur | Bellen na 15.00? Wij nemen op | Geen bot, geen wachtrij",
+          "en": "Knab: calls until 3pm | Calling after 3pm? We answer | No bot, no queue",
+          "note": "New tracker source needed: knab.nl/contact"
+        },
+        {
+          "kind": "difference",
+          "text": "BV met meerdere bestuurders? | Gewoon online, geen afspraak | IBAN doorgaans in 1 werkdag",
+          "en": "BV with several directors? | Simply online, no appointment | IBAN usually in 1 working day"
+        },
+        {
+          "kind": "difference",
+          "text": "Bellen na 15.00? Wij nemen op | Hulp ook 's avonds en zondag | VOF? Gewoon online geopend",
+          "en": "Calling after 3pm? We answer | Help in the evening and on Sunday | VOF? Simply opened online"
+        }
+      ]
     },
     {
       "id": "rabobank",
       "competitor": "Rabobank",
       "name": "Rabobank: online openen en 24/7 hulp",
       "name_en": "Rabobank: opened online and 24/7 help",
-      "beat": "Rabobank opens a VOF or multi-owner BV only by phone, answers the phone on weekdays 9–17, and charges €0.39 per payment on its ZZP account. GoDutch opens every legal form online, answers 24/7, and charges €0.12 per transfer.",
+      "beat": "The Rabo ZZP account has no monthly fee, but charges €0.39 per euro payment (starters: free for the first 6 months). It opens a VOF or multi-owner BV only by phone, and answers the phone on weekdays 9–17. GoDutch charges €0.12 per transfer, opens every legal form online, and answers 24/7.",
       "evidence": [
         {
           "text": "Rabo ZZP Rekening: €0.39 per payment, in and out.",
@@ -295,6 +415,10 @@
             "in": "Rabobank|pricing",
             "contains": "€0.39"
           }
+        },
+        {
+          "text": "Rabo ZZP account and card are free; starters pay nothing for euro payments for the first 6 months ('Rabo Startersvoordeel'), then €0.39 each.",
+          "source": "Rabo ZZP Rekening page, read 10 Dec. New tracker source needed: rabobank.nl/bedrijven/betalen/rekening-openen/rabo-zzp-rekening"
         },
         {
           "text": "Rabobank opens a VOF or a multi-owner BV by phone only, not online.",
@@ -392,7 +516,100 @@
             "en": "Rabo ZZP charges €0.39 per payment. At GoDutch you pay €0.12 per transfer."
           }
         ]
-      }
+      },
+      "ads": [
+        {
+          "label": "R2 (corrected)",
+          "kind": "named",
+          "headlines": [
+            {
+              "text": "Rabo na 6 maanden: €0,39",
+              "en": "Rabo after 6 months: €0.39"
+            },
+            {
+              "text": "GoDutch: €0,12 per overboeking",
+              "en": "GoDutch: €0.12 per transfer"
+            },
+            {
+              "text": "Zakelijke rekening vanaf €0",
+              "en": "Business account from €0"
+            }
+          ],
+          "descriptions": [
+            {
+              "text": "Rabo ZZP rekent €0,39 per betaling. Bij GoDutch betaal je €0,12 per overboeking.",
+              "en": "Rabo ZZP charges €0.39 per payment. At GoDutch you pay €0.12 per transfer."
+            },
+            {
+              "text": "Echte mensen helpen je 24/7, ook 's avonds en in het weekend. Geen chatbot.",
+              "en": "Real people help you 24/7, evenings and weekends too. No chatbot."
+            }
+          ],
+          "note": "Rewritten from your pick 'Rabo is 6 maanden gratis | Wij blijven gratis'. Rabobank's page (read 10 Dec) shows the Rabo ZZP account itself is free; starters get euro payments free for 6 months, then pay €0.39 each. So the true contrast is €0.39 vs €0.12 per payment, not free vs paid."
+        },
+        {
+          "label": "R4 (corrected)",
+          "kind": "difference",
+          "headlines": [
+            {
+              "text": "Waarom straks €0,39 betalen?",
+              "en": "Why pay €0.39 later?"
+            },
+            {
+              "text": "Na 6 maanden nog steeds €0,12",
+              "en": "Still €0.12 after 6 months"
+            },
+            {
+              "text": "24/7 een mens aan de lijn",
+              "en": "A real person on the phone 24/7"
+            }
+          ],
+          "descriptions": [
+            {
+              "text": "Betaal €0,12 per overboeking, op elk plan. Begin gratis met €0 per maand.",
+              "en": "Pay €0.12 per transfer, on every plan. Start free at €0 a month."
+            },
+            {
+              "text": "Echte mensen helpen je 24/7, ook 's avonds en in het weekend. Geen chatbot.",
+              "en": "Real people help you 24/7, evenings and weekends too. No chatbot."
+            }
+          ],
+          "note": "Rewritten from your pick 'Waarom na 6 maanden betalen? | Gratis, ook na 6 maanden', for the same reason. In the first 6 months a Rabo starter pays €0 per payment and GoDutch €0.12, so the ad only wins from month 7."
+        }
+      ],
+      "ideas": [
+        {
+          "kind": "named",
+          "text": "Rabo €0,39, GoDutch €0,12 | Geen €0,39 per betaling meer | Elke rechtsvorm, 100% online",
+          "en": "Rabo €0.39, GoDutch €0.12 | No more €0.39 per payment | Every legal form, 100% online",
+          "note": "Check GoDutch charges nothing for incoming payments"
+        },
+        {
+          "kind": "named",
+          "text": "VOF? Rabo wil dat je belt | VOF? Online, zonder te bellen | IBAN doorgaans in 1 werkdag",
+          "en": "VOF? Rabo wants you to call | VOF? Online, no phone call | IBAN usually in 1 working day"
+        },
+        {
+          "kind": "named",
+          "text": "Rabo na 17u een chatbot? | Na 17u een mens, niet een bot | 24/7 een mens aan de lijn",
+          "en": "A chatbot at Rabo after 5pm? | After 5pm a person, not a bot | A real person on the phone 24/7"
+        },
+        {
+          "kind": "difference",
+          "text": "Overstappen van je grootbank? | Hulp 24/7, niet alleen 9 tot 5 | Geen chatbot, wel een mens",
+          "en": "Switching from your big bank? | Help 24/7, not just 9 to 5 | No chatbot, a real person"
+        },
+        {
+          "kind": "difference",
+          "text": "VOF? Online, zonder te bellen | Zonder afspraak, zonder bellen | Elke rechtsvorm, 100% online",
+          "en": "VOF? Online, no phone call | No appointment, no phone call | Every legal form, 100% online"
+        },
+        {
+          "kind": "difference",
+          "text": "Hulp 24/7, niet alleen 9 tot 5 | Ook in het weekend een mens | IBAN doorgaans in 1 werkdag",
+          "en": "Help 24/7, not just 9 to 5 | A real person at the weekend too | IBAN usually in 1 working day"
+        }
+      ]
     },
     {
       "id": "ing",
@@ -494,7 +711,120 @@
             "en": "ING's starter package is free for 6 months, then from €9.90. GoDutch Free: €0 a month."
           }
         ]
-      }
+      },
+      "ads": [
+        {
+          "label": "A2",
+          "kind": "named",
+          "headlines": [
+            {
+              "text": "ING kost na 6 maanden €9,90",
+              "en": "ING costs €9.90 after 6 months"
+            },
+            {
+              "text": "GoDutch is na 6 mnd nog gratis",
+              "en": "GoDutch is still free after 6 months"
+            },
+            {
+              "text": "Geen proefperiode die afloopt",
+              "en": "No trial period that runs out"
+            }
+          ],
+          "descriptions": [
+            {
+              "text": "ING's startpakket is 6 maanden gratis, daarna vanaf €9,90. GoDutch Free: €0 per maand.",
+              "en": "ING's starter package is free for 6 months, then from €9.90. GoDutch Free: €0 a month."
+            },
+            {
+              "text": "Gratis plan voor €0 per maand, zonder proefperiode die na 6 maanden afloopt.",
+              "en": "Free plan at €0 a month, with no trial that runs out after 6 months."
+            }
+          ]
+        },
+        {
+          "label": "B1",
+          "kind": "difference",
+          "headlines": [
+            {
+              "text": "Waarom na 6 maanden €9,90?",
+              "en": "Why pay €9.90 after 6 months?"
+            },
+            {
+              "text": "Gratis, ook na 6 maanden",
+              "en": "Free, after 6 months too"
+            },
+            {
+              "text": "Online geopend, geen brieven",
+              "en": "Opened online, no letters"
+            }
+          ],
+          "descriptions": [
+            {
+              "text": "Online geopend, zonder afspraak en zonder brieven per post. Alles regel je in de app.",
+              "en": "Opened online, with no appointment and no letters in the post. You arrange everything in the app."
+            },
+            {
+              "text": "Gratis plan voor €0 per maand, zonder proefperiode die na 6 maanden afloopt.",
+              "en": "Free plan at €0 a month, with no trial that runs out after 6 months."
+            }
+          ]
+        },
+        {
+          "label": "B2",
+          "kind": "difference",
+          "headlines": [
+            {
+              "text": "Overstappen van je grootbank?",
+              "en": "Switching from your big bank?"
+            },
+            {
+              "text": "Geen brieven, gewoon de app",
+              "en": "No letters, just the app"
+            },
+            {
+              "text": "€0 p/m, ook na 6 maanden",
+              "en": "€0 a month, after 6 months too"
+            }
+          ],
+          "descriptions": [
+            {
+              "text": "Online geopend, zonder afspraak en zonder brieven per post. Alles regel je in de app.",
+              "en": "Opened online, with no appointment and no letters in the post. You arrange everything in the app."
+            },
+            {
+              "text": "Gratis plan voor €0 per maand, zonder proefperiode die na 6 maanden afloopt.",
+              "en": "Free plan at €0 a month, with no trial that runs out after 6 months."
+            }
+          ]
+        }
+      ],
+      "ideas": [
+        {
+          "kind": "named",
+          "text": "ING gratis? Maar 6 maanden | Bij GoDutch blijft het €0 | Online geopend, geen brieven",
+          "en": "ING free? Only for 6 months | At GoDutch it stays €0 | Opened online, no letters"
+        },
+        {
+          "kind": "named",
+          "text": "Wachten op 4 brieven van ING? | Online geopend, geen brieven | IBAN doorgaans in 1 werkdag",
+          "en": "Waiting for 4 letters from ING? | Opened online, no letters | IBAN usually in 1 working day"
+        },
+        {
+          "kind": "named",
+          "text": "4 brieven van ING? Wij: 0 | Alles regel je in de app | Gratis, ook na 6 maanden",
+          "en": "4 letters from ING? Us: 0 | You arrange everything in the app | Free, after 6 months too"
+        },
+        {
+          "kind": "difference",
+          "text": "Rekening open zonder post | IBAN doorgaans in 1 werkdag | 24/7 een mens aan de lijn",
+          "en": "Account open without post | IBAN usually in 1 working day | A real person on the phone 24/7"
+        },
+        {
+          "kind": "difference",
+          "text": "Na 6 maanden nog steeds €0 | Geen proefperiode die afloopt | Alles regel je in de app",
+          "en": "Still €0 after 6 months | No trial period that runs out | You arrange everything in the app"
+        }
+      ]
     },
     {
       "id": "bunq",
@@ -587,7 +917,94 @@
             "en": "bunq asks for a personal account first and Free is for an eenmanszaak only. Not here."
           }
         ]
-      }
+      },
+      "ads": [
+        {
+          "label": "A3",
+          "kind": "named",
+          "headlines": [
+            {
+              "text": "BV? Bij bunq vanaf €7,99",
+              "en": "BV? From €7.99 at bunq"
+            },
+            {
+              "text": "€0 p/m voor je BV",
+              "en": "€0 a month for your BV"
+            },
+            {
+              "text": "Geen privérekening nodig",
+              "en": "No personal account needed"
+            }
+          ],
+          "descriptions": [
+            {
+              "text": "bunq vraagt eerst een privérekening en Free is alleen voor een eenmanszaak. Bij ons niet.",
+              "en": "bunq asks for a personal account first and Free is for an eenmanszaak only. Not here."
+            },
+            {
+              "text": "Open direct je zakelijke rekening, online. Tot 1% cashback op je kaartbetalingen.",
+              "en": "Open your business account directly, online. Up to 1% cashback on your card payments."
+            }
+          ]
+        },
+        {
+          "label": "B1",
+          "kind": "difference",
+          "headlines": [
+            {
+              "text": "Geen privérekening nodig",
+              "en": "No personal account needed"
+            },
+            {
+              "text": "Gratis plan, ook voor je BV",
+              "en": "Free plan, for your BV too"
+            },
+            {
+              "text": "IBAN in 1 werkdag",
+              "en": "IBAN in 1 working day"
+            }
+          ],
+          "descriptions": [
+            {
+              "text": "Geen privérekening vooraf nodig. Het gratis plan is er ook voor je BV of VOF.",
+              "en": "No personal account needed first. The free plan is also there for your BV or VOF."
+            },
+            {
+              "text": "Open direct je zakelijke rekening, online. Tot 1% cashback op je kaartbetalingen.",
+              "en": "Open your business account directly, online. Up to 1% cashback on your card payments."
+            }
+          ],
+          "note": "'IBAN in 1 werkdag' is a firm promise (no 'doorgaans'). Confirm in week 1 what share of accounts open within a working day."
+        }
+      ],
+      "ideas": [
+        {
+          "kind": "named",
+          "text": "Eerst een bunq privérekening? | Geen privérekening nodig | Alleen een zakelijke rekening",
+          "en": "A personal bunq account first? | No personal account needed | Just a business account"
+        },
+        {
+          "kind": "named",
+          "text": "Je BV gratis? Niet bij bunq | Je BV gratis bij GoDutch | Gratis voor elke rechtsvorm",
+          "en": "Your BV free? Not at bunq | Your BV free at GoDutch | Free for every legal form"
+        },
+        {
+          "kind": "named",
+          "text": "Bij bunq chat je, hier bel je | Bellen met een mens, 24/7 | Geen privérekening nodig",
+          "en": "At bunq you chat, here you call | Call a real person, 24/7 | No personal account needed",
+          "note": "New tracker source needed: bunq.com/nl-nl/contact. Paid bunq plans get an in-app emergency call."
+        },
+        {
+          "kind": "difference",
+          "text": "BV of VOF? Gewoon gratis | Gratis voor elke rechtsvorm | Geen privérekening nodig",
+          "en": "BV or VOF? Simply free | Free for every legal form | No personal account needed"
+        },
+        {
+          "kind": "difference",
+          "text": "Gewoon zakelijk, los van privé | Geen privé-app nodig | Elke rechtsvorm, elk plan",
+          "en": "Just business, separate from personal | No personal app needed | Every legal form, every plan"
+        }
+      ]
     },
     {
       "id": "qonto",
@@ -692,7 +1109,95 @@
             "en": "Qonto's intro price rises after 12 months. GoDutch: no intro price, and up to 1% cashback."
           }
         ]
-      }
+      },
+      "ads": [
+        {
+          "label": "A1",
+          "kind": "named",
+          "headlines": [
+            {
+              "text": "Qonto duurder na 12 maanden?",
+              "en": "Qonto pricier after 12 months?"
+            },
+            {
+              "text": "Geen introprijs die stijgt",
+              "en": "No intro price that goes up"
+            },
+            {
+              "text": "Altijd €0 per maand",
+              "en": "Always €0 a month"
+            }
+          ],
+          "descriptions": [
+            {
+              "text": "Qonto's introprijs stijgt na 12 maanden. GoDutch: geen introprijs, en tot 1% cashback.",
+              "en": "Qonto's intro price rises after 12 months. GoDutch: no intro price, and up to 1% cashback."
+            },
+            {
+              "text": "Tot 1% cashback op je kaartbetalingen, en 24/7 een echt mens aan de telefoon.",
+              "en": "Up to 1% cashback on your card payments, and a real person on the phone 24/7."
+            }
+          ],
+          "note": "'Altijd' promises GoDutch's future prices. Safer swap: '€0 p/m, geen proefperiode'."
+        },
+        {
+          "label": "B2",
+          "kind": "difference",
+          "headlines": [
+            {
+              "text": "Dezelfde prijs, ook in jaar 2",
+              "en": "Same price in year 2 too"
+            },
+            {
+              "text": "Gratis plan, geen introprijs",
+              "en": "Free plan, no intro price"
+            },
+            {
+              "text": "IBAN in 1 werkdag",
+              "en": "IBAN in 1 working day"
+            }
+          ],
+          "descriptions": [
+            {
+              "text": "Geen introductieprijs die na 12 maanden stijgt. Begin gratis met €0 per maand.",
+              "en": "No introductory price that rises after 12 months. Start free at €0 a month."
+            },
+            {
+              "text": "Tot 1% cashback op je kaartbetalingen, en 24/7 een echt mens aan de telefoon.",
+              "en": "Up to 1% cashback on your card payments, and a real person on the phone 24/7."
+            }
+          ],
+          "note": "'IBAN in 1 werkdag' is a firm promise (no 'doorgaans')."
+        }
+      ],
+      "ideas": [
+        {
+          "kind": "named",
+          "text": "Qonto: jaar 2 tot 56% duurder | Dezelfde prijs, ook in jaar 2 | Gratis plan zonder einddatum",
+          "en": "Qonto: up to 56% more in year 2 | Same price in year 2 too | Free plan with no end date"
+        },
+        {
+          "kind": "named",
+          "text": "Qonto vanaf €7, wij vanaf €0 | Geen gratis plan bij Qonto | Gratis plan, geen introprijs",
+          "en": "Qonto from €7, us from €0 | No free plan at Qonto | Free plan, no intro price"
+        },
+        {
+          "kind": "named",
+          "text": "Qonto geen cashback, wij wel | Tot 1% cashback op je kaart | Geen introprijs die stijgt",
+          "en": "No cashback at Qonto, we have it | Up to 1% cashback on your card | No intro price that goes up",
+          "note": "Cashback is on Pro and Max only"
+        },
+        {
+          "kind": "difference",
+          "text": "Na een jaar meer betalen? | Geen introprijs die stijgt | €0 p/m, geen proefperiode",
+          "en": "Paying more after a year? | No intro price that goes up | €0 a month, no trial period"
+        },
+        {
+          "kind": "difference",
+          "text": "Gratis plan zonder einddatum | Geen introprijs die stijgt | 24/7 een mens aan de lijn",
+          "en": "Free plan with no end date | No intro price that goes up | A real person on the phone 24/7"
+        }
+      ]
     },
     {
       "id": "revolut",
@@ -796,7 +1301,87 @@
             "en": "Revolut Business only has chat. At GoDutch you call a real person 24/7."
           }
         ]
-      }
+      },
+      "ads": [
+        {
+          "label": "A4",
+          "kind": "named",
+          "headlines": [
+            {
+              "text": "Overstappen van Revolut?",
+              "en": "Switching from Revolut?"
+            },
+            {
+              "text": "Je kunt ons 24/7 bellen",
+              "en": "You can call us 24/7"
+            },
+            {
+              "text": "Een echt mens, geen chatbot",
+              "en": "A real person, not a chatbot"
+            }
+          ],
+          "descriptions": [
+            {
+              "text": "Revolut Business heeft alleen chat. Bij GoDutch bel je 24/7 met een echt mens.",
+              "en": "Revolut Business only has chat. At GoDutch you call a real person 24/7."
+            },
+            {
+              "text": "Aparte IBAN's voor je btw, en tot 1% cashback op je kaartbetalingen.",
+              "en": "Separate IBANs for your VAT, and up to 1% cashback on your card payments."
+            }
+          ]
+        },
+        {
+          "label": "B1",
+          "kind": "difference",
+          "headlines": [
+            {
+              "text": "Liever bellen dan chatten?",
+              "en": "Rather call than chat?"
+            },
+            {
+              "text": "24/7 een mens aan de lijn",
+              "en": "A real person on the phone 24/7"
+            },
+            {
+              "text": "Geen bot, geen wachtrij",
+              "en": "No bot, no queue"
+            }
+          ],
+          "descriptions": [
+            {
+              "text": "Begin gratis met €0 per maand. Bel 24/7 met een echt mens, in plaats van chatten.",
+              "en": "Start free at €0 a month. Call a real person 24/7, instead of chatting."
+            },
+            {
+              "text": "Aparte IBAN's voor je btw, en tot 1% cashback op je kaartbetalingen.",
+              "en": "Separate IBANs for your VAT, and up to 1% cashback on your card payments."
+            }
+          ]
+        }
+      ],
+      "ideas": [
+        {
+          "kind": "named",
+          "text": "Bij Revolut chat, hier bellen | Wij nemen 24/7 de telefoon op | Geen bot, geen wachtrij",
+          "en": "Chat at Revolut, call here | We answer the phone 24/7 | No bot, no queue"
+        },
+        {
+          "kind": "named",
+          "text": "Geen btw-potjes bij Revolut | Btw apart, op een eigen IBAN | Bellen kan gewoon, 24/7",
+          "en": "No VAT pots at Revolut | VAT set aside, on its own IBAN | You can just call, 24/7"
+        },
+        {
+          "kind": "difference",
+          "text": "Aparte IBAN voor je btw | Nooit meer schrikken van btw | Zakelijk bankieren vanaf €0",
+          "en": "A separate IBAN for your VAT | No more VAT surprises | Business banking from €0"
+        },
+        {
+          "kind": "difference",
+          "text": "Bellen kan gewoon, 24/7 | Btw apart, op een eigen IBAN | Zakelijk bankieren vanaf €0",
+          "en": "You can just call, 24/7 | VAT set aside, on its own IBAN | Business banking from €0"
+        }
+      ]
     },
     {
       "id": "finom",
@@ -889,7 +1474,93 @@
             "en": "At Finom you can only chat or email. At GoDutch you call a real person 24/7."
           }
         ]
-      }
+      },
+      "ads": [
+        {
+          "label": "A4",
+          "kind": "named",
+          "headlines": [
+            {
+              "text": "Overstappen van Finom?",
+              "en": "Switching from Finom?"
+            },
+            {
+              "text": "Bel ons gewoon, 24/7",
+              "en": "Just call us, 24/7"
+            },
+            {
+              "text": "Pas vanaf €12, niet €17",
+              "en": "Card from €12, not €17"
+            }
+          ],
+          "descriptions": [
+            {
+              "text": "Bij Finom kun je alleen chatten of mailen. Bij GoDutch bel je 24/7 met een echt mens.",
+              "en": "At Finom you can only chat or email. At GoDutch you call a real person 24/7."
+            },
+            {
+              "text": "Fysieke kaart vanaf Starter, €12 per maand. Of begin gratis met €0 per maand.",
+              "en": "Physical card from Starter, €12 a month. Or start free at €0 a month."
+            }
+          ],
+          "note": "Finom's €17 is its annual-billing price; GoDutch's €12 is Starter per month."
+        },
+        {
+          "label": "B9",
+          "kind": "difference",
+          "headlines": [
+            {
+              "text": "Geen formulier, gewoon bellen",
+              "en": "No form, just call"
+            },
+            {
+              "text": "Bankieren met echte mensen",
+              "en": "Banking with real people"
+            },
+            {
+              "text": "Zakelijke rekening vanaf €0",
+              "en": "Business account from €0"
+            }
+          ],
+          "descriptions": [
+            {
+              "text": "Bij GoDutch bel je 24/7 met een echt mens. Geen tickets, geen bot, geen wachtrij.",
+              "en": "At GoDutch you call a real person 24/7. No tickets, no bot, no queue."
+            },
+            {
+              "text": "Fysieke kaart vanaf Starter, €12 per maand. Of begin gratis met €0 per maand.",
+              "en": "Physical card from Starter, €12 a month. Or start free at €0 a month."
+            }
+          ]
+        }
+      ],
+      "ideas": [
+        {
+          "kind": "named",
+          "text": "Finom: chat. GoDutch: bellen | Je kunt ons 24/7 bellen | Geen ticket, wel een mens",
+          "en": "Finom: chat. GoDutch: call | You can call us 24/7 | No ticket, a real person"
+        },
+        {
+          "kind": "named",
+          "text": "Kaart €17 bij Finom, hier €12 | Kaart vanaf €12 per maand | Je kunt ons 24/7 bellen",
+          "en": "Card €17 at Finom, €12 here | Card from €12 a month | You can call us 24/7"
+        },
+        {
+          "kind": "difference",
+          "text": "Om 23u een vraag? Bel gewoon | Bel, en een mens neemt op | Kaart vanaf €12 per maand",
+          "en": "A question at 11pm? Just call | Call, and a person picks up | Card from €12 a month"
+        },
+        {
+          "kind": "difference",
+          "text": "Zondagavond een vraag? | Er neemt altijd iemand op | Zakelijke rekening vanaf €0",
+          "en": "A question on Sunday evening? | Someone always picks up | Business account from €0"
+        },
+        {
+          "kind": "difference",
+          "text": "Een vraag om middernacht? | Wij zijn er, dag en nacht | Kaart vanaf €12 per maand",
+          "en": "A question at midnight? | We're here, day and night | Card from €12 a month"
+        }
+      ]
     },
     {
       "id": "leaving",

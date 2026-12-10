@@ -112,6 +112,34 @@ tr.sh td:first-child{color:#454a57}
 .err{background:#FBE5E2;color:#B5342A;padding:14px;border-radius:12px}
 .draftnote{background:#F1F0EC;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13px}
 .card.isdraft{border-style:dashed}
+.comp{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:22px;scroll-margin-top:16px}
+.comp.isdraft{border-style:dashed}
+.comp-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.comp-h h2{font-size:24px}
+.eyebrow{font-size:12px;color:var(--muted);margin-bottom:2px}.eyebrow a{color:var(--muted)}
+.ads{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-bottom:14px}
+.adc{display:flex;flex-direction:column;gap:8px}
+.adc .lab{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700}
+.adc .serp{max-width:none;flex:1}
+.adc .serp .hl{font-size:18px}
+.adc .cnts{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.adc .cnts .x{color:var(--red);font-weight:700}
+.adc .note{font-size:12.5px;background:#FFF8EA;border-radius:10px;padding:8px 10px;color:#7a5512}
+.adc.pv .serp{border-style:dashed;border-color:var(--blue)}
+.dd{border-top:1px solid var(--line);padding:2px 0}
+.dd summary{cursor:pointer;list-style:none;padding:12px 0;font-weight:700;display:flex;align-items:center;gap:8px}
+.dd summary::-webkit-details-marker{display:none}
+.dd summary:before{content:"▸";color:var(--muted);transition:transform .15s}
+.dd[open] summary:before{transform:rotate(90deg)}
+.dd summary .n{font-weight:600;font-size:11.5px;background:#F1F0EC;color:var(--muted);border-radius:999px;padding:1px 8px}
+.dd .body{padding:0 0 14px}
+.idea{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.idea:last-child{border-bottom:0}
+.idea .t{font-weight:600}.idea .e{font-size:12.5px;color:var(--muted)}.idea .nt{font-size:12px;color:var(--amber);margin-top:2px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.nav a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;font-weight:700;color:var(--ink);font-size:13px}
+.nav a .d{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px}
+.nav a .d.red{background:var(--red)}.nav a .d.none{background:#C9C6BE}
 @media (max-width:860px){.wrap{padding:24px 16px 60px}.grid2,.meta,.settings,.sliders{grid-template-columns:1fr}.exp{grid-template-columns:1fr}.exp .k{border:0;padding-bottom:0}.lang{margin-left:0}}
 </style>
 </head>
@@ -194,7 +222,11 @@ function ev(e){
   if (e.ends) return {cls: "blue", txt: d > e.ends ? "ended, as expected" : "gone from the page before its end date", bad: false};
   return {cls: "red", txt: "no longer on the page: re-check this ad group", bad: true};
 }
+// Picked ads: each is exactly three headlines (pinned 1–3) and two descriptions, so it always shows as written.
+const adsOf = g => g.ads || [];
 function overCount(g){
+  if (g.ads) return g.ads.reduce((n, a) => n + a.headlines.filter(h => len(h.text) > LIMIT.headline).length + a.descriptions.filter(d => len(d.text) > LIMIT.description).length, 0)
+    + [g.path1, g.path2].filter(p => len(p) > LIMIT.path).length;
   const H = [...(g.named?.headlines || []), ...lines(g).H], D = [...(g.named?.descriptions || []), ...lines(g).D];
   return H.filter(h => len(h.text) > LIMIT.headline).length + D.filter(x => len(x.text) > LIMIT.description).length
        + [g.path1, g.path2].filter(p => len(p) > LIMIT.path).length;
@@ -204,7 +236,7 @@ function status(g){
   const bad = g.evidence.filter(e => ev(e).bad).length, over = overCount(g), L = lines(g);
   if (bad) return ["red", `${bad} fact${bad > 1 ? "s" : ""} to re-check`];
   if (over) return ["red", `${over} line${over > 1 ? "s" : ""} too long`];
-  if (L.Hu.length < 3 || L.Du.length < 2) return ["red", "too few lines"];
+  if (g.ads ? g.ads.some(a => a.headlines.length < 3 || a.descriptions.length < 2) : (L.Hu.length < 3 || L.Du.length < 2)) return ["red", "too few lines"];
   return ["green", "Ready to launch"];
 }
 // Changes the tracker recorded for this competitor after the ad group was last reviewed.
@@ -251,41 +283,62 @@ function serp(g){
     <button class="btn small" style="margin-top:10px" onclick="ROT['${g.id}']=(ROT['${g.id}']||0)+1;render()">↻ Show another combination</button>`;
 }
 
+// ---- one section per competitor: the picked ads, then dropdowns ----
+let PV = {};   // idea previewed live, per ad group
+function adCard(g, a, preview){
+  const path = ["godutch.com", g.path1, g.path2].filter(Boolean).join(" › ");
+  const named = a.kind === "named";
+  const cnt = a.headlines.map(h => { const n = len(h.text); return n > LIMIT.headline ? `<span class="x">${n}/30</span>` : `${n}/30`; }).join(" · ");
+  const lab = preview ? `<span class="chip blue">Idea preview · not in the CSV</span><button class="btn small" style="margin-left:auto" onclick="delete PV['${g.id}'];render()">✕ Close</button>`
+    : `<span>Ad ${E(a.label)}</span><span class="chip ${named ? "amber" : ""}">${named ? `names ${E(g.competitor)}` : "our difference, no name"}</span>`;
+  return `<div class="adc ${preview ? "pv" : ""}"><div class="lab">${lab}</div>
+    <div class="serp"><div class="spons">${LANG === "en" ? "Sponsored" : "Gesponsord"}</div>
+      <div class="site"><div class="fav">gd</div><div><div class="nm">GoDutch</div><div class="url">https://www.${E(path)}</div></div></div>
+      <div class="hl">${a.headlines.map(h => E(t(h))).join(" | ")}</div>
+      <div class="ds">${a.descriptions.map(d => E(t(d))).join(" ")}</div>
+      <div class="en">${LANG === "en" ? "Runs in Dutch as" : "EN"}: ${a.headlines.map(h => E(o(h))).join(" | ")}</div></div>
+    <div class="cnts">Headline length (Dutch): ${cnt}</div>
+    ${a.note ? `<div class="note">${E(a.note)}</div>` : ""}</div>`;
+}
+function ideaAd(g, i){
+  const x = g.ideas[i], hs = x.text.split(" | "), es = x.en.split(" | ");
+  return {label: "", kind: x.kind, headlines: hs.map((h, k) => ({text: h, en: es[k] || ""})), descriptions: g.descriptions.slice(0, 2), note: x.note};
+}
 function group(g, i){
-  const L = lines(g), st = status(g), chg = changesSince(g), over = overCount(g);
-  const nm = g.named ? {H: g.named.headlines.map(h => ({...h, named: true, pin: 1, comp: g.competitor})), D: g.named.descriptions.map(d => ({...d, named: true, comp: g.competitor}))} : {H: [], D: []};
-  const ownH = L.H.map(h => h.shared ? h : {...h, comp: g.named ? g.competitor : ""});
+  const st = status(g), chg = changesSince(g);
   const kws = g.keywords.map(k => `<tr><td><span class="kw">"${E(kwText(k))}"</span></td>
       <td class="small"><a href="${E(kwUrl(g, k))}" target="_blank" rel="noopener">${E(kwUrl(g, k).replace("https://godutch.com", ""))}</a></td></tr>`).join("");
-  const extra = L.Du.length > 4 ? `<p class="small" style="color:var(--amber)">${L.Du.length} usable descriptions: Google takes 4, so the CSV leaves out the last ${L.Du.length - 4}.</p>` : "";
-  return `<div class="card ${g.draft ? "isdraft" : ""}" id="${g.id}"><div class="ch"><h2>${i + 1}. ${E(t(g, "name", "name_en"))}</h2>
-    <span><span class="chip">${E(g.competitor || g.targets || "")}</span><span class="chip ${st[0]}">${E(st[1])}</span>
-    ${chg.length ? `<span class="chip amber">${chg.length} competitor change${chg.length > 1 ? "s" : ""} since review</span>` : ""}
-    ${over ? "" : `<span class="chip green">all lines within limits</span>`}</span></div>
-    <p class="muted" style="margin-top:-6px">${E(o(g, "name", "name_en"))}</p>
+  const ads = g.ads ? g.ads.map(a => adCard(g, a)).join("") + (PV[g.id] != null ? adCard(g, ideaAd(g, PV[g.id]), true) : "")
+                    : `<div class="adc"><div class="lab"><span>One ad, Google mixes its lines</span></div>${serp(g)}</div>`;
+  const ideas = (g.ideas || []).map((x, k) => `<div class="idea"><div><div class="t">${E(LANG === "en" ? x.en : x.text)}</div>
+      <div class="e">${E(LANG === "en" ? x.text : x.en)}</div>${x.note ? `<div class="nt">${E(x.note)}</div>` : ""}</div>
+      <div style="display:flex;gap:6px;align-items:center;flex-shrink:0"><span class="chip ${x.kind === "named" ? "amber" : ""}">${x.kind === "named" ? "names " + E(g.competitor) : "difference"}</span>
+      <button class="btn small" onclick="PV['${g.id}']=${k};render();document.getElementById('${g.id}').scrollIntoView({behavior:'smooth'})">Preview</button></div></div>`).join("");
+  const L = lines(g);
+  const allLines = g.ads ? "" : `<details class="dd"><summary>All headlines and descriptions <span class="n">${L.H.length + L.D.length}</span></summary><div class="body">
+      <div class="tw"><table><tr><th>${LANG === "en" ? "English (Dutch below)" : "Dutch (EN below)"}</th><th>Length (Dutch)</th><th></th></tr>${L.H.map(h => lineRow(h, LIMIT.headline)).join("")}${L.D.map(d => lineRow(d, LIMIT.description)).join("")}</table></div></div></details>`;
+  return `<section class="comp ${g.draft ? "isdraft" : ""}" id="${g.id}">
+    <div class="comp-h"><div><div class="eyebrow">Ad group ${i + 1} · ${g.keywords.length} keywords · lands on <a href="${E(g.landing.final_url)}" target="_blank" rel="noopener">${E(g.landing.final_url.replace("https://godutch.com", ""))}</a></div>
+      <h2>${E(g.competitor || t(g, "name", "name_en"))}</h2></div>
+      <div><span class="chip ${st[0]}">${E(st[1])}</span>${g.ads ? `<span class="chip">${g.ads.length} ads, rotated evenly</span>` : ""}${chg.length ? `<span class="chip amber">${chg.length} change${chg.length > 1 ? "s" : ""} since review</span>` : ""}</div></div>
     ${g.draft ? `<div class="draftnote"><b>Draft.</b> ${E(g.draft_note)}</div>` : ""}
-    <div class="grid2">
-      <div>${serp(g)}</div>
-      <div>
-        <div class="beat"><b>Why GoDutch wins this search.</b> ${E(g.beat)}</div>
-        <h3 style="margin-top:4px">Evidence, checked against the tracker</h3>
-        <ul class="ev">${g.evidence.map(e => { const s = ev(e); return `<li>${E(e.text)} <span class="chip ${s.cls}">${E(s.txt)}</span><span class="src">${E(e.source)}</span></li>`; }).join("")}</ul>
-        ${chg.length ? `<div class="chg"><b>Changes at ${E(g.competitor)} since this ad group was reviewed (${fmtDay(g.reviewed)})</b>. Check whether the ad still holds, then update "reviewed" in ads.json.
-          <ul>${chg.slice(0, 6).map(c => `<li>${E(fmtRun(c.run_at))}: ${E(c.text)}</li>`).join("")}</ul>${chg.length > 6 ? `<span class="muted">…and ${chg.length - 6} more on the dashboard's Recent changes.</span>` : ""}</div>` : ""}
-      </div>
-    </div>
-    <div class="grid2">
-      <div><h3>Keywords (${g.keywords.length}, phrase match) → landing page</h3><div class="tw"><table class="kwt">${kws}</table></div>
-        <p class="small muted">${E(g.landing.note)}</p></div>
-      <div><h3>Negative keywords</h3>${g.negatives.map(n => `<span class="kw neg">−${E(n)}</span>`).join("")}
-        <p class="small muted">Plus ${DATA.shared.negatives.length} shared negatives on the whole campaign (see Campaign settings).</p></div>
-    </div>
-    ${g.named ? `<p class="small muted" style="margin:14px 0 0"><b>Two ads in this group.</b> Ad A uses the lines marked "names ${E(g.competitor)}" in first position, plus the rest; ad B is the same without them. Google rotates the two evenly.</p>` : ""}
-    <h3>Headlines (${g.named ? `ad A ${lines(g, "named").Hu.length}, ad B ${L.Hu.length}` : L.Hu.length} of max 15)</h3>
-    <div class="tw"><table><tr><th>${LANG === "en" ? "English (Dutch below)" : "Dutch (EN below)"}</th><th>Length (Dutch)</th><th></th></tr>${[...nm.H, ...ownH].map(h => lineRow(h, LIMIT.headline)).join("")}</table></div>
-    <h3>Descriptions (max 4 per ad)</h3>${extra}
-    <div class="tw"><table><tr><th>${LANG === "en" ? "English (Dutch below)" : "Dutch (EN below)"}</th><th>Length (Dutch)</th><th></th></tr>${[...nm.D, ...L.D].map(d => lineRow(d, LIMIT.description)).join("")}</table></div>
-  </div>`;
+    <div class="ads">${ads}</div>
+    <details class="dd" ${chg.length || st[0] === "red" ? "open" : ""}><summary>Biggest differences vs GoDutch <span class="n">${g.evidence.length}</span></summary><div class="body">
+      <div class="beat">${E(g.beat)}</div>
+      <ul class="ev">${g.evidence.map(e => { const s = ev(e); return `<li>${E(e.text)} <span class="chip ${s.cls}">${E(s.txt)}</span><span class="src">${E(e.source)}</span></li>`; }).join("")}</ul>
+      ${chg.length ? `<div class="chg"><b>Changes at ${E(g.competitor)} since these ads were reviewed (${fmtDay(g.reviewed)})</b>. Check the ads still hold, then update "reviewed" in ads.json.
+        <ul>${chg.slice(0, 6).map(c => `<li>${E(fmtRun(c.run_at))}: ${E(c.text)}</li>`).join("")}</ul></div>` : ""}</div></details>
+    ${ideas ? `<details class="dd"><summary>Other ad ideas <span class="n">${g.ideas.length}</span></summary><div class="body">
+      <p class="small muted" style="margin:0 0 4px">Press Preview to see an idea as a live ad above. To run it, move it into "ads" in ads.json.</p>${ideas}</div></details>` : ""}
+    <details class="dd"><summary>Keywords, negatives and landing page <span class="n">${g.keywords.length}</span></summary><div class="body"><div class="grid2">
+      <div><div class="tw"><table class="kwt">${kws}</table></div><p class="small muted">${E(g.landing.note)}</p></div>
+      <div>${g.negatives.map(n => `<span class="kw neg">−${E(n)}</span>`).join("")}<p class="small muted">Plus ${DATA.shared.negatives.length} shared negatives on the whole campaign.</p></div></div></div></details>
+    ${allLines}
+  </section>`;
+}
+
+function nav(){
+  return `<div class="nav">${DATA.ad_groups.map(g => { const st = status(g); return `<a href="#${g.id}"><span class="d ${g.draft ? "none" : st[0] === "red" ? "red" : ""}"></span>${E(g.competitor || "Closing an account")}</a>`; }).join("")}</div>`;
 }
 
 function banner(){
@@ -305,14 +358,14 @@ function banner(){
 
 function overview(){
   const rows = DATA.ad_groups.map((g, i) => {
-    const st = status(g), L = lines(g, VARS(g)[0]), pin = L.Hu.find(h => h.pin === 1) || L.Hu[0];
+    const st = status(g), L = lines(g, VARS(g)[0]), pin = g.ads ? {text: g.ads[0].headlines.map(h => h.text).join(" | "), en: g.ads[0].headlines.map(h => h.en).join(" | ")} : (L.Hu.find(h => h.pin === 1) || L.Hu[0]);
     return `<tr class="${g.draft ? "draft" : ""}"><td>${i + 1}</td><td><a href="#${g.id}">${E(g.competitor || g.targets)}</a></td>
       <td>${E(t(pin))}<span class="en small muted" style="display:block">${E(o(pin))}</span></td>
       <td class="cnt">${g.keywords.length}</td><td class="small">${E(g.landing.final_url.replace("https://godutch.com", ""))}</td><td><span class="chip ${st[0]}">${E(st[1])}</span></td></tr>`;
   }).join("");
   const held = live().length - launchable().length;
   return `<div class="card"><div class="ch"><h2>The ads at a glance</h2><span class="small muted">${launchable().length} ad groups in the CSV · ${DATA.ad_groups.length - live().length} draft${held ? ` · <b style="color:var(--red)">${held} left out until re-checked</b>` : ""}</span></div>
-    <div class="tw"><table class="ov"><tr><th>#</th><th>Searches for</th><th>Lead headline</th><th>Keywords</th><th>Lands on</th><th>Status</th></tr>${rows}</table></div></div>`;
+    <div class="tw"><table class="ov"><tr><th>#</th><th>Searches for</th><th>First ad</th><th>Keywords</th><th>Lands on</th><th>Status</th></tr>${rows}</table></div></div>`;
 }
 
 function settings(){
@@ -444,8 +497,9 @@ function render(){
   document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.l === LANG));
   document.getElementById("tnote").textContent = LANG === "en" ? "Showing English translations to read along. The ads run in Dutch: character limits and the CSV always use the Dutch text." : "Showing the ads as they run, in Dutch. Switch to EN for translations.";
   const m = DATA.meta_test;
-  document.getElementById("app").innerHTML = `${banner()}${overview()}${testPlan()}${settings()}
+  document.getElementById("app").innerHTML = `${banner()}${nav()}
   ${DATA.ad_groups.map(group).join("")}
+  ${overview()}${testPlan()}${settings()}
   ${running()}
   <div class="card"><div class="ch"><h2>Fix in the current ads first</h2><span class="small muted">Found in GoDutch's live Google and Meta ads (tracker and Meta Ad Library, Dec 2026)</span></div>
     <div class="tw"><table><tr><th>Current ad</th><th>Problem</th><th>Fix</th></tr>
@@ -478,6 +532,15 @@ function csv(){
     g.keywords.forEach(k => row({"Campaign": C, "Ad Group": A, "Keyword": kwText(k), "Criterion Type": s.match_type,
       "Final URL": typeof k === "object" && k.final_url ? k.final_url : "", "Status": "Paused"}));
     g.negatives.forEach(n => row({"Campaign": C, "Ad Group": A, "Keyword": n, "Criterion Type": "Negative Phrase"}));
+    if (g.ads) {   // the picked ads, each shown exactly as written: headlines pinned to 1, 2, 3
+      for (const x of g.ads) {
+        const ad = {"Campaign": C, "Ad Group": A, "Ad type": "Responsive search ad", "Final URL": g.landing.final_url, "Path 1": g.path1, "Path 2": g.path2, "Status": "Paused"};
+        x.headlines.forEach((h, i) => { ad[`Headline ${i + 1}`] = h.text; ad[`Headline ${i + 1} position`] = i + 1; });
+        x.descriptions.forEach((d, i) => { ad[`Description ${i + 1}`] = d.text; });
+        row(ad);
+      }
+      continue;
+    }
     for (const v of VARS(g)) {   // ad A (names the competitor) and ad B (no name)
       const V = lines(g, v);
       const ad = {"Campaign": C, "Ad Group": A, "Ad type": "Responsive search ad", "Final URL": g.landing.final_url, "Path 1": g.path1, "Path 2": g.path2, "Status": "Paused"};
