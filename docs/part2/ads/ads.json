@@ -352,40 +352,41 @@
           ]
         },
         {
-          "label": "B3",
-          "kind": "difference",
+          "label": "Y1",
+          "kind": "upgrade",
           "headlines": [
             {
-              "text": "24/7 een mens aan de lijn",
-              "en": "A real person on the phone 24/7"
+              "text": "2,84% rendement met Pro",
+              "en": "2.84% yield with Pro"
             },
             {
-              "text": "Geen bot, geen wachtrij",
-              "en": "No bot, no queue"
+              "text": "Tot 1% cashback met Max",
+              "en": "Up to 1% cashback with Max"
             },
             {
-              "text": "Eenmanszaak, VOF of BV: online",
-              "en": "Eenmanszaak, VOF or BV: online"
+              "text": "Elke rechtsvorm welkom",
+              "en": "Every legal form welcome"
             }
           ],
           "descriptions": [
             {
-              "text": "VOF of BV met meerdere bestuurders? Bij GoDutch open je de rekening gewoon online.",
-              "en": "VOF or BV with several directors? At GoDutch you simply open the account online."
+              "text": "Pro: 0,5% cashback en 2,84% rendement via Treasury. Rendement niet gegarandeerd.",
+              "en": "Pro: 0.5% cashback and 2.84% yield through Treasury. Yield not guaranteed."
             },
             {
-              "text": "Begin gratis met €0 per maand, zonder proefperiode die afloopt. Kaart vanaf Starter.",
-              "en": "Start free at €0 a month, with no trial that runs out. Card from Starter."
+              "text": "Pro kost €29 p/m en betaalt zich terug bij genoeg saldo of kaartgebruik.",
+              "en": "Pro costs €29 a month and pays for itself with enough balance or card spend."
             }
-          ]
+          ],
+          "note": "Upgrade ad: sells Pro and Max, so it lands people on a €29–49 plan. Watch 30-day activation for this ad separately. Compliance checks the yield wording (and whether the AFM risk warning is needed) before launch."
         }
       ],
       "ideas": [
         {
-          "kind": "upgrade",
-          "text": "2,84% rendement met Pro | Tot 1% cashback met Max | Elke rechtsvorm welkom",
-          "en": "2.84% yield with Pro | Up to 1% cashback with Max | Every legal form welcome",
-          "note": "Yield and cashback ad, ready to run. This ad group already has Google's maximum of 3 ads: choose which pick it replaces."
+          "kind": "difference",
+          "text": "24/7 een mens aan de lijn | Geen bot, geen wachtrij | Eenmanszaak, VOF of BV: online",
+          "en": "A real person on the phone 24/7 | No bot, no queue | Eenmanszaak, VOF or BV: online",
+          "note": "Was ad B3; replaced by the yield ad Y1 (Google allows 3 ads per ad group)."
         },
         {
           "kind": "named",
@@ -825,40 +826,41 @@
           "note": "'Altijd gratis' means the Free plan's €0 monthly fee; transfers still cost €0.12, and it promises GoDutch's future prices. Legal should read it; safer wording: 'GoDutch: altijd €0 p/m'."
         },
         {
-          "label": "B2",
-          "kind": "difference",
+          "label": "Y1",
+          "kind": "upgrade",
           "headlines": [
             {
-              "text": "Overstappen van je grootbank?",
-              "en": "Switching from your big bank?"
+              "text": "2,84% rendement met Pro",
+              "en": "2.84% yield with Pro"
             },
             {
-              "text": "Geen brieven, gewoon de app",
-              "en": "No letters, just the app"
+              "text": "Tot 1% cashback met Max",
+              "en": "Up to 1% cashback with Max"
             },
             {
-              "text": "€0 p/m, ook na 6 maanden",
-              "en": "€0 a month, after 6 months too"
+              "text": "Online geopend, geen brieven",
+              "en": "Opened online, no letters"
             }
           ],
           "descriptions": [
             {
-              "text": "Online geopend, zonder afspraak en zonder brieven per post. Alles regel je in de app.",
-              "en": "Opened online, with no appointment and no letters in the post. You arrange everything in the app."
+              "text": "Pro: 0,5% cashback en 2,84% rendement via Treasury. Rendement niet gegarandeerd.",
+              "en": "Pro: 0.5% cashback and 2.84% yield through Treasury. Yield not guaranteed."
             },
             {
-              "text": "Gratis plan voor €0 per maand, zonder proefperiode die na 6 maanden afloopt.",
-              "en": "Free plan at €0 a month, with no trial that runs out after 6 months."
+              "text": "Pro kost €29 p/m en betaalt zich terug bij genoeg saldo of kaartgebruik.",
+              "en": "Pro costs €29 a month and pays for itself with enough balance or card spend."
             }
-          ]
+          ],
+          "note": "Upgrade ad: sells Pro and Max, so it lands people on a €29–49 plan. Watch 30-day activation for this ad separately. Compliance checks the yield wording (and whether the AFM risk warning is needed) before launch."
         }
       ],
       "ideas": [
         {
-          "kind": "upgrade",
-          "text": "2,84% rendement met Pro | Tot 1% cashback met Max | Online geopend, geen brieven",
-          "en": "2.84% yield with Pro | Up to 1% cashback with Max | Opened online, no letters",
-          "note": "Yield and cashback ad, ready to run. This ad group already has Google's maximum of 3 ads: choose which pick it replaces."
+          "kind": "difference",
+          "text": "Overstappen van je grootbank? | Geen brieven, gewoon de app | €0 p/m, ook na 6 maanden",
+          "en": "Switching from your big bank? | No letters, just the app | €0 a month, after 6 months too",
+          "note": "Was ad B2; replaced by the yield ad Y1 (Google allows 3 ads per ad group)."
         },
         {
           "kind": "named",
