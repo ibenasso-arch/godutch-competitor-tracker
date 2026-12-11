@@ -159,7 +159,7 @@ def actions(ms, snapshot, competitors, with_offer, fast, gd_onb, gd_ads_headline
         a, c = m["ai_sov"], m.get("ai_cov")
         cov = (f" GoDutch is named in {c['raw']:g}% of answers, {c['leader']} in {c['best_raw']:g}%.", f" GoDutch wordt genoemd in {c['raw']:g}% van de antwoorden, {c['leader']} in {c['best_raw']:g}%.") if c else ("", "")
         sites = ", ".join(third) or "comparison and review sites"
-        acts.append({"title": ("Get GoDutch onto the sites AI assistants quote", "Zorg dat GoDutch op de sites staat die AI-assistenten citeren"),
+        acts.append({"title": ("Optimize webpages for AI share of voice", "Optimaliseer webpagina's voor AI share of voice"),
                      "why": (f"GoDutch is #{a['rank']} of {a['n']} in AI share of voice ({a['gd']} vs {a['best']}).{cov[0]} The AI tools lean on {sites}.",
                              f"GoDutch staat #{a['rank']} van {a['n']} in AI share of voice ({a['gd']} vs {a['best']}).{cov[1]} De AI-tools leunen op {sites}."),
                      "channel": ("PR & content", "PR & content"), "watch": ("AI share of voice", "AI share of voice"), "tab": "#ai"})

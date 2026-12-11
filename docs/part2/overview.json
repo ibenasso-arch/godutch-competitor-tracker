@@ -46,11 +46,11 @@
       "status": "Built, ready to launch",
       "status_tone": "green",
       "title": "Competitor switching ads",
-      "idea": "One ad group per tracked competitor. Each ad names one thing GoDutch does that the searcher's bank doesn't, and goes straight to the sign-up page.",
+      "idea": "A test of whether extra Google Search budget brings more approved new accounts when it goes to ads for people searching for a competitor, each naming one thing GoDutch does better, than when it goes to more generic search.",
       "points": [
-        "7 ad groups: Knab, Rabobank, ING, bunq, Qonto, Revolut Business and Finom",
-        "Every competitor claim is re-checked against the latest tracker run when the page loads",
-        "Test: 4 weeks from 4 Jan 2027 at €120 a day (about €3,400). Watch cost per opened account; guardrail: 30-day activation"
+        "7 ad groups built, one per tracked competitor; every claim is re-checked against the latest tracker run",
+        "Comparable regions split into two groups with equal budgets: one gets the competitor ads, the other the same extra spend on generic search",
+        "Watch approved new accounts (target +5–10%); guardrail: 30-day activation. 4–6 week pilot, plus 30 days to measure activation"
       ],
       "audience": "People searching for a competitor's business account, or how to leave it",
       "link": "switcher-ads/?lang=en",
