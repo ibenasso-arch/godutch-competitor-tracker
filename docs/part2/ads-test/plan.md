@@ -28,6 +28,34 @@ This isolates the impact of the budget allocation strategy rather than increased
 
 **Target a 5–10% increase in approved new accounts** relative to the equally funded control. This is an illustrative ambition rather than a validated forecast. Validate by estimating and comparing the marginal returns of competitor search and generic non-brand search.
 
+<details>
+<summary>Where the 5–10% target comes from</summary>
+
+An illustrative example: the same extra budget buys more accounts in competitor search, because its clicks are assumed to be cheaper.
+
+| Illustrative assumptions | Control: Additional non-brand search | Treatment: Competitor search |
+| --- | ---: | ---: |
+| Existing monthly accounts | 200 | 200 |
+| Additional budget | €5,000 | €5,000 |
+| Marginal CPC | €3.00 | €2.00 |
+| Clicks (budget ÷ CPC) | 1,667 | 2,500 |
+| Conversion rate | 2% | 2% |
+| Additional accounts | 33 | 50 |
+| **Total approved accounts** | **233** | **250** |
+
+**Illustrative growth relative to control: +7.1%**, inside the 5–10% target. (250 ÷ 233.3 − 1: the control's additional accounts are 33.3 before rounding.)
+
+### Rationale and risks
+
+- **Upside:** Diminishing marginal returns on existing campaigns could make competitor search a more effective use of additional budget.
+- **Downside:** Existing competitor brand preferences could result in lower conversion rates, offsetting any efficiency gains.
+
+### First-week validation
+
+Validate marginal CPC, conversion rates, available search demand and baseline acquisition volume using internal campaign data and Google Keyword Planner.
+
+</details>
+
 ## Duration
 
 Initial **4–6 week pilot**, allowing for campaign ramp-up, weekly seasonality and conversion lag while limiting financial exposure. Allow an additional 30 days after final account approvals to evaluate activation.

@@ -102,6 +102,14 @@ ul.clean{margin:0;padding-left:16px}ul.clean li{margin:2px 0}
 .dchart .avg i{position:absolute;top:0;bottom:0;border-left:1.5px dashed var(--muted)}
 .dchart .avgl{margin:10px 0 0 140px;font-size:12px;color:var(--muted)}
 .dchart .cap{margin:6px 0 0 140px;font-size:11.5px;color:var(--muted)}
+.dsec details.dmore{margin:6px 0 12px;border:1px solid var(--line);border-radius:12px;background:#F8F7F4;max-width:860px}
+.dsec details.dmore>summary{cursor:pointer;list-style:none;padding:11px 16px;font-size:14px;font-weight:600;color:var(--blue);display:flex;align-items:center;gap:10px}
+.dsec details.dmore>summary::-webkit-details-marker{display:none}
+.dsec details.dmore>summary::before{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s;flex-shrink:0}
+.dsec details.dmore[open]>summary::before{transform:rotate(45deg)}
+.dsec details.dmore[open]>summary{border-bottom:1px solid var(--line)}
+.dsec .dmb{padding:14px 16px 4px;background:#fff;border-radius:0 0 12px 12px}
+.dsec .dmb h3:first-child{margin-top:0}
 </style></head><body class="l-en"><div class="app" id="top">
 <aside class="side">
 <div class="brand"><div class="logo">go<small>dutch</small></div><div class="sub"><span class='en'>Competitor</span><span class='nl'>Concurrentie</span><br>tracker</div></div>
@@ -175,11 +183,29 @@ function chart(src) {
 }
 function blocks(lines) {
   let out = "", i = 0;
-  const starts = /^(#|>|\||[-*]\s|\d+\.\s|```)/;
+  const starts = /^(#|>|\||[-*]\s|\d+\.\s|```|<\/?details|<summary)/i;
   while (i < lines.length) {
     const l = lines[i];
     let m;
     if (!l.trim()) { i++; continue; }
+    if (/^<details>/i.test(l.trim())) {
+      // A dropdown: <details>, <summary>Title</summary>, Markdown, </details>. Nested dropdowns are allowed.
+      const buf = [], rest = l.trim().slice(9).trim();
+      let depth = 1, sum = "More";
+      if (rest) buf.push(rest);
+      i++;
+      while (i < lines.length) {
+        const t = lines[i].trim();
+        if (/^<details>/i.test(t)) depth++;
+        else if (/^<\/details>/i.test(t) && --depth === 0) break;
+        buf.push(lines[i++]);
+      }
+      i++;
+      const si = buf.findIndex(x => /^<summary>/i.test(x.trim()));
+      if (si > -1) { sum = buf[si].trim().replace(/^<summary>/i, "").replace(/<\/summary>$/i, ""); buf.splice(si, 1); }
+      out += `<details class="dmore"><summary>${inline(sum)}</summary><div class="dmb">${blocks(buf)}</div></details>`;
+      continue;
+    }
     if (l.startsWith("```")) {
       const lang = l.slice(3).trim(), buf = []; i++;
       while (i < lines.length && !lines[i].startsWith("```")) buf.push(lines[i++]);
