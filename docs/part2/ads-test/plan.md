@@ -78,6 +78,6 @@ Confirm existing competitor advertising activity, keyword search volumes, margin
 
 ## Why prioritize this opportunity?
 
-It unlocks a potentially underutilized acquisition channel, requires relatively little implementation effort and creates a repeatable mechanism for translating competitive intelligence into customer growth.
+Competitor-specific search ads offer the potential to unlock a new, high-intent acquisition audience rather than simply improve conversion within the existing funnel. The strategy is relatively quick to launch, scalable if successful and creates a repeatable mechanism for turning competitive intelligence into customer growth.
 
 *All numerical targets and timelines are planning assumptions, subject to internal validation.*
