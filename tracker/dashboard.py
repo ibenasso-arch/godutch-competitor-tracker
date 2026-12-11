@@ -797,7 +797,7 @@ def render(snapshot, history, cfg, tr=None):
     status = (f"<span class='dot'></span>{L(f'All {len(res)} sources working', f'Alle {len(res)} bronnen werken')}" if not broken
               else f"<span class='dot red'></span>{L(f'{len(broken)} of {len(res)} sources broken', f'{len(broken)} van {len(res)} bronnen kapot')}")
     first = history[-1]["run_at"]
-    nav = [(icon("home"), ("Executive summary", "Managementsamenvatting"), "#top", f"<span class='chip blue'>{n_key}</span>" if n_key else ""),
+    nav = [(icon("home"), ("Peter's executive summary", "Peters managementsamenvatting"), "#top", f"<span class='chip blue'>{n_key}</span>" if n_key else ""),
            (icon("changes"), ("Recent changes", "Recente wijzigingen"), "#changes", ""),
            (icon("offer"), ("Offers & onboarding", "Aanbod en openen"), "#offers", ""),
            (icon("ranking"), ("Comparison sites", "Vergelijkingssites"), "#ranking", ""),
@@ -829,7 +829,7 @@ def render(snapshot, history, cfg, tr=None):
 <div class="right"><div class="lang" role="group" aria-label="Language"><button class="b-en" onclick="setLang('en')">EN</button><button class="b-nl" onclick="setLang('nl')">NL</button></div>
 <a class="pill" href="{GITHUB}">{L('How it works', 'Hoe het werkt')} ↗</a><div class="avatar">G</div>
 <div class="who">{L('Prepared for', 'Gemaakt voor')}<b>GoDutch Growth</b></div></div></div>
-<div class="head"><h1 id="ptitle">{L('Executive summary', 'Managementsamenvatting')}</h1><span class="pill">{icon("calendar", 14)} {period}</span>
+<div class="head"><h1 id="ptitle">{L("Peter's executive summary", 'Peters managementsamenvatting')}</h1><span class="pill">{icon("calendar", 14)} {period}</span>
 <a class="pill" href="{GITHUB}/actions/workflows/track.yml">↻ {L('Run now', 'Nu draaien')}</a></div>
 <p class="langnote">{L('English view: collected text is translated. Switch to NL to see it exactly as on the source.',
                        'Nederlandse weergave: alle verzamelde tekst staat er woord voor woord zoals op de bron (niet vertaald, niet ingekort).')}</p>
