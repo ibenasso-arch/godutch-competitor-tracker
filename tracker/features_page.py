@@ -211,7 +211,8 @@ def render_features(data):
                 (icon("offer"), ("Offers & onboarding", "Aanbod en openen"), "index.html#offers"), (icon("ranking"), ("Comparison sites", "Vergelijkingssites"), "index.html#ranking"),
                 (icon("ads"), ("Ads", "Advertenties"), "index.html#ads"), (icon("features"), ("Feature comparison", "Functievergelijking"), "features.html"),
                 (icon("complaints"), ("Reviews and ratings", "Reviews en beoordelingen"), "index.html#complaints"), (icon("sources"), ("Sources", "Bronnen"), "index.html#sources"),
-                (icon("data"), ("Data", "Gegevens"), "index.html#data"), (icon("bolt"), ("Part 2: switcher ads", "Deel 2: overstapadvertenties"), "part2/ads/"),
+                (icon("data"), ("Data", "Gegevens"), "index.html#data"), (icon("cards"), ("Part 2: overview", "Deel 2: overzicht"), "part2/"),
+                (icon("bolt"), ("Part 2: switcher ads", "Deel 2: overstapadvertenties"), "part2/ads/"),
                 (icon("bolt"), ("Part 2: switcher ads (English)", "Deel 2: overstapadvertenties (Engels)"), "part2/ads/?lang=en")]
     nav_html = "".join(f"<a href='{h}' class='{'active' if h == 'features.html' else ''}'><span class='l'><span class='ico'>{ic}</span>{L(*t)}</span></a>"
                        for ic, t, h in side_nav)

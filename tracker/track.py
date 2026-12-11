@@ -520,6 +520,8 @@ def run():
     DASHBOARD.write_text(render(snapshot, history, cfg, tr))
     import features_page
     features_page.build()
+    import part2_page
+    part2_page.build()
     from dashboard import write_csv
     write_csv(snapshot, DATA / "data.csv")
 

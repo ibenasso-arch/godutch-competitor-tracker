@@ -244,6 +244,9 @@ _ICON_PATHS = {
     "warn": '<path d="M12 3.5 2.5 20h19Z"/><path d="M12 10v4.5"/><path d="M12 17.3h.01"/>',
     "ai": '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/>',
     "calendar": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/>',
+    "cards": '<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="16" rx="1.5"/><rect x="16" y="4" width="5" height="16" rx="1.5"/>',
+    "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/>',
+    "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
 }
 
 
@@ -796,6 +799,7 @@ def render(snapshot, history, cfg, tr=None):
            (icon("complaints"), ("Reviews and ratings", "Reviews en beoordelingen"), "#complaints", ""),
            (icon("sources"), ("Sources", "Bronnen"), "#sources", "" if not broken else f"<span class='chip red'>{len(broken)}</span>"),
            (icon("data"), ("Data", "Gegevens"), "#data", ""),
+           (icon("cards"), ("Part 2: overview", "Deel 2: overzicht"), "part2/", ""),
            (icon("bolt"), ("Part 2: switcher ads", "Deel 2: overstapadvertenties"), "part2/ads/", ""),
            (icon("bolt"), ("Part 2: switcher ads (English)", "Deel 2: overstapadvertenties (Engels)"), "part2/ads/?lang=en", "")]
     nav_html = "".join(f"<a href='{h}' data-nav='{h.lstrip('#') if h.startswith('#') else ''}' class='{'active' if i == 0 else ''}'><span class='l'><span class='ico'>{ic}</span>{L(*t)}</span>{x}</a>"
