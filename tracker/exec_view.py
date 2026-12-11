@@ -218,13 +218,9 @@ def render(snapshot, history, cfg, L, H, C, fmt, *, apps, rank_rows, competitors
             return L(*two(x.get("gd", "–"))) if isinstance(x.get("gd"), tuple) else "–"
         return "".join(f"<a class='bl-i' href='{x['tab']}'><span>{L(*x['name'])}</span><b>{rank(x)}</b></a>" for x in items)
     lead, trail = rows("ahead"), rows("behind")
-    so = (L("The product competes on price and how people feel about it. The gap is being found and chosen: AI answers, comparison sites and app ratings. The actions below target that.",
-            "Het product kan mee op prijs en op hoe mensen erover denken. Het gat zit in gevonden en gekozen worden: AI-antwoorden, vergelijkingssites en app-beoordelingen. De acties hieronder richten zich daarop.")
-          if trail else "")
     none = f"<p class='bl-none'>{L('None in the latest run', 'Geen in de laatste run')}</p>"
     bottom = (f"<div class='card exec-bl'><div class='ch'><h2>{L('Bottom line', 'Kern')}</h2>"
               f"<span class='muted small'>{L(f'GoDutch against {len(competitors)} competitors', f'GoDutch tegenover {len(competitors)} concurrenten')}</span></div>"
-              + (f"<p class='bl-so'>{so}</p>" if so else "")
               + f"<div class='bl-cols'><div><div class='bl-h'>{L('Where GoDutch leads', 'Waar GoDutch voorop ligt')}</div>{lead or none}</div>"
               f"<div><div class='bl-h'>{L('Where GoDutch trails', 'Waar GoDutch achterloopt')}</div>{trail or none}</div></div></div>")
 
@@ -288,8 +284,7 @@ def render(snapshot, history, cfg, L, H, C, fmt, *, apps, rank_rows, competitors
 
 
 CSS = """
-.exec-bl .ch{margin-bottom:6px}
-.exec-bl .bl-so{font-size:14.5px;line-height:1.55;margin:0 0 16px;max-width:820px}
+.exec-bl .ch{margin-bottom:12px}
 .bl-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .bl-h{font-size:13px;font-weight:600;color:var(--muted);padding-bottom:6px;border-bottom:1px solid var(--line)}
 a.bl-i{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);font-size:14px}
