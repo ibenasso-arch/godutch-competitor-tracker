@@ -1,5 +1,137 @@
 [
  {
+  "run_at": "2026-12-11T06:24:34+00:00",
+  "first_run": false,
+  "ok": 34,
+  "broken": 0,
+  "newly_broken": [],
+  "changes": [
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Weet altijd hr je in 5 min”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Je geld beschermd tot €100K”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Meld je in 5 minuten aan”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Een penen knab”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Open je zakelijke rekening mét boekhoudpakket Bv: ontvang nu€ 250”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Qonto zakelijke betaalrekening - Open je online bankrekening”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Open a Business Account - Open an Account in Minutes”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Revolut Business Bank - Open Een Rekening In Minuten”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Business Banking - Revolut Business Account”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Revolut Business-rekening - Zakelijke Rekening Openen”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Business Prepaid”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “For Small Big Businesses - Bank”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Elekirische - Tot 100% van de aanschafwaarde”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Begin nu voor jezelf, met Rabobank”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Huis kopen als starter - Je eerste huis kopen - Inzicht in je...”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Oriëntatiegesprek - Voor starters”"
+   }
+  ],
+  "ai_share": {},
+  "ai_sov": {
+   "bunq": 15,
+   "ING": 14,
+   "Qonto": 13,
+   "Rabobank": 13,
+   "Finom": 13,
+   "Knab": 13,
+   "Godutch": 10,
+   "Revolut Business": 9.9
+  }
+ },
+ {
   "run_at": "2026-12-11T03:16:28+00:00",
   "first_run": false,
   "ok": 34,
