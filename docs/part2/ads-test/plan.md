@@ -20,7 +20,7 @@ This isolates the impact of the budget allocation strategy rather than increased
 
 - **Primary metric:** Total approved new accounts across all acquisition channels.
 - **Guardrail:** 30-day account activation rate must not materially decline relative to the control.
-- **Secondary metrics:** Blended CPA, marginal CPA, CTR, CPC and click-to-account conversion rate.
+- **Secondary metrics:** Blended CPA, marginal CPA, CPC and click-to-account conversion rate.
 
 **Activation:** An approved account that demonstrates meaningful financial activity within 30 days of opening, such as receiving funds, making a card payment or completing a bank transfer. Align with GoDutch’s existing definition before launch.
 
