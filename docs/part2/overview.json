@@ -1,5 +1,5 @@
 {
-  "_how_to_edit": "Text for the Part 2 overview page (docs/part2/index.html). Edit anything here and the page shows it after the next GitHub Pages deploy (about a minute); no tracker run needed. Cards appear in the order listed. 'featured': true gives a card the blue border and its 'badge'. 'status_tone' is grey, amber, green or blue. 'icon' is one of: globe, mail, ads, bolt, ai, offer, features. Card text is English only; heading_nl and lead_nl are shown in the NL view.",
+  "_how_to_edit": "Text for the Part 2 overview page (docs/part2/index.html). Edit anything here and the page shows it after the next GitHub Pages deploy (about a minute); no tracker run needed. Cards appear in the order listed. 'status_tone' is grey, amber, green or blue. 'icon' is one of: globe, mail, ads, bolt, ai, offer, features. Add \"new_tab\": true to open a card's link in a new tab. Card text is English only; heading_nl and lead_nl are shown in the NL view.",
   "heading": "Part 2: three ways to turn tracker findings into sign-ups",
   "heading_nl": "Deel 2: drie manieren om bevindingen van de tracker om te zetten in aanmeldingen",
   "lead": "One idea per channel, each built on something the tracker found. The switcher ads are built and ready to launch; the website and email plans are written up. Click a card to open it.",
@@ -12,19 +12,15 @@
       "status": "Idea",
       "status_tone": "grey",
       "title": "Increase AI share of voice",
-      "idea": "Rewrite the pricing page, in English and Dutch, so that when an entrepreneur asks an AI tool which business account to pick, the answer names GoDutch and gets its prices right.",
-      "number": "#7 of 8",
-      "number_text": "on AI share of voice: GoDutch 10%, bunq 15%. Yet godutch.com is already the 2nd most-cited website in those answers.",
+      "idea": "GoDutch is #7 of 8 on AI share of voice. Rewrite the pricing page, in English and Dutch, so that when an entrepreneur asks an AI tool which business account to pick, the answer names GoDutch and gets its prices right.",
       "points": [
         "A \"GoDutch pricing in short\" block that AI tools can quote line by line",
         "FAQ answers that say \"GoDutch\" and link to their proof",
         "A dated comparison table that leads with the rows GoDutch wins"
       ],
       "audience": "Entrepreneurs who ask ChatGPT, Perplexity or Google's AI which account to open",
-      "source": "Otterly.AI via the tracker, 15 prompts, 4–10 Dec 2026",
-      "link": "https://claude.ai/artifact/UAxYgVR89Dr5Hu6MrnCx6d",
-      "link_label": "Open the website plan",
-      "opens": "Claude doc"
+      "link": "website/",
+      "link_label": "Open the website plan"
     },
     {
       "id": "emails",
@@ -34,18 +30,14 @@
       "status_tone": "grey",
       "title": "Upgrade Free customers when Pro pays for itself",
       "idea": "Each month, flag the Free customers whose own card spend and balance would have earned back Pro's €29. Only they get the emails, starting the month they pass break-even.",
-      "number": "€5,800",
-      "number_text": "a month on the card (0.5% cashback), or €12,300 in Treasury (2.84%), pays for Pro. Nothing tells a Free customer when they get there.",
       "points": [
         "4 emails: Pro now pays for itself, why customers choose GoDutch, one reminder, then a monthly summary after upgrading",
         "Each email uses the customer's own numbers for the last 30 days",
         "Stresses 5 strengths from the tracker's feature comparison, without naming a competitor"
       ],
       "audience": "Existing customers on the Free plan",
-      "source": "GoDutch's pricing page and the tracker's feature comparison",
-      "link": "https://claude.ai/artifact/7saHQBc4UyexNXiq1MrBJ3",
-      "link_label": "Open the email plan",
-      "opens": "Claude doc"
+      "link": "email-flow/",
+      "link_label": "Open the email plan"
     },
     {
       "id": "ads",
@@ -53,22 +45,16 @@
       "icon": "ads",
       "status": "Built, ready to launch",
       "status_tone": "green",
-      "featured": true,
-      "badge": "Built for real",
       "title": "Competitor switching ads",
       "idea": "One ad group per tracked competitor. Each ad names one thing GoDutch does that the searcher's bank doesn't, and goes straight to the sign-up page.",
-      "number": "0",
-      "number_text": "competitor sign-up bonuses left in January: Rabobank's ends 20 Dec, Knab's and ING's 31 Dec.",
       "points": [
         "7 ad groups: Knab, Rabobank, ING, bunq, Qonto, Revolut Business and Finom",
         "Every competitor claim is re-checked against the latest tracker run when the page loads",
         "Test: 4 weeks from 4 Jan 2027 at €120 a day (about €3,400). Watch cost per opened account; guardrail: 30-day activation"
       ],
       "audience": "People searching for a competitor's business account, or how to leave it",
-      "source": "Tracker: offers and the feature comparison",
       "link": "ads/?lang=en",
-      "link_label": "Open the ads",
-      "opens": "Page on this site"
+      "link_label": "Open the ads"
     }
   ]
 }

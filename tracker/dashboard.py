@@ -225,6 +225,14 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='f'){
 """
 
 
+# The Part 2 pages in every page's sidebar: (icon, (English, Dutch), path from docs/)
+PART2_NAV = [("cards", ("Part 2: overview", "Deel 2: overzicht"), "part2/"),
+             ("globe", ("Part 2: website plan", "Deel 2: websiteplan"), "part2/website/"),
+             ("mail", ("Part 2: email flow", "Deel 2: e-mailflow"), "part2/email-flow/"),
+             ("bolt", ("Part 2: switcher ads", "Deel 2: overstapadvertenties"), "part2/ads/"),
+             ("bolt", ("Part 2: switcher ads (English)", "Deel 2: overstapadvertenties (Engels)"), "part2/ads/?lang=en")]
+
+
 # Simple line icons (inline SVG, 24x24 grid, drawn with the current text colour)
 _ICON_PATHS = {
     "home": '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
@@ -799,9 +807,7 @@ def render(snapshot, history, cfg, tr=None):
            (icon("complaints"), ("Reviews and ratings", "Reviews en beoordelingen"), "#complaints", ""),
            (icon("sources"), ("Sources", "Bronnen"), "#sources", "" if not broken else f"<span class='chip red'>{len(broken)}</span>"),
            (icon("data"), ("Data", "Gegevens"), "#data", ""),
-           (icon("cards"), ("Part 2: overview", "Deel 2: overzicht"), "part2/", ""),
-           (icon("bolt"), ("Part 2: switcher ads", "Deel 2: overstapadvertenties"), "part2/ads/", ""),
-           (icon("bolt"), ("Part 2: switcher ads (English)", "Deel 2: overstapadvertenties (Engels)"), "part2/ads/?lang=en", "")]
+           *[(icon(i), t, h, "") for i, t, h in PART2_NAV]]
     nav_html = "".join(f"<a href='{h}' data-nav='{h.lstrip('#') if h.startswith('#') else ''}' class='{'active' if i == 0 else ''}'><span class='l'><span class='ico'>{ic}</span>{L(*t)}</span>{x}</a>"
                        for i, (ic, t, h, x) in enumerate(nav))
     period = L(f"{fmt(first, short=True)} – {fmt(last['run_at'], short=True)} UTC", f"{fmt(first, nl=True)} – {fmt(last['run_at'], nl=True)} UTC")
