@@ -206,18 +206,27 @@ def render(snapshot, history, cfg, L, H, C, fmt, *, apps, rank_rows, competitors
           "behind": ("red", ("Behind", "Achter")), "neutral": ("grey", ("Context", "Context"))}
 
     # ---- 1. bottom line ----
-    def pills(st, cls):
+    def rows(st):
+        """One plain row per measure: its name on the left, GoDutch's rank on the right. Links to the detail tab."""
         items = [x for x in ms if x["st"] == st]
-        return "".join(f"<a class='chip {cls}' href='{x['tab']}'>{L(*x['name'])} · #{x['rank']}{(' ' + L('of', 'van') + ' ' + str(x['n'])) if x['n'] else ''}</a>"
-                       if x["rank"] else f"<a class='chip {cls}' href='{x['tab']}'>{L(*x['name'])}</a>" for x in items)
-    lead, trail = pills("ahead", "blue"), pills("behind", "red")
+
+        def rank(x):
+            if x["rank"] and x["n"]:
+                return f"#{x['rank']} {L('of', 'van')} {x['n']}"
+            if x["rank"]:
+                return f"#{x['rank']}"
+            return L(*two(x.get("gd", "–"))) if isinstance(x.get("gd"), tuple) else "–"
+        return "".join(f"<a class='bl-i' href='{x['tab']}'><span>{L(*x['name'])}</span><b>{rank(x)}</b></a>" for x in items)
+    lead, trail = rows("ahead"), rows("behind")
     so = (L("The product competes on price and how people feel about it. The gap is being found and chosen: AI answers, comparison sites and app ratings. The actions below target that.",
             "Het product kan mee op prijs en op hoe mensen erover denken. Het gat zit in gevonden en gekozen worden: AI-antwoorden, vergelijkingssites en app-beoordelingen. De acties hieronder richten zich daarop.")
           if trail else "")
-    bottom = (f"<div class='card exec-bl'><div class='lab'>{L('Bottom line', 'Kern')} · {L(f'GoDutch vs {len(competitors)} competitors', f'GoDutch vs {len(competitors)} concurrenten')}</div>"
-              f"<div class='bl-row'><span class='k'>{L('Leads on', 'Voorop op')}</span><span>{lead or '–'}</span></div>"
-              f"<div class='bl-row'><span class='k'>{L('Trails on', 'Achter op')}</span><span>{trail or '–'}</span></div>"
-              + (f"<p>{so}</p>" if so else "") + "</div>")
+    none = f"<p class='bl-none'>{L('None in the latest run', 'Geen in de laatste run')}</p>"
+    bottom = (f"<div class='card exec-bl'><div class='ch'><h2>{L('Bottom line', 'Kern')}</h2>"
+              f"<span class='muted small'>{L(f'GoDutch against {len(competitors)} competitors', f'GoDutch tegenover {len(competitors)} concurrenten')}</span></div>"
+              + (f"<p class='bl-so'>{so}</p>" if so else "")
+              + f"<div class='bl-cols'><div><div class='bl-h'>{L('Where GoDutch leads', 'Waar GoDutch voorop ligt')}</div>{lead or none}</div>"
+              f"<div><div class='bl-h'>{L('Where GoDutch trails', 'Waar GoDutch achterloopt')}</div>{trail or none}</div></div></div>")
 
     # ---- 2. actions ----
     cards = "".join(
@@ -279,10 +288,15 @@ def render(snapshot, history, cfg, L, H, C, fmt, *, apps, rank_rows, competitors
 
 
 CSS = """
-.exec-bl{border-left:4px solid var(--blue)}.exec-bl .lab{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue)}
-.exec-bl p{font-size:14px;line-height:1.5;margin:10px 0 0;color:var(--ink)}
-.bl-row{display:flex;gap:12px;align-items:baseline;margin-top:10px}.bl-row .k{width:80px;flex-shrink:0;font-size:13px;font-weight:600;color:var(--muted)}
-.bl-row .chip{font-size:13px;padding:4px 10px;margin:0 6px 6px 0}.bl-row a.chip:hover{text-decoration:none;filter:brightness(.96)}
+.exec-bl .ch{margin-bottom:6px}
+.exec-bl .bl-so{font-size:14.5px;line-height:1.55;margin:0 0 16px;max-width:820px}
+.bl-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.bl-h{font-size:13px;font-weight:600;color:var(--muted);padding-bottom:6px;border-bottom:1px solid var(--line)}
+a.bl-i{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);font-size:14px}
+a.bl-i:hover{text-decoration:none;background:#FAF9F7}a.bl-i:hover span{text-decoration:underline}
+a.bl-i b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bl-none{font-size:13px;color:var(--muted);margin:8px 0 0}
+@media(max-width:1000px){.bl-cols{grid-template-columns:1fr;gap:16px}}
 .act{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}.act:first-of-type{border-top:0;padding-top:4px}
 .act .num{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
 .act h3{font-size:15px;margin:3px 0 4px}.act p{margin:0 0 8px;line-height:1.45}.act .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
