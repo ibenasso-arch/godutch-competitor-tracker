@@ -51,7 +51,8 @@ Signals, ranked by how much they move sign-ups. The dashboard sorts changes in t
    - **Otherwise:** the source switches to a fallback listed in `config.json` (each company's own pages fall back to its Bank.nl page).
 
    Fixes are written back to `tracker/config.json` (with an `auto_fixed` note) and shown on the dashboard as "Source fixed" changes. It never disguises the tracker or works around bot protection. A source that can't be fixed stays BROKEN and the run fails, so GitHub emails the owner.
-7. `.github/workflows/track.yml` runs all of this every morning at 05:03 San Francisco time (13:03 UTC, 14:03 Amsterdam) and commits the results, including any repaired `config.json`. **Run now** on the dashboard opens GitHub Actions, where "Run workflow" starts a run straight away (you need to be signed in to GitHub with access to the repo). GitHub sometimes starts scheduled runs late.
+7. **Switcher ad facts** (`tracker/ad_facts.py`): every fact behind the switcher ads (`docs/part2/ads/ads.json`) names a tracker source and the text that should be on it. Each run checks them all, with the same rules as the ads page. When a fact newly needs a re-check (the text is gone, its source is broken, or a bonus is still shown after its end date), the run fails, so GitHub emails the owner. Each problem emails once, not every day.
+8. `.github/workflows/track.yml` runs all of this every morning at 05:03 San Francisco time (13:03 UTC, 14:03 Amsterdam) and commits the results, including any repaired `config.json`. **Run now** on the dashboard opens GitHub Actions, where "Run workflow" starts a run straight away (you need to be signed in to GitHub with access to the repo). GitHub sometimes starts scheduled runs late.
 
 ## Staying within each site's rules
 - The tracker identifies itself as a bot and **checks robots.txt before every visit**. If a site refuses automated visits, the tracker doesn't get around it.

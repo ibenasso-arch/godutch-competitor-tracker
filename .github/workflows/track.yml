@@ -55,10 +55,10 @@ jobs:
           git pull --rebase
           git push
 
-      - name: Alert if a source is still broken after the automatic repair
+      - name: Alert if a source is still broken after the automatic repair, or a switcher ad fact no longer holds
         run: |
           if [ -f ALERT.txt ]; then
-            echo "::error::Source(s) broke in this run:"
+            echo "::error::Tracker alert: a source broke, or a fact behind the switcher ads needs a re-check:"
             cat ALERT.txt
             exit 1   # a failed run makes GitHub email the repo owner
           fi

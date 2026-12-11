@@ -6,6 +6,8 @@ Each run:
   3. compares with the previous run and writes what changed
   4. health-checks every source and flags it BROKEN instead of silently returning nothing
   5. rebuilds the dashboard (docs/index.html)
+  6. checks that every fact behind the switcher ads still holds (ad_facts.py); a broken source or a fact that
+     newly needs a re-check goes to ALERT.txt, which fails the workflow so GitHub emails the repo owner
 
 Run locally:  .venv/bin/python tracker/track.py
 """
@@ -531,9 +533,19 @@ def run():
         print(f"  CHANGE {c['competitor']} [{c['signal']}] {c['text'][:150]}")
     for b in newly_broken:
         print(f"  NEWLY BROKEN {b}")
-    # Signal newly broken sources to the scheduler (GitHub Actions emails on failure)
-    if newly_broken:
-        Path(ROOT / "ALERT.txt").write_text("\n".join(newly_broken))
+    # Switcher ads: does every fact behind them still hold? (same check as the ads page)
+    try:
+        import ad_facts
+        fact_alerts, fact_summary = ad_facts.check(prev, snapshot)
+    except Exception as e:  # never let this stop the run: the data above must still be saved
+        fact_alerts, fact_summary = [f"Switcher ads: the fact check crashed ({e!r})."], "Switcher ad facts: check crashed"
+    print(fact_summary)
+    for a in fact_alerts:
+        print(f"  {a}")
+    # Signal newly broken sources and ad facts that newly need a re-check to the scheduler (GitHub Actions emails on failure)
+    alerts = [f"Source broken: {b}" for b in newly_broken] + fact_alerts
+    if alerts:
+        Path(ROOT / "ALERT.txt").write_text("\n".join(alerts))
     return 0
 
 
