@@ -82,47 +82,13 @@ Every answer should point to the page that backs it up: the fee PDF, the busines
 - "Is GoDutch a bank?" AI tools will answer this anyway, so the answer should come from GoDutch. Compliance writes it.
 - "How does GoDutch compare with bunq, Knab and Qonto?"
 
-### 4. A comparison table with a date on it (the "beat it" part)
-
-Add "How GoDutch compares", with the facts per business type and a "checked on" date with sources:
-
-- cheapest plan with a card;
-- whether a Free plan exists for a BV or VOF;
-- which legal forms can open online;
-- transfer fees;
-- 24/7 human support;
-- year-1 cost.
-
-The data already exists in the tracker's feature comparison. The tracker logs competitor price changes every day, so each change is the cue to update the table.
-
-GoDutch doesn't win every row: it's #3 of 8 on year-1 cost for a sole proprietorship. I'd still publish it:
-
-- a fair, dated table is exactly what AI tools and comparison sites quote;
-- an honest table fits "care";
-- the table leads with the rows GoDutch wins: Free for BVs and VOFs, every legal form online, real people 24/7.
-
 ### What the page alone won't fix
 
 After godutch.com, the sites AI tools cite most are boekhouder.nl, zakelijkbankieren.nl, bank.nl and onderneming.nl. GoDutch holds none of the featured spots on Bank.nl's lists. The same facts need to reach those sites, which is a separate piece of work.
-
-## Appendix: draft glossary
-
-- **IBAN:** your account number, used for payments across Europe.
-- **SEPA:** the European payments area (the EU plus a few other countries), where euro transfers work the same way as at home.
-- **KYC (Know Your Customer):** the identity check every bank and payment provider must do on the person opening the account.
-- **KYB (Know Your Business):** the same check for the company: who owns and controls it, and what it does.
-- **AML (anti-money laundering):** the rules that make KYC and KYB compulsory. In the Netherlands, this is the Wwft law.
-- **PSD2 / Open Banking:** the EU law that lets you connect other apps to your account, with your permission.
-- **UCITS:** a type of investment fund regulated under EU rules.
-- **SICAV:** the legal form of the fund behind Treasury (an investment company whose shares can be bought and sold every day).
-- **AMF:** France's financial markets regulator, which approved the fund.
-- **KID (Key Information Document):** a short, standard summary of an investment product that EU law requires.
-- **KVK number:** your registration number at the Dutch Chamber of Commerce (Kamer van Koophandel).
-- **Business types:** eenmanszaak (sole proprietorship), BV (private limited company), NV (public limited company), VOF (general partnership), CV (limited partnership), maatschap (professional partnership), stichting (foundation), vereniging (association), VvE (owners' association of an apartment building).
 
 ## Sources
 
 - **Tracker:** Otterly.AI share of voice and most-cited sites (4–10 Dec 2026), the feature comparison, and the AI questions in `tracker/config.json`. [Dashboard](../../index.html)
 - **GoDutch's pages, read on 10 Dec 2026:** [godutch.com/en/pricing](https://godutch.com/en/pricing), [godutch.com/prijzen](https://godutch.com/prijzen), [robots.txt](https://godutch.com/robots.txt), [llms.txt](https://godutch.com/llms.txt) and the pricing page's structured data.
 - **Otterly.AI:** page recommendations specifically for godutch.com/en/pricing.
-- **General research on AI visibility:** [Inc.](https://www.inc.com/john-hall/seo-isnt-enough-anymore-heres-how-to-make-your-brand-ai-visible/91290610), [Harvard Business Review](https://hbr.org/2026/06/how-to-get-ai-to-surface-your-brand), [Yoast](https://yoast.com/improve-ai-brand-visibility/), [YouTube talk](https://www.youtube.com/watch?v=vMC_7ekv3Oo&t=40)
+- **General research on AI visibility**

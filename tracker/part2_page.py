@@ -14,7 +14,7 @@ The scheduled tracker run (track.py) also rebuilds them every time.
 import json
 from pathlib import Path
 
-from dashboard import CSS, GITHUB, JS, PART2_NAV, _ICON_PATHS, icon
+from dashboard import CSS, GITHUB, JS, _ICON_PATHS, icon, part2_nav
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
@@ -178,9 +178,9 @@ def page(path, title, foot, body, css, js):
            ("ads", ("Ads", "Advertenties"), "index.html#ads"), ("ai", ("AI share of voice", "AI share of voice"), "index.html#ai"),
            ("features", ("Feature comparison", "Functievergelijking"), "features.html"),
            ("complaints", ("Reviews and ratings", "Reviews en beoordelingen"), "index.html#complaints"), ("sources", ("Sources", "Bronnen"), "index.html#sources"),
-           ("data", ("Data", "Gegevens"), "index.html#data"), *PART2_NAV]
+           ("data", ("Data", "Gegevens"), "index.html#data")]
     nav_html = "".join(f"<a href='{up}{h}' class='{'active' if h == path else ''}'><span class='l'><span class='ico'>{icon(i)}</span>{L(*t)}</span></a>"
-                       for i, t, h in nav)
+                       for i, t, h in nav) + part2_nav(up, path)
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · GoDutch competitor tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -148,6 +148,11 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 .brand .sub{font-size:12px;color:var(--muted);line-height:1.2}
 .nav a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:10px;color:var(--ink);margin:2px 0;font-weight:500}
 .nav a:hover{background:var(--blue-50);text-decoration:none}.nav a.active{background:var(--blue-soft);color:var(--blue)}
+.ngrp .nrow{display:flex;align-items:center;gap:2px}.ngrp .nrow a{flex:1;min-width:0}
+.ntog{border:0;background:none;color:#8a8f98;width:30px;height:36px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ntog:hover{background:var(--blue-50);color:var(--ink)}.ntog .svgi{transition:transform .15s}.ngrp.open .ntog .svgi{transform:rotate(180deg)}
+.nsub{display:none;margin:0 0 4px 21px;padding-left:8px;border-left:1px solid var(--line)}.ngrp.open .nsub{display:block}
+.nav a.sub{padding:7px 10px;font-size:13px;margin:1px 0}
 .nav .ico{width:18px;display:flex;align-items:center;justify-content:center;color:#8a8f98}.svgi{display:block;flex-shrink:0}.pill .svgi{display:inline-block;vertical-align:-2px;margin-right:4px}.nav .l{display:flex;gap:10px;align-items:center}
 .chip{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--green-soft);color:var(--green);white-space:nowrap;display:inline-block}
 .chip.blue{background:var(--blue-soft);color:var(--blue)}.chip.red{background:var(--red-soft);color:var(--red)}.chip.amber{background:var(--amber-soft);color:var(--amber)}.chip.grey{background:#F1F0ED;color:var(--muted)}
@@ -205,6 +210,7 @@ ul.clean{margin:0;padding-left:16px}ul.clean li{margin:2px 0}
 """
 
 JS = """
+function navToggle(b){const g=b.closest('.ngrp');g.classList.toggle('open');b.setAttribute('aria-expanded',g.classList.contains('open'))}
 function setLang(l){document.body.classList.remove('l-en','l-nl');document.body.classList.add('l-'+l);
 document.documentElement.lang=l;try{localStorage.setItem('gd-lang',l)}catch(e){}
 document.getElementById('q').placeholder=l==='nl'?'Zoek concurrent, aanbod, wijziging…':'Search competitor, offer, change…';}
@@ -225,12 +231,13 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='f'){
 """
 
 
-# The Part 2 pages in every page's sidebar: (icon, (English, Dutch), path from docs/)
+# The Part 2 pages in every page's sidebar: (icon, (English, Dutch), path from docs/).
+# The first is "Part 2: overview"; the others show in a dropdown underneath it (see part2_nav).
 PART2_NAV = [("cards", ("Part 2: overview", "Deel 2: overzicht"), "part2/"),
-             ("globe", ("Part 2: website plan", "Deel 2: websiteplan"), "part2/website/"),
-             ("mail", ("Part 2: email flow", "Deel 2: e-mailflow"), "part2/email-flow/"),
-             ("bolt", ("Part 2: switcher ads", "Deel 2: overstapadvertenties"), "part2/ads/"),
-             ("bolt", ("Part 2: switcher ads (English)", "Deel 2: overstapadvertenties (Engels)"), "part2/ads/?lang=en")]
+             ("globe", ("Website plan", "Websiteplan"), "part2/website/"),
+             ("mail", ("Email flow", "E-mailflow"), "part2/email-flow/"),
+             ("bolt", ("Switcher ads", "Overstapadvertenties"), "part2/ads/"),
+             ("bolt", ("Switcher ads (English)", "Overstapadvertenties (Engels)"), "part2/ads/?lang=en")]
 
 
 # Simple line icons (inline SVG, 24x24 grid, drawn with the current text colour)
@@ -255,12 +262,28 @@ _ICON_PATHS = {
     "cards": '<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="16" rx="1.5"/><rect x="16" y="4" width="5" height="16" rx="1.5"/>',
     "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/>',
     "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
+    "chev": '<path d="m6 9 6 6 6-6"/>',
 }
 
 
 def icon(name, size=16):
     return (f"<svg class='svgi' width='{size}' height='{size}' viewBox='0 0 24 24' fill='none' stroke='currentColor' "
             f"stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>{_ICON_PATHS[name]}</svg>")
+
+
+def part2_nav(up="", active=""):
+    """The Part 2 group of the sidebar: "Part 2: overview", with the other Part 2 pages as a dropdown underneath.
+    up: the path from the page to docs/ ("" or "../" ...); active: the page's own path from docs/. The dropdown starts
+    open on Part 2 pages and closed elsewhere; the arrow button opens and closes it."""
+    def L(en, nl):
+        return f"<span class='en'>{E(en)}</span><span class='nl'>{E(nl)}</span>"
+    (ic0, t0, h0), subs = PART2_NAV[0], PART2_NAV[1:]
+    is_open = active.startswith("part2/")
+    sub_html = "".join(f"<a href='{up}{h}' class='sub{' active' if h == active else ''}'><span class='l'>{L(*t)}</span></a>" for _, t, h in subs)
+    return (f"<div class='ngrp{' open' if is_open else ''}'><div class='nrow'>"
+            f"<a href='{up}{h0}' class='{'active' if h0 == active else ''}'><span class='l'><span class='ico'>{icon(ic0)}</span>{L(*t0)}</span></a>"
+            f"<button type='button' class='ntog' aria-expanded='{'true' if is_open else 'false'}' aria-label='Show or hide the Part 2 pages' "
+            f"onclick='navToggle(this)'>{icon('chev', 15)}</button></div><div class='nsub'>{sub_html}</div></div>")
 
 
 def fmt(ts, short=False, nl=False):
@@ -797,7 +820,7 @@ def render(snapshot, history, cfg, tr=None):
     status = (f"<span class='dot'></span>{L(f'All {len(res)} sources working', f'Alle {len(res)} bronnen werken')}" if not broken
               else f"<span class='dot red'></span>{L(f'{len(broken)} of {len(res)} sources broken', f'{len(broken)} van {len(res)} bronnen kapot')}")
     first = history[-1]["run_at"]
-    nav = [(icon("home"), ("Peter's executive summary", "Peters managementsamenvatting"), "#top", f"<span class='chip blue'>{n_key}</span>" if n_key else ""),
+    nav = [(icon("home"), ("Executive summary", "Managementsamenvatting"), "#top", f"<span class='chip blue'>{n_key}</span>" if n_key else ""),
            (icon("changes"), ("Recent changes", "Recente wijzigingen"), "#changes", ""),
            (icon("offer"), ("Offers & onboarding", "Aanbod en openen"), "#offers", ""),
            (icon("ranking"), ("Comparison sites", "Vergelijkingssites"), "#ranking", ""),
@@ -806,10 +829,9 @@ def render(snapshot, history, cfg, tr=None):
            (icon("features"), ("Feature comparison", "Functievergelijking"), "features.html", ""),
            (icon("complaints"), ("Reviews and ratings", "Reviews en beoordelingen"), "#complaints", ""),
            (icon("sources"), ("Sources", "Bronnen"), "#sources", "" if not broken else f"<span class='chip red'>{len(broken)}</span>"),
-           (icon("data"), ("Data", "Gegevens"), "#data", ""),
-           *[(icon(i), t, h, "") for i, t, h in PART2_NAV]]
+           (icon("data"), ("Data", "Gegevens"), "#data", "")]
     nav_html = "".join(f"<a href='{h}' data-nav='{h.lstrip('#') if h.startswith('#') else ''}' class='{'active' if i == 0 else ''}'><span class='l'><span class='ico'>{ic}</span>{L(*t)}</span>{x}</a>"
-                       for i, (ic, t, h, x) in enumerate(nav))
+                       for i, (ic, t, h, x) in enumerate(nav)) + part2_nav()
     period = L(f"{fmt(first, short=True)} – {fmt(last['run_at'], short=True)} UTC", f"{fmt(first, nl=True)} – {fmt(last['run_at'], nl=True)} UTC")
 
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -829,7 +851,7 @@ def render(snapshot, history, cfg, tr=None):
 <div class="right"><div class="lang" role="group" aria-label="Language"><button class="b-en" onclick="setLang('en')">EN</button><button class="b-nl" onclick="setLang('nl')">NL</button></div>
 <a class="pill" href="{GITHUB}">{L('How it works', 'Hoe het werkt')} ↗</a><div class="avatar">G</div>
 <div class="who">{L('Prepared for', 'Gemaakt voor')}<b>GoDutch Growth</b></div></div></div>
-<div class="head"><h1 id="ptitle">{L("Peter's executive summary", 'Peters managementsamenvatting')}</h1><span class="pill">{icon("calendar", 14)} {period}</span>
+<div class="head"><h1 id="ptitle">{L('Executive summary', 'Managementsamenvatting')}</h1><span class="pill">{icon("calendar", 14)} {period}</span>
 <a class="pill" href="{GITHUB}/actions/workflows/track.yml">↻ {L('Run now', 'Nu draaien')}</a></div>
 <p class="langnote">{L('English view: collected text is translated. Switch to NL to see it exactly as on the source.',
                        'Nederlandse weergave: alle verzamelde tekst staat er woord voor woord zoals op de bron (niet vertaald, niet ingekort).')}</p>
