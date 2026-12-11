@@ -298,7 +298,7 @@ function group(g, i){
   return `<section class="comp ${g.draft ? "isdraft" : ""}" id="${g.id}">
     <div class="comp-h"><div><div class="eyebrow">Ad group ${i + 1} · ${g.keywords.length} keywords</div>
       <h2>${E(g.competitor || t(g, "name", "name_en"))}</h2></div>
-      <div><span class="chip ${st[0]}">${E(st[1])}</span>${g.ads ? `<span class="chip">${g.ads.length} ads, rotated evenly</span>` : ""}${chg.length ? `<span class="chip amber">${chg.length} change${chg.length > 1 ? "s" : ""} since review</span>` : ""}</div></div>
+      <div><span class="chip ${st[0]}">${E(st[1])}</span>${chg.length ? `<span class="chip amber">${chg.length} change${chg.length > 1 ? "s" : ""} since review</span>` : ""}</div></div>
     ${g.draft ? `<div class="draftnote"><b>Draft.</b> ${E(g.draft_note)}</div>` : ""}
     <div class="ads">${ads}</div>
     <details class="dd" ${chg.length || st[0] === "red" ? "open" : ""}><summary>Biggest differences vs GoDutch <span class="n">${g.evidence.length}</span></summary><div class="body">

@@ -160,6 +160,342 @@
   },
   "ad_groups": [
     {
+      "id": "finom",
+      "competitor": "Finom",
+      "name": "Finom: bellen met een mens",
+      "name_en": "Finom: a person on the phone",
+      "beat": "Finom's support is chat and email only, with replies taking up to a working day on cheaper plans. GoDutch answers the phone 24/7. (Cards are not a GoDutch advantage here: Finom's free Solo plan includes a virtual card, and a physical Prime card costs €14.99 extra.)",
+      "evidence": [
+        {
+          "text": "Finom Solo (€0) includes 1 free virtual Visa card; a physical Prime card costs €14.99 extra. Basic (€17 a month, annual billing) includes 1 physical card. So the ads don't claim a cheaper card.",
+          "source": "Finom pricing page (finom.co/nl-nl/pricing, Freelancers tab), read by hand 10 Dec. The tracker reads Finom via Bank.nl, which lists no card on Solo."
+        },
+        {
+          "text": "Finom's support is by chat and email only; reply times depend on the plan (3 minutes to 1 working day).",
+          "source": "Feature comparison: 24/7 support"
+        },
+        {
+          "text": "Recent 1–2★ App Store reviews of Finom are about blocked accounts and support that can't be reached. Context only: not used in the ad text.",
+          "source": "Tracker: Reviews and ratings"
+        }
+      ],
+      "path1": "overstappen",
+      "path2": "",
+      "keywords": [
+        "finom zakelijke rekening",
+        "finom bank",
+        "finom kosten",
+        "finom alternatief",
+        "finom ervaringen"
+      ],
+      "negatives": [
+        "krediet",
+        "lening",
+        "creditcard",
+        "beleggen"
+      ],
+      "headlines": [
+        {
+          "text": "Bellen kan gewoon, 24/7",
+          "en": "You can simply call, 24/7",
+          "pin": 1
+        },
+        {
+          "text": "Geen ticket, wel een mens",
+          "en": "No ticket, a real person",
+          "pin": 1
+        },
+        {
+          "text": "Stap over naar GoDutch",
+          "en": "Switch to GoDutch"
+        }
+      ],
+      "descriptions": [
+        {
+          "text": "Bij GoDutch bel je 24/7 met een echt mens. Geen tickets, geen bot, geen wachtrij.",
+          "en": "At GoDutch you call a real person 24/7. No tickets, no bot, no queue."
+        },
+        {
+          "text": "Begin gratis met €0 per maand. Je opent je zakelijke rekening gewoon online.",
+          "en": "Start free at €0 a month. You simply open your business account online."
+        }
+      ],
+      "reviewed": "2026-12-10",
+      "named": {
+        "headlines": [
+          {
+            "text": "Finom: chat. GoDutch: bellen",
+            "en": "Finom: chat. GoDutch: call"
+          },
+          {
+            "text": "Kaart €17 bij Finom, hier €12",
+            "en": "Card €17 at Finom, €12 here"
+          }
+        ],
+        "descriptions": [
+          {
+            "text": "Bij Finom kun je alleen chatten of mailen. Bij GoDutch bel je 24/7 met een echt mens.",
+            "en": "At Finom you can only chat or email. At GoDutch you call a real person 24/7."
+          }
+        ]
+      },
+      "ads": [
+        {
+          "label": "A4",
+          "kind": "named",
+          "headlines": [
+            {
+              "text": "Overstappen van Finom?",
+              "en": "Switching from Finom?"
+            },
+            {
+              "text": "Bel ons gewoon, 24/7",
+              "en": "Just call us, 24/7"
+            },
+            {
+              "text": "Een echt mens aan de lijn",
+              "en": "A real person on the phone"
+            }
+          ],
+          "descriptions": [
+            {
+              "text": "Bij Finom kun je alleen chatten of mailen. Bij GoDutch bel je 24/7 met een echt mens.",
+              "en": "At Finom you can only chat or email. At GoDutch you call a real person 24/7."
+            },
+            {
+              "text": "Begin gratis met €0 per maand. Je opent je zakelijke rekening gewoon online.",
+              "en": "Start free at €0 a month. You simply open your business account online."
+            }
+          ]
+        },
+        {
+          "label": "B9",
+          "kind": "difference",
+          "headlines": [
+            {
+              "text": "Geen formulier, gewoon bellen",
+              "en": "No form, just call"
+            },
+            {
+              "text": "Bankieren met echte mensen",
+              "en": "Banking with real people"
+            },
+            {
+              "text": "Zakelijke rekening vanaf €0",
+              "en": "Business account from €0"
+            }
+          ],
+          "descriptions": [
+            {
+              "text": "Bij GoDutch bel je 24/7 met een echt mens. Geen tickets, geen bot, geen wachtrij.",
+              "en": "At GoDutch you call a real person 24/7. No tickets, no bot, no queue."
+            },
+            {
+              "text": "Begin gratis met €0 per maand. Je opent je zakelijke rekening gewoon online.",
+              "en": "Start free at €0 a month. You simply open your business account online."
+            }
+          ]
+        }
+      ],
+      "ideas": [
+        {
+          "kind": "named",
+          "text": "Finom: chat. GoDutch: bellen | Je kunt ons 24/7 bellen | Geen ticket, wel een mens",
+          "en": "Finom: chat. GoDutch: call | You can call us 24/7 | No ticket, a real person"
+        },
+        {
+          "kind": "difference",
+          "text": "Zondagavond een vraag? | Er neemt altijd iemand op | Zakelijke rekening vanaf €0",
+          "en": "A question on Sunday evening? | Someone always picks up | Business account from €0"
+        }
+      ]
+    },
+    {
+      "id": "bunq",
+      "competitor": "bunq",
+      "name": "bunq: geen privérekening nodig",
+      "name_en": "bunq: no personal account needed",
+      "beat": "bunq asks for a verified personal bunq account first, and its Free plan is for an eenmanszaak only. GoDutch needs no personal account, and its Free plan is open to a BV and a VOF too.",
+      "evidence": [
+        {
+          "text": "bunq Free is for an eenmanszaak only: its homepage says \"Begin gratis als eenmanszaak\". A BV or VOF pays from €7.99 a month.",
+          "source": "Tracker: bunq business homepage",
+          "check": {
+            "in": "bunq|homepage",
+            "contains": "Begin gratis als eenmanszaak"
+          }
+        },
+        {
+          "text": "A bunq business account needs a verified personal bunq account first.",
+          "source": "bunq FAQ, read 9 Dec (Feature comparison: Personal account in same app)"
+        },
+        {
+          "text": "bunq support is 24/7 in-app chat; its only phone number is automated (to block a card or freeze an account). Paid plans also get an in-app emergency call.",
+          "source": "Tracker: bunq contact page (bunq.com/nl-nl/contact)",
+          "check": {
+            "in": "bunq|support",
+            "contains": "voor 24/7 chat"
+          }
+        }
+      ],
+      "path1": "overstappen",
+      "path2": "",
+      "keywords": [
+        "bunq zakelijk",
+        "bunq zakelijke rekening",
+        "bunq business",
+        "bunq zakelijk kosten",
+        "bunq zakelijk alternatief",
+        "bunq zakelijke rekening bv",
+        "bunq zakelijk zonder privérekening"
+      ],
+      "negatives": [
+        "crypto",
+        "beleggen",
+        "aandelen",
+        "sparen",
+        "reizen",
+        "kind"
+      ],
+      "headlines": [
+        {
+          "text": "Geen privérekening nodig",
+          "en": "No personal account needed",
+          "pin": 1
+        },
+        {
+          "text": "Gratis plan, ook voor je BV",
+          "en": "Free plan, also for your BV",
+          "pin": 1
+        },
+        {
+          "text": "Direct een zakelijke rekening",
+          "en": "A business account straight away"
+        },
+        {
+          "text": "Tot 1% cashback op je kaart",
+          "en": "Up to 1% cashback on your card"
+        }
+      ],
+      "descriptions": [
+        {
+          "text": "Geen privérekening vooraf nodig. Het gratis plan is er ook voor je BV of VOF.",
+          "en": "No personal account needed first. The free plan is also there for your BV or VOF."
+        },
+        {
+          "text": "Open direct je zakelijke rekening, online. Tot 1% cashback op je kaartbetalingen.",
+          "en": "Open your business account directly, online. Up to 1% cashback on your card payments."
+        }
+      ],
+      "reviewed": "2026-12-10",
+      "named": {
+        "headlines": [
+          {
+            "text": "bunq vraagt een privérekening",
+            "en": "bunq asks for a personal account"
+          },
+          {
+            "text": "bunq Free: alleen eenmanszaak",
+            "en": "bunq Free: eenmanszaak only"
+          }
+        ],
+        "descriptions": [
+          {
+            "text": "bunq vraagt eerst een privérekening en Free is alleen voor een eenmanszaak. Bij ons niet.",
+            "en": "bunq asks for a personal account first and Free is for an eenmanszaak only. Not here."
+          }
+        ]
+      },
+      "ads": [
+        {
+          "label": "A3",
+          "kind": "named",
+          "headlines": [
+            {
+              "text": "GoDutch €0 p/m, bunq €7,99",
+              "en": "GoDutch €0 a month, bunq €7.99"
+            },
+            {
+              "text": "Geen privérekening nodig",
+              "en": "No personal account needed"
+            },
+            {
+              "text": "Voor je BV of VOF",
+              "en": "For your BV or VOF"
+            }
+          ],
+          "descriptions": [
+            {
+              "text": "bunq vraagt eerst een privérekening en Free is alleen voor een eenmanszaak. Bij ons niet.",
+              "en": "bunq asks for a personal account first and Free is for an eenmanszaak only. Not here."
+            },
+            {
+              "text": "Open direct je zakelijke rekening, online. Tot 1% cashback op je kaartbetalingen.",
+              "en": "Open your business account directly, online. Up to 1% cashback on your card payments."
+            }
+          ],
+          "note": "bunq's €7.99 applies to a BV or VOF; bunq Free is €0 for an eenmanszaak. The third headline keeps the comparison true, and stays because all three headlines are pinned."
+        },
+        {
+          "label": "B1",
+          "kind": "difference",
+          "headlines": [
+            {
+              "text": "Geen privérekening nodig",
+              "en": "No personal account needed"
+            },
+            {
+              "text": "Gratis plan, ook voor je BV",
+              "en": "Free plan, for your BV too"
+            },
+            {
+              "text": "IBAN in 1 werkdag",
+              "en": "IBAN in 1 working day"
+            }
+          ],
+          "descriptions": [
+            {
+              "text": "Geen privérekening vooraf nodig. Het gratis plan is er ook voor je BV of VOF.",
+              "en": "No personal account needed first. The free plan is also there for your BV or VOF."
+            },
+            {
+              "text": "Open direct je zakelijke rekening, online. Tot 1% cashback op je kaartbetalingen.",
+              "en": "Open your business account directly, online. Up to 1% cashback on your card payments."
+            }
+          ],
+          "note": "'IBAN in 1 werkdag' is a firm promise (no 'doorgaans'). Confirm in week 1 what share of accounts open within a working day."
+        }
+      ],
+      "ideas": [
+        {
+          "kind": "named",
+          "text": "Eerst een bunq privérekening? | Geen privérekening nodig | Alleen een zakelijke rekening",
+          "en": "A personal bunq account first? | No personal account needed | Just a business account"
+        },
+        {
+          "kind": "named",
+          "text": "Je BV gratis? Niet bij bunq | Je BV gratis bij GoDutch | Gratis voor elke rechtsvorm",
+          "en": "Your BV free? Not at bunq | Your BV free at GoDutch | Free for every legal form"
+        },
+        {
+          "kind": "named",
+          "text": "Bij bunq chat je, hier bel je | Bellen met een mens, 24/7 | Geen privérekening nodig",
+          "en": "At bunq you chat, here you call | Call a real person, 24/7 | No personal account needed",
+          "note": "Tracked: bunq.com/nl-nl/contact. Paid bunq plans get an in-app emergency call."
+        },
+        {
+          "kind": "difference",
+          "text": "BV of VOF? Gewoon gratis | Gratis voor elke rechtsvorm | Geen privérekening nodig",
+          "en": "BV or VOF? Simply free | Free for every legal form | No personal account needed"
+        },
+        {
+          "kind": "difference",
+          "text": "Gewoon zakelijk, los van privé | Geen privé-app nodig | Elke rechtsvorm, elk plan",
+          "en": "Just business, separate from personal | No personal app needed | Every legal form, every plan"
+        }
+      ]
+    },
+    {
       "id": "knab",
       "competitor": "Knab",
       "name": "Knab: VOF en bv met meerdere bestuurders",
@@ -756,191 +1092,6 @@
       ]
     },
     {
-      "id": "bunq",
-      "competitor": "bunq",
-      "name": "bunq: geen privérekening nodig",
-      "name_en": "bunq: no personal account needed",
-      "beat": "bunq asks for a verified personal bunq account first, and its Free plan is for an eenmanszaak only. GoDutch needs no personal account, and its Free plan is open to a BV and a VOF too.",
-      "evidence": [
-        {
-          "text": "bunq Free is for an eenmanszaak only: its homepage says \"Begin gratis als eenmanszaak\". A BV or VOF pays from €7.99 a month.",
-          "source": "Tracker: bunq business homepage",
-          "check": {
-            "in": "bunq|homepage",
-            "contains": "Begin gratis als eenmanszaak"
-          }
-        },
-        {
-          "text": "A bunq business account needs a verified personal bunq account first.",
-          "source": "bunq FAQ, read 9 Dec (Feature comparison: Personal account in same app)"
-        },
-        {
-          "text": "bunq support is 24/7 in-app chat; its only phone number is automated (to block a card or freeze an account). Paid plans also get an in-app emergency call.",
-          "source": "Tracker: bunq contact page (bunq.com/nl-nl/contact)",
-          "check": {
-            "in": "bunq|support",
-            "contains": "voor 24/7 chat"
-          }
-        }
-      ],
-      "path1": "overstappen",
-      "path2": "",
-      "keywords": [
-        "bunq zakelijk",
-        "bunq zakelijke rekening",
-        "bunq business",
-        "bunq zakelijk kosten",
-        "bunq zakelijk alternatief",
-        "bunq zakelijke rekening bv",
-        "bunq zakelijk zonder privérekening"
-      ],
-      "negatives": [
-        "crypto",
-        "beleggen",
-        "aandelen",
-        "sparen",
-        "reizen",
-        "kind"
-      ],
-      "headlines": [
-        {
-          "text": "Geen privérekening nodig",
-          "en": "No personal account needed",
-          "pin": 1
-        },
-        {
-          "text": "Gratis plan, ook voor je BV",
-          "en": "Free plan, also for your BV",
-          "pin": 1
-        },
-        {
-          "text": "Direct een zakelijke rekening",
-          "en": "A business account straight away"
-        },
-        {
-          "text": "Tot 1% cashback op je kaart",
-          "en": "Up to 1% cashback on your card"
-        }
-      ],
-      "descriptions": [
-        {
-          "text": "Geen privérekening vooraf nodig. Het gratis plan is er ook voor je BV of VOF.",
-          "en": "No personal account needed first. The free plan is also there for your BV or VOF."
-        },
-        {
-          "text": "Open direct je zakelijke rekening, online. Tot 1% cashback op je kaartbetalingen.",
-          "en": "Open your business account directly, online. Up to 1% cashback on your card payments."
-        }
-      ],
-      "reviewed": "2026-12-10",
-      "named": {
-        "headlines": [
-          {
-            "text": "bunq vraagt een privérekening",
-            "en": "bunq asks for a personal account"
-          },
-          {
-            "text": "bunq Free: alleen eenmanszaak",
-            "en": "bunq Free: eenmanszaak only"
-          }
-        ],
-        "descriptions": [
-          {
-            "text": "bunq vraagt eerst een privérekening en Free is alleen voor een eenmanszaak. Bij ons niet.",
-            "en": "bunq asks for a personal account first and Free is for an eenmanszaak only. Not here."
-          }
-        ]
-      },
-      "ads": [
-        {
-          "label": "A3",
-          "kind": "named",
-          "headlines": [
-            {
-              "text": "GoDutch €0 p/m, bunq €7,99",
-              "en": "GoDutch €0 a month, bunq €7.99"
-            },
-            {
-              "text": "Geen privérekening nodig",
-              "en": "No personal account needed"
-            },
-            {
-              "text": "Voor je BV of VOF",
-              "en": "For your BV or VOF"
-            }
-          ],
-          "descriptions": [
-            {
-              "text": "bunq vraagt eerst een privérekening en Free is alleen voor een eenmanszaak. Bij ons niet.",
-              "en": "bunq asks for a personal account first and Free is for an eenmanszaak only. Not here."
-            },
-            {
-              "text": "Open direct je zakelijke rekening, online. Tot 1% cashback op je kaartbetalingen.",
-              "en": "Open your business account directly, online. Up to 1% cashback on your card payments."
-            }
-          ],
-          "note": "bunq's €7.99 applies to a BV or VOF; bunq Free is €0 for an eenmanszaak. The third headline keeps the comparison true, and stays because all three headlines are pinned."
-        },
-        {
-          "label": "B1",
-          "kind": "difference",
-          "headlines": [
-            {
-              "text": "Geen privérekening nodig",
-              "en": "No personal account needed"
-            },
-            {
-              "text": "Gratis plan, ook voor je BV",
-              "en": "Free plan, for your BV too"
-            },
-            {
-              "text": "IBAN in 1 werkdag",
-              "en": "IBAN in 1 working day"
-            }
-          ],
-          "descriptions": [
-            {
-              "text": "Geen privérekening vooraf nodig. Het gratis plan is er ook voor je BV of VOF.",
-              "en": "No personal account needed first. The free plan is also there for your BV or VOF."
-            },
-            {
-              "text": "Open direct je zakelijke rekening, online. Tot 1% cashback op je kaartbetalingen.",
-              "en": "Open your business account directly, online. Up to 1% cashback on your card payments."
-            }
-          ],
-          "note": "'IBAN in 1 werkdag' is a firm promise (no 'doorgaans'). Confirm in week 1 what share of accounts open within a working day."
-        }
-      ],
-      "ideas": [
-        {
-          "kind": "named",
-          "text": "Eerst een bunq privérekening? | Geen privérekening nodig | Alleen een zakelijke rekening",
-          "en": "A personal bunq account first? | No personal account needed | Just a business account"
-        },
-        {
-          "kind": "named",
-          "text": "Je BV gratis? Niet bij bunq | Je BV gratis bij GoDutch | Gratis voor elke rechtsvorm",
-          "en": "Your BV free? Not at bunq | Your BV free at GoDutch | Free for every legal form"
-        },
-        {
-          "kind": "named",
-          "text": "Bij bunq chat je, hier bel je | Bellen met een mens, 24/7 | Geen privérekening nodig",
-          "en": "At bunq you chat, here you call | Call a real person, 24/7 | No personal account needed",
-          "note": "Tracked: bunq.com/nl-nl/contact. Paid bunq plans get an in-app emergency call."
-        },
-        {
-          "kind": "difference",
-          "text": "BV of VOF? Gewoon gratis | Gratis voor elke rechtsvorm | Geen privérekening nodig",
-          "en": "BV or VOF? Simply free | Free for every legal form | No personal account needed"
-        },
-        {
-          "kind": "difference",
-          "text": "Gewoon zakelijk, los van privé | Geen privé-app nodig | Elke rechtsvorm, elk plan",
-          "en": "Just business, separate from personal | No personal app needed | Every legal form, every plan"
-        }
-      ]
-    },
-    {
       "id": "qonto",
       "competitor": "Qonto",
       "name": "Qonto: geen introprijs, wel cashback",
@@ -1306,157 +1457,6 @@
           "kind": "difference",
           "text": "Bellen kan gewoon, 24/7 | Btw apart, op een eigen IBAN | Zakelijk bankieren vanaf €0",
           "en": "You can just call, 24/7 | VAT set aside, on its own IBAN | Business banking from €0"
-        }
-      ]
-    },
-    {
-      "id": "finom",
-      "competitor": "Finom",
-      "name": "Finom: bellen met een mens",
-      "name_en": "Finom: a person on the phone",
-      "beat": "Finom's support is chat and email only, with replies taking up to a working day on cheaper plans. GoDutch answers the phone 24/7. (Cards are not a GoDutch advantage here: Finom's free Solo plan includes a virtual card, and a physical Prime card costs €14.99 extra.)",
-      "evidence": [
-        {
-          "text": "Finom Solo (€0) includes 1 free virtual Visa card; a physical Prime card costs €14.99 extra. Basic (€17 a month, annual billing) includes 1 physical card. So the ads don't claim a cheaper card.",
-          "source": "Finom pricing page (finom.co/nl-nl/pricing, Freelancers tab), read by hand 10 Dec. The tracker reads Finom via Bank.nl, which lists no card on Solo."
-        },
-        {
-          "text": "Finom's support is by chat and email only; reply times depend on the plan (3 minutes to 1 working day).",
-          "source": "Feature comparison: 24/7 support"
-        },
-        {
-          "text": "Recent 1–2★ App Store reviews of Finom are about blocked accounts and support that can't be reached. Context only: not used in the ad text.",
-          "source": "Tracker: Reviews and ratings"
-        }
-      ],
-      "path1": "overstappen",
-      "path2": "",
-      "keywords": [
-        "finom zakelijke rekening",
-        "finom bank",
-        "finom kosten",
-        "finom alternatief",
-        "finom ervaringen"
-      ],
-      "negatives": [
-        "krediet",
-        "lening",
-        "creditcard",
-        "beleggen"
-      ],
-      "headlines": [
-        {
-          "text": "Bellen kan gewoon, 24/7",
-          "en": "You can simply call, 24/7",
-          "pin": 1
-        },
-        {
-          "text": "Geen ticket, wel een mens",
-          "en": "No ticket, a real person",
-          "pin": 1
-        },
-        {
-          "text": "Stap over naar GoDutch",
-          "en": "Switch to GoDutch"
-        }
-      ],
-      "descriptions": [
-        {
-          "text": "Bij GoDutch bel je 24/7 met een echt mens. Geen tickets, geen bot, geen wachtrij.",
-          "en": "At GoDutch you call a real person 24/7. No tickets, no bot, no queue."
-        },
-        {
-          "text": "Begin gratis met €0 per maand. Je opent je zakelijke rekening gewoon online.",
-          "en": "Start free at €0 a month. You simply open your business account online."
-        }
-      ],
-      "reviewed": "2026-12-10",
-      "named": {
-        "headlines": [
-          {
-            "text": "Finom: chat. GoDutch: bellen",
-            "en": "Finom: chat. GoDutch: call"
-          },
-          {
-            "text": "Kaart €17 bij Finom, hier €12",
-            "en": "Card €17 at Finom, €12 here"
-          }
-        ],
-        "descriptions": [
-          {
-            "text": "Bij Finom kun je alleen chatten of mailen. Bij GoDutch bel je 24/7 met een echt mens.",
-            "en": "At Finom you can only chat or email. At GoDutch you call a real person 24/7."
-          }
-        ]
-      },
-      "ads": [
-        {
-          "label": "A4",
-          "kind": "named",
-          "headlines": [
-            {
-              "text": "Overstappen van Finom?",
-              "en": "Switching from Finom?"
-            },
-            {
-              "text": "Bel ons gewoon, 24/7",
-              "en": "Just call us, 24/7"
-            },
-            {
-              "text": "Een echt mens aan de lijn",
-              "en": "A real person on the phone"
-            }
-          ],
-          "descriptions": [
-            {
-              "text": "Bij Finom kun je alleen chatten of mailen. Bij GoDutch bel je 24/7 met een echt mens.",
-              "en": "At Finom you can only chat or email. At GoDutch you call a real person 24/7."
-            },
-            {
-              "text": "Begin gratis met €0 per maand. Je opent je zakelijke rekening gewoon online.",
-              "en": "Start free at €0 a month. You simply open your business account online."
-            }
-          ]
-        },
-        {
-          "label": "B9",
-          "kind": "difference",
-          "headlines": [
-            {
-              "text": "Geen formulier, gewoon bellen",
-              "en": "No form, just call"
-            },
-            {
-              "text": "Bankieren met echte mensen",
-              "en": "Banking with real people"
-            },
-            {
-              "text": "Zakelijke rekening vanaf €0",
-              "en": "Business account from €0"
-            }
-          ],
-          "descriptions": [
-            {
-              "text": "Bij GoDutch bel je 24/7 met een echt mens. Geen tickets, geen bot, geen wachtrij.",
-              "en": "At GoDutch you call a real person 24/7. No tickets, no bot, no queue."
-            },
-            {
-              "text": "Begin gratis met €0 per maand. Je opent je zakelijke rekening gewoon online.",
-              "en": "Start free at €0 a month. You simply open your business account online."
-            }
-          ]
-        }
-      ],
-      "ideas": [
-        {
-          "kind": "named",
-          "text": "Finom: chat. GoDutch: bellen | Je kunt ons 24/7 bellen | Geen ticket, wel een mens",
-          "en": "Finom: chat. GoDutch: call | You can call us 24/7 | No ticket, a real person"
-        },
-        {
-          "kind": "difference",
-          "text": "Zondagavond een vraag? | Er neemt altijd iemand op | Zakelijke rekening vanaf €0",
-          "en": "A question on Sunday evening? | Someone always picks up | Business account from €0"
         }
       ]
     }
