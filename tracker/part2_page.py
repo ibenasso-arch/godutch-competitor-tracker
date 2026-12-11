@@ -2,6 +2,7 @@
     docs/part2/index.html             overview, one card per idea (text in docs/part2/overview.json)
     docs/part2/website/index.html     the website plan (text in docs/part2/website/plan.md)
     docs/part2/email-flow/index.html  the email flow plan (text in docs/part2/email-flow/plan.md)
+    docs/part2/switcher-ads/index.html  the switcher ads (docs/part2/ads/, a page of its own) shown inside the dashboard
 
 The text is drawn in the browser, like the ads page: edit overview.json or a plan.md (on GitHub or locally) and the
 page changes after the next GitHub Pages deploy, with no tracker run. plan.md is plain Markdown: # title, ## section
@@ -166,6 +167,35 @@ loadText("plan.md").then(md => {
 """
 
 
+ADS_CSS = """
+.adframe{display:block;width:100%;border:0;min-height:480px;background:transparent}
+"""
+
+# Shows docs/part2/ads/ (its own page, with its own code) inside the dashboard: same origin, so the frame is sized to
+# its content, its back link is hidden and its colours match the dashboard. ?lang=en is passed on to it.
+ADS_JS = """
+const fr = document.getElementById("adframe");
+if (new URLSearchParams(location.search).get("lang") === "en")
+  document.querySelectorAll(".nsub a").forEach(a => a.classList.toggle("active", a.getAttribute("href").endsWith("switcher-ads/?lang=en")));
+const FRAME_CSS = `:root{--blue:#064EE3;--ink:#2A2924;--muted:#72716C;--line:#ECEAE6;--bg:#F4F3F0}
+body{background:transparent}.wrap{max-width:none;padding:22px 0 40px}.crumb{display:none}`;
+fr.addEventListener("load", () => {
+  let d; try { d = fr.contentDocument; } catch (e) { return; }
+  if (!d || !d.body) return;
+  const st = d.createElement("style"); st.textContent = FRAME_CSS; d.head.appendChild(st);
+  const fit = () => { fr.style.height = Math.ceil(d.body.getBoundingClientRect().height) + "px"; };
+  new ResizeObserver(fit).observe(d.body); fit();
+  d.addEventListener("click", e => {   // in-page links (#knab ...) scroll the dashboard, since the frame itself doesn't scroll
+    const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    const t = d.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); if (!t) return;
+    e.preventDefault();
+    window.scrollTo({top: fr.getBoundingClientRect().top + scrollY + t.getBoundingClientRect().top - 12, behavior: "smooth"});
+  });
+});
+fr.src = "../ads/" + location.search;
+"""
+
+
 def L(en, nl):
     return f"<span class='en'>{en}</span><span class='nl'>{nl}</span>"
 
@@ -222,6 +252,12 @@ def render_doc(path):
     return page(path, "Part 2", foot, body, DOC_CSS, DOC_JS)
 
 
+def render_ads():
+    body = '<iframe id="adframe" class="adframe" title="Competitor switching ads"></iframe>'
+    foot = edit_foot("part2/ads/ads.json", "The ads are in docs/part2/ads/ads.json.", "De advertenties staan in docs/part2/ads/ads.json.")
+    return page("part2/switcher-ads/", "Switcher ads", foot, body, ADS_CSS, ADS_JS)
+
+
 def build():
     out = DOCS / "part2" / "index.html"
     out.write_text(render_overview())
@@ -231,6 +267,10 @@ def build():
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(render_doc(path))
         written.append(out)
+    out = DOCS / "part2" / "switcher-ads" / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(render_ads())
+    written.append(out)
     return written
 
 

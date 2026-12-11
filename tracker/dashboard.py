@@ -141,7 +141,7 @@ CSS = """
 body.l-en .nl,body.l-nl .en{display:none!important}
 a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 .app{display:flex;min-height:100vh}
-.side{width:236px;flex-shrink:0;background:#fff;border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.side{width:236px;flex-shrink:0;background:#fff;border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
 .brand{display:flex;align-items:center;gap:10px;padding:0 8px 18px;border-bottom:1px solid var(--line);margin-bottom:14px}
 .logo{font-weight:800;color:var(--blue);font-size:22px;letter-spacing:-.04em;line-height:.8}
 .logo small{display:block;font-size:22px}
@@ -210,7 +210,10 @@ ul.clean{margin:0;padding-left:16px}ul.clean li{margin:2px 0}
 """
 
 JS = """
-function navToggle(b){const g=b.closest('.ngrp');g.classList.toggle('open');b.setAttribute('aria-expanded',g.classList.contains('open'))}
+function navToggle(b){const g=b.closest('.ngrp');g.classList.toggle('open');const o=g.classList.contains('open');b.setAttribute('aria-expanded',o);try{localStorage.setItem('gd-p2',o?'1':'0')}catch(e){}}
+(function(){let s=null;try{s=localStorage.getItem('gd-p2')}catch(e){}
+document.querySelectorAll('.ngrp').forEach(g=>{const o=g.querySelector('a.active')?true:(s===null?g.classList.contains('open'):s==='1');
+g.classList.toggle('open',o);const b=g.querySelector('.ntog');if(b)b.setAttribute('aria-expanded',o)})})();
 function setLang(l){document.body.classList.remove('l-en','l-nl');document.body.classList.add('l-'+l);
 document.documentElement.lang=l;try{localStorage.setItem('gd-lang',l)}catch(e){}
 document.getElementById('q').placeholder=l==='nl'?'Zoek concurrent, aanbod, wijziging…':'Search competitor, offer, change…';}
@@ -236,8 +239,8 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='f'){
 PART2_NAV = [("cards", ("Part 2: overview", "Deel 2: overzicht"), "part2/"),
              ("globe", ("Website plan", "Websiteplan"), "part2/website/"),
              ("mail", ("Email flow", "E-mailflow"), "part2/email-flow/"),
-             ("bolt", ("Switcher ads", "Overstapadvertenties"), "part2/ads/"),
-             ("bolt", ("Switcher ads (English)", "Overstapadvertenties (Engels)"), "part2/ads/?lang=en")]
+             ("bolt", ("Switcher ads", "Overstapadvertenties"), "part2/switcher-ads/"),
+             ("bolt", ("Switcher ads (English)", "Overstapadvertenties (Engels)"), "part2/switcher-ads/?lang=en")]
 
 
 # Simple line icons (inline SVG, 24x24 grid, drawn with the current text colour)

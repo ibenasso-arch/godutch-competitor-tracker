@@ -53,7 +53,7 @@
         "Test: 4 weeks from 4 Jan 2027 at €120 a day (about €3,400). Watch cost per opened account; guardrail: 30-day activation"
       ],
       "audience": "People searching for a competitor's business account, or how to leave it",
-      "link": "ads/?lang=en",
+      "link": "switcher-ads/?lang=en",
       "link_label": "Open the ads"
     }
   ]
