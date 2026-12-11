@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-10T20:25:49+00:00",
+ "run_at": "2026-12-11T03:16:28+00:00",
  "results": {
   "GoDutch|pricing": {
    "status": "OK",
@@ -66,7 +66,7 @@
      "How does cashback work?",
      "Freelancer account"
     ],
-    "text_hash": "8e4628a6fabc",
+    "text_hash": "3ac8c01218c7",
     "chars": 15283
    },
    "competitor": "GoDutch",
@@ -335,9 +335,16 @@
    "data": {
     "app_name": "bunq",
     "rating": 4.39,
-    "rating_count": 38198,
+    "rating_count": 38219,
     "version": "32.10.0",
     "reviews": [
+     {
+      "id": "14891124722",
+      "rating": 1,
+      "date": "2026-12-09",
+      "title": "Hebberig",
+      "text": "Ik ben overgestapt naar deze bank omdat ik veel goede verhalen heb gehoord. En eerst was het dat ook. Totdat je, je geld op je spaarrekening zeg en je er geld moet afhalen (want ja het is jouw geld toch?) en ze je vertellen dat je al 2 keer geld er af hebt gehaald deze maand en dat je dus maar je rente terug moet betalen om er wat geld af te halen. Ik snap niet  dat ze MIJN geld behandeld alsof ik van HUN leen. En als ik naar de klantenservice ga krijg ik een persoon die gelijk de chat sluit. Of een AI bot die alleen maar zegt “ja het is nog steeds jouw geld en je kan er altijd bij, gebruik het geld van je normale rekening en aan het einde van de maand kan je weer geld opnemen. Ja leuk maar ik neem toch met een reden geld op… dan heb ik niet genoeg op mijn normale rekening. Kort om ik raad het af er zijn andere rekeningen die hoge rente bieden."
+     },
      {
       "id": "14887953049",
       "rating": 5,
@@ -1213,8 +1220,8 @@
      "Rente & tarieven",
      "Welkom op knab.nl!"
     ],
-    "text_hash": "80517e160a9d",
-    "chars": 5202,
+    "text_hash": "451422e1d913",
+    "chars": 5497,
     "watched": [
      "Chat met een Service Expert op maandag t/m zaterdag van 9.00 tot 17.00",
      "Bel met een Service Expert op maandag t/m vrijdag van 9.00 tot 15.00"
@@ -1348,7 +1355,7 @@
    "data": {
     "app_name": "Qonto: Zakelijke Financiën app",
     "rating": 4.41,
-    "rating_count": 224,
+    "rating_count": 225,
     "version": "20261209.1",
     "reviews": [
      {
@@ -1634,7 +1641,7 @@
    "data": {
     "app_name": "Revolut Business",
     "rating": 4.88,
-    "rating_count": 5333,
+    "rating_count": 5336,
     "version": "6.20.1",
     "reviews": [
      {
@@ -2239,9 +2246,16 @@
    "data": {
     "app_name": "Rabobank",
     "rating": 4.54,
-    "rating_count": 843987,
+    "rating_count": 844078,
     "version": "8.3.0",
     "reviews": [
+     {
+      "id": "14891892204",
+      "rating": 5,
+      "date": "2026-12-09",
+      "title": "Rabobank",
+      "text": "Je kan alles makkelijk zien en het werkt echt super fijn! Only love🫶🏻"
+     },
      {
       "id": "14888527614",
       "rating": 5,
@@ -2879,9 +2893,51 @@
    "data": {
     "app_name": "ING Nederland",
     "rating": 4.6,
-    "rating_count": 744532,
+    "rating_count": 744735,
     "version": "2026.24.2",
     "reviews": [
+     {
+      "id": "14892237373",
+      "rating": 1,
+      "date": "2026-12-09",
+      "title": "Slechte update.",
+      "text": "Heel irritant om iedere keer als je de app opent als grootste te zien welk pakket je hebt. Dat is de minst interessant informatie over je bankrekening en toont ing het grootst. Willen ze hier meer geld aan verdienen? Kijk eens naar het design van de Rabo app zou ik zeggen, werkt beter."
+     },
+     {
+      "id": "14891627035",
+      "rating": 4,
+      "date": "2026-12-09",
+      "title": "Alles snel geregeld En betrouwbaar",
+      "text": "Zeer tevreden over de IGN al ruim 60 jaar"
+     },
+     {
+      "id": "14891565018",
+      "rating": 2,
+      "date": "2026-12-09",
+      "title": "Informeren bij storingen",
+      "text": "Als er iets niet werkt in de app zoals nu Apple Pay toevoegen is het fijn als je je klanten hiervan op de hoogte brengt. Zodat ik niet mijn tijd aan het verdoen ben om het werkend te krijgen. Nadat het eindelijk gelukt was om een medewerker te spreken blijkt het probleem gewoon bekend te zijn. Ik vind het ontzettend klantontvriendelijk om bewust problemen te verzwijgen ipv het op een status en storingen pagina te vermelden."
+     },
+     {
+      "id": "14891288282",
+      "rating": 1,
+      "date": "2026-12-09",
+      "title": "Dat je na bijna 40 jaar zo behandeld wordt als klant…",
+      "text": "Als oud ING medewerker en ING klant gedurende bijna 40 jaar vind ik het echt stuitend hoe de duimschroeven worden aangedraaid met betrekking tot onze hypotheek terwijl mijn vrouw en ik als ING hypotheekverstrekkers weten dat onderpand, vermogen en inkomen meer dan genoeg zijn. Als klap op de vuurpijl werd aangeboden dat ING nog € 800 huurinkomsten mee zou nemen maar in de nieuwe berekening moesten we opeens nog meer versneld aflossen. Dit verhaal krijgt wel een staartje. Ik ben benieuwd naar de mening van andere ING klanten over dit onderwerp. En om het nog erger te maken: ING weigert de reden voor haar beslissing schriftelijk aan ons kenbaar te maken."
+     },
+     {
+      "id": "14891100096",
+      "rating": 1,
+      "date": "2026-12-09",
+      "title": "Nieuwe versie",
+      "text": "Als iets prima werkt, blijf er dan af. Vreselijke layout met nieuwe bold letters, overzicht is er op achteruit gegaan"
+     },
+     {
+      "id": "14890593208",
+      "rating": 1,
+      "date": "2026-12-09",
+      "title": "Tijd voor een eerlijke rating!",
+      "text": "De hoge rating van deze app is naar mijn mening grotendeels gebaseerd op de positieve ratings van vóór 2021.\n\nDe ING-app was voorheen geweldig, maar is sinds 2021 hard aan het aftakelen. En ze weten dit bij ING, want er wordt door ons, de gebruikers, veelvuldig over geklaagd.\n\nKijk ook eens even op de website van de Consumentenbond; daar staat ING voor het tweede jaar op rij helemaal onderaan wat betreft klanttevredenheid!\n\nING kan bij een nieuwe update in de App Store een ratingreset uitvoeren, waardoor de rating een eerlijker beeld kan geven van de huidige kwaliteit van de app.\n\nJe kunt er bij deze reviews ook voor kiezen om de meest recente reviews te lezen. Je ziet dan keer op keer dezelfde klachten voorbijkomen.\n\nIn plaats van naar zijn klanten te luisteren, drukt ING de ongewenste veranderingen gewoon door.\n\nMijn advies aan de lezers hier: neem contact op met Apple Support via getsupport.apple.com en meld dat de huidige rating van de ING-app naar jouw mening een misleidend beeld geeft van de huidige gebruikerservaring. Verzoek Apple om dit te onderzoeken en vraag ING om een ratingreset uit te voeren.\n\nHeb je in het verleden een positieve review achtergelaten? Pas deze dan aan als je inmiddels niet meer tevreden bent."
+     },
      {
       "id": "14888448974",
       "rating": 1,
@@ -3313,12 +3369,89 @@
    "status": "OK",
    "data": {
     "total": "~200",
-    "read": 38,
-    "business": 34,
+    "read": 40,
+    "business": 33,
     "ads": [
      {
-      "headline": "GoDutch: rekening - Open gratis zakelijke rekening",
-      "text": "GoDutch: rekening - Open gratis zakelijke rekening €150 Borus Hoe open ik eon Rekening voor ek bedrijf",
+      "headline": "Open je rekening krijg €150 - 24/7 support door echte mensen",
+      "text": "Open je rekening krijg €150 - 24/7 support door echte mensen Sluit je aan bij 27.500+ ondernemers en ontvang €150 bonus op je zakelijke rekening. Andere banken: voorwaarden voor max €100. GoDutch: €150 bonus...",
+      "search": true,
+      "id": "CR11248216338281267201",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR11248216338281267201?region=NL"
+     },
+     {
+      "headline": "Gratis zakelijke rekening",
+      "text": "Gratis zakelijke rekening GoDutch: open je rekening en ontvang IBAN kaart binnen 3 uur",
+      "search": true,
+      "id": "CR03619059505125392385",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR03619059505125392385?region=NL"
+     },
+     {
+      "headline": "GoDutch: Zakelijke Rekening - Cashback tot 1% op betalingen",
+      "text": "GoDutch: Zakelijke Rekening - Cashback tot 1% op betalingen en VOF af Fer Ontvang 4.37% Rendement €150 Bonus voor je Met ons bespaar tid geld",
+      "search": true,
+      "id": "CR16229131555455369217",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR16229131555455369217?region=NL"
+     },
+     {
+      "headline": "GoDutch: Zakelijke rekening - Rekening binnen 3 min geregeld",
+      "text": "GoDutch: Zakelijke rekening - Rekening binnen 3 min geregeld Koppel direct aan je boekhouding, bespaar uren werk en ontvang tot 1% cashback. GoDutch: de snelste en meest fiexibele manier om je zakelijke betalingen te regelen. Hoe open ik een rekening?, +2",
+      "search": true,
+      "id": "CR09129116582952304641",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR09129116582952304641?region=NL"
+     },
+     {
+      "headline": "#1 Rekening voor bedrijven",
+      "text": "#1 Rekening voor bedrijven Een Zakelijke Rekening voor elk type bedrijf. Open je zakelijke rekening vandaag.",
+      "search": true,
+      "id": "CR17539855930953302017",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR17539855930953302017?region=NL"
+     },
+     {
+      "headline": "#1 Rekening voor bedrijven",
+      "text": "#1 Rekening voor bedrijven Een Zakelijke Rekening voor elk type bedrijf. Open je zakelijke rekening vandaag.",
+      "search": true,
+      "id": "CR05395597170051121153",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR05395597170051121153?region=NL"
+     },
+     {
+      "headline": "€150 op je zakelijke rekening - Zakelijke...",
+      "text": "€150 op je zakelijke rekening - Zakelijke... Andere banken: voorwaarden voor max €150 bonus. De keuze is simpel.",
+      "search": true,
+      "id": "CR10189440929119600641",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR10189440929119600641?region=NL"
+     },
+     {
+      "headline": "GoDutch: Zakelijke rekening - Het alternatief voor N26",
+      "text": "GoDutch: Zakelijke rekening - Het alternatief voor N26 GoDutch: de snelste en meest flexibele manier om je zakelijke betalingen te regelen. Koppel zakelijke...",
+      "search": true,
+      "id": "CR07487793353317154817",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR07487793353317154817?region=NL"
+     },
+     {
+      "headline": "Geen gedoe, wel groei Zakelijke rekening aanvraag klaar in een paar minuten",
+      "text": "Geen gedoe, wel groei Zakelijke rekening aanvraag klaar in een paar minuten. Account binnen 5 min live.",
+      "search": false,
+      "id": "CR07889020161498284033",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR07889020161498284033?region=NL"
+     },
+     {
+      "headline": "€150 op je zakelijke rekening",
+      "text": "www.godutch.com/ €150 op je zakelijke rekening Sluit je aan bij 27.500+ ondernemers en ontvang €150 bonus op je zakelijke rekening.",
+      "search": true,
+      "id": "CR13643391918472691713",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR13643391918472691713?region=NL"
+     },
+     {
+      "headline": "4,37% rendement op USD. Zakelijke Rekening Klaar in 1 dag.",
+      "text": "Rendement Laat je inleg groeien met 4,37% rendement op USD. Zakelijke Rekening Klaar in 1 dag.",
+      "search": true,
+      "id": "CR01236425057639596033",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR01236425057639596033?region=NL"
+     },
+     {
+      "headline": "GoDutch: rekening - Open gratis rekening",
+      "text": "GoDutch: rekening - Open gratis rekening €150 Borus Hoe open ik eon Rekening voor ek bedrijf",
       "search": true,
       "id": "CR15724187952865083393",
       "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR15724187952865083393?region=NL"
@@ -3334,8 +3467,36 @@
       "headline": "",
       "text": "GoDutch Holding B.V.",
       "search": false,
+      "id": "CR11202742049184940033",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR11202742049184940033?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "GoDutch Holding B.V.",
+      "search": false,
       "id": "CR05784616478586175489",
       "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR05784616478586175489?region=NL"
+     },
+     {
+      "headline": "Verwerk en betaal inkomende facturen automatisch met Al. Geen",
+      "text": "GoDutch: Zakelijke rekening Verwerk en betaal inkomende facturen automatisch met Al. Geen handmatig werk meer. Veiligheid is prioriteit:",
+      "search": true,
+      "id": "CR18414609789825843201",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR18414609789825843201?region=NL"
+     },
+     {
+      "headline": "GoDutch: Zakelijke rekening",
+      "text": "www.godutch.com/ GoDutch: Zakelijke rekening GoDutch: de snelste en meest flexibele manier om je zakelijke betalingen te regelen.",
+      "search": true,
+      "id": "CR04537374605941145601",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR04537374605941145601?region=NL"
+     },
+     {
+      "headline": "GoDutch Zakelijke Rekening - Cashback tot 1% op betalingen",
+      "text": "GoDutch Zakelijke Rekening - Cashback tot 1% op betalingen Voor rechtsvorm: ZZP, BV, VOF of Sret geopand, mal an supp GoDutch €150 Bonus GoDutch Betaalkaarten Betaalkaarten voor je team Ontvang 4,37% Rendement",
+      "search": true,
+      "id": "CR10751388815131148289",
+      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR10751388815131148289?region=NL"
      },
      {
       "headline": "Rekening binnen 3 min geregeld",
@@ -3350,111 +3511,6 @@
       "search": false,
       "id": "CR01331253434409549825",
       "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR01331253434409549825?region=NL"
-     },
-     {
-      "headline": "Gratis zakelijke rekening",
-      "text": "Gratis zakelijke rekening GoDutch: open je rekening en ontvang IBAN kaart binnen 3 uur",
-      "search": true,
-      "id": "CR08768670592325910529",
-      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR08768670592325910529?region=NL"
-     },
-     {
-      "headline": "Rekening binnen 3 min geregeld",
-      "text": "Rekening binnen 3 min geregeld. Open je zakelijke rekening bij GoDutch. Al meer dan 26.000 ondernemers ginge… GoDutch Holding B.V.",
-      "search": false,
-      "id": "CR13281061957621776385",
-      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR13281061957621776385?region=NL"
-     },
-     {
-      "headline": "GoDutch: Zakelijke kaarten - Rekening binnen 3 min geregeld",
-      "text": "GoDutch GoDutch: Zakelijke kaarten - Rekening binnen 3 min geregeld GoDutch: de snelste an meest fiexibele manier om je zakelijke betalingen te regelen. Andere banken hebben chatbots. Wij hebben echte mensen die jouw problemen oplossen, Binnen 1 dag een NL IBAN, Hoe snel heb ik een IBAN? GoDutch €150 Bonus Download de app Installeren",
-      "search": true,
-      "id": "CR08797732952390762497",
-      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR08797732952390762497?region=NL"
-     },
-     {
-      "headline": "",
-      "text": "Slimme factuurbetalingen Alles wat je nodig hebt om je financiën als ondernemer slim te regelen.",
-      "search": false,
-      "id": "CR04142446324349927425",
-      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR04142446324349927425?region=NL"
-     },
-     {
-      "headline": "",
-      "text": "Direct een zakelijke rekening GoDutch Holding B.V.",
-      "search": false,
-      "id": "CR10081428145212227585",
-      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR10081428145212227585?region=NL"
-     },
-     {
-      "headline": "Facturen automatisch betalen, 5x sneller",
-      "text": "Facturen automatisch betalen, 5x sneller. GoDutch: de snelste en meest flexibele manier om je zakelijke... GoDutch Holding B.V.",
-      "search": false,
-      "id": "CR17247537467490304001",
-      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR17247537467490304001?region=NL"
-     },
-     {
-      "headline": "Slimme factuurbetalingen - Boekhoudkoppeling Inbegrepen",
-      "text": "Slimme factuurbetalingen - Boekhoudkoppeling Inbegrepen Met GoDutch je geld is tot €100.000 gedekt via het depositogarantiestelsel. Krijg 1% cashback op elke betaling die je... GoDutch €150 Bonus Boekhouding Integraties Prijzen",
-      "search": true,
-      "id": "CR06755939284085112833",
-      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR06755939284085112833?region=NL"
-     },
-     {
-      "headline": "GoDutch: Zakelijke rekening - Klaar",
-      "text": "GoDutch: Zakelijke rekening - Klaar met N26? Stap nu over GoDutch: de snelste en meest flexibele manier om je zakelijke betalingen te regelen. Hoe open ik een rekening? +3 v",
-      "search": true,
-      "id": "CR06468911043509747713",
-      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR06468911043509747713?region=NL"
-     },
-     {
-      "headline": "GoDutch: fast transparent",
-      "text": "GoDutch: fast transparent. More than 20,000 businesses use GoDutch GoDutch Holding B.V.",
-      "search": false,
-      "id": "CR15729357512941502465",
-      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR15729357512941502465?region=NL"
-     },
-     {
-      "headline": "THIS | Al YOUR INVOICES Gratis zakelijke rekening",
-      "text": "THIS | Al YOUR INVOICES Gratis zakelijke rekening. GoDutch: open je rekening en ontvang IBAN kaart binnen 3 uur nf",
-      "search": false,
-      "id": "CR13190489713053532161",
-      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR13190489713053532161?region=NL"
-     },
-     {
-      "headline": "GoDutch: Zakelijke - Gratis zakelijke rekening",
-      "text": "GoDutch: Zakelijke - Gratis zakelijke rekening GeDuteh €150 Bonus Ontvang 4.37% Hoe snel heb ik een IBAN? Hoe open ik een rekening?",
-      "search": true,
-      "id": "CR07153453651384598529",
-      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR07153453651384598529?region=NL"
-     },
-     {
-      "headline": "",
-      "text": "le. Ontdek Al oplossingen. Al meer dan 25.000+ klanten regelen hun financiën slimmer met GoDutch. GoDutch Holding B.V.",
-      "search": false,
-      "id": "CR05012735023552397313",
-      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR05012735023552397313?region=NL"
-     },
-     {
-      "headline": "€150 op je zakelijke rekening",
-      "text": "www.godutch.com/ €150 op je zakelijke rekening Sluit je aan bij 27.500+ ondernemers en ontvang €150 bonus op je zakelijke rekening. GoDutch Holding B.V.",
-      "search": true,
-      "id": "CR14444762172284207105",
-      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR14444762172284207105?region=NL"
-     },
-     {
-      "headline": "€150 op je zakelijke rekening - Open grati...",
-      "text": "€150 op je zakelijke rekening - Open grati... Andere banken: voorwaarden voor max €150 bonus. De keuze is simpel. Sluit je aa",
-      "search": true,
-      "id": "CR06879198445979041793",
-      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR06879198445979041793?region=NL"
-     },
-     {
-      "headline": "Ontvang €150 bonus - Snel, vriendelijk én makkelijk",
-      "text": "GoDutch Ontvang €150 bonus - Snel, vriendelijk én makkelijk Sluit je aan bij 27.500+ ondernemers en ontvang €150 bonus op je zakelijke rekening. Waarom door hoepels... Prijzen Hoe stap ik over? Hoe snel heb ik ee Download de app Installeren",
-      "search": true,
-      "id": "CR15911469452051349505",
-      "url": "https://adstransparency.google.com/advertiser/AR05061430057084387329/creative/CR15911469452051349505?region=NL"
      }
     ],
     "seen": [
@@ -3500,7 +3556,8 @@
      "zakelijkerekeningvoorjebvbvrekeningin3mingeregeld",
      "openjerekeningkrijg€150247supportdoorechtemensen",
      "speciaalvoorzzperszzprekeningin3minklaar",
-     "krijg417%rendementperjaar"
+     "krijg417%rendementperjaar",
+     "verwerkenbetaalinkomendefacturenautomatischmetalgeen"
     ]
    },
    "competitor": "GoDutch",
@@ -3512,92 +3569,148 @@
    "status": "OK",
    "data": {
     "total": "~2K",
-    "read": 37,
-    "business": 12,
+    "read": 38,
+    "business": 21,
     "ads": [
      {
       "headline": "",
-      "text": "per jaar, uitbetaald bunq BV",
+      "text": "bunq BV",
       "search": false,
-      "id": "CR17600634184957689857",
-      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR17600634184957689857?region=NL"
-     },
-     {
-      "headline": "Meld 5 minuten je in aan Je geld beschermd tot €100K",
-      "text": "Meld 5 minuten je in aan Je geld beschermd tot €100K. Open je zakelijke rekening in 5 minuten en begin vandaag nog met ondernemen. bunq BV",
-      "search": false,
-      "id": "CR00039795663726182401",
-      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR00039795663726182401?region=NL"
-     },
-     {
-      "headline": "Zakelijke rekering in 5 min",
-      "text": "Zakelijke rekering in 5 min. door in Europa voor beheer en groei van bunq BV",
-      "search": false,
-      "id": "CR04688988222800265217",
-      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR04688988222800265217?region=NL"
-     },
-     {
-      "headline": "Een zakel Je geld beschermd tot €100K",
-      "text": "Een zakel Je geld beschermd tot €100K. Open je zakelijke rekening in 5 minuten en begin vandaag nog met ondernemen. bunq BV",
-      "search": false,
-      "id": "CR00546759722011721729",
-      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR00546759722011721729?region=NL"
-     },
-     {
-      "headline": "Een zakelijke bankrekening in 5 minuten Zakelijke in 5 min",
-      "text": "Een zakelijke bankrekening in 5 minuten Zakelijke in 5 min. Banker bj een rde Eur bank gemaakt voor bunq bunq BV",
-      "search": false,
-      "id": "CR04984308249927876609",
-      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR04984308249927876609?region=NL"
-     },
-     {
-      "headline": "Een Zakelijke Bankrekening in 5minuten Je geid reken begin vand, metondernemen",
-      "text": "Een Zakelijke Bankrekening in 5minuten Je geid reken begin vand, metondernemen. bunq BV",
-      "search": false,
-      "id": "CR05742845791328796673",
-      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR05742845791328796673?region=NL"
+      "id": "CR12659914398475747329",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR12659914398475747329?region=NL"
      },
      {
       "headline": "",
       "text": "bunq BV",
       "search": false,
-      "id": "CR15020071598474395649",
-      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR15020071598474395649?region=NL"
+      "id": "CR05868767635377750017",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR05868767635377750017?region=NL"
      },
      {
       "headline": "",
-      "text": "ronte. wekelijks uitbetaald bunq BV",
+      "text": "pep your freelance ances organized Know where eac euro goes",
       "search": false,
-      "id": "CR09794887778561949697",
-      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR09794887778561949697?region=NL"
+      "id": "CR07086238134756704257",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR07086238134756704257?region=NL"
      },
      {
       "headline": "",
       "text": "bunq BV",
       "search": false,
-      "id": "CR15750228167782039553",
-      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR15750228167782039553?region=NL"
+      "id": "CR17045106381700464641",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR17045106381700464641?region=NL"
+     },
+     {
+      "headline": "Je spaargeld groeit met bunq",
+      "text": "Je spaargeld groeit met bunq. Verdien 3,11% rente op je spaargeld, elke week uitbetaald zodat je geld blijft groeien. bunq BV",
+      "search": false,
+      "id": "CR17470384525702856705",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR17470384525702856705?region=NL"
+     },
+     {
+      "headline": "Europese bank Verdien elke week rente",
+      "text": "Europese bank Verdien elke week rente. Verdien 3,11% rente op je spaargeld, elke week uitbetaald zodat je geld blijft groeien. bunq BV",
+      "search": false,
+      "id": "CR16145200335349088257",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR16145200335349088257?region=NL"
      },
      {
       "headline": "",
-      "text": "bunq zi bunq BV",
+      "text": "bunq BV",
       "search": false,
-      "id": "CR16036293330660753409",
-      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR16036293330660753409?region=NL"
+      "id": "CR15315975053959495681",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR15315975053959495681?region=NL"
      },
      {
-      "headline": "Freelancers bankieren gratis",
-      "text": "Freelancers bankieren gratis. Gebruik money Pockets om belastingen, uitgaven en inkomsten te scheiden. bunq BV",
+      "headline": "",
+      "text": "bunq Met tot wel Spaar Spaar de van jekind viaje bunq BV",
       "search": false,
-      "id": "CR04102000608733560833",
-      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR04102000608733560833?region=NL"
+      "id": "CR15025492877994098689",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR15025492877994098689?region=NL"
      },
      {
-      "headline": "Business Account in 5 minutes",
-      "text": "Business Account in 5 minutes. Open your Business Account in 5 minutes and start operating today. bunq BV",
+      "headline": "Verdien elke week rente",
+      "text": "Verdien elke week rente. Verdien 3,11% rente op je spaargeld, elke week uitbetaald zodat je geld blijft groeien. bunq BV",
       "search": false,
-      "id": "CR03235488826461782017",
-      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR03235488826461782017?region=NL"
+      "id": "CR01310906112744095745",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR01310906112744095745?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "bunq BV",
+      "search": false,
+      "id": "CR00027380218943504385",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR00027380218943504385?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "Leer je kind sparen met tot wel rente ade tare bunq BV",
+      "search": false,
+      "id": "CR13063612290320826369",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR13063612290320826369?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "bunq BV",
+      "search": false,
+      "id": "CR15183118864952066049",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR15183118864952066049?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "bunq BV",
+      "search": false,
+      "id": "CR14752462150584762369",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR14752462150584762369?region=NL"
+     },
+     {
+      "headline": "Zakelijke Rekening - Geen papierwerk. 100% online",
+      "text": "Zakelijke Rekening - Geen papierwerk. 100% online voor spaarrekeningen",
+      "search": true,
+      "id": "CR17421084520257421313",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR17421084520257421313?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "Earn up to interest, paid weekly Interest paid every week Your savings earn every with protection under bunq BV",
+      "search": false,
+      "id": "CR15396724699731853313",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR15396724699731853313?region=NL"
+     },
+     {
+      "headline": "Geen bezoek aan een 100% online",
+      "text": "Geen bezoek aan een 100% online. bij een Europese bank. gemaakt bunq BV",
+      "search": false,
+      "id": "CR08855380828071395329",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR08855380828071395329?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "bunq BV",
+      "search": false,
+      "id": "CR12734005092592648193",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR12734005092592648193?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "bunq BV",
+      "search": false,
+      "id": "CR16697172764678684673",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR16697172764678684673?region=NL"
+     },
+     {
+      "headline": "Zakelijke rekening in 5 min",
+      "text": "Zakelijke rekening in 5 min. Ga direct aan de slag en boekhouding automatisch up-to-date. bunq BV",
+      "search": false,
+      "id": "CR03625998660447240193",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR03625998660447240193?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "bunq BV",
+      "search": false,
+      "id": "CR15518918512167878657",
+      "url": "https://adstransparency.google.com/advertiser/AR04148660231494172673/creative/CR15518918512167878657?region=NL"
      }
     ],
     "seen": [
@@ -3644,7 +3757,10 @@
      "verdientot311%rente",
      "travelwithpeaceofmind",
      "businessaccountin5minutes",
-     "oneappforeverytrip"
+     "oneappforeverytrip",
+     "europesebankverdienelkeweekrente",
+     "zakelijkerekeninggeenpapierwerk100%online",
+     "geenbezoekaaneen100%online"
     ]
    },
    "competitor": "bunq",
@@ -3656,9 +3772,37 @@
    "status": "OK",
    "data": {
     "total": "~200",
-    "read": 33,
-    "business": 25,
+    "read": 35,
+    "business": 10,
     "ads": [
+     {
+      "headline": "Bv: ontvang nu €250",
+      "text": "Bv: ontvang nu €250. Ontvang nu €250 en 6 maanden gratis bij een zakelijke rekening voor bv's. Knab N.V.",
+      "search": false,
+      "id": "CR14414570132741292033",
+      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR14414570132741292033?region=NL"
+     },
+     {
+      "headline": "Een zakelijke rekening die €250 en 6 mnd werkt voor gratis voor bv's je bv",
+      "text": "Een zakelijke rekening die €250 en 6 mnd werkt voor gratis voor bv's je bv. Da's knab. Ontvang nu € 250° Site bezoeken",
+      "search": false,
+      "id": "CR00123590235152973825",
+      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR00123590235152973825?region=NL"
+     },
+     {
+      "headline": "Zakelijke rekening aanvragen - Vraag binnen 5 minuten aan",
+      "text": "Knab Zakelijke rekening aanvragen - Vraag binnen 5 minuten aan Ervaar zelf waarom Knab dé bank voor zzp'ers is. Open jouw zakelijke rekening online. Zzp'er? Open nu je zakelijke rekening bij Knab en krijg 6 maanden gratis. Zakelijke rekening bv, Knab... +2 v Verkrijgbaar inde Installeren",
+      "search": true,
+      "id": "CR14489235768360304641",
+      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR14489235768360304641?region=NL"
+     },
+     {
+      "headline": "Pensioensparen bij Knab - Slim pensioen opbouwen",
+      "text": "Pensioensparen bij Knab - Slim pensioen opbouwen Slim sparen voor met van Bouw penscen 2p. Geen Hoe werkt pensioensparen Zzp pensioen opbouwen Nu 12 maanden grats Bereken je jaarruimte",
+      "search": true,
+      "id": "CR07977950251090706433",
+      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR07977950251090706433?region=NL"
+     },
      {
       "headline": "",
       "text": "€250 en 6 mnd gratis voor bv's Open een zakelijke voor en ontvang nu €250 en 6 maanden gratis. Da's",
@@ -3667,46 +3811,11 @@
       "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR14223145158345490433?region=NL"
      },
      {
-      "headline": "Een zakelijke rekening binnen 5 minuten",
-      "text": "Een zakelijke rekening binnen 5 minuten. Da’s Knab. Knab N.V.",
-      "search": false,
-      "id": "CR08052650718894489601",
-      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR08052650718894489601?region=NL"
-     },
-     {
-      "headline": "",
-      "text": "Open je bv-rekening binnen 5 minuten",
+      "headline": "Open je bv-rekening binnen 5 minuten Da's knab kiezen voor Knab",
+      "text": "Open je bv-rekening binnen 5 minuten Da's knab kiezen voor Knab. Nu de eerste maanden gratis. Da's",
       "search": false,
       "id": "CR11827133399561142273",
       "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR11827133399561142273?region=NL"
-     },
-     {
-      "headline": "Nu 6 maanden gratis",
-      "text": "Nu 6 maanden gratis. Een zakelijke rekening van Knab, nu 6 maanden gratis. Da's knab. Knab N.V.",
-      "search": false,
-      "id": "CR10748477308340797441",
-      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR10748477308340797441?region=NL"
-     },
-     {
-      "headline": "",
-      "text": "Bv? Ontvang €250. Da's knab. Ontvang nu €250 en 6 maanden gratis bij een zakelijke rekening voor bv's. Knab N.V.",
-      "search": false,
-      "id": "CR11377081300079869953",
-      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR11377081300079869953?region=NL"
-     },
-     {
-      "headline": "Een zakelijke rekening die werkt voor je bv",
-      "text": "Een zakelijke rekening die werkt voor je bv. Da's knab. Ontvang Knab N.V.",
-      "search": false,
-      "id": "CR02102524797928865793",
-      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR02102524797928865793?region=NL"
-     },
-     {
-      "headline": "€250 en 6 mnd gratis voor bv's",
-      "text": "€250 en 6 mnd gratis voor bv's. Open vandaag nog een zakelijke rekening voor je bv en ontvang €250. Da's knab. Knab N.V.",
-      "search": false,
-      "id": "CR08458467266567077889",
-      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR08458467266567077889?region=NL"
      },
      {
       "headline": "Bedoel je misschien Knab? - Het 1e jaar gratis",
@@ -3716,25 +3825,11 @@
       "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR15183515926088646657?region=NL"
      },
      {
-      "headline": "D ontvangen tijdelijk €250",
-      "text": "D ontvangen tijdelijk €250. Open vandaag nog een zakelijke rekening voor je bv en ontvang €250. Da's knab. Knab N.V.",
-      "search": false,
-      "id": "CR10656045214084366337",
-      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR10656045214084366337?region=NL"
-     },
-     {
-      "headline": "en: rekening jn één",
-      "text": "en: rekening jn één. | Da's knab. Nu 6 maanden gratis. Combineer je zakelijke en privérekening. Al je geldzaken overzichtelijk bij elkaar. Knab",
-      "search": false,
-      "id": "CR18258166602501455873",
-      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR18258166602501455873?region=NL"
-     },
-     {
-      "headline": "",
-      "text": "één, Knab. De bank voor zzpers. Een zakelijke rekening van Knab, nu 12 maanden gratis. Da's knab. Knab N.V.",
-      "search": false,
-      "id": "CR11553183652229677057",
-      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR11553183652229677057?region=NL"
+      "headline": "500 gratis transacties p/j - Nu het 1e jaar gratis",
+      "text": "500 gratis transacties p/j - Nu het 1e jaar gratis Open een zakelijke rekening: tijdelijk het eerste jaar gratis. Da's Knab. Al k meer dan 350.000 ondernemers...",
+      "search": true,
+      "id": "CR01749394236119187457",
+      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR01749394236119187457?region=NL"
      },
      {
       "headline": "Het zzp boekhoudpakket - Lage alles-in-één prijs",
@@ -3749,55 +3844,6 @@
       "search": false,
       "id": "CR13949525092703666177",
       "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR13949525092703666177?region=NL"
-     },
-     {
-      "headline": "Knab bankrekening openen - 6",
-      "text": "Knab bankrekening openen - 6 maanden gratis veer bY vaar Startende voor zzp",
-      "search": true,
-      "id": "CR06704314833749147649",
-      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR06704314833749147649?region=NL"
-     },
-     {
-      "headline": "Knab - Online bank - Zakelijk en privé in één app",
-      "text": "Knab - Online bank - Zakelijk en privé in één app Regel Knab als Moer dan de van onze Kanten sous voor Knab S00 van andere Alles voer Knab gratis bankrekening Boekhouden voor zzp'ers rekening bv Gratis overstapservce",
-      "search": true,
-      "id": "CR05813110331009925121",
-      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR05813110331009925121?region=NL"
-     },
-     {
-      "headline": "Dé bank voor zzp'ers - Zakelijk en privé in één app",
-      "text": "Dé bank voor zzp'ers - Zakelijk en privé in één app jaar de aan Boekhoudpakket voor zzp voor Alles voor de",
-      "search": true,
-      "id": "CR15251334868441759745",
-      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR15251334868441759745?region=NL"
-     },
-     {
-      "headline": "Alles voor de zzp'er - Nu met gratis privérekening",
-      "text": "Alles voor de zzp'er - Nu met gratis privérekening De 6 maarcen S00 par jaar én aar de 3 starters Startende zzp'er? Uurtarieven zzp 2025? Aftrekposten voor zzp'ers",
-      "search": true,
-      "id": "CR13399602024199225345",
-      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR13399602024199225345?region=NL"
-     },
-     {
-      "headline": "Knab zakelijke rekening - Nu 1 jaar gratis - Geen verborgen kosten",
-      "text": "Knab zakelijke rekening - Nu 1 jaar gratis - Geen verborgen kosten 12 gratin bij alle openen Open hier je zzp-rekening Ontvang nu €100 rokoning bv",
-      "search": true,
-      "id": "CR11696297984076546049",
-      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR11696297984076546049?region=NL"
-     },
-     {
-      "headline": "Knab zakelijke rekening - 1 jaar gratis - Binnen 5",
-      "text": "Knab zakelijke rekening - 1 jaar gratis - Binnen 5 De eerste 12 maanden gratis, inclusief 500 transacties per jaar én een privérekening. Knab - dé bank voor",
-      "search": true,
-      "id": "CR15420539846711574529",
-      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR15420539846711574529?region=NL"
-     },
-     {
-      "headline": "Vergelijk zakelijke rekeningen - Geen verborgen kosten",
-      "text": "Vergelijk zakelijke rekeningen - Geen verborgen kosten Benieuwd welke zakelijke rekening het goedkoopst is? Vergelijk Knab met andere banken.",
-      "search": true,
-      "id": "CR13293860960163856385",
-      "url": "https://adstransparency.google.com/advertiser/AR08607053833425649665/creative/CR13293860960163856385?region=NL"
      }
     ],
     "seen": [
@@ -3845,7 +3891,8 @@
      "dbvontvangnu€250",
      "binnen5minutengeopend",
      "knabbankrekeningopenen6",
-     "dontvangentijdelijk€250"
+     "dontvangentijdelijk€250",
+     "eenzakelijkerekeningdie€250en6mndwerktvoorgratisvoorbvsjebv"
     ]
    },
    "competitor": "Knab",
@@ -3857,134 +3904,113 @@
    "status": "OK",
    "data": {
     "total": "~200",
-    "read": 40,
-    "business": 18,
+    "read": 32,
+    "business": 15,
     "ads": [
      {
-      "headline": "Open je gratis bankrekening - €250 welkomstbonus",
-      "text": "Qonto x Open je gratis bankrekening - €250 welkomstbonus Alleen nieuwe zakelijke rekeningen in Nederland. Geldig tm 30-11-2026. Voorwaarden gelden Open een gratis zakelijke rekening, zonder contract en zonder risico. €250 welkomstbonus Gratis zakelijke rekening",
-      "search": true,
-      "id": "CR14428153087073976321",
-      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR14428153087073976321?region=NL"
+      "headline": "",
+      "text": "Complexe BV? In 24 uur Open je rekening vanaf CO Instant SEPA, SWIFT Bankrekening voor MKB's",
+      "search": false,
+      "id": "CR01072593332565180417",
+      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR01072593332565180417?region=NL"
      },
      {
-      "headline": "Facturen beheren zonder gedoe - Moeiteloze boekhouding",
-      "text": "Qonto Facturen beheren zonder gedoe - Moeiteloze boekhouding Gebruik om je cashflow transparant te volgen en te plannen Duidelijke kosten, altijd Zonder verborgen kosten Belastingen betalen",
-      "search": true,
-      "id": "CR04957211103688916993",
-      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR04957211103688916993?region=NL"
+      "headline": "failed Je zakelijke rekening uur actief",
+      "text": "failed Je zakelijke rekening uur actief. Hulp nodig? Ons team staat je klaar. ONTDEK MEER",
+      "search": false,
+      "id": "CR07732247395563470849",
+      "url": "https://adstransparency.google.com/advertiser/AR01182376836999413761/creative/CR07732247395563470849?region=NL"
      },
      {
-      "headline": "€250 welkomstbonus - €0 Account for Freelancers",
-      "text": "x Qonto €250 welkomstbonus - €0 Account for Freelancers Alleen nieuwe zakelijke rekeningen in Nederland. Geldig t/m 30-11-2026. Voorwaarden gelden Open a free business €250 welkomstbonus +3 v",
-      "search": true,
-      "id": "CR16207824531937558529",
-      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR16207824531937558529?region=NL"
+      "headline": "Ultra-onbeperkt: de zakelijke premium kaart",
+      "text": "Ultra-onbeperkt: de zakelijke premium kaart. QGonto SA",
+      "search": false,
+      "id": "CR05170737284005232641",
+      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR05170737284005232641?region=NL"
      },
      {
-      "headline": "Meer dan 600.000 klanten",
-      "text": "Meer dan 600.000 klanten 100% online rekening voor KMO's, startups en zelfstandigen. Beheer uw financiën eenvoudig.",
-      "search": true,
-      "id": "CR12030294810179928065",
-      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR12030294810179928065?region=NL"
+      "headline": "Je zakelijke rekening binnen 24 uur ac Hulp r Klaar",
+      "text": "Je zakelijke rekening binnen 24 uur ac Hulp r Klaar. be ecause the server failed or because the not ONTDEK MEER",
+      "search": false,
+      "id": "CR01363374670182612993",
+      "url": "https://adstransparency.google.com/advertiser/AR01182376836999413761/creative/CR01363374670182612993?region=NL"
      },
      {
-      "headline": "€0-rekening voor zzp'ers - Gratis...",
-      "text": "com! €0-rekening voor zzp'ers - Gratis... Gratis zakelike rekening met facturatie en digitale €0-rekening voor eenmanszaken Gratis zakelijke rekening Beste bankrekening",
-      "search": true,
-      "id": "CR02347604702809554945",
-      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR02347604702809554945?region=NL"
+      "headline": "Je zakelijke rekening uur actief",
+      "text": "Je zakelijke rekening uur actief. Hulp nodig? Ons team staat je klaar. ONTDEK MEER",
+      "search": false,
+      "id": "CR13836595215487467521",
+      "url": "https://adstransparency.google.com/advertiser/AR01182376836999413761/creative/CR13836595215487467521?region=NL"
      },
      {
-      "headline": "Online creditcard alternatief - Virtuele kaarten zonder kosten",
-      "text": "Qonto Online creditcard alternatief - Virtuele kaarten zonder kosten Slim alternatief voor bedrijfscreditcards: transparant, veilig en professioneel €250 welkomstbonus Betaalkaart Virtuele bankkaart",
+      "headline": "Open je online bankrekening - NL IBAN voor je bedrijf",
+      "text": "Open je online bankrekening - NL IBAN voor je bedrijf CO-rekening voor zelfstandigen rekening 100% Zakoljke rekening vanaf CO Verdien meer met Belastingen betalen",
       "search": true,
-      "id": "CR18255069218116468737",
-      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR18255069218116468737?region=NL"
+      "id": "CR06645691837283565569",
+      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR06645691837283565569?region=NL"
      },
      {
-      "headline": "Gratis zakelijke rekening - Zakelijke rekening vanaf €0",
-      "text": "Gratis zakelijke rekening - Zakelijke rekening vanaf €0 Open een gratis zakelijke rekening, zonder contract en zonder risico. €250 welkomstbonus, Gratis... +2 v",
+      "headline": "Voor KMO's en freelancers - Meer da...",
+      "text": "Voor KMO's en freelancers - Meer da... Qonto is het ideale bancaire alternatief vo KMO's, startups en freelancers. Rekening voor KMO's Virtuele bankkaart",
       "search": true,
-      "id": "CR00551583245163036673",
-      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR00551583245163036673?region=NL"
+      "id": "CR08209642949068193793",
+      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR08209642949068193793?region=NL"
      },
      {
-      "headline": "Facturen beheren zonder gedoe - Zonder verborgen kosten",
-      "text": "Facturen beheren zonder gedoe - Zonder verborgen kosten Gebruik Qonto om je cashflow transparant te volgen en te plannen",
-      "search": true,
-      "id": "CR00856965117944791041",
-      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR00856965117944791041?region=NL"
+      "headline": "Qonto Je zakelijke rekening binnen 24 uur actief",
+      "text": "Qonto Je zakelijke rekening binnen 24 uur actief. Hulp nodig? Ons team staat 24/7 voor je klaar. for ONTDEK MEER",
+      "search": false,
+      "id": "CR06568409939516063745",
+      "url": "https://adstransparency.google.com/advertiser/AR01182376836999413761/creative/CR06568409939516063745?region=NL"
      },
      {
-      "headline": "Spreek 24/7 een medewerker - Persoonlijk support 24/7",
-      "text": "Spreek 24/7 een medewerker - Persoonlijk support 24/7 De beste online bankrekening voor MKB's, ondernemers en freelancers. Vanaf €0/maand. €250 welkomstbonus, Dagelijkse... +4",
-      "search": true,
-      "id": "CR17282727964202500097",
-      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR17282727964202500097?region=NL"
+      "headline": "The media could not be door ondernemers",
+      "text": "The media could not be door ondernemers. Qonto PROBEER GRATIS",
+      "search": false,
+      "id": "CR07550783996515319809",
+      "url": "https://adstransparency.google.com/advertiser/AR01182376836999413761/creative/CR07550783996515319809?region=NL"
      },
      {
-      "headline": "Zakelijke betaalrekening",
-      "text": "Zakelijke betaalrekening De beste online bankrekening voor MKE's, en startups. Beheer de financiën en van je bedrijf serwoucig en NL IBAN voor je bedrijf Maak je IBAN aan in 10 minuten Gratis zakelijke rekening Verdien meer met Qonto",
+      "headline": "Voor zzp'ers, startups en mkb - Gratis 1 maand proefperiode",
+      "text": "Voor zzp'ers, startups en mkb - Gratis 1 maand proefperiode Inclusief IBAN Mastercard Verdien meer mat Gonto Apple Pay",
       "search": true,
-      "id": "CR11757066033238638593",
-      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR11757066033238638593?region=NL"
+      "id": "CR05758862832477143041",
+      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR05758862832477143041?region=NL"
      },
      {
-      "headline": "Mastercard Business - Mastercard Premium kaart",
-      "text": "Mastercard Business - Mastercard Premium kaart *500,000 Open je account en Aleen voor bedrijven. Tat 5 n Opening in 10 minuten. Virtuele bankkaart Voor aankopen en van meer de",
+      "headline": "Open je online bankrekening - Qonto: voor MKB’s startups",
+      "text": "Qonto Open je online bankrekening - Qonto: voor MKB’s startups Open je Qonto-rekening in 10 minuten. Digitaliseer je bedrijf en stroomlijn je financiën. Open je rekening vanaf €0 Gratis zakelijke rekenin",
       "search": true,
-      "id": "CR12643280995160686593",
-      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR12643280995160686593?region=NL"
-     },
-     {
-      "headline": "€250 welkomstbonus - Alle essentials. Gratis",
-      "text": "€250 welkomstbonus - Alle essentials. Gratis Open een gratis zakelijke rekening, zonder contract en zonder risico. Zakelijke rekening vanaf €0/maand. Maak... €250 welkomstbonus Open je rekening vanaf €0",
-      "search": true,
-      "id": "CR15616445605868470273",
-      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR15616445605868470273?region=NL"
-     },
-     {
-      "headline": "Online zakelijke rekening - Open uw rekening 100% online",
-      "text": "Online zakelijke rekening - Open uw rekening 100% online Beheer al uw bedrijfsfinancién zonder te wachten. Open uw online rekening in 10 minuten. De financiéle oplossing die verder gaat. Rekeningen, kaarten, boekhouding. Alles in 1 app.",
-      "search": true,
-      "id": "CR14958432126217748481",
-      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR14958432126217748481?region=NL"
-     },
-     {
-      "headline": "Zakelijke rekening v.a. €O/mnd - Slim. Digitaal. Gratis",
-      "text": "Gonto Zakelijke rekening v.a. €O/mnd - Slim. Digitaal. Gratis Open je zakelijke rekening v.a. €0/mnd. Incl. facturatietools digitale bonnenverwerking. Open een gratis zakelijke rekening, zonder contract en zonder risico. Services: Mobiele... €250 welkomstbonus Maak je IBAN in 10 minuten",
-      "search": true,
-      "id": "CR16877680550683344897",
-      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR16877680550683344897?region=NL"
-     },
-     {
-      "headline": "Qonto, 100% online - De neobank voor bedrijven",
-      "text": "Qonto, 100% online - De neobank voor bedrijven Qonto is de 100% online professionele rekening voor MKB's, startups en freelancers. Open je rekening...",
-      "search": true,
-      "id": "CR06444682145150533633",
-      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR06444682145150533633?region=NL"
-     },
-     {
-      "headline": "€250 welkomstbonus - Qonto: Now in the Netherlands",
-      "text": "€250 welkomstbonus - Qonto: Now in the Netherlands Alleen nieuwe zakelijke rekeningen in Nederland. Geldig t/m 30-11-2026. Voorwaarden gelden Set budgets, track spend, pay anywhere. Qonto cards grow with you.",
-      "search": true,
-      "id": "CR16992110883314335745",
-      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR16992110883314335745?region=NL"
-     },
-     {
-      "headline": "Gratis zakelijke rekening",
-      "text": "Gratis zakelijke rekening Open je zakelijke rekening v.a. €0/mnd. Incl. facturatietools digitale bonnenverwerking.",
-      "search": true,
-      "id": "CR05152103173254545409",
-      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR05152103173254545409?region=NL"
+      "id": "CR18044304418303639553",
+      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR18044304418303639553?region=NL"
      },
      {
       "headline": "Je zakelijke rekening binnen 24 uur ac klaar",
       "text": "Je zakelijke rekening binnen 24 uur ac klaar. Media ETA a because failed the server or because the format is not supported. MWertrouwd door ondernemers. ONTDEK MEER",
       "search": false,
-      "id": "CR16406268238809268225",
-      "url": "https://adstransparency.google.com/advertiser/AR01182376836999413761/creative/CR16406268238809268225?region=NL"
+      "id": "CR10015915454268178433",
+      "url": "https://adstransparency.google.com/advertiser/AR01182376836999413761/creative/CR10015915454268178433?region=NL"
+     },
+     {
+      "headline": "[x] Qonto not be Je zakelijke rekening uur actief",
+      "text": "[x] Qonto not be Je zakelijke rekening uur actief. Hulp nodig? Ons team staat 24/7 voor je klaar. ONTDEK MEER",
+      "search": false,
+      "id": "CR15169942180165844993",
+      "url": "https://adstransparency.google.com/advertiser/AR01182376836999413761/creative/CR15169942180165844993?region=NL"
+     },
+     {
+      "headline": "Register as a freelancer - Start as a freelancer",
+      "text": "Register as a freelancer - Start as a freelancer Freelancing made easy: Register online for free and get started right away. Register as self employed Start self employed business",
+      "search": true,
+      "id": "CR13873955254799695873",
+      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR13873955254799695873?region=NL"
+     },
+     {
+      "headline": "Qonto - simpel en snel - Betaalrekening voor bedrijven",
+      "text": "Qonto Qonto - simpel en snel - Betaalrekening voor bedrijven Qento de 100% online protessionele rekening voor startups en Met Qonto beheer je. Zakelijke rekening 100% online Zakelijke betaalrekening Gratis zakelijke rekening Belastingen betalen Qonto SA",
+      "search": true,
+      "id": "CR15896287532933971969",
+      "url": "https://adstransparency.google.com/advertiser/AR05318151651209510913/creative/CR15896287532933971969?region=NL"
      }
     ],
     "seen": [
@@ -4046,7 +4072,10 @@
      "debetkaart€250welkomstbonus",
      "bvoprichtenvanaf€575in5dagenqonto",
      "cardvoorondernemers",
-     "votrefacturationlectroniquefacturationsimpleetgratuite"
+     "votrefacturationlectroniquefacturationsimpleetgratuite",
+     "failedjezakelijkerekeninguuractief",
+     "ultraonbeperktdezakelijkepremiumkaart",
+     "voorkmosenfreelancersmeerda"
     ]
    },
    "competitor": "Qonto",
@@ -4057,72 +4086,58 @@
   "Revolut Business|ads": {
    "status": "OK",
    "data": {
-    "total": "~300",
-    "read": 39,
-    "business": 9,
+    "total": "~700",
+    "read": 40,
+    "business": 7,
     "ads": [
      {
-      "headline": "Business banking - Business account",
-      "text": "www.revolut.com/business Business banking - Business account Manage team spend, accept payments with ease, and more with Revolut Business. T&Cs apply",
+      "headline": "Make international payments - Open 25+ currency account",
+      "text": "Make international payments - Open 25+ currency account Business bank account for international payments - Try Revolut Business. T&Cs apply Open multi-currency accounts to run... Global Transfers Foreign currency bank account",
       "search": true,
-      "id": "CR09315732336437886977",
-      "url": "https://adstransparency.google.com/advertiser/AR07098428377224183809/creative/CR09315732336437886977?region=NL"
+      "id": "CR00927989136692871169",
+      "url": "https://adstransparency.google.com/advertiser/AR07098428377224183809/creative/CR00927989136692871169?region=NL"
      },
      {
-      "headline": "Prepaid Corporate Cards - Physical and Virtual Cards",
-      "text": "Prepaid Corporate Cards - Physical and Virtual Cards Open a Business Account Business Debit Cards Business Cards and Account",
+      "headline": "Elektronisch Betalingssysteem - Eenvoudige Online Betalingen",
+      "text": "Elektronisch Betalingssysteem - Eenvoudige Online Betalingen Open vandaag nog je Business-rekening en stap over op soepel afrekenen tegen lage kosten. Geef klanten... Online betaling Betaling op locatie",
       "search": true,
-      "id": "CR07108636397795278849",
-      "url": "https://adstransparency.google.com/advertiser/AR07098428377224183809/creative/CR07108636397795278849?region=NL"
+      "id": "CR08754116193700282369",
+      "url": "https://adstransparency.google.com/advertiser/AR07098428377224183809/creative/CR08754116193700282369?region=NL"
      },
      {
-      "headline": "Eenvoudige Factuurgenerator - Maak Facturen In Eén Tik",
-      "text": "www.revolut.com/ Eenvoudige Factuurgenerator - Maak Facturen In Eén Tik Innoveer je facturen met Revolut Business en behoud een gezonde cashflow. AV gelden Maak...",
+      "headline": "Zakelijke spaarrentes - Bedrijfsspaarrekeningen",
+      "text": "Zakelijke spaarrentes - Bedrijfsspaarrekeningen wan je AV aan hat mark mat 2,50%, Verdien tot 2,50% pj. rente Business Open Zakelijke Rekening Multi-Valutarekeningen",
       "search": true,
-      "id": "CR02703633998176845825",
-      "url": "https://adstransparency.google.com/advertiser/AR07098428377224183809/creative/CR02703633998176845825?region=NL"
+      "id": "CR10303099516257042433",
+      "url": "https://adstransparency.google.com/advertiser/AR07098428377224183809/creative/CR10303099516257042433?region=NL"
      },
      {
-      "headline": "Prepaid expense cards - Revolut Business Bank",
-      "text": "Prepaid expense cards - Revolut Business Bank to your Revolt Business cards Business Account Pricing Open Business Account Business Plans Bas APL Get Business Rewards,",
+      "headline": "Business Account",
+      "text": "Unlock your Dutch IBAN - Revolut Business Account payments 25e with Business. T&Cs apply gobal wth Revolt Business complete a Dutch BAN Morey Start up Bank Account Open An Account In Minutes Transfers Business Debit Cards",
       "search": true,
-      "id": "CR17884886158672920577",
-      "url": "https://adstransparency.google.com/advertiser/AR07098428377224183809/creative/CR17884886158672920577?region=NL"
+      "id": "CR09337420203295768577",
+      "url": "https://adstransparency.google.com/advertiser/AR07098428377224183809/creative/CR09337420203295768577?region=NL"
      },
      {
-      "headline": "Tap to Pay: Revolut Business - Betalingsverwerking",
-      "text": "Tap to Pay: Revolut Business - Betalingsverwerking Open vandaag lage hasten. Geef an sap over je Pay POS Terminal van aan alles in",
+      "headline": "Business Bank Account - Online Business Bank",
+      "text": "Business Bank Account - Online Business Bank Earn variable returns investing wi th Revolut Bus exible Cash Funds. Capital at risk",
       "search": true,
-      "id": "CR15343643061481635841",
-      "url": "https://adstransparency.google.com/advertiser/AR07098428377224183809/creative/CR15343643061481635841?region=NL"
+      "id": "CR08138753792293208065",
+      "url": "https://adstransparency.google.com/advertiser/AR07098428377224183809/creative/CR08138753792293208065?region=NL"
      },
      {
-      "headline": "Business bank account - Online business bank account",
-      "text": "www.revolut.com/business Business bank account - Online business bank account Manage team spend, accept payments with ease, and more with Revolut Business. T&Cs apply",
+      "headline": "Zakelijke Rekeningen - Revolut Business",
+      "text": "Zakelijke Rekeningen - Revolut Business Stut je aan bi die Je Nederlandse Iban Open Zakelijke Rekening",
       "search": true,
-      "id": "CR12973350125211484161",
-      "url": "https://adstransparency.google.com/advertiser/AR07098428377224183809/creative/CR12973350125211484161?region=NL"
+      "id": "CR06214592045500071937",
+      "url": "https://adstransparency.google.com/advertiser/AR07098428377224183809/creative/CR06214592045500071937?region=NL"
      },
      {
-      "headline": "Online Boekhoudplatform - Revolut Business-rekening",
-      "text": "Online Boekhoudplatform - Revolut Business-rekening ret met Ay en Business-kaarten over met vaat 1S Uitgaven Voor Keine Bedrijven Open Rekening",
+      "headline": "International Business Banking - Revolut Business Bank",
+      "text": "www.revolut.com/business International Business Banking - Revolut Business Bank Business bank account for international payments - Try Revolut Business. T&Cs apply Exchange, send, and spend at competitive rates in 25+ currencies with...",
       "search": true,
-      "id": "CR09640234501678301185",
-      "url": "https://adstransparency.google.com/advertiser/AR07098428377224183809/creative/CR09640234501678301185?region=NL"
-     },
-     {
-      "headline": "Zakelijke Rekening Openen - Open Een Zakelijke Rekening",
-      "text": "www.revolut.com/bedrijf Zakelijke Rekening Openen - Open Een Zakelijke Rekening Doe wereldwijd zaken vanaf dag één. registreer je nu voor een zakelijke rekening. Zie AV. Sluit je aan bij duizenden bedrijven wereldwijd die Revolut Business vertrouwen. Zie AV.",
-      "search": true,
-      "id": "CR04230227450061127681",
-      "url": "https://adstransparency.google.com/advertiser/AR07098428377224183809/creative/CR04230227450061127681?region=NL"
-     },
-     {
-      "headline": "Revolut Business Bank - Online business bank account",
-      "text": "www.revolut.com/business Revolut Business Bank - Online business bank account Manage team spend, accept payments with ease, and more with Revolut Business. T&Cs apply",
-      "search": true,
-      "id": "CR06923124665653133313",
-      "url": "https://adstransparency.google.com/advertiser/AR07098428377224183809/creative/CR06923124665653133313?region=NL"
+      "id": "CR07264342706170626049",
+      "url": "https://adstransparency.google.com/advertiser/AR07098428377224183809/creative/CR07264342706170626049?region=NL"
      }
     ],
     "seen": [
@@ -4173,7 +4188,8 @@
      "businessaccountpricing",
      "businessbankaccountonlinebusinessbankaccount",
      "onlineboekhoudplatformrevolutbusinessrekening",
-     "zakelijkerekeningopenenopeneenzakelijkerekening"
+     "zakelijkerekeningopenenopeneenzakelijkerekening",
+     "internationalbusinessbankingrevolutbusinessbank"
     ]
    },
    "competitor": "Revolut Business",
@@ -4186,14 +4202,91 @@
    "data": {
     "total": "~500",
     "read": 40,
-    "business": 28,
+    "business": 16,
     "ads": [
+     {
+      "headline": "",
+      "text": "Zakelijke rekening die terugbetaalt 5% per jaar op ongebruikt geld",
+      "search": false,
+      "id": "CR07786687789667450881",
+      "url": "https://adstransparency.google.com/advertiser/AR14990546902359998465/creative/CR07786687789667450881?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "BUSINESS-KARTEN MIT CASHBACK Virtuell und physisch per Klick",
+      "search": false,
+      "id": "CR13734059296566542337",
+      "url": "https://adstransparency.google.com/advertiser/AR14990546902359998465/creative/CR13734059296566542337?region=NL"
+     },
+     {
+      "headline": "European IBAN - Transparent, low fees",
+      "text": "European IBAN - Transparent, low fees EU Business account. For businesses with complex ownership structure. Open an account now!",
+      "search": true,
+      "id": "CR00682247944287551489",
+      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR00682247944287551489?region=NL"
+     },
+     {
+      "headline": "Open een bedrijfsrekening - Speciale rekeningmanager",
+      "text": "Open een bedrijfsrekening - Speciale rekeningmanager tot 1% die echt werken. Verden 5 maanden lang 5% renta zondar jo geld wast te zemen. Open een 48 hee bekijken vanaf €",
+      "search": true,
+      "id": "CR14718270740575027201",
+      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR14718270740575027201?region=NL"
+     },
+     {
+      "headline": "Kredietlijn zonder papierwerk",
+      "text": "Kredietlijn zonder papierwerk Open een zakelijke Finom-rekening en benut een gepersonaliseerde kredietlijn tot € 50.000. Open een zakelijke Finom-rekening: betalingen, kaarten, cashback, boekhouding en krediet. Geen verborgen kosten. Veilig betalen. Gebruiksvriendelijk. Beoordeling voor finom.co IBAN in slechts 24 vur Kredietlijn 100%",
+      "search": true,
+      "id": "CR18202928066034925569",
+      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR18202928066034925569?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "PNL Fintech B.V.",
+      "search": false,
+      "id": "CR06900739424955400193",
+      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR06900739424955400193?region=NL"
+     },
+     {
+      "headline": "International SEPA - EU Business account",
+      "text": "International SEPA - EU Business account Interest wallet gives you 5% p.a. for 5 months with full access to your funds",
+      "search": true,
+      "id": "CR11274979473503551489",
+      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR11274979473503551489?region=NL"
+     },
+     {
+      "headline": "Ligt er kapitaal van je bedrijf te slapen?",
+      "text": "Ligt er kapitaal van je bedrijf te slapen? pel Beleg in EUR of USD venut Je geld moet werken. Beleg je Meer informatie",
+      "search": false,
+      "id": "CR13773542346803118081",
+      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR13773542346803118081?region=NL"
+     },
+     {
+      "headline": "",
+      "text": "FINOM Still on Earn 5% interest for 5 months without locking your money away BUSINESS ACCOUNT 100% ONLINE Learn More",
+      "search": false,
+      "id": "CR01746239909057789953",
+      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR01746239909057789953?region=NL"
+     },
+     {
+      "headline": "Facturatie inbegrepen",
+      "text": "FINOM Facturatie inbegrepen Facturatie inbegrepen bij je Finom zakelijke rekening. Open een rekening in minuten.",
+      "search": true,
+      "id": "CR04571685175523540993",
+      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR04571685175523540993?region=NL"
+     },
      {
       "headline": "IBAN in slechts 72 uur - Uw financiën met de Finom-app",
       "text": "IBAN in slechts 72 uur - Uw financiën met de Finom-app Verbeter uw zakelijke activiteiten: rekening- en financieel beheer in één Finom-app.",
       "search": true,
       "id": "CR07260256749163118593",
       "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR07260256749163118593?region=NL"
+     },
+     {
+      "headline": "International SEPA - Finom Corporate tor",
+      "text": "International SEPA - Finom Corporate tor Pricing European IBAN View Prices Finom: Business Account International Transfers",
+      "search": true,
+      "id": "CR00039284184660836353",
+      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR00039284184660836353?region=NL"
      },
      {
       "headline": "",
@@ -4222,111 +4315,6 @@
       "search": true,
       "id": "CR06344118647010623489",
       "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR06344118647010623489?region=NL"
-     },
-     {
-      "headline": "Open a Business Account",
-      "text": "FINOM Open a Business Account Open an International business account. 20+ Currencies, Low Fees. Enjoy cashback up to 1% on all purchases. European IBAN. Grow your business with Finom Business Account",
-      "search": true,
-      "id": "CR05886858965341437953",
-      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR05886858965341437953?region=NL"
-     },
-     {
-      "headline": "Krediet voor ondernemers - Zakelijk krediet tot € 50.000",
-      "text": "Krediet voor ondernemers - Zakelijk krediet tot € 50.000 Open een zakelike en benut sen voor jouw bedrijf Gratis facturatieservice Flexibel krediet voor bedrijf Internationale betalingen",
-      "search": true,
-      "id": "CR00102743846877659137",
-      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR00102743846877659137?region=NL"
-     },
-     {
-      "headline": "r op Beleg in EUR of USD",
-      "text": "r op Beleg in EUR of USD. Plaats je inactieve geld vanuit je rekening in een geldmarktfonds. Kapitaal loopt risico. PNL Fintech B.V.",
-      "search": false,
-      "id": "CR03422025200361799681",
-      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR03422025200361799681?region=NL"
-     },
-     {
-      "headline": "",
-      "text": "PNL Fintech B.V.",
-      "search": false,
-      "id": "CR06535670881287405569",
-      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR06535670881287405569?region=NL"
-     },
-     {
-      "headline": "",
-      "text": "Een zakelijke finom creditcard die zichzelf terugverdient PNL Fintech B.V.",
-      "search": false,
-      "id": "CR12183784872480866305",
-      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR12183784872480866305?region=NL"
-     },
-     {
-      "headline": "Geen papierwerk",
-      "text": "Geen papierwerk. Geen finom nieuwe app om te downloaden. Creditcard voor je bedrijf. 1% cashback op je eerste transactie. Geef € 1.000 uit en je plan is betaald. Ad- PNL Fintech B.V.",
-      "search": false,
-      "id": "CR15614401888630341633",
-      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR15614401888630341633?region=NL"
-     },
-     {
-      "headline": "",
-      "text": "finom Tekorten in je cashflow ontstaan soms, maar rekeningen gaan door Rood stoan |e bij onder ce € Wordt automatisch zodra er geld binnenkomt Niets om aan te vragen at goad te Bekijk je limiet jw Finom-rekening met roodstand. Zakelijk rood staan vanaf de eerste dag: vanaf € 500 en zonder papierwerk. Finom PNL Fintech B.V.",
-      "search": false,
-      "id": "CR04923982273159626753",
-      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR04923982273159626753?region=NL"
-     },
-     {
-      "headline": "Open a Business Account",
-      "text": "FINOM Open a Business Account Open an International business account. 20+ Currencies, Low Fees. Enjoy cashback up to 1% on all purchases. European IBAN. Grow your business with Finom Business Account",
-      "search": true,
-      "id": "CR09597178545457594369",
-      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR09597178545457594369?region=NL"
-     },
-     {
-      "headline": "inactieve geld vanuit je rekening in een geldmarktfonds",
-      "text": "inactieve geld vanuit je rekening in een geldmarktfonds. Kapitaal loopt risico. PNL Fintech B.V.",
-      "search": false,
-      "id": "CR05168577430851420161",
-      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR05168577430851420161?region=NL"
-     },
-     {
-      "headline": "Still on 0%? Try 5% p.a - Some pay 2%. We pay 5% p.a",
-      "text": "FINOM Still on 0%? Try 5% p.a - Some pay Intelligent transactional monitoring. For a complex shareholder structure. Join us | Learn N.1 Online more Business Account",
-      "search": true,
-      "id": "CR03806590559091425281",
-      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR03806590559091425281?region=NL"
-     },
-     {
-      "headline": "Finom Prime-creditcard",
-      "text": "Finom Prime-creditcard 1% cashback op je eerste transactie. Geef maandelijks € 1.000 uit en je plan is betaald. PNL Fintech B.V.",
-      "search": true,
-      "id": "CR14173508255665356801",
-      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR14173508255665356801?region=NL"
-     },
-     {
-      "headline": "Create a New Business Account - Instant Business Account",
-      "text": "Create a New Business Account - Instant Business Account a for powering Open Business Account Open Account Open an Aocourt Now Open Account with Finom: Account",
-      "search": true,
-      "id": "CR10832806543066398721",
-      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR10832806543066398721?region=NL"
-     },
-     {
-      "headline": "",
-      "text": "finom ZAKELIJKE REKENING VANAF € O/MND 5% per jaar voor 5 maanden",
-      "search": false,
-      "id": "CR12476060901666979841",
-      "url": "https://adstransparency.google.com/advertiser/AR14990546902359998465/creative/CR12476060901666979841?region=NL"
-     },
-     {
-      "headline": "Een zakelijke roodstand zonder Rood staan vanaf € 500",
-      "text": "Een zakelijke roodstand zonder Rood staan vanaf € 500. Zakelijk rood staan vanaf de eerste dag: vanaf € 500 en zonder papierwerk. PNL Fintech B.V.",
-      "search": false,
-      "id": "CR02121758142516690945",
-      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR02121758142516690945?region=NL"
-     },
-     {
-      "headline": "Finom | Solo-plan voor € 0 - Finom | Voor ondernemers in NL",
-      "text": "Finom | Solo-plan voor € 0 - Finom | Voor ondernemers in NL Kom bij IBAN voor betalingen naar 150 landen: 3% cashback, facturering. Online... Voor ondernemers en start-ups Billijke prijsstelling Ontdek Finom | 1 maand gratis",
-      "search": true,
-      "id": "CR05881195217738006529",
-      "url": "https://adstransparency.google.com/advertiser/AR16215511492605247489/creative/CR05881195217738006529?region=NL"
      }
     ],
     "seen": [
@@ -4361,7 +4349,8 @@
      "internationalbusinessaccountsafesecurebusinessaccount",
      "5%renteperjaarvoor5mndzakelijkerekeningmet5%",
      "finombelegjebeschikbarebedrijfskapitaalbelegineurof",
-     "openabusinessaccountstillon"
+     "openabusinessaccountstillon",
+     "kredietlijnzonderpapierwerk"
     ]
    },
    "competitor": "Finom",
@@ -4373,57 +4362,50 @@
    "status": "OK",
    "data": {
     "total": "~700",
-    "read": 39,
-    "business": 7,
+    "read": 40,
+    "business": 6,
     "ads": [
      {
-      "headline": "Rabobank Zakelijk Krediet - Bereken nu je mogelijkheden",
-      "text": "Rabobank Zakelijk Krediet - Bereken nu je mogelijkheden Met rekening-courant krediet kun je rood staan op je betaalrekening tot een kredietlimiet.",
+      "headline": "Voor starters doorstromers - Inzicht in je leenbedrag",
+      "text": "Voor starters doorstromers - Inzicht in je leenbedrag Waar en wanneer het jou uit komt. Via videogesprek, telefonisch, of op kantoor. Ontdek tijdens een gratis gesprek jouw hypotheekmogelijkheden bij Rabobank.",
       "search": true,
-      "id": "CR14912122672140779521",
-      "url": "https://adstransparency.google.com/advertiser/AR04663175340502286337/creative/CR14912122672140779521?region=NL"
+      "id": "CR17567129832276361217",
+      "url": "https://adstransparency.google.com/advertiser/AR04663175340502286337/creative/CR17567129832276361217?region=NL"
      },
      {
-      "headline": "Financial lease Bedrijfsbus - Nieuw en Gebruikt - Tot 100% van de...",
-      "text": "Rabobank Financial lease Bedrijfsbus - Nieuw en Gebruikt - Tot 100% van de... Investeer met financial lease van Rabobank. Voor vrijwel alle bedrijfsbussen. Wat wil jij aanschaffen? Ontdek voor hoeveel €/mnd jij kunt leasen. Financial Lease. Tot 100% aanschafwaarde. Kies zelf merk en dealer. Je lease in de Rabo App. Bereken in 1 minuut.",
+      "headline": "Transportverzekering ZZP - Tijdelijk €100 cashback",
+      "text": "Rabobank Transportverzekering ZZP - Tijdelijk €100 cashback Sluit nu af en €100 cashback. De actie 30 december. Voorwaarden Je spullen 24/7 verzekerd Transportverzekering Afsluiten Nu €100 cashback",
       "search": true,
-      "id": "CR13675098801570840577",
-      "url": "https://adstransparency.google.com/advertiser/AR04663175340502286337/creative/CR13675098801570840577?region=NL"
+      "id": "CR10230959862573957121",
+      "url": "https://adstransparency.google.com/advertiser/AR17194677028645765121/creative/CR10230959862573957121?region=NL"
      },
      {
-      "headline": "Zakelijke rekening verplicht? - ZZP rekening va € 0 per maand",
-      "text": "Zakelijke rekening verplicht? - ZZP rekening va € 0 per maand 5 maanden Géén vaste kosten per maand rekening eenmanszaak Subsidies voor starters Voor jezelf beginnen? Een rekening?",
-      "search": true,
-      "id": "CR00260159715445571585",
-      "url": "https://adstransparency.google.com/advertiser/AR04663175340502286337/creative/CR00260159715445571585?region=NL"
+      "headline": "Begin nu écht voor jezelf, met Rabobank",
+      "text": "Begin nu écht voor jezelf, met Rabobank. Krijg nu €100 cadeau bij een Rabo ZZP Rekening, check de voorwaarden. Rabobank Coöperatieve Rabobank U",
+      "search": false,
+      "id": "CR10896282594878423041",
+      "url": "https://adstransparency.google.com/advertiser/AR06335283821973340161/creative/CR10896282594878423041?region=NL"
      },
      {
-      "headline": "Doorlopend Krediet aanvragen - Eenvoudig online aanvragen",
-      "text": "Doorlopend Krediet aanvragen - Eenvoudig online aanvragen Inzicht in je vrij opneembare krediet binnen de Rabo App. Met rekening- courant krediet kun je rood staan op je betaalrekening tot een kredietlimiet Aantrekkelijke Rente. Snel inzicht. Rekening courant krediet Start je berekening en ontdek binnen 15 min. je mogelijkheden Rabobank Rekening Courant Krediet Klaar voor de toekomst met een financiering die past bij jouw bedrijf Hoeveel kan ik lenen? Hoe werkt het?",
+      "headline": "Gratis hypotheekgesprek - Maak vrijblijvend een afspraak",
+      "text": "Gratis hypotheekgesprek - Maak vrijblijvend een afspraak gesprek Rabobank hypotheekgesprek in de buurt? Voor starters Voor doorstromers",
       "search": true,
-      "id": "CR05790426873552961537",
-      "url": "https://adstransparency.google.com/advertiser/AR04663175340502286337/creative/CR05790426873552961537?region=NL"
+      "id": "CR08169479661911277569",
+      "url": "https://adstransparency.google.com/advertiser/AR04663175340502286337/creative/CR08169479661911277569?region=NL"
      },
      {
-      "headline": "Vast bedrag per transactie - Kosten Zakelijke Rekening",
-      "text": "Vast bedrag per transactie - Kosten Zakelijke Rekening verraszingen: boekhoudfuncties Een zakelijke rekening? Voor starters 6 maanden gratis Dagelijks opzegbaar Rabobank SmartPin",
+      "headline": "Rechtsbijstandverzekering ZZP",
+      "text": "Rechtsbijstandverzekering ZZP Met de rechtsbijstandverzekering krijg je juridische hulp bij zakelijke conflicten.",
       "search": true,
-      "id": "CR09801884349006610433",
-      "url": "https://adstransparency.google.com/advertiser/AR04663175340502286337/creative/CR09801884349006610433?region=NL"
+      "id": "CR14403141748752646145",
+      "url": "https://adstransparency.google.com/advertiser/AR17194677028645765121/creative/CR14403141748752646145?region=NL"
      },
      {
-      "headline": "Zakelijke telefoon verzekeren - Betaal slechts 1x eigen risico",
-      "text": "Zakelijke telefoon verzekeren - Betaal slechts 1x eigen risico Elektronische apparaten van je bedrijf verzekeren? Kies voor onze inventarisverzekering.",
+      "headline": "Zakelijke verzekeringen Rabo",
+      "text": "www.rabobank.nl/ Zakelijke verzekeringen Rabo Bescherm je onderneming tegen onverwachte risico's en kosten. Bekijk alle verzekeringen.",
       "search": true,
-      "id": "CR00142906395300200449",
-      "url": "https://adstransparency.google.com/advertiser/AR17194677028645765121/creative/CR00142906395300200449?region=NL"
-     },
-     {
-      "headline": "Wij kijken wat er wél kan - Hypotheek voor zzp'ers",
-      "text": "nl/ Wij kijken wat er wél kan - Hypotheek voor zzp'ers Waar en wanneer het jou uit komt. Via videogesprek, telefonisch, of op kantoor.",
-      "search": true,
-      "id": "CR14456660399925231617",
-      "url": "https://adstransparency.google.com/advertiser/AR04663175340502286337/creative/CR14456660399925231617?region=NL"
+      "id": "CR02514364057981550593",
+      "url": "https://adstransparency.google.com/advertiser/AR04663175340502286337/creative/CR02514364057981550593?region=NL"
      }
     ],
     "seen": [
@@ -4459,7 +4441,10 @@
      "regelheteenvoudigonlineeenvoudigonlineopenen",
      "rabobankzakelijkkredietberekennujemogelijkheden",
      "financialleasebedrijfsbusnieuwengebruikttot100%vande",
-     "zakelijketelefoonverzekerenbetaalslechts1xeigenrisico"
+     "zakelijketelefoonverzekerenbetaalslechts1xeigenrisico",
+     "transportverzekeringzzptijdelijk€100cashback",
+     "beginnuchtvoorjezelfmetrabobank",
+     "gratishypotheekgesprekmaakvrijblijvendeenafspraak"
     ]
    },
    "competitor": "Rabobank",
@@ -4471,43 +4456,29 @@
    "status": "OK",
    "data": {
     "total": "~2K",
-    "read": 37,
-    "business": 5,
+    "read": 38,
+    "business": 3,
     "ads": [
      {
-      "headline": "Zakelijke Autoverzekering? - Premie berekenen cashback",
-      "text": "Zakelijke Autoverzekering? - Premie berekenen cashback Vergelijk onze autoverzekering. Bereken snel de premie in ING",
-      "search": true,
-      "id": "CR08545719698984009729",
-      "url": "https://adstransparency.google.com/advertiser/AR17836999730043813889/creative/CR08545719698984009729?region=NL"
+      "headline": "",
+      "text": "Direct via Mijn ING Zakelijk Een pinapparaat via ING: vergelijk de mogelijkheden en bestel direct.",
+      "search": false,
+      "id": "CR16439480361915777025",
+      "url": "https://adstransparency.google.com/advertiser/AR17836999730043813889/creative/CR16439480361915777025?region=NL"
      },
      {
-      "headline": "Tot 100% van de aanschafwaarde - Vanaf € 10.000 aanschafwaarde",
-      "text": "Tot 100% van de aanschafwaarde - Vanaf € 10.000 aanschafwaarde Zakelijke lease voor zzp en mkb: snel inzicht in je opties en maandlasten. Bereken in een paar minuten je...",
+      "headline": "Lease voor ZZP en MKB - Tot 100% van de aanschafwaarde",
+      "text": "Lease voor ZZP en MKB - Tot 100% van de aanschafwaarde Zakelijk elektrisch rijden financier je eenvoudig met ING zakelijke Lease. Benieuwd wat Zakelijk leasen bij ING je",
       "search": true,
-      "id": "CR09266484171247714305",
-      "url": "https://adstransparency.google.com/advertiser/AR17836999730043813889/creative/CR09266484171247714305?region=NL"
+      "id": "CR00730960011659837441",
+      "url": "https://adstransparency.google.com/advertiser/AR17836999730043813889/creative/CR00730960011659837441?region=NL"
      },
      {
-      "headline": "Kosten Zakelijke - Kosten p/m Zakelijke rekening",
-      "text": "Kosten Zakelijke - Kosten p/m Zakelijke rekening aan bij ING. wat de Zakelijke rekening vanaf €9,90 Het Startorspakket Bekijk alle voordelen Extra Zakelijke rekening",
+      "headline": "Open a business account? - Start as an entrepreneur now",
+      "text": "Open a business account? - Start as an entrepreneur now your with 6 free Starter? First 6 months free Eigen bedrijf starten? Bank Account For Business Het Starterspakket Direct aanvragen",
       "search": true,
-      "id": "CR15758598200048484353",
-      "url": "https://adstransparency.google.com/advertiser/AR17836999730043813889/creative/CR15758598200048484353?region=NL"
-     },
-     {
-      "headline": "Auto lease zakelijk: voordelig rijden, snel gefinancierd - ING",
-      "text": "Auto lease zakelijk: voordelig rijden, snel gefinancierd - ING wat aan Hoo workt leasen zakelijk Leasen of kopen?",
-      "search": true,
-      "id": "CR13736543952327147521",
-      "url": "https://adstransparency.google.com/advertiser/AR17836999730043813889/creative/CR13736543952327147521?region=NL"
-     },
-     {
-      "headline": "Bedrijfsaansprakelijkheidsverzekerit afsluiten",
-      "text": "Bedrijfsaansprakelijkheidsverzekerit afsluiten AVB via ING: snel geregeld, dagelijks opzegbaar en betrouwbaar verzekerd. Voor wie is AVB?, Premie berekenen... v",
-      "search": true,
-      "id": "CR08857689665050771457",
-      "url": "https://adstransparency.google.com/advertiser/AR17836999730043813889/creative/CR08857689665050771457?region=NL"
+      "id": "CR06438719897320030209",
+      "url": "https://adstransparency.google.com/advertiser/AR17836999730043813889/creative/CR06438719897320030209?region=NL"
      }
     ],
     "seen": [
@@ -4532,7 +4503,8 @@
      "bedrijfsaansprakelijkheidsverzekeritafsluiten",
      "ontdekalleverzekeringeningzakelijkeverzekeringen",
      "zakelijkeautoverzekeringpremieberekenencashback",
-     "tot100%vandeaanschafwaardevanaf€10000aanschafwaarde"
+     "tot100%vandeaanschafwaardevanaf€10000aanschafwaarde",
+     "leasevoorzzpenmkbtot100%vandeaanschafwaarde"
     ]
    },
    "competitor": "ING",
@@ -4546,197 +4518,197 @@
     "report": "Godutch",
     "report_id": "01M9EEYQT50739J6ZDJC7KGH89",
     "country": "nl",
-    "from": "2026-12-04",
-    "to": "2026-12-10",
+    "from": "2026-12-05",
+    "to": "2026-12-11",
     "prompts": 15,
     "status": "finished",
     "brands": [
      {
       "brand": "bunq",
       "main": false,
-      "mentions": 47,
+      "mentions": 95,
       "share_of_voice": 15,
       "coverage": 63,
       "avg_position": null,
       "visibility": 0,
-      "sentiment": 67,
-      "positive": 53,
-      "negative": 1
+      "sentiment": 57,
+      "positive": 115,
+      "negative": 7
      },
      {
       "brand": "ING",
       "main": false,
-      "mentions": 46,
+      "mentions": 93,
       "share_of_voice": 14,
-      "coverage": 61,
+      "coverage": 62,
       "avg_position": null,
       "visibility": 0,
-      "sentiment": 52,
-      "positive": 26,
-      "negative": 0
+      "sentiment": 36,
+      "positive": 48,
+      "negative": 7
      },
      {
       "brand": "Qonto",
       "main": false,
-      "mentions": 44,
-      "share_of_voice": 14,
+      "mentions": 88,
+      "share_of_voice": 13,
       "coverage": 59,
       "avg_position": null,
       "visibility": 0,
       "sentiment": 54,
-      "positive": 38,
-      "negative": 2
+      "positive": 88,
+      "negative": 6
      },
      {
       "brand": "Rabobank",
       "main": false,
-      "mentions": 43,
+      "mentions": 84,
       "share_of_voice": 13,
-      "coverage": 57,
+      "coverage": 56,
       "avg_position": null,
       "visibility": 0,
-      "sentiment": 43,
-      "positive": 26,
-      "negative": 3
-     },
-     {
-      "brand": "Knab",
-      "main": false,
-      "mentions": 39,
-      "share_of_voice": 12,
-      "coverage": 52,
-      "avg_position": null,
-      "visibility": 0,
-      "sentiment": 58,
-      "positive": 29,
-      "negative": 1
+      "sentiment": 35,
+      "positive": 54,
+      "negative": 11
      },
      {
       "brand": "Finom",
       "main": false,
-      "mentions": 35,
-      "share_of_voice": 11,
-      "coverage": 47,
+      "mentions": 82,
+      "share_of_voice": 13,
+      "coverage": 55,
       "avg_position": null,
       "visibility": 0,
-      "sentiment": 60,
-      "positive": 28,
-      "negative": 1
+      "sentiment": 53,
+      "positive": 73,
+      "negative": 6
+     },
+     {
+      "brand": "Knab",
+      "main": false,
+      "mentions": 82,
+      "share_of_voice": 13,
+      "coverage": 55,
+      "avg_position": null,
+      "visibility": 0,
+      "sentiment": 57,
+      "positive": 80,
+      "negative": 3
      },
      {
       "brand": "Godutch",
       "main": true,
-      "mentions": 32,
-      "share_of_voice": 10,
-      "coverage": 43,
-      "avg_position": null,
-      "visibility": 0,
-      "sentiment": 63,
-      "positive": 27,
-      "negative": 0
-     },
-     {
-      "brand": "Revolut Business",
-      "main": false,
-      "mentions": 33,
+      "mentions": 66,
       "share_of_voice": 10,
       "coverage": 44,
       "avg_position": null,
       "visibility": 0,
-      "sentiment": 58,
-      "positive": 38,
-      "negative": 2
+      "sentiment": 60,
+      "positive": 66,
+      "negative": 1
+     },
+     {
+      "brand": "Revolut Business",
+      "main": false,
+      "mentions": 65,
+      "share_of_voice": 9.9,
+      "coverage": 43,
+      "avg_position": null,
+      "visibility": 0,
+      "sentiment": 52,
+      "positive": 78,
+      "negative": 8
      }
     ],
     "sites": [
      {
       "domain": "qonto.com",
-      "citations": 51,
-      "share": 6.9,
+      "citations": 109,
+      "share": 7,
       "main": false
      },
      {
       "domain": "godutch.com",
-      "citations": 40,
+      "citations": 84,
       "share": 5.4,
       "main": true
      },
      {
       "domain": "boekhouder.nl",
-      "citations": 38,
-      "share": 5.1,
-      "main": false
-     },
-     {
-      "domain": "zakelijkbankieren.nl",
-      "citations": 29,
-      "share": 3.9,
+      "citations": 77,
+      "share": 5,
       "main": false
      },
      {
       "domain": "bunq.com",
-      "citations": 26,
-      "share": 3.5,
+      "citations": 61,
+      "share": 3.9,
       "main": false
      },
      {
-      "domain": "bank.nl",
-      "citations": 25,
-      "share": 3.4,
-      "main": false
-     },
-     {
-      "domain": "onderneming.nl",
-      "citations": 25,
-      "share": 3.4,
-      "main": false
-     },
-     {
-      "domain": "ing.nl",
-      "citations": 24,
-      "share": 3.2,
-      "main": false
-     },
-     {
-      "domain": "rabobank.nl",
-      "citations": 24,
-      "share": 3.2,
-      "main": false
-     },
-     {
-      "domain": "revolut.com",
-      "citations": 24,
-      "share": 3.2,
-      "main": false
-     },
-     {
-      "domain": "abnamro.nl",
-      "citations": 21,
-      "share": 2.8,
+      "domain": "zakelijkbankieren.nl",
+      "citations": 61,
+      "share": 3.9,
       "main": false
      },
      {
       "domain": "finom.co",
-      "citations": 21,
-      "share": 2.8,
+      "citations": 59,
+      "share": 3.8,
       "main": false
      },
      {
       "domain": "knab.nl",
-      "citations": 19,
-      "share": 2.6,
+      "citations": 50,
+      "share": 3.2,
+      "main": false
+     },
+     {
+      "domain": "bank.nl",
+      "citations": 48,
+      "share": 3.1,
+      "main": false
+     },
+     {
+      "domain": "rabobank.nl",
+      "citations": 48,
+      "share": 3.1,
+      "main": false
+     },
+     {
+      "domain": "onderneming.nl",
+      "citations": 46,
+      "share": 3,
+      "main": false
+     },
+     {
+      "domain": "revolut.com",
+      "citations": 46,
+      "share": 3,
+      "main": false
+     },
+     {
+      "domain": "ing.nl",
+      "citations": 42,
+      "share": 2.7,
       "main": false
      },
      {
       "domain": "bankingreview.nl",
-      "citations": 17,
+      "citations": 39,
+      "share": 2.5,
+      "main": false
+     },
+     {
+      "domain": "abnamro.nl",
+      "citations": 36,
       "share": 2.3,
       "main": false
      },
      {
-      "domain": "mollie.com",
-      "citations": 13,
-      "share": 1.8,
+      "domain": "zzpdaily.nl",
+      "citations": 29,
+      "share": 1.9,
       "main": false
      }
     ],

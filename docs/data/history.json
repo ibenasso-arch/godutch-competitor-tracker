@@ -1,5 +1,186 @@
 [
  {
+  "run_at": "2026-12-11T03:16:28+00:00",
+  "first_run": false,
+  "ok": 34,
+  "broken": 0,
+  "newly_broken": [],
+  "changes": [
+   {
+    "competitor": "bunq",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Hebberig” — Ik ben overgestapt naar deze bank omdat ik veel goede verhalen heb gehoord. En eerst was het dat ook. Totdat je, je geld op je spaarrekening zeg en je er geld moet afhalen (want ja het is jouw geld toch?) en ze je vertellen dat je al 2 keer geld er af hebt gehaald deze maand en dat je dus maar je rente terug moet betalen om er wat geld af te halen. Ik snap niet  dat ze MIJN geld behandeld alsof ik van HUN leen. En als ik naar de klantenservice ga krijg ik een persoon die gelijk de chat sluit. Of een AI bot die alleen maar zegt “ja het is nog steeds jouw geld en je kan er altijd bij, gebruik het geld van je normale rekening en aan het einde van de maand kan je weer geld opnemen. Ja leuk maar ik neem toch met een reden geld op… dan heb ik niet genoeg op mijn normale rekening. Kort om ik raad het af er zijn andere rekeningen die hoge rente bieden."
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Rabobank” — Je kan alles makkelijk zien en het werkt echt super fijn! Only love🫶🏻"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Slechte update.” — Heel irritant om iedere keer als je de app opent als grootste te zien welk pakket je hebt. Dat is de minst interessant informatie over je bankrekening en toont ing het grootst. Willen ze hier meer geld aan verdienen? Kijk eens naar het design van de Rabo app zou ik zeggen, werkt beter."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 4★ review: “Alles snel geregeld En betrouwbaar” — Zeer tevreden over de IGN al ruim 60 jaar"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 2★ review: “Informeren bij storingen” — Als er iets niet werkt in de app zoals nu Apple Pay toevoegen is het fijn als je je klanten hiervan op de hoogte brengt. Zodat ik niet mijn tijd aan het verdoen ben om het werkend te krijgen. Nadat het eindelijk gelukt was om een medewerker te spreken blijkt het probleem gewoon bekend te zijn. Ik vind het ontzettend klantontvriendelijk om bewust problemen te verzwijgen ipv het op een status en storingen pagina te vermelden."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Dat je na bijna 40 jaar zo behandeld wordt als klant…” — Als oud ING medewerker en ING klant gedurende bijna 40 jaar vind ik het echt stuitend hoe de duimschroeven worden aangedraaid met betrekking tot onze hypotheek terwijl mijn vrouw en ik als ING hypotheekverstrekkers weten dat onderpand, vermogen en inkomen meer dan genoeg zijn. Als klap op de vuurpijl werd aangeboden dat ING nog € 800 huurinkomsten mee zou nemen maar in de nieuwe berekening moesten we opeens nog meer versneld aflossen. Dit verhaal krijgt wel een staartje. Ik ben benieuwd naar de mening van andere ING klanten over dit onderwerp. En om het nog erger te maken: ING weigert de reden voor haar beslissing schriftelijk aan ons kenbaar te maken."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Nieuwe versie” — Als iets prima werkt, blijf er dan af. Vreselijke layout met nieuwe bold letters, overzicht is er op achteruit gegaan"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Tijd voor een eerlijke rating!” — De hoge rating van deze app is naar mijn mening grotendeels gebaseerd op de positieve ratings van vóór 2021.\n\nDe ING-app was voorheen geweldig, maar is sinds 2021 hard aan het aftakelen. En ze weten dit bij ING, want er wordt door ons, de gebruikers, veelvuldig over geklaagd.\n\nKijk ook eens even op de website van de Consumentenbond; daar staat ING voor het tweede jaar op rij helemaal onderaan wat betreft klanttevredenheid!\n\nING kan bij een nieuwe update in de App Store een ratingreset uitvoeren, waardoor de rating een eerlijker beeld kan geven van de huidige kwaliteit van de app.\n\nJe kunt er bij deze reviews ook voor kiezen om de meest recente reviews te lezen. Je ziet dan keer op keer dezelfde klachten voorbijkomen.\n\nIn plaats van naar zijn klanten te luisteren, drukt ING de ongewenste veranderingen gewoon door.\n\nMijn advies aan de lezers hier: neem contact op met Apple Support via getsupport.apple.com en meld dat de huidige rating van de ING-app naar jouw mening een misleidend beeld geeft van de huidige gebruikerservaring. Verzoek Apple om dit te onderzoeken en vraag ING om een ratingreset uit te voeren.\n\nHeb je in het verleden een positieve review achtergelaten? Pas deze dan aan als je inmiddels niet meer tevreden bent."
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Verwerk en betaal inkomende facturen automatisch met Al. Geen”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Europese bank Verdien elke week rente”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke Rekening - Geen papierwerk. 100% online”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Geen bezoek aan een 100% online”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Een zakelijke rekening die €250 en 6 mnd werkt voor gratis voor bv's je bv”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “failed Je zakelijke rekening uur actief”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Ultra-onbeperkt: de zakelijke premium kaart”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Voor KMO's en freelancers - Meer da...”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “International Business Banking - Revolut Business Bank”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Kredietlijn zonder papierwerk”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Transportverzekering ZZP - Tijdelijk €100 cashback”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Begin nu écht voor jezelf, met Rabobank”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Gratis hypotheekgesprek - Maak vrijblijvend een afspraak”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Lease voor ZZP en MKB - Tot 100% van de aanschafwaarde”"
+   },
+   {
+    "competitor": "Otterly.AI",
+    "signal": "ai_sov",
+    "key": true,
+    "type": "ai",
+    "text": "AI share of voice Finom: 11% → 13%"
+   }
+  ],
+  "ai_share": {},
+  "ai_sov": {
+   "bunq": 15,
+   "ING": 14,
+   "Qonto": 13,
+   "Rabobank": 13,
+   "Finom": 13,
+   "Knab": 13,
+   "Godutch": 10,
+   "Revolut Business": 9.9
+  }
+ },
+ {
   "run_at": "2026-12-10T20:25:49+00:00",
   "first_run": false,
   "ok": 34,
