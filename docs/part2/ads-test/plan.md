@@ -62,12 +62,13 @@ Initial **4–6 week pilot**, allowing for campaign ramp-up, weekly seasonality 
 
 The pilot will provide directional evidence of commercial viability. A fully powered experiment may require a longer duration.
 
-## Stopping criteria
+## After the experiment: Decision criteria
+
+Evaluate performance after the pilot is complete and sufficient time has passed for account approvals and 30-day activation measurement.
 
 - **Scale:** Treatment generates more approved accounts, maintains activation rates and demonstrates commercially attractive acquisition economics. Scale cautiously if evidence is only directional.
-- **Pause:** Acquisition costs exceed predefined thresholds, customer quality deteriorates or competitive claims become inaccurate.
-- **Extend:** Results are promising but insufficient conversion data has been collected, within an agreed time and budget limit.
-- **Stop:** Treatment underperforms the control or reaches the predefined budget limit without sufficient evidence to justify further investment.
+- **Extend:** Results are promising but insufficient conversion data has been collected. Continue within a predefined time and budget limit.
+- **Stop:** Treatment underperforms the control based on sufficient evidence, or the expected commercial upside does not justify further investment.
 
 ## First-week validation
 
