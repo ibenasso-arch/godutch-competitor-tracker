@@ -16,7 +16,7 @@ The scheduled tracker run (track.py) also rebuilds them every time.
 import json
 from pathlib import Path
 
-from dashboard import CSS, GITHUB, JS, _ICON_PATHS, icon, part2_nav
+from dashboard import CSS, GITHUB, JS, _ICON_PATHS, icon, part1_nav, part2_nav
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
@@ -180,7 +180,7 @@ ADS_CSS = """
 ADS_JS = """
 const fr = document.getElementById("adframe");
 if (new URLSearchParams(location.search).get("lang") === "en")
-  document.querySelectorAll(".nsub a").forEach(a => a.classList.toggle("active", a.getAttribute("href").endsWith("switcher-ads/?lang=en")));
+  document.querySelectorAll(".ngrp[data-k='p2'] .nsub a").forEach(a => a.classList.toggle("active", a.getAttribute("href").endsWith("switcher-ads/?lang=en")));
 const FRAME_CSS = `:root{--blue:#064EE3;--ink:#2A2924;--muted:#72716C;--line:#ECEAE6;--bg:#F4F3F0}
 body{background:transparent}.wrap{max-width:none;padding:22px 0 40px}.crumb{display:none}`;
 fr.addEventListener("load", () => {
@@ -207,14 +207,7 @@ def L(en, nl):
 def page(path, title, foot, body, css, js):
     """One Part 2 page at docs/<path>index.html, with the dashboard's sidebar and top bar."""
     up = "../" * path.count("/")
-    nav = [("home", ("Dashboard", "Dashboard"), "index.html#top"), ("changes", ("Recent changes", "Recente wijzigingen"), "index.html#changes"),
-           ("offer", ("Offers & onboarding", "Aanbod en openen"), "index.html#offers"), ("ranking", ("Comparison sites", "Vergelijkingssites"), "index.html#ranking"),
-           ("ads", ("Ads", "Advertenties"), "index.html#ads"), ("ai", ("AI share of voice", "AI share of voice"), "index.html#ai"),
-           ("features", ("Feature comparison", "Functievergelijking"), "features.html"),
-           ("complaints", ("Reviews and ratings", "Reviews en beoordelingen"), "index.html#complaints"), ("sources", ("Sources", "Bronnen"), "index.html#sources"),
-           ("data", ("Data", "Gegevens"), "index.html#data")]
-    nav_html = "".join(f"<a href='{up}{h}' class='{'active' if h == path else ''}'><span class='l'><span class='ico'>{icon(i)}</span>{L(*t)}</span></a>"
-                       for i, t, h in nav) + part2_nav(up, path)
+    nav_html = part1_nav(up, path) + part2_nav(up, path)
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · GoDutch competitor tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

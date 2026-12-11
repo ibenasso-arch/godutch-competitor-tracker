@@ -12,7 +12,7 @@ import json
 import re
 from pathlib import Path
 
-from dashboard import CSS, GITHUB, JS, E, icon, part2_nav
+from dashboard import CSS, GITHUB, JS, E, icon, part1_nav, part2_nav
 
 ROOT = Path(__file__).resolve().parent.parent
 FEATURES = ROOT / "tracker" / "features.json"
@@ -207,13 +207,7 @@ def render_features(data):
     more_rows = "".join(row(i + k + 1, f) for i, f in enumerate(feats[k:]))
     n_more = len(feats) - k
 
-    side_nav = [(icon("home"), ("Dashboard", "Dashboard"), "index.html#top"), (icon("changes"), ("Recent changes", "Recente wijzigingen"), "index.html#changes"),
-                (icon("offer"), ("Offers & onboarding", "Aanbod en openen"), "index.html#offers"), (icon("ranking"), ("Comparison sites", "Vergelijkingssites"), "index.html#ranking"),
-                (icon("ads"), ("Ads", "Advertenties"), "index.html#ads"), (icon("features"), ("Feature comparison", "Functievergelijking"), "features.html"),
-                (icon("complaints"), ("Reviews and ratings", "Reviews en beoordelingen"), "index.html#complaints"), (icon("sources"), ("Sources", "Bronnen"), "index.html#sources"),
-                (icon("data"), ("Data", "Gegevens"), "index.html#data")]
-    nav_html = "".join(f"<a href='{h}' class='{'active' if h == 'features.html' else ''}'><span class='l'><span class='ico'>{ic}</span>{L(*t)}</span></a>"
-                       for ic, t, h in side_nav) + part2_nav()
+    nav_html = part1_nav(active="features.html") + part2_nav()
 
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Feature comparison · GoDutch competitor tracker</title>

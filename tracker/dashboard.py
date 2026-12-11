@@ -210,9 +210,9 @@ ul.clean{margin:0;padding-left:16px}ul.clean li{margin:2px 0}
 """
 
 JS = """
-function navToggle(b){const g=b.closest('.ngrp');g.classList.toggle('open');const o=g.classList.contains('open');b.setAttribute('aria-expanded',o);try{localStorage.setItem('gd-p2',o?'1':'0')}catch(e){}}
-(function(){let s=null;try{s=localStorage.getItem('gd-p2')}catch(e){}
-document.querySelectorAll('.ngrp').forEach(g=>{const o=g.querySelector('a.active')?true:(s===null?g.classList.contains('open'):s==='1');
+function navToggle(b){const g=b.closest('.ngrp');g.classList.toggle('open');const o=g.classList.contains('open');b.setAttribute('aria-expanded',o);try{localStorage.setItem('gd-'+g.dataset.k,o?'1':'0')}catch(e){}}
+(function(){document.querySelectorAll('.ngrp').forEach(g=>{let s=null;try{s=localStorage.getItem('gd-'+g.dataset.k)}catch(e){}
+const o=g.querySelector('a.active')?true:(s===null?g.classList.contains('open'):s==='1');
 g.classList.toggle('open',o);const b=g.querySelector('.ntog');if(b)b.setAttribute('aria-expanded',o)})})();
 function setLang(l){document.body.classList.remove('l-en','l-nl');document.body.classList.add('l-'+l);
 document.documentElement.lang=l;try{localStorage.setItem('gd-lang',l)}catch(e){}
@@ -233,6 +233,20 @@ card.querySelectorAll('tr[data-type]').forEach(r=>r.classList.toggle('fhide',!!f
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='f'){e.preventDefault();document.getElementById('q').focus()}});
 """
 
+
+# The Part 1 pages (the tracker itself) in every page's sidebar, under "Part 1: competitor tracker" (see part1_nav):
+# ((English, Dutch), path from docs/). Paths with # are tabs of the dashboard page, index.html.
+PART1_HEAD = ("home", ("Part 1: competitor tracker", "Deel 1: concurrentietracker"))
+PART1_NAV = [(("Executive summary", "Managementsamenvatting"), "index.html#top"),
+             (("Recent changes", "Recente wijzigingen"), "index.html#changes"),
+             (("Offers & onboarding", "Aanbod en openen"), "index.html#offers"),
+             (("Comparison sites", "Vergelijkingssites"), "index.html#ranking"),
+             (("Ads", "Advertenties"), "index.html#ads"),
+             (("AI share of voice", "AI share of voice"), "index.html#ai"),
+             (("Feature comparison", "Functievergelijking"), "features.html"),
+             (("Reviews and ratings", "Reviews en beoordelingen"), "index.html#complaints"),
+             (("Sources", "Bronnen"), "index.html#sources"),
+             (("Data", "Gegevens"), "index.html#data")]
 
 # The Part 2 pages in every page's sidebar: (icon, (English, Dutch), path from docs/).
 # The first is "Part 2: overview"; the others show in a dropdown underneath it (see part2_nav).
@@ -275,19 +289,45 @@ def icon(name, size=16):
             f"stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>{_ICON_PATHS[name]}</svg>")
 
 
+def _nl(en, nl):
+    return f"<span class='en'>{E(en)}</span><span class='nl'>{E(nl)}</span>"
+
+
+def nav_group(key, head, subs, is_open, what):
+    """One dropdown group of the sidebar: a heading link with an arrow button, and its pages underneath.
+    head: (icon, (en, nl), href, active); subs: [((en, nl), href, active, extra attributes, badge html)].
+    key names the group ("p1", "p2"): the browser remembers whether it was left open (localStorage gd-<key>)."""
+    ic, t, h, act = head
+    sub_html = "".join(f"<a href='{sh}' class='sub{' active' if sa else ''}'{attrs}><span class='l'>{_nl(*st)}</span>{badge}</a>"
+                       for st, sh, sa, attrs, badge in subs)
+    return (f"<div class='ngrp{' open' if is_open else ''}' data-k='{key}'><div class='nrow'>"
+            f"<a href='{h}' class='{'active' if act else ''}'><span class='l'><span class='ico'>{icon(ic)}</span>{_nl(*t)}</span></a>"
+            f"<button type='button' class='ntog' aria-expanded='{'true' if is_open else 'false'}' aria-label='Show or hide the {what} pages' "
+            f"onclick='navToggle(this)'>{icon('chev', 15)}</button></div><div class='nsub'>{sub_html}</div></div>")
+
+
+def part1_nav(up="", active="", dashboard=False, badges=None):
+    """The Part 1 group: "Part 1: competitor tracker", with the tracker's pages as a dropdown underneath.
+    up: the path from the page to docs/; active: the page's own path from docs/ (e.g. "features.html").
+    dashboard=True on index.html itself: its tabs link to #tab and carry data-nav, so the page's script switches them
+    without reloading. badges: {path: html} shown at the right of a page's name (dashboard only)."""
+    badges = badges or {}
+    subs = []
+    for t, h in PART1_NAV:
+        page, _, tab = h.partition("#")
+        href = f"#{tab}" if dashboard and page == "index.html" else up + h
+        subs.append((t, href, h == active, f" data-nav='{tab}'" if dashboard else "", badges.get(h, "")))
+    head = (PART1_HEAD[0], PART1_HEAD[1], "#top" if dashboard else up + "index.html#top", False)
+    return nav_group("p1", head, subs, any(h == active for _, h in PART1_NAV), "Part 1")
+
+
 def part2_nav(up="", active=""):
     """The Part 2 group of the sidebar: "Part 2: overview", with the other Part 2 pages as a dropdown underneath.
     up: the path from the page to docs/ ("" or "../" ...); active: the page's own path from docs/. The dropdown starts
     open on Part 2 pages and closed elsewhere; the arrow button opens and closes it."""
-    def L(en, nl):
-        return f"<span class='en'>{E(en)}</span><span class='nl'>{E(nl)}</span>"
     (ic0, t0, h0), subs = PART2_NAV[0], PART2_NAV[1:]
-    is_open = active.startswith("part2/")
-    sub_html = "".join(f"<a href='{up}{h}' class='sub{' active' if h == active else ''}'><span class='l'>{L(*t)}</span></a>" for _, t, h in subs)
-    return (f"<div class='ngrp{' open' if is_open else ''}'><div class='nrow'>"
-            f"<a href='{up}{h0}' class='{'active' if h0 == active else ''}'><span class='l'><span class='ico'>{icon(ic0)}</span>{L(*t0)}</span></a>"
-            f"<button type='button' class='ntog' aria-expanded='{'true' if is_open else 'false'}' aria-label='Show or hide the Part 2 pages' "
-            f"onclick='navToggle(this)'>{icon('chev', 15)}</button></div><div class='nsub'>{sub_html}</div></div>")
+    return nav_group("p2", (ic0, t0, up + h0, h0 == active), [(t, up + h, h == active, "", "") for _, t, h in subs],
+                     active.startswith("part2/"), "Part 2")
 
 
 def fmt(ts, short=False, nl=False):
@@ -824,18 +864,9 @@ def render(snapshot, history, cfg, tr=None):
     status = (f"<span class='dot'></span>{L(f'All {len(res)} sources working', f'Alle {len(res)} bronnen werken')}" if not broken
               else f"<span class='dot red'></span>{L(f'{len(broken)} of {len(res)} sources broken', f'{len(broken)} van {len(res)} bronnen kapot')}")
     first = history[-1]["run_at"]
-    nav = [(icon("home"), ("Executive summary", "Managementsamenvatting"), "#top", f"<span class='chip blue'>{n_key}</span>" if n_key else ""),
-           (icon("changes"), ("Recent changes", "Recente wijzigingen"), "#changes", ""),
-           (icon("offer"), ("Offers & onboarding", "Aanbod en openen"), "#offers", ""),
-           (icon("ranking"), ("Comparison sites", "Vergelijkingssites"), "#ranking", ""),
-           (icon("ads"), ("Ads", "Advertenties"), "#ads", ""),
-           (icon("ai"), ("AI share of voice", "AI share of voice"), "#ai", ""),
-           (icon("features"), ("Feature comparison", "Functievergelijking"), "features.html", ""),
-           (icon("complaints"), ("Reviews and ratings", "Reviews en beoordelingen"), "#complaints", ""),
-           (icon("sources"), ("Sources", "Bronnen"), "#sources", "" if not broken else f"<span class='chip red'>{len(broken)}</span>"),
-           (icon("data"), ("Data", "Gegevens"), "#data", "")]
-    nav_html = "".join(f"<a href='{h}' data-nav='{h.lstrip('#') if h.startswith('#') else ''}' class='{'active' if i == 0 else ''}'><span class='l'><span class='ico'>{ic}</span>{L(*t)}</span>{x}</a>"
-                       for i, (ic, t, h, x) in enumerate(nav)) + part2_nav()
+    badges = {"index.html#top": f"<span class='chip blue'>{n_key}</span>" if n_key else "",
+              "index.html#sources": f"<span class='chip red'>{len(broken)}</span>" if broken else ""}
+    nav_html = part1_nav(active="index.html#top", dashboard=True, badges=badges) + part2_nav()
     period = L(f"{fmt(first, short=True)} – {fmt(last['run_at'], short=True)} UTC", f"{fmt(first, nl=True)} – {fmt(last['run_at'], nl=True)} UTC")
 
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
