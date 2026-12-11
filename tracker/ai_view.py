@@ -49,9 +49,22 @@ def otterly_card(snapshot, history, L, both, fmt):
         trend = (f"<h3 style='margin:14px 0 6px'>{L('Trend per run', 'Trend per run')}</h3>"
                  f"<div style='overflow-x:auto'><table><tr><th>{L('Bank', 'Bank')}</th>{dates}</tr>{lines}</table></div>")
     sites = ", ".join(f"{E(s['domain'])} ({s['citations']})" for s in d.get("sites", [])) or "–"
+    # How Otterly calculates the starred columns: help.otterly.ai/brand-report-kpi-definition (checked 11 Dec 2026)
+    how = ("<p class='note' style='margin:8px 0 0;line-height:1.5'>"
+           + L("* How Otterly counts: it asks each prompt once a day in each AI tool. A mention is one answer that names the bank; "
+               "a bank named three times in one answer still counts once. Mentions is the total over the period shown. "
+               "Share of voice is the bank's mentions divided by the mentions of all tracked banks, × 100, added up over every day "
+               "and AI tool (not an average of daily percentages). In % of answers is the share of answers that name the bank at all.",
+               "* Hoe Otterly telt: het stelt elke prompt één keer per dag in elke AI-tool. Een vermelding is één antwoord dat de bank "
+               "noemt; een bank die drie keer in één antwoord staat, telt één keer. Vermeldingen is het totaal over de getoonde periode. "
+               "Share of voice is het aantal vermeldingen van de bank gedeeld door de vermeldingen van alle gevolgde banken, × 100, "
+               "opgeteld over alle dagen en AI-tools (geen gemiddelde van dagpercentages). In % van antwoorden is het aandeel "
+               "antwoorden dat de bank überhaupt noemt.")
+           + " <a href='https://help.otterly.ai/brand-report-kpi-definition' target='_blank' rel='noopener'>"
+           + L("Otterly's definitions", "Definities van Otterly") + " ↗</a></p>")
     return f"""<div class='card section'><div class='ch'><h2>{L('AI share of voice (Otterly.AI)', 'AI share of voice (Otterly.AI)')}</h2>
 <span class='muted small'>{E(d['report'] or '')} · {E(d['country'].upper())} · {E(d['from'])} – {E(d['to'])} · {d['prompts']} prompts</span></div>{warn}
-<table><tr><th>{L('Bank', 'Bank')}</th><th>{L('Share of voice', 'Share of voice')}</th><th>{L('In % of answers', 'In % van antwoorden')}</th><th>{L('Mentions', 'Vermeldingen')}</th>{vis_th if has_vis else ''}<th title="{L('Otterly’s net sentiment score: higher is more positive. Hover a score for the positive/negative split.', 'Netto sentimentscore van Otterly: hoger is positiever. Ga over een score voor de verdeling positief/negatief.')}">{L('Sentiment', 'Sentiment')}</th></tr>{rows}</table>{trend}
+<table><tr><th>{L('Bank', 'Bank')}</th><th>{L('Share of voice*', 'Share of voice*')}</th><th>{L('In % of answers', 'In % van antwoorden')}</th><th>{L('Mentions*', 'Vermeldingen*')}</th>{vis_th if has_vis else ''}<th title="{L('Otterly’s net sentiment score: higher is more positive. Hover a score for the positive/negative split.', 'Netto sentimentscore van Otterly: hoger is positiever. Ga over een score voor de verdeling positief/negatief.')}">{L('Sentiment', 'Sentiment')}</th></tr>{rows}</table>{how}{trend}
 <p class='small'><b>{L('Most-cited sites', 'Meest geciteerde sites')}:</b> {sites}</p>
 <div class='note'>{L('From Otterly.AI, a paid tool (free 7-day trial) that asks ChatGPT, Google AI Overviews, Perplexity and others the prompts set up in Otterly every day, through the consumer products.',
                      'Van Otterly.AI, een betaalde tool (7 dagen gratis proef) die ChatGPT, Google AI Overviews, Perplexity en anderen elke dag de in Otterly ingestelde prompts stelt, via de consumentenproducten.')}</div></div>"""

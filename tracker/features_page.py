@@ -217,9 +217,6 @@ def render_features(data):
 <aside class="side">
 <div class="brand"><div class="logo">go<small>dutch</small></div><div class="sub">{L('Competitor', 'Concurrentie')}<br>tracker</div></div>
 <nav class="nav">{nav_html}</nav>
-<div class="foot">{L(f"Researched by hand from public pages on {data['read_on']}. Not updated by the scheduled runs.",
-                     f"Met de hand onderzocht op openbare pagina’s op {data['read_on']}. Niet bijgewerkt door de geplande runs.")}<br>
-<a href="{GITHUB}/blob/main/tracker/features.json">{L('Edit the data', 'Gegevens bewerken')} ↗</a></div>
 </aside>
 <main class="main">
 <div class="top"><label class="search">⌕<input id="q" placeholder="Search competitor, offer, change…"><span class="small">CTRL + F</span></label>
