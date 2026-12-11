@@ -240,7 +240,8 @@ PART2_NAV = [("cards", ("Part 2: overview", "Deel 2: overzicht"), "part2/"),
              ("globe", ("Website plan", "Websiteplan"), "part2/website/"),
              ("mail", ("Email flow", "E-mailflow"), "part2/email-flow/"),
              ("bolt", ("Switcher ads", "Overstapadvertenties"), "part2/switcher-ads/"),
-             ("bolt", ("Switcher ads (English)", "Overstapadvertenties (Engels)"), "part2/switcher-ads/?lang=en")]
+             ("bolt", ("Switcher ads (English)", "Overstapadvertenties (Engels)"), "part2/switcher-ads/?lang=en"),
+             ("bolt", ("Switcher ads test", "Test overstapadvertenties"), "part2/ads-test/")]
 
 
 # Simple line icons (inline SVG, 24x24 grid, drawn with the current text colour)

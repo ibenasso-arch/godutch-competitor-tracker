@@ -1,0 +1,52 @@
+# Experiment: Competitor switcher search ads
+
+> **Hypothesis:** Allocating incremental Google Search budget to competitor-targeted campaigns that highlight GoDutch’s specific competitive advantages will generate more approved new accounts than allocating the same additional budget to existing generic non-brand search campaigns.
+
+## Test design
+
+Randomly assign comparable geographic markets to control and treatment groups, with equal total advertising budget allocations.
+
+| Campaign | Control | Treatment |
+| --- | :---: | :---: |
+| Existing brand search | ✓ | ✓ |
+| Existing non-brand search | ✓ | ✓ |
+| Additional non-brand search budget | ✓ | — |
+| Competitor-specific search ads | — | ✓ |
+| **Total budget** | Equal | Equal |
+
+This isolates the impact of the budget allocation strategy rather than increased spending alone. Monitor actual spend and adjust for pre-experiment differences between markets.
+
+## Success metrics
+
+- **Primary metric:** Total approved new accounts across all acquisition channels.
+- **Guardrail:** 30-day account activation rate must not materially decline relative to the control.
+- **Secondary metrics:** Blended CPA, marginal CPA, CTR, CPC and click-to-account conversion rate.
+
+**Activation:** An approved account that demonstrates meaningful financial activity within 30 days of opening, such as receiving funds, making a card payment or completing a bank transfer. Align with GoDutch’s existing definition before launch.
+
+## Expected effect
+
+**Target a 5–10% increase in approved new accounts** relative to the equally funded control. This is an illustrative ambition rather than a validated forecast. Validate by estimating and comparing the marginal returns of competitor search and generic non-brand search.
+
+## Duration
+
+Initial **4–6 week pilot**, allowing for campaign ramp-up, weekly seasonality and conversion lag while limiting financial exposure. Allow an additional 30 days after final account approvals to evaluate activation.
+
+The pilot will provide directional evidence of commercial viability. A fully powered experiment may require a longer duration.
+
+## Stopping criteria
+
+- **Scale:** Treatment generates more approved accounts, maintains activation rates and demonstrates commercially attractive acquisition economics. Scale cautiously if evidence is only directional.
+- **Pause:** Acquisition costs exceed predefined thresholds, customer quality deteriorates or competitive claims become inaccurate.
+- **Extend:** Results are promising but insufficient conversion data has been collected, within an agreed time and budget limit.
+- **Stop:** Treatment underperforms the control or reaches the predefined budget limit without sufficient evidence to justify further investment.
+
+## First-week validation
+
+Confirm existing competitor advertising activity, keyword search volumes, marginal returns on existing campaigns, historical conversion rates, activation definitions, acceptable CPA, geographic test feasibility and required sample size.
+
+## Why prioritize this opportunity?
+
+It unlocks a potentially underutilized acquisition channel, requires relatively little implementation effort and creates a repeatable mechanism for translating competitive intelligence into customer growth.
+
+*All numerical targets and timelines are planning assumptions, subject to internal validation.*

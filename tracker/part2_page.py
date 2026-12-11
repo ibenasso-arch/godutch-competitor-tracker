@@ -2,6 +2,7 @@
     docs/part2/index.html             overview, one card per idea (text in docs/part2/overview.json)
     docs/part2/website/index.html     the website plan (text in docs/part2/website/plan.md)
     docs/part2/email-flow/index.html  the email flow plan (text in docs/part2/email-flow/plan.md)
+    docs/part2/ads-test/index.html    the switcher ads experiment (text in docs/part2/ads-test/plan.md)
     docs/part2/switcher-ads/index.html  the switcher ads (docs/part2/ads/, a page of its own) shown inside the dashboard
 
 The text is drawn in the browser, like the ads page: edit overview.json or a plan.md (on GitHub or locally) and the
@@ -19,7 +20,7 @@ from dashboard import CSS, GITHUB, JS, _ICON_PATHS, icon, part2_nav
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-DOC_PAGES = ["part2/website/", "part2/email-flow/"]  # each folder holds plan.md
+DOC_PAGES = ["part2/website/", "part2/email-flow/", "part2/ads-test/"]  # each folder holds plan.md
 
 OVERVIEW_CSS = """
 .p2lead{font-size:14px;line-height:1.5;color:var(--ink);max-width:860px;margin:0 0 18px}
@@ -106,10 +107,13 @@ function inline(s) {
 }
 function table(rows) {
   const cells = r => r.trim().replace(/^\\||\\|$/g, "").split("|").map(c => c.trim());
-  const body = rows.filter((r, i) => !(i === 1 && /^[\\s|:-]+$/.test(r)));
+  const sep = rows.length > 1 && /^[\\s|:-]+$/.test(rows[1]) ? cells(rows[1]) : [];
+  const al = sep.map(c => /^:-+:$/.test(c) ? "center" : /^-+:$/.test(c) ? "right" : "");
+  const st = j => al[j] ? ` style="text-align:${al[j]}"` : "";
+  const body = rows.filter((r, i) => !(i === 1 && sep.length));
   const [head, ...rest] = body;
-  return `<table><thead><tr>${cells(head).map(c => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${
-    rest.map(r => `<tr>${cells(r).map(c => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  return `<table><thead><tr>${cells(head).map((c, j) => `<th${st(j)}>${inline(c)}</th>`).join("")}</tr></thead><tbody>${
+    rest.map(r => `<tr>${cells(r).map((c, j) => `<td${st(j)}>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 }
 function chart(src) {
   const c = JSON.parse(src), rows = c.rows || [], max = c.max || 100;
