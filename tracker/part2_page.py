@@ -243,7 +243,7 @@ def page(path, title, foot, body, css, js):
 <aside class="side">
 <div class="brand"><div class="logo">go<small>dutch</small></div><div class="sub">{L('Competitor', 'Concurrentie')}<br>tracker</div></div>
 <nav class="nav">{nav_html}</nav>
-<div class="foot">{foot}</div>
+{f'<div class="foot">{foot}</div>' if foot else ''}
 </aside>
 <main class="main">
 <div class="top"><label class="search">⌕<input id="q" placeholder="Search competitor, offer, change…"><span class="small">CTRL + F</span></label>
@@ -264,8 +264,7 @@ def render_overview():
     body = f"""<div class="head"><h1 id="ptitle">{L('Part 2: overview', 'Deel 2: overzicht')}</h1></div>
 <p class="p2lead" id="plead"></p>
 <div class="p2grid" id="cards"></div>"""
-    foot = edit_foot("part2/overview.json", "The card text is in docs/part2/overview.json.", "De tekst van de kaarten staat in docs/part2/overview.json.")
-    return page("part2/", "Part 2", foot, body, OVERVIEW_CSS, OVERVIEW_JS % json.dumps(_ICON_PATHS))
+    return page("part2/", "Part 2", "", body, OVERVIEW_CSS, OVERVIEW_JS % json.dumps(_ICON_PATHS))
 
 
 def render_doc(path):
