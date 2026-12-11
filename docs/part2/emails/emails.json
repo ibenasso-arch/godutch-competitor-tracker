@@ -1,0 +1,318 @@
+{
+  "_how_to_edit": "This file is the single source for the email flow page (index.html in this folder). Change a subject line, preview text, body text, rate or rule here, commit, and GitHub Pages shows the change in about a minute. Placeholders in {curly brackets} are filled from the customer's own numbers (amounts come without the € sign, so write €{earned}): {name}, {spend}, {balance}, {cashback}, {yield}, {earned}, {pct}, {extra}, {gap}, {pro_price}, {max_price}, {max_extra}, {breakeven_spend}, {breakeven_balance}. A paragraph that is only [[sum]], [[sum_pro]], [[bar]], [[rule]] or [[max]] inserts a block (the breakdown, the progress bar, the rule of thumb, or the Max tip, which only shows when Max would pay more than Pro). The page turns a subject over 60 characters or a preview text over 90 red, because phones cut them off.",
+  "updated": "2026-12-10",
+  "rates": {
+    "pro_price": 29,
+    "max_price": 49,
+    "pro_cashback": 0.005,
+    "max_cashback": 0.01,
+    "treasury_yield": 0.0284,
+    "source": "GoDutch pricing page and sign-up flow, read Dec 2026 (Feature comparison): Pro €29 with 0.5% cashback and 2.84% yield in Treasury, Max €49 with 1% cashback.",
+    "assumption": "Treasury yield is available on Pro and Max at the same rate. Prices are excluding VAT. Customers can change plan every month."
+  },
+  "rules": {
+    "low_below": 0.3,
+    "pays_from": 1.0,
+    "note": "Pro 'pays for itself' when cashback plus Treasury yield over the last 30 days is at least Pro's price. Below 30% of the price the customer gets the honest 'Free suits you best' version."
+  },
+  "personas": [
+    {"name": "Tom", "label": "Tom · starting freelancer", "label_nl": "Tom · startende zzp'er", "spend": 150, "balance": 1200},
+    {"name": "Sanne", "label": "Sanne · freelance designer", "label_nl": "Sanne · zzp-designer", "spend": 450, "balance": 6000},
+    {"name": "Daan", "label": "Daan · webshop BV", "label_nl": "Daan · webshop-bv", "spend": 3000, "balance": 18000},
+    {"name": "Lisa", "label": "Lisa · agency BV, big card spend", "label_nl": "Lisa · bureau-bv, veel kaartbetalingen", "spend": 9000, "balance": 10000}
+  ],
+  "snippets": {
+    "rule": ["ongeveer €{breakeven_spend} per maand aan kaartbetalingen, of", "ongeveer €{breakeven_balance} gemiddeld in Treasury, of", "een mix van die twee."],
+    "rule_en": ["about €{breakeven_spend} a month in card payments, or", "about €{breakeven_balance} on average in Treasury, or", "a mix of the two."],
+    "sum": {
+      "spend": "Je kaartbetalingen", "cashback": "0,5% cashback op Pro",
+      "balance": "Je gemiddelde saldo", "balance_pro": "Je gemiddelde saldo in Treasury", "yield": "2,84% per jaar in Treasury (per maand)",
+      "earned": "Pro levert je op", "price": "Pro kost", "diff": "Verschil met Free"
+    },
+    "sum_en": {
+      "spend": "Your card payments", "cashback": "0.5% cashback on Pro",
+      "balance": "Your average balance", "balance_pro": "Your average balance in Treasury", "yield": "2.84% a year in Treasury (per month)",
+      "earned": "Pro earns you", "price": "Pro costs", "diff": "Difference with Free"
+    },
+    "bar": "Pro verdient zichzelf terug: {pct}%",
+    "bar_en": "Pro pays for itself: {pct}%",
+    "max": "Betaal je veel met je kaart? Dan is Max (€{max_price} per maand, 1% cashback) nog voordeliger voor je: je had €{max_extra} meer overgehouden dan op Free.",
+    "max_en": "Lots of card payments? Then Max (€{max_price} a month, 1% cashback) is even better for you: you'd have kept €{max_extra} more than on Free.",
+    "footer": "Treasury is een belegging in een geldmarktfonds. Het rendement is variabel en niet gegarandeerd. De bedragen zijn berekend op je laatste 30 dagen. Je krijgt deze e-mail omdat je een GoDutch-rekening hebt. Afmelden",
+    "footer_en": "Treasury is an investment in a money market fund. The yield is variable and not guaranteed. Amounts are calculated from your last 30 days. You're getting this email because you have a GoDutch account. Unsubscribe"
+  },
+  "emails": [
+    {
+      "id": "welcome",
+      "name": "1. Which plan is cheapest for you?",
+      "when": "Day 1 after the ID check is passed",
+      "who": "Every new account on Free",
+      "send": "always",
+      "variants": {
+        "all": {
+          "subject": "Welk GoDutch-abonnement is het goedkoopst voor jou?",
+          "subject_en": "Which GoDutch plan is cheapest for you?",
+          "preview": "Pro kan je minder kosten dan Free. Zo zie je wanneer.",
+          "preview_en": "Pro can cost you less than Free. Here's when.",
+          "body": [
+            "Hoi {name},",
+            "Welkom bij GoDutch. Je rekening is klaar en je zit op Free, zonder maandkosten.",
+            "Goed om te weten: Pro (€{pro_price} per maand) kan je uiteindelijk minder kosten dan Free. Met Pro krijg je 0,5% cashback op je kaartbetalingen en 2,84% rendement op geld in Treasury. Vanaf een bepaald punt verdient Pro zichzelf terug:",
+            "[[rule]]",
+            "Na je eerste maand sturen we je een overzicht met je eigen cijfers. Dan zie je precies hoe dicht je bij dat punt zit. Tot die tijd hoef je niets te doen."
+          ],
+          "body_en": [
+            "Hi {name},",
+            "Welcome to GoDutch. Your account is ready and you're on Free, with no monthly fee.",
+            "Good to know: Pro (€{pro_price} a month) can end up costing you less than Free. Pro gives you 0.5% cashback on card payments and 2.84% yield on money in Treasury. From a certain point, Pro pays for itself:",
+            "[[rule]]",
+            "After your first month we'll send you an overview with your own numbers, so you can see exactly how close you are. Until then, there's nothing you need to do."
+          ],
+          "cta": "Reken het zelf uit",
+          "cta_en": "Work it out yourself"
+        }
+      }
+    },
+    {
+      "id": "month1",
+      "name": "2. Your first month in numbers",
+      "when": "Day 30",
+      "who": "Every account still on Free. Three versions, picked by the customer's own numbers",
+      "send": "always",
+      "variants": {
+        "pays": {
+          "label": "Pro already pays for itself",
+          "subject": "Je eerste maand: Pro had zichzelf al terugverdiend",
+          "subject_en": "Your first month: Pro would already have paid for itself",
+          "preview": "Met Pro had je €{extra} meer overgehouden dan op Free.",
+          "preview_en": "On Pro you'd have kept €{extra} more than on Free.",
+          "body": [
+            "Hoi {name},",
+            "Je eerste maand bij GoDutch zit erop. Dit zijn je cijfers:",
+            "[[sum]]",
+            "[[bar]]",
+            "Pro kost €{pro_price} per maand en had je €{earned} opgeleverd. Je had dus €{extra} meer overgehouden dan op Free.",
+            "[[max]]",
+            "Overstappen doe je in de app, en terug naar Free kan elke maand."
+          ],
+          "body_en": [
+            "Hi {name},",
+            "Your first month with GoDutch is done. Here are your numbers:",
+            "[[sum]]",
+            "[[bar]]",
+            "Pro costs €{pro_price} a month and would have earned you €{earned}. So you'd have kept €{extra} more than on Free.",
+            "[[max]]",
+            "You can switch in the app, and go back to Free any month."
+          ],
+          "cta": "Bekijk Pro",
+          "cta_en": "See Pro"
+        },
+        "close": {
+          "label": "Getting close (30–99%)",
+          "subject": "Je eerste maand: je bent op {pct}% van een gratis Pro",
+          "subject_en": "Your first month: you're {pct}% of the way to a free Pro",
+          "preview": "Nog €{gap} per maand aan cashback en rendement, en Pro kost je niets.",
+          "preview_en": "€{gap} more a month in cashback and yield, and Pro costs you nothing.",
+          "body": [
+            "Hoi {name},",
+            "Je eerste maand bij GoDutch zit erop. Dit zijn je cijfers:",
+            "[[sum]]",
+            "[[bar]]",
+            "Op Pro had je €{earned} teruggekregen. Pro kost €{pro_price}, dus het scheelt nog €{gap} per maand. Free is nu nog de goedkoopste keus.",
+            "We kijken elke maand met je mee. Verdient Pro zichzelf terug, dan laten we het je weten."
+          ],
+          "body_en": [
+            "Hi {name},",
+            "Your first month with GoDutch is done. Here are your numbers:",
+            "[[sum]]",
+            "[[bar]]",
+            "On Pro you'd have got €{earned} back. Pro costs €{pro_price}, so you're €{gap} a month short. For now, Free is still your cheapest option.",
+            "We'll check every month. When Pro pays for itself, we'll tell you."
+          ],
+          "cta": "Bekijk je overzicht",
+          "cta_en": "See your overview"
+        },
+        "low": {
+          "label": "Free suits them best (under 30%)",
+          "subject": "Je eerste maand in cijfers: Free past nu het best",
+          "subject_en": "Your first month in numbers: Free suits you best for now",
+          "preview": "Geen upgrade nodig. We houden het voor je in de gaten.",
+          "preview_en": "No upgrade needed. We'll keep an eye on it for you.",
+          "body": [
+            "Hoi {name},",
+            "Je eerste maand bij GoDutch zit erop. Dit zijn je cijfers:",
+            "[[sum]]",
+            "[[bar]]",
+            "Voor jou is Free nu de goedkoopste keus: Pro had je €{earned} opgeleverd en kost €{pro_price}. We kijken elke maand met je mee en laten het je weten als dat verandert.",
+            "Vragen? Bel ons, dag en nacht. Je krijgt meteen een mens aan de lijn."
+          ],
+          "body_en": [
+            "Hi {name},",
+            "Your first month with GoDutch is done. Here are your numbers:",
+            "[[sum]]",
+            "[[bar]]",
+            "For you, Free is the cheapest option right now: Pro would have earned you €{earned} and costs €{pro_price}. We'll check every month and tell you if that changes.",
+            "Questions? Call us, day or night. You'll get a real person straight away."
+          ],
+          "cta": "Bekijk je overzicht",
+          "cta_en": "See your overview"
+        }
+      }
+    },
+    {
+      "id": "crossed",
+      "name": "3. Pro now pays for itself",
+      "when": "The first month (after day 30) in which Pro would have paid for itself. Checked every month",
+      "who": "Accounts on Free that crossed the line. Sent once",
+      "send": "pays",
+      "variants": {
+        "pays": {
+          "subject": "Pro verdient zichzelf nu terug",
+          "subject_en": "Pro now pays for itself",
+          "preview": "Vorige maand had Pro je €{earned} opgeleverd. Het kost €{pro_price}.",
+          "preview_en": "Last month Pro would have earned you €{earned}. It costs €{pro_price}.",
+          "body": [
+            "Hoi {name},",
+            "Goed nieuws: je bedrijf is gegroeid tot het punt waarop Pro zichzelf terugverdient. Je cijfers van de afgelopen 30 dagen:",
+            "[[sum]]",
+            "[[bar]]",
+            "Met Pro had je €{extra} meer overgehouden dan op Free.",
+            "[[max]]",
+            "Terug naar Free kan elke maand, dus je zit nergens aan vast."
+          ],
+          "body_en": [
+            "Hi {name},",
+            "Good news: your business has grown to the point where Pro pays for itself. Your numbers for the last 30 days:",
+            "[[sum]]",
+            "[[bar]]",
+            "On Pro you'd have kept €{extra} more than on Free.",
+            "[[max]]",
+            "You can go back to Free any month, so you're not locked in."
+          ],
+          "cta": "Stap over naar Pro",
+          "cta_en": "Switch to Pro"
+        }
+      }
+    },
+    {
+      "id": "reminder",
+      "name": "4. Last reminder",
+      "when": "30 days after email 3",
+      "who": "Only if they're still on Free and Pro paid for itself again. The last email of the flow",
+      "send": "pays",
+      "variants": {
+        "pays": {
+          "subject": "Vorige maand had je €{extra} meer kunnen overhouden",
+          "subject_en": "Last month you could have kept €{extra} more",
+          "preview": "Pro had zichzelf weer terugverdiend. Dit is onze laatste mail hierover.",
+          "preview_en": "Pro would have paid for itself again. This is our last email about it.",
+          "body": [
+            "Hoi {name},",
+            "Ook vorige maand had Pro zichzelf terugverdiend:",
+            "[[sum]]",
+            "[[bar]]",
+            "Dit is de laatste keer dat we je hierover mailen. Je overzicht vind je altijd in de app."
+          ],
+          "body_en": [
+            "Hi {name},",
+            "Last month Pro would have paid for itself again:",
+            "[[sum]]",
+            "[[bar]]",
+            "This is the last time we'll email you about it. You can always find your overview in the app."
+          ],
+          "cta": "Stap over naar Pro",
+          "cta_en": "Switch to Pro"
+        }
+      }
+    },
+    {
+      "id": "receipt",
+      "name": "5. Monthly Pro receipt",
+      "when": "Every month after switching",
+      "who": "Accounts on Pro. Keeps them from downgrading, and is honest when Pro didn't pay",
+      "send": "upgraded",
+      "variants": {
+        "pays": {
+          "label": "Pro paid for itself",
+          "subject": "Pro leverde je deze maand €{earned} op",
+          "subject_en": "Pro earned you €{earned} this month",
+          "preview": "Dat is €{extra} meer dan het kost.",
+          "preview_en": "That's €{extra} more than it costs.",
+          "body": [
+            "Hoi {name},",
+            "Zo deed Pro het deze maand voor je:",
+            "[[sum_pro]]",
+            "[[bar]]",
+            "Je hield €{extra} over bovenop je abonnement.",
+            "[[max]]"
+          ],
+          "body_en": [
+            "Hi {name},",
+            "Here's how Pro did for you this month:",
+            "[[sum_pro]]",
+            "[[bar]]",
+            "You kept €{extra} on top of what your plan costs.",
+            "[[max]]"
+          ],
+          "cta": "Bekijk je overzicht",
+          "cta_en": "See your overview"
+        },
+        "under": {
+          "label": "Pro didn't pay for itself",
+          "subject": "Je Pro-overzicht van deze maand",
+          "subject_en": "Your Pro summary for this month",
+          "preview": "Pro leverde €{earned} op. Zo haal je er meer uit.",
+          "preview_en": "Pro earned €{earned}. Here's how to get more from it.",
+          "body": [
+            "Hoi {name},",
+            "Zo deed Pro het deze maand voor je:",
+            "[[sum_pro]]",
+            "[[bar]]",
+            "Pro leverde je €{earned} op en kost €{pro_price}. Zet geld dat je niet direct nodig hebt in Treasury, dan haal je meer uit Pro.",
+            "Past Free beter bij je? Terugzetten kan elke maand in de app. We zeggen het je liever eerlijk."
+          ],
+          "body_en": [
+            "Hi {name},",
+            "Here's how Pro did for you this month:",
+            "[[sum_pro]]",
+            "[[bar]]",
+            "Pro earned you €{earned} and costs €{pro_price}. Put money you don't need right away into Treasury to get more out of Pro.",
+            "Would Free suit you better? You can switch back any month in the app. We'd rather be honest with you."
+          ],
+          "cta": "Naar Treasury",
+          "cta_en": "Go to Treasury"
+        }
+      }
+    }
+  ],
+  "flow_rules": [
+    "The flow starts when the ID check is passed. People who haven't finished it don't get these emails.",
+    "A customer leaves the flow when they switch to Pro or Max (they move to email 5), unsubscribe from marketing emails, or close their account.",
+    "At most 2 emails from this flow in any 30 days.",
+    "Customers on Starter: same flow later, with Pro's extra cost over Starter (€17) as the target. Not in this first test."
+  ],
+  "data_needed": [
+    ["plan", "Free, Starter, Pro or Max"],
+    ["verified_at", "date the ID check was passed: starts the flow"],
+    ["card_spend_30d", "card payments in the last 30 days"],
+    ["avg_balance_30d", "average balance in the last 30 days (on Pro: the average balance in Treasury)"],
+    ["flow_state", "which emails of this flow were sent, and when"],
+    ["marketing_opt_out", "true if they unsubscribed from marketing emails"]
+  ],
+  "experiment": {
+    "hypothesis": "Free customers who see, from their own numbers, the point where Pro pays for itself switch to Pro more often than Free customers who don't get these emails. Saying 'not yet' honestly keeps their trust, so the upgrades stick.",
+    "metric": "Share of newly verified Free accounts on Pro or Max 60 days after their ID check: flow group compared with a holdout (new Free accounts split 50/50 at random). Also: extra plan revenue per 100 accounts.",
+    "guardrail": "Upgraders who downgrade or cancel within 60 days must not be more than for upgrades today. Unsubscribes per email must stay under 1%.",
+    "expected": "Assumption: free plans usually convert 3–5% to paid. Aim: +2 percentage points across new Free accounts, with most of the lift among accounts that pass the break-even point. Week-1 check that sizes this: how many Free accounts pass it today.",
+    "duration": "8 weeks of new Free accounts, each followed for 60 days. First look at week 4, on the day-30 email.",
+    "stop": "Stop early if 60-day downgrades among upgraders rise above today's rate, unsubscribes pass 1% per email, or support gets complaints about the emails. If the lift holds at week 8, send it to every new Free account."
+  },
+  "checks": [
+    ["Treasury yield (2.84%) and cashback (0.5% Pro, 1% Max) apply as published, and Treasury is on Pro and Max only", "Pricing page and the product team"],
+    ["Enough Free accounts pass the break-even point to matter", "Data: card spend and average balance per Free account, last 3 months"],
+    ["Customers can change plan every month (the emails promise this)", "Terms and the product team"],
+    ["The Treasury wording and a yield figure in an email are allowed", "Compliance"],
+    ["Existing customers can get these emails without separate consent", "Legal: Dutch rules on emailing existing customers about similar products, with an unsubscribe link"],
+    ["Prices are excluding VAT", "Pricing page"]
+  ]
+}

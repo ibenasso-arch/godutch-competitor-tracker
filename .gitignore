@@ -9,3 +9,9 @@ CLAUDE.md
 .claude/
 # private to-do list
 TODO.md
+
+# files to send to people, not part of the tracker
+share/
+
+# private Q&A prep for the presentation
+QA-PREP.md
