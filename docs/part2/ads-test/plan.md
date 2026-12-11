@@ -58,9 +58,9 @@ Validate marginal CPC, conversion rates, available search demand and baseline ac
 
 ## Duration
 
-Initial **4–6 week pilot**, allowing for campaign ramp-up, weekly seasonality and conversion lag while limiting financial exposure. Allow an additional 30 days after final account approvals to evaluate activation.
+Initial **4–6 week pilot**, allowing for campaign ramp-up, weekly seasonality and conversion lag while limiting financial exposure. A business account is a high-consideration product with a longer sales cycle: entrepreneurs compare providers before signing up, so the pilot needs to run longer than a typical search ad test. Allow an additional 30 days after final account approvals to evaluate activation.
 
-The pilot will provide directional evidence of commercial viability. A fully powered experiment may require a longer duration.
+The pilot will provide directional evidence, but a fully powered experiment may require a longer duration to show a significant effect.
 
 ## After the experiment: Decision criteria
 
