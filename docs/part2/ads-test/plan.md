@@ -68,7 +68,7 @@ The pilot will provide directional evidence, but a fully powered experiment may 
 
 Evaluate performance after the pilot is complete and sufficient time has passed for account approvals and 30-day activation measurement.
 
-- **Scale:** Treatment generates more approved accounts, maintains activation rates and demonstrates commercially attractive acquisition economics. Scale cautiously if evidence is only directional.
+- **Scale:** Treatment generates more approved accounts, maintains activation rates and acquires customers at a cost that is sustainable for GoDutch. Increase the budget gradually if the results are promising but not yet statistically conclusive.
 - **Extend:** Results are promising but insufficient conversion data has been collected. Continue within a predefined time and budget limit.
 - **Stop:** Treatment underperforms the control based on sufficient evidence, or the expected commercial upside does not justify further investment.
 
