@@ -64,6 +64,21 @@ Initial **4–6 week pilot**, allowing for campaign ramp-up, weekly seasonality 
 
 The pilot will provide directional evidence, but a fully powered experiment may require a longer duration to show a significant effect.
 
+<details>
+<summary>How long a fully powered test would take</summary>
+
+| Weekly approved accounts (both groups combined) | Detect 5% uplift | Detect 10% uplift | Detect 15% uplift |
+| ---: | ---: | ---: | ---: |
+| 100 | 129 weeks | 33 weeks | 15 weeks |
+| 250 | 52 weeks | 14 weeks | 6 weeks |
+| 500 | 26 weeks | 7 weeks | 3 weeks |
+| 1,000 | 13 weeks | 4 weeks | 2 weeks |
+| 2,000 | 7 weeks | 2 weeks | 1 week |
+
+*Estimated test durations are based on a two-sided power calculation assuming 80% power to detect a significant difference, a 5% significance level, a 50/50 treatment-control split.*
+
+</details>
+
 ## After the experiment: Decision criteria
 
 Evaluate performance after the pilot is complete and sufficient time has passed for account approvals and 30-day activation measurement.
