@@ -1,5 +1,95 @@
 [
  {
+  "run_at": "2026-12-12T06:21:51+00:00",
+  "first_run": false,
+  "ok": 34,
+  "broken": 0,
+  "newly_broken": [],
+  "changes": [
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Spanish Bank Account in 5 mins - High interest, paid out weekly”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Simple Invoice Generator - Open an Account in Minutes”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Revolut Business account - Revolut Business Spain”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Générateur De Factures Simple”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Hypotheek voor starters - Inzicht in je leenbedrag”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Lineaire hypotheek Rabobank - Lees hoe het werkt”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Voorraadverzekering bedrijf - Eenvoudig via Rabobank”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Ontdek zakelijk leasen bij ING”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Ontdek zakelijk leasen bij ING”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “NG Zakelijke Financiering”"
+   }
+  ],
+  "ai_share": {},
+  "ai_sov": {
+   "bunq": 14,
+   "ING": 14,
+   "Qonto": 14,
+   "Rabobank": 13,
+   "Knab": 12,
+   "Finom": 12,
+   "Revolut Business": 11,
+   "Godutch": 9.9
+  }
+ },
+ {
   "run_at": "2026-12-11T06:24:34+00:00",
   "first_run": false,
   "ok": 34,
