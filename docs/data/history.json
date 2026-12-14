@@ -1,5 +1,207 @@
 [
  {
+  "run_at": "2026-12-14T04:07:45+00:00",
+  "first_run": false,
+  "ok": 34,
+  "broken": 0,
+  "newly_broken": [],
+  "changes": [
+   {
+    "competitor": "bunq",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 2★ review: “Onhandige, onoverzichtelijke app” — Iedere keer als ik de app open, is het weer een zoektocht."
+   },
+   {
+    "competitor": "bunq",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Veilig en snel” — De chatbot werkt snel, precies en veilig. Betalingen worden goed gecontroleerd. De app is overzichtelijk en werkt perfect. Zéér tevreden"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Scam bank” — The worst bank—don’t even install the app. They hold onto your money for a whole week, right when you actually need it, and keep asking for constant confirmations without ever giving your money back."
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Adres” — Had een issue over een adres, medewerker heeft professioneel gehandeld! Moet eerst zelf mijn huiswerk doen! Rabobank bedankt!"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Waardeloze bank” — Heb veel spaargeld, hypotheek, hoog inkomen en alle verzekeringen lopen. Bij collega bank zijn we preferred banker. Nooit een initiatief van de Rabobank, geen aanspreekpunt, spaarrente is 0,5 procent lager dan ABN , kan niemand vinden bij Rabo die ons helpt. We gaan dus alles overhevelen naar de concurrent."
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 4★ review: “Prima maar mis wat dingen” — Prettig en overzichtelijk, hoewel ik hier en daar zoekopdrachten niet heel concreet vindt."
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “👍” — 👍"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “DeepRestCore en Godealor” — Deze woorden verschijnen op mijn scherm als ik de rabo app open. Wilt u zo vriendelijk zijn om deze Engelse woorden niet meer te gebruiken we wonen in Nederland en daar wordt Nederlands gesproken. Zelfs de vertaalfunctie weet er geen raad mee en kan deze woorden niet vertalen. \nKees van Raaij"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 3★ review: “Aanpassen voorwaarden” — Als je je voorwaarden aanpast geef dan even een samenvatting met wat er verandert"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Melding pas activeren” — Nog steeds blijven de meldingen van bankpas activeren onnodig lang in de app staan ondanks dat ze keer op keer geactiveerd zijn. Wat is dat toch met die Rabo app aan de hand. Snap niet dat sommige functies niet uitgebreid getest worden voor ze in de app komen."
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 2★ review: “Te duur” — Wij vinden als kleine vereniging met 30 leden de maandelijkse kosten erg hoog."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 2★ review: “New design is a huge downgrade” — The new app design is a mess. No one asked for this change. Nothing is separated, all the backgrounds are the same, mess of fonts and titles. Just bring back the organized and functional app and keep this visual mess for ads!"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 4★ review: “ING reclame irritant” — Zonder reclames 5 sterren"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Betaalpas geweigerd in de winkel” — Zie titel. Het is niet meer mogelijk om de medewerker te spreken te krijgen. Moet via de chat en meer als 15 minuten wachten voor een antwoord. De betaalrekening kost veel geld per maand maar service is ver te zoeken"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Reclame app geworden” — Was vroeger een prima efficiënte app om je bankzaken mee te doen. Sinds kort komt ene na t andere reclamebericht (allemaal even irrelevant) voorbij zodat de app erg veel prikkels geeft en eigenlijk niet goed meer functioneert voor mij. Klantenservice liegt over dat je die reclames uit kan zetten, en volgende medewerker erkent dat het echt niet uit gezet kan worden. Op naar een andere bank…"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Arie” — Goed en makkelijk"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Ben klaar met ING ik stap over naar andere bank” — 😞"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 3★ review: “flea protection please” — card stops working when i need to buy phone to call my gf everytime. says card is not viable 🙂‍↕️🫡"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Irritant” — Iedere keer suggesties in de app. Ik wil helemaal geen suggesties. Ik wil ALLEEN betalen en verder niets"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Continu reclame” — Ik krijg alsmaar reclamebanners te zien en je kan deze nergens uitzetten. Ontzettend irritant, ik ben hier alleen voor mijn bankzaken!"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Geen bezoek aan een 100% Bankier bij een Europese bank”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Qonto - simpel en snel - Open je Qonto bankrekening”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Als Freelancer durchstarten - Einfach als Freelancer starten”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “do your thing”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Geen pinapparaat meer nodig - Direct starten als ING-klant”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Geen pinapparaat meer nodig - Het nieuwe pinnen voor zzp'ers”"
+   }
+  ],
+  "ai_share": {},
+  "ai_sov": {
+   "bunq": 15,
+   "ING": 14,
+   "Qonto": 14,
+   "Rabobank": 13,
+   "Knab": 12,
+   "Finom": 11,
+   "Revolut Business": 11,
+   "Godutch": 9.7
+  }
+ },
+ {
   "run_at": "2026-12-13T05:01:13+00:00",
   "first_run": false,
   "ok": 34,
