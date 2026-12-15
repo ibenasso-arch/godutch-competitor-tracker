@@ -1,5 +1,112 @@
 [
  {
+  "run_at": "2026-12-15T10:33:28+00:00",
+  "first_run": false,
+  "ok": 32,
+  "broken": 2,
+  "newly_broken": [
+   "GoDutch|ads: ad count not found (Ads Transparency page changed)",
+   "bunq|ads: ad count not found (Ads Transparency page changed)"
+  ],
+  "changes": [
+   {
+    "competitor": "GoDutch",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “4.65% return in USD with Treasury”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “4.44% return in GBP with Treasury”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "support",
+    "key": false,
+    "type": "fact",
+    "text": "Watched fact, new wording: “Bekijk de laatste updates op onze storingspagina.Wij staan voor je klaarVind het antwoord op de meestgestelde vragenChat met een Service Expert op maandag t/m zaterdag van 9.00 tot 17.00Bel met een Service Expert op maandag t/m vrijdag van 9.00 tot 15.00Wat is je vraag?De meeste klanten wilden weten...Hoe neem ik contact op met de Knab Fraudehelpdesk?”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "app_store",
+    "key": false,
+    "type": "release",
+    "text": "New app version 20261209.1 → 20261214.2"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Finom: Business Account - Internation...”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Finom: Open gratis rekening - Zakelijke...”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke opstalverzekering”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Lease voor ZZP en MKB - Bereken snel je maandbedrag”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “ING Zakelijk Financieren - Start zonder jaarcijfers”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “your thing Ontdek zakelijk leasen bij ING”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “62% van de zzp’ers weet niet zeker of hun pensioen genoeg is”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Rechtsbijstand voor je zaak - Rechtsbijstandverzekering zzp”"
+   }
+  ],
+  "ai_share": {},
+  "ai_sov": {
+   "bunq": 15,
+   "ING": 14,
+   "Qonto": 14,
+   "Rabobank": 14,
+   "Knab": 12,
+   "Finom": 11,
+   "Revolut Business": 11,
+   "Godutch": 9.6
+  }
+ },
+ {
   "run_at": "2026-12-14T04:07:45+00:00",
   "first_run": false,
   "ok": 34,
