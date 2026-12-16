@@ -1,5 +1,443 @@
 [
  {
+  "run_at": "2026-12-16T06:19:51+00:00",
+  "first_run": false,
+  "ok": 34,
+  "broken": 0,
+  "newly_broken": [],
+  "changes": [
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": true,
+    "type": "headline",
+    "text": "Headline changed: “Vergelijk zakelijke bunq abonnementen” → “Kies het zakelijke abo dat bij je past”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": true,
+    "type": "price",
+    "text": "New price on page: €0"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": true,
+    "type": "price",
+    "text": "New price on page: €100"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": true,
+    "type": "price",
+    "text": "New price on page: €100.000"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": true,
+    "type": "price",
+    "text": "New price on page: €24.99"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": true,
+    "type": "price",
+    "text": "New price on page: €3.99"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": true,
+    "type": "price",
+    "text": "New price on page: €9.99"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": true,
+    "type": "price",
+    "text": "Price removed from page: €0.00"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": true,
+    "type": "price",
+    "text": "Price removed from page: €1.000"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": true,
+    "type": "price",
+    "text": "Price removed from page: €13.99"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": true,
+    "type": "price",
+    "text": "Price removed from page: €23.99"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": true,
+    "type": "price",
+    "text": "Price removed from page: €7.99"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “bunq Update 33 is zojuist gelanceerd. Bekijk alles wat nieuw is!”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Start met bunq Business, gratis zodra je saldo €100 bereikt, of kies een abo vanaf €9,99 per maand.”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “De beste gratis bankrekening voor freelancers”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Gratis vanaf €100 saldo*”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “0,75% per transactie, de volgende dag uitbetaald, tot je limiet”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “1,41% tot €100.000 per bedrijf”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Transacties en contant”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “Start gratis, of kies een abonnement vanaf €7,99 per maand.”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “Betaal overal met een fysieke pas · Geef geld uit in het buitenland tegen de echte Mastercard-koers + 0,5%”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “Free Business”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “Open je rekening in een paar minuten · Verdien vandaag al rente op je spaargeld”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “Ontdek bunq Free”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "homepage",
+    "key": true,
+    "type": "headline",
+    "text": "Headline changed: “Zakelijk bankieren zonder gedoe” → “Bankieren dat meegroeit met je bedrijf”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "homepage",
+    "key": true,
+    "type": "price",
+    "text": "New price on page: €0"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "homepage",
+    "key": true,
+    "type": "price",
+    "text": "New price on page: €100"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "homepage",
+    "key": true,
+    "type": "price",
+    "text": "New price on page: €24.99"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "homepage",
+    "key": true,
+    "type": "price",
+    "text": "New price on page: €9.99"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "homepage",
+    "key": true,
+    "type": "price",
+    "text": "Price removed from page: €13.99"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "homepage",
+    "key": true,
+    "type": "price",
+    "text": "Price removed from page: €23.99"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "homepage",
+    "key": true,
+    "type": "price",
+    "text": "Price removed from page: €50"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "homepage",
+    "key": true,
+    "type": "price",
+    "text": "Price removed from page: €7.99"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "homepage",
+    "key": true,
+    "type": "onboarding",
+    "text": "Onboarding promise removed: “Open je rekening in 5 minuten. Meerdere IBANs, realtime teamuitgaven en geautomatiseerde boekhouding in één app.”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "homepage",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “bunq Update 33 is zojuist gelanceerd. Bekijk alles wat nieuw is!”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "homepage",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Koppel bunq aan meer dan 50 boekhoudtools. Transacties worden vanzelf gesynchroniseerd, zonder handmatige invoer.”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "homepage",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Gratis vanaf €100 saldo*”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "homepage",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “Begin gratis als eenmanszaak”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "homepage",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “Ontdek bunq voor freelancers”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "homepage",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “Verdeel je geld over 25 bankrekeningen · Betaal 20% minder op aandelenhandel**”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "homepage",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “bunq Free Business”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "homepage",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “Jouw gratis zakelijke rekening.”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "homepage",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “Open je rekening in een paar minuten · Verdien vandaag al rente op je spaargeld”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "homepage",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “Ontdek bunq Free”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "app_store",
+    "key": false,
+    "type": "release",
+    "text": "New app version 32.10.0 → 33.0.0"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Goede, overzichtelijke app” — Ik ben nu bijna half jaar klant van Bunq. App is heel overzichtelijk en vrij goed te doorlopen. Als je iets niet kan vinden, kan je AI vragen. Ik zit heb gratis Bunq vrij. Zo ver, van harte aan te bevelen."
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 3★ review: “Prima app. Mag meer Apple stijl” — App wordt steeds beter, en heb het idee dat alles ook sneller gaat!\n\nMet Liquid Glass menu komt er één ster bij :) dit laat te lang op zich wachten."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Need to activate the app every time after a while!” — It is frustrating that I have to activate the app in every few months!  Have to go through the complicated process, I don’t have to do that for other banks! Why I have to activate every time after few months?"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Ing” — Perfecte app!!"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Slecht bereik” — App werkt niet"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 2★ review: “Even here advertisement” — Stop with this earn points for gifts nonsense, why commercialize banking like this, if you can get real free things or substantial discounts I could likely agree, this is just making money (advertisement) by annoying people with non existing discounts. \nAt least let people decide if they want this rubbish.  If I could I would leave this bank because of this, sadly I can’t. \n\nNot only that, compared to the Rabobank this app/bank isn’t my choice."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Nieuwe huisstijl geen hit” — Al jaren ben ik klant bij ING en altijd blij geweest met de app, tot de nieuwe update. De nieuwe huisstijl voelt erg onoverzichtelijk en hard door het vele zwart, en gaat voorbij aan waarvoor je de app eigenlijk gebruikt. Er staan verschillende lettertypes en groottes door elkaar en informatie zoals ‘jouw pakket’ staat er in koeienletters. Ik weet prima wel pakket ik heb en hoef deze informatie niet te zien, maar toch krijgt het een prominentere plek dan mijn saldo. Ik wil gewoon in een oogopslag kunnen zien wat er op mijn rekening staat. Het zou fijn zijn als er beter wordt gekeken wat de klant echt nodig heeft en dat deze informatie bij elkaar bovenaan wordt getoond. Alle extra’s kunnen prima onderaan, net als de reclames. Of geef de klant de optie om deze onderdelen uit te zetten. Hopelijk kunnen jullie hier iets mee, ik ben benieuwd naar de nieuwe update!"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "type": "fixed",
+    "text": "Source is working again"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "type": "fixed",
+    "text": "Source is working again"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Alles voor de zzp'er - Zakelijk en privé in één app”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Open je online bankrekening - Rekening openen in 10 min”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “€250 welkomstbonus - €0-rekening voor...”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Facturen beheren zonder gedoe - Supersnel je facturen regelen”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Facturatie en boekhouding”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Ontdek jouw mogelijkheden”"
+   }
+  ],
+  "ai_share": {},
+  "ai_sov": {
+   "bunq": 15,
+   "ING": 14,
+   "Rabobank": 14,
+   "Qonto": 13,
+   "Knab": 12,
+   "Finom": 11,
+   "Revolut Business": 11,
+   "Godutch": 9.2
+  }
+ },
+ {
   "run_at": "2026-12-15T10:33:28+00:00",
   "first_run": false,
   "ok": 32,
