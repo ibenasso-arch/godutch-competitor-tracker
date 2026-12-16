@@ -1,5 +1,564 @@
 [
  {
+  "run_at": "2026-12-16T21:30:21+00:00",
+  "first_run": false,
+  "ok": 34,
+  "broken": 0,
+  "newly_broken": [],
+  "changes": [
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Begin met bunq Business, gratis zodra je saldo €100 bereikt, of kies een abonnement vanaf €9,99 per maand.”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “Start met bunq Business, gratis zodra je saldo €100 bereikt, of kies een abo vanaf €9,99 per maand.”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "app_store",
+    "key": false,
+    "type": "release",
+    "text": "New app version 33.0.0 → 33.0.1"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 2★ review: “Gratis rekening met haken en ogen” — Makkelijk te openen als je hem voor jezelf wil hebben, (niet op ipad, dat lukt niet maar dat is pas na zoeken op internet duidelijk geworden, iphone lukt wel. Als je gezamenlijke rekening wil is het wat lastiger. Je opent gezamenlijke rekening en nodigt dan je partner uit. Deze opent dan een rekening maar dat is niet meteen de gezamenlijke. Dus die heeft dan een rekening en moet daarna zoeken hoe ie toegevoegd kan worden worden bij de gezamenlijke.  Beiden krijgen dan een fysieke pas opgestuurd, Na 1 maand vraagt Bunq je welk abonnement je wil hebben. Als je betaald wil hoef je niks te doen,  en gaat je betaald abonnement na 2 dagen in, anders moet je actie ondernemen. Dat is wel erg korte tijd en niet goed dat je dat zo moet doen. Je zou verwachten dat je gratis  abonnement krijgt en als je dat niet wil, je actie moet ondernemen, Als je het gratis abonnement wil hebben blijk je geen gezamenlijke rekening te kunnen hebben en ook kun je dan geen fysieke pas gebruiken. Waarom dit niet vooraf duidelijk is en waarom je bij een gratis abonnement geen fysieke pas kunt gebruiken…….. al met al slechte communicatie"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Too many bugs” — The amount of bugs this app has is crazy considering it’s a bank and charges a hefty monthly fee"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "support",
+    "key": false,
+    "type": "fact",
+    "text": "Watched fact, new wording: “Bel +31 20 808 3666 om je pas meteen te blokkeren of je account direct te bevriezen.”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "support",
+    "key": false,
+    "type": "fact",
+    "text": "Watched fact, new wording: “Bel +31 20 808 3666 om je pas meteen te blokkeren of je account direct te bevriezen.Bel de noodlijnNeem contact op via XStel ons een openbare vraag op X.”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "support",
+    "key": false,
+    "type": "fact",
+    "text": "Watched fact gone: “Bel +31 20 808 3666 om je kaart meteen te blokkeren of je account direct te bevriezen.”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "support",
+    "key": false,
+    "type": "fact",
+    "text": "Watched fact gone: “Bel +31 20 808 3666 om je kaart meteen te blokkeren of je account direct te bevriezen.Bel de noodlijnNeem contact op via XStel ons een openbare vraag op X.”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "support",
+    "key": true,
+    "type": "onboarding",
+    "text": "New onboarding promise: “Ben je de toegang tot je account kwijt? Bel +31 20 808 3666 om je pas meteen te blokkeren of je account direct te bevriezen.”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "support",
+    "key": true,
+    "type": "onboarding",
+    "text": "Onboarding promise removed: “Ben je de toegang tot je account kwijt? Bel +31 20 808 3666 om je kaart meteen te blokkeren of je account direct te bevriezen.”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "app_store",
+    "key": false,
+    "type": "release",
+    "text": "New app version 4.11.1 → 4.12"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 3★ review: “De Service is momenteel niet beschikbaar…” — I've been seeing this message a lot lately. It's impossible to place an order or make and receive a payment. It's very frustrating."
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "release",
+    "text": "New app version 6.20.1 → 6.21"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "app_store",
+    "key": false,
+    "type": "release",
+    "text": "New app version 3.14.0 → 3.15.0"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Waardeloze bank” — Abc"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Top” — Perfecte site heel overduidelijk als je het mij vraagt de beste"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Parkeer applicatie easy2pay problemen” — Vandaag parkeer app gebruikt. De actie verdwijnt de uit de Rabobank app dus kun je de parkeeractie niet sluiten. Na ruim een uur was deze weer terug. Rabo wimpelt klachten en service af via ee algemene klantenservice van easy2pay.   Een Rabo onwaardige service. De app werkt niet maar je mag zelf het probleem oplossen…"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Prima !” — Vooral de functie “vooruit kijken” incl. t.z.t. “saldo” is héél fijn.\nCompliment !"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 2★ review: “Parkeren is verdwenen 😒” — Ik maak al een paar jaar gebruik van de app om rechtstreeks te kunnen betalen. Was altijd een heel prettige functie. Sta ik vanmiddag op een plek waar ik betaald moet parkeren, is die functie ineens verdwenen. Moet ik alsnog naar een betaalautomaat met allerlei gedoe. Ik wil dit terug in de app!"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Minder overzichtelijk dan voorheen” — Minder overzichtelijk dan voorheen"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Onbekende kosten” — Afschrijving met 25,- Rabobank kosten zonder bericht en de bank is niet bereikbaar. Robin snapt niets en voor de laatste menselijke medewerker is de wachttijd meer dan een uur. En na 45 min wordt de verbinding verbroken"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 2★ review: “Face ID” — Mijn Face ID stel ik in, maar pakt hij continue niet. Moet telkens mijn code intoetsten ."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 4★ review: “Veiligheid” — ING moet voor mij vooral veilig zijn in termen van cyber security.\nDus ook minder e-mail reclame voor de producten."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Top app” — Gewoon een hele goede app"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 3★ review: “Adresboek verslechterd” — Heel jammer dat de snelkoppeling in het adresboek verdwenen is. Dat alfabet aan de zijkant maakte het aanzienlijk sneller om de juiste persoon te vinden. Graag terug brengen of de mogelijkheid bieden om rekeningnummers als favoriet te markeren zodat ze bovenaan komen te staan!"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 2★ review: “2de review after eachother” — Hopefully this te  last request"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Telefoongesprek” — Prettig en keurig geholpen zojuist."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “No English option” — I cannot understand the messages i receive, no english option"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Mulțumit !” — I am happy with ING and with the services that it provides"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Slecht bank wil niet luisteren en blijft eigenwijs de zogenaamde regels continue te strikt handhaven” — Absoluut een slechte bank voor zijn klanten."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Kwaliteit” — Proffesioneel!"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijk IBAN binnen 1 dag”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijk IBAN binnen 5 min - Ontvang standaard 1% cashback”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Beste zakelijke alternatief - Sneller en Makkelijker dan ABN”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Kapitaal tot €100.000 gedekt - GoDutch: Zakelijke rekening”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “kunnen we dat nog sneller doen Rekening binnen 3 min geregeld”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Open nu jouw zakelijke IBAN - Open gratis zakelijke rekening”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “bunq - Bank of The Free”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke rekening in 5 min - Open je rekening in 5 minuten”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Gratis spaarrekening zonder onverwachte tarieven”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “A Business Bank Account in 5 minutes”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Account In 5 No paperwork Business Account in 5 minutes”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “A Business Bank Account in 5 minutes”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Weet altijd hr je bankieren grats”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Spend worldwide, save on fees”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “ABusiness Bank Account in 5 minutes Trusted by freelancers”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Bv met aandeelhouder? - Nu met gratis privérekening”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “De #1 bank voor zzp'ers - Zakelijk en privé in één app - Da's Knab”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Vergelijk zakelijke rekeningen - Zakelijk en privé in één app”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Gratis 1 maand proefperiode - Rekening openen in 10 min”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Gratis zakelijke rekening - €0- rekening voor zzp'ers”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke rekening in 10 min - Zakelijke rekening 100% online”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “€250 welkomstbonus - Jouw kaarten, onder controle”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke Bankrekening Openen”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Dutch Business Bank Account”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Online Betalingssystemen - All-in- one Handelaarsdiensten”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Revolut Terminal: alles in één - Uitbetaling binnen 24 uur”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Business bank account - Dutch business bank account”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke Rekening - Open Snel Zakelijke Rekeningen”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Financiering Voor Startups - Voor Grote En Kleine Bedrijven”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “New business credit card - Business cards”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Open Business Account - Instant Business Account”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Earn 5% p.a. on business cash”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Finom | Voor ondernemers in NL - Voor ondernemers en start-ups”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Open a business account - Transparent, low fees”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Finom: Business Account - Instant”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Credit Card for Clients pay late, but suppliers can’t wait?”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Finom zakelijke creditcard”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke lening aanvragen - Direct inzicht in Leenbedrag”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Beroepsaansprakelijkheid - BAV premie berekenen”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Bereken direct je premie - Voordelige premie én cashback”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “ING Check welk krediet bij je past Zakelijk krediet aanvragen?”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “afsluiten”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Direct via Mijn ING Zakelijk - Pinapparaat via ING”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke Rekening Openen - Starter? Get €150 cashback”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke leasen voor bedrijfsmiddelen - Snel en...”"
+   }
+  ],
+  "ai_share": {},
+  "ai_sov": {
+   "bunq": 15,
+   "ING": 14,
+   "Rabobank": 14,
+   "Qonto": 13,
+   "Knab": 12,
+   "Finom": 11,
+   "Revolut Business": 11,
+   "Godutch": 9.2
+  }
+ },
+ {
   "run_at": "2026-12-16T06:19:51+00:00",
   "first_run": false,
   "ok": 34,
