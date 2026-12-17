@@ -1,5 +1,403 @@
 [
  {
+  "run_at": "2026-12-17T18:13:05+00:00",
+  "first_run": false,
+  "ok": 33,
+  "broken": 1,
+  "newly_broken": [
+   "Otterly.AI|ai_sov: Otterly.AI: HTTP 403 API key has no access to this report or workspace: {\"message\":\"Request not authorized. Your API key may be missing, malformed, expired, or its subscription inactive. Send the header exactly: Authorization: Bearer oai_live_<your-key"
+  ],
+  "changes": [
+   {
+    "competitor": "bunq",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “UX te lelijk, waarom veranderen wat goed is?” — Bunq heeft goede features! Maar wat is het UX design ontzettend slecht en lelijk. \nIk begrijp niet dat het design team de hele app om zeep helpt. Schande.\nVoorbeeld: overal reclame en je ziet continue je hele saldo."
+   },
+   {
+    "competitor": "Knab",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Storing  en 0 communicatie erover” — Slechte info."
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "app_store",
+    "key": false,
+    "type": "release",
+    "text": "New app version 20261214.2 → 20261215.1"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 2★ review: “Error 999” — Helaas continu error 999"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 2★ review: “jammer van de verandering” — mooi dat er een melding komt wat er af/bij is geschreven.   Zeer jammer dat het huidige saldo er niet meer bij staat.   Ook lelijk dat ik vraag om meldingen die soms pas lange tijd later komt of pas nadat ik de app open"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "release",
+    "text": "New app version 2026.24.2 → 2026.25"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “X” — X"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Ooit een van de beste bank apps” — Ing had ooit een van de beste bank apps naast abn amro en rabobank. Maar nu kijk ik en zie ik echt een achteruitgang. 1. Te veel wit 2 geen kaders/omlijning bij bijv sparen betalen etc. 3. Te grote teksten 4 geen keus om die ing go etc abonnement uit te zetten of in ieder geval te verbergen op je scherm. Valt dus nog veeeel te verbeteren. Kijk eens naar de app van de rabobank heeft ing al ingehaald."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Teveel die recensies pop up” — Dus teveel pop-up gezeur om recensies"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Hulp bij dubieuze verkoper” — Laatst wilde ik iets kopen. Ik had al een vaag gevoel van ‘hier klopt iets niet’. De betaling werd geblokkeerd en even later had ik op zondagavond iemand aan de telefoon. Na een check werd mij verteld dat de verkoper slecht aangeschreven stond voor levering van producten. Direct opdracht ingetrokken en niet betaald. Dankzij deze actie: fantastisch!"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Mooie nieuwe lay-out” — Even wennen, die nieuwe lay-out, maar ik vind het toch mooi en zeer bruikbaar. Goed bezig, ING!"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Ergernis!!” — Een groot bedrag betalen vraagt vandaag wel het uiterste van mij. Balen!!"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Even here advertisement” — Stop with this earn points for gifts nonsense, why commercialize banking like this, if you can get real free things or substantial discounts I could likely agree, this is just making money (advertisement) by annoying people with non existing discounts. \nAt least let people decide if they want this rubbish.  If I could I would leave this bank because of this, sadly I can’t. \n\nNot only that, compared to the Rabobank this app/bank isn’t my choice.\n\nEdit: En wat krijg je als reactie, onzin verhalen, ze zeggen jaar na jaar dat ze de feedback meenemen en doen er niets aan, gewoon kul en niets doen. \n\nOver 1-2 jaar verkoop ik dit appt. En dan is ING ook de eerste die Ik niet meer nodig heb, wat een rot bedrijf, en dan zeg ik het nog netjes."
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Claim nu je €150 bonus - Zakelijke Rekening in 3 min”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “ZZP Rekening in 3 min Klaar - Speciaal voor ZZP'ors”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke BV Rekening Openen | IBAN in 1 dag | GoDutch”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “GoDutch: Zakelijke rekening - Rekening voor elk bedrijf”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “GoDutch: Zakelijke rekening - Maak je financiën makkelijker”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke Rekening voor Starters Openen | GoDutch”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke rekening in 3 min - Pak 1% cashback op je uitgaven”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke BV Rekening Openen | IBAN in 1 dag | GoDutch”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “in Nederland - BV Rekening in 3 min Geregeld”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Speciaal voor ZZP'ers - Gratis ZZP Rekening Openen”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Open je rekening krijg €150”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Warunki korzystania z konta osobistego”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Funds protected up to €100K”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Italiaanse IBAN: een account gemaakt voor Italië”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Open rekening je zakelijke in 5 bunq Volg elke pas in realtime”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Currency Calculator - Today's exchange rate”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Samenwonen?”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Baby op komst?”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Een zakelijke bankrekening in 5 minuten”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Bankier met 24/7 support”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Bankier mat 247 support”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zwarte Bankkaart - Probeer Qonto vandaag”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Qonto zakelijke betaalrekening - Zakelijke betaalrekening”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Je Nederlandse Iban - Rekening In Vreemde Valuta”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Revolut Business-rekening - Open Een Rekening In Minuten”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Revolut Business Bank - Revolut Business Account”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Open Business Account Online - EU Business account”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Betalingen - Eenvoudig en transparant”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “iDEAL Betalingen - Eenvoudig en transparant”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Annuiteitenhypotheek Rabo - Bereken de maandiast en kosten”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Rabo Financial Lease”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Grijs kenteken verzekeren”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Gebruik de gratis calculator - Bereken de maandlast en kosten”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Bedrijfsauto verzekeren ZZP”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Bedrijfspand verzekeren”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “hypotheek berekenen”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Bereken zelf wat je kan lenen - Bekijk de opties”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Rechtsbijstand voor je zaak? - Een geschil met een klant?”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “ING Rekening Courant Krediet”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke Bestelbusverzekering: snel voordelig | ING”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Auto leasen als zzp'er - Bereken snel je maandbedrag”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Van € 5.000 tot € 5.000.000 - Bedrijfslening”"
+   }
+  ],
+  "ai_share": {},
+  "ai_sov": {}
+ },
+ {
   "run_at": "2026-12-16T21:30:21+00:00",
   "first_run": false,
   "ok": 34,
