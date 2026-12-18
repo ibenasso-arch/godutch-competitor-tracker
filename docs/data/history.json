@@ -1,5 +1,268 @@
 [
  {
+  "run_at": "2026-12-18T17:58:38+00:00",
+  "first_run": false,
+  "ok": 33,
+  "broken": 1,
+  "newly_broken": [],
+  "changes": [
+   {
+    "competitor": "bunq",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “apprehension” — Funny and Risky along with apprehension"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": true,
+    "type": "price",
+    "text": "New price on page: €0"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": true,
+    "type": "price",
+    "text": "New price on page: €0.10"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": true,
+    "type": "price",
+    "text": "New price on page: €0.30"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Een gratis zakelijke rekening voor starters of een zakelijk pakket inclusief 500 transacties.”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Speciaal voor starters (<12 maanden)”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Open je gratis rekening”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Transacties: 6 mnd gratis, daarna € 0,30”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Spaarrente: 0,50%”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": true,
+    "type": "offer",
+    "text": "New offer: “Eerste 6 maanden gratis”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Transacties: 500 p.j. gratis, daarna € 0,10”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Spaarrente: 1,25%”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Spaar (automatisch) voor btw, belasting en buffers met rente.”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Verdeel automatisch inkomsten over potjes voor btw, belasting en buffers. Ontvang rente en houd direct inzicht in je beschikbare saldo.”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": true,
+    "type": "offer",
+    "text": "Offer removed: “De eerste 6 maanden gratis, inclusief 500 transacties per jaar én een privérekening.”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": true,
+    "type": "offer",
+    "text": "Offer removed: “De eerste 6 maanden:”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “Na 6 maanden: € 7 p.m.”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “Na 6 maanden: € 11 p.m. per bv.”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": true,
+    "type": "offer",
+    "text": "Offer removed: “*Actie: ontvang nu € 250”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “500 gratis transacties”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “500 transacties per jaar inbegrepen. Ruim genoeg voor de meeste zzp’ers.”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “Spaar (automatisch) voor btw, belasting en buffers met 1,25% rente.”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “Van freelancers tot groeiende bedrijven: ondernemers kiezen Knab voor slimme tools, duidelijke prijzen en een gebruiksvriendelijke app.”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “Verdeel automatisch inkomsten over potjes voor btw, belasting en buffers. Ontvang 1,25% rente en houd direct inzicht in je beschikbare saldo.”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "support",
+    "key": false,
+    "type": "fact",
+    "text": "Watched fact gone: “Bekijk de laatste updates op onze storingspagina.Wij staan voor je klaarVind het antwoord op de meestgestelde vragenChat met een Service Expert op maandag t/m zaterdag van 9.00 tot 17.00Bel met een Service Expert op maandag t/m vrijdag van 9.00 tot 15.00Wat is je vraag?De meeste klanten wilden weten...Hoe neem ik contact op met de Knab Fraudehelpdesk?”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “GoDutch: Zakelijke Rekening - Easy and Fast Payments”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Pak 4,37% Rendement in USD - 4,37% op je zakelijke inleg”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Italiaanse IBAN: een account gemaakt voor Italië | bunq”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Open je rekening online - Eén tool voor al je betalingen”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Ultra Card: excl”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Revolut Business - Revolut Business Account”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Inventarisverzekering”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Bedrijfsaansprakelijkheid - Bereken je premie binnen 2 min”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Beroepsaansprakelijkheid zzp - 65.000+ zzp'ers gingen voor”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Rabobank Zakelijke Rekening - Zakelijk en privé gescheiden”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “ING Rekening Courant Krediet - Rekening Courant”"
+   }
+  ],
+  "ai_share": {},
+  "ai_sov": {}
+ },
+ {
   "run_at": "2026-12-17T18:13:05+00:00",
   "first_run": false,
   "ok": 33,
