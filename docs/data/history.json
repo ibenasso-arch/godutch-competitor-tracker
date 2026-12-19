@@ -1,5 +1,156 @@
 [
  {
+  "run_at": "2026-12-19T17:27:38+00:00",
+  "first_run": false,
+  "ok": 27,
+  "broken": 7,
+  "newly_broken": [
+   "Bank.nl ZZP|ranking: page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved",
+   "Bank.nl business|ranking: page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved",
+   "Revolut Business|pricing: page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved",
+   "Finom|pricing: page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved",
+   "Rabobank|pricing: page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved",
+   "ING|pricing: page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved"
+  ],
+  "changes": [
+   {
+    "competitor": "Qonto",
+    "signal": "app_store",
+    "key": false,
+    "type": "rating",
+    "text": "App rating 4.41 → 4.42"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "app_store",
+    "key": false,
+    "type": "release",
+    "text": "New app version 20261215.1 → 20261217.1"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Revolut rekeningen” — Top"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Kutapp” — Het is langzaam onduidelijk en stressend"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Betrouwbaar” — Op de Rabobank kun je bouwen vanuit een vertrouwen."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Gaan we weer met die feestonzin in een bankierenapp…” — Maak die thema’s en icoontjes gewoon eens optioneel."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “ING hoort wel, maar luistert niet.” — De nieuwste update is letterlijk vers van de pers. Maar helaas, ING doet werkelijk NIETS met alle kritische opmerkingen over de nieuwe lay-out en zo. Dat zie je meteen. Nog steeds letters bij inloggen, saldi in koeienletters, Jouw pakket prominent bovenaan, nietszeggende ‘wat is nieuw’ informatie. Arrogantie ten top. De gebruiker zoekt het maar uit. Goed bezig ING! Not. Graag de vorige lay-out terug, die was tenminste duidelijk, leesbaar en overzichtelijk."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: ““Klaar voor de feestdagen….”?!” — Klaar voor de prullenbak zul je bedoelen! Opnieuw is er een update gedaan aan de app, zonder ook maar enige input van de reviews hier erin mee te nemen!! En de cs-medewerkers hier maar zeggen: “we nemen het mee, we geven het door…”. Ga naar huis, aub, jullie baan is overbodig!! Er wordt NIKS gedaan met feedback………………………"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Lay-out” — Al tweemaal een recensie geschreven en niet geplaatst. Nu weer een nieuwe update en die afschuwelijke lay-out bestaat nog steeds. Trekken jullie je werkelijk niks aan van de feedback die jullie over de UI krijgen? En dan die reclames … Zucht!"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke Rekening voor je BV - Goedkoopste in Nederland”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Bv rekening openen - Bv's ontvangen tijdelijk €250”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Onbeperkt factureren - Nederlandse IBAN”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Vergelijk zakelijke kosten - Vergelijk ZZP rekeningen”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Bedrijfsstagnatieverzekering”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Start zonder jaarcijfers - Binnen 3 minuten aanvragen”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Kijk wat het kost - Zakelijke rekening openen?”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Bedrijfsgebouw goed verzekerd? - Verzeker je winkelpand”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Beleggen vanuit je organisatie - Lage kosten, geen verassingen”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke rekening bij ING - Zakelijke rekening van ING”"
+   }
+  ],
+  "ai_share": {},
+  "ai_sov": {}
+ },
+ {
   "run_at": "2026-12-18T17:58:38+00:00",
   "first_run": false,
   "ok": 33,
