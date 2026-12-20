@@ -1,5 +1,128 @@
 [
  {
+  "run_at": "2026-12-20T17:36:53+00:00",
+  "first_run": false,
+  "ok": 27,
+  "broken": 7,
+  "newly_broken": [],
+  "changes": [
+   {
+    "competitor": "bunq",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Goede app, lage rente” — Prima app, overzichtelijk en gebruiksvriendelijk. Maar als je wat beter naar de spaarrentes kijkt, valt het toch behoorlijk tegen. Vanaf € 10.000 krijg je nog maar 1,51% rente. Zelfs de Rabobank doet het beter!\n\nBovendien is de hoogste rente vooral aantrekkelijk voor nieuwe klanten of bestaande klanten gedurende een beperkte periode. En die hoge rente is ook nog eens betrekkelijk: het hoogste saldo dat je in de voorafgaande zes maanden hebt gehad, wordt tegen een lager tarief vergoed.\n\nKortom: mooie presentatie, maar als het om daadwerkelijk rendement op je spaargeld gaat, is bunq een stuk minder aantrekkelijk dan de reclame doet vermoeden."
+   },
+   {
+    "competitor": "Finom",
+    "signal": "app_store",
+    "key": false,
+    "type": "release",
+    "text": "New app version 3.15.0 → 3.16.0"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “De man” — Het is goed en leuk om te sparen"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Bay” — Camera werkt niet"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Bedankt team Rabobank!” — Ik wilde een spaarrekening openen en werd heel snel en goed geholpen. Hele fijne feestdagen en vakantie gewenst!"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Vertrouwd!” — Al vanaf mijn eerste levensjaar tot heden (57) klant bij jullie! Kom maar op met dat gouden horloge!\nGewoon een vertrouwd merk en altijd heldere en duidelijke communicatie!"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Fratsen 😤” — Geen kerstmis-, voetbal-, of andere fratsen graag!"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “App update 2026.25.0 nog steeds drama” — Nog niet gerepareerd: “Wijzig naam, volgorde en zichtbaarheid”, geeft HEEL vaak een leeg scherm, na minstens 3x opnieuw proberen verschijnt meestal het scherm met instellingen. Is zowiezo het meest knullige onderdeel van de kapot gewijzigde app.\n\nVerder kletskoek over verbeteringen en feestslinger in het pictogram terwijl niet iedereen feest viert. \n\nHelaas nog steeds de dramatische nieuwe kleuren en tekengroottes in het Overzicht.\nMijn passen en Mijn Pakket schreeuwen nog steeds totaal overbodig om aandacht waardoor de Creditkaart onder de horizon verdwijnt en nog steeds niet direct het saldo laat zien.\n\nDe dikke onvoldoende voor de ING App die ooit voorop liep blijft."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Advertenties in app” — Reclame en advertentie in de app. App icon met kerstlampjes leidt af. Zeer ongewenst, terwijl de app soepel werkt."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Steeds uitgelogd” — Ik wordt steeds uit ing.nl gegooid, zonder opgaaf van redenen. Zo kan ik geen noodzakelijke buitenlandovermaking doen! Die kan nl ook nog steeds niet via de app!"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Betaal overal als een local”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Een zakelijke rekening die €250 voor bv's werkt voor je bv”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Rechtsbijstand Stichting”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Géén jaarcijfers, géén gedoe”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Vrachtwagen of truck leasen? - Vanaf € 10.000 aanschafwaarde”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “ING Zakelijke Lening”"
+   }
+  ],
+  "ai_share": {},
+  "ai_sov": {}
+ },
+ {
   "run_at": "2026-12-19T17:27:38+00:00",
   "first_run": false,
   "ok": 27,
