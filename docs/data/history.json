@@ -1,5 +1,290 @@
 [
  {
+  "run_at": "2026-12-21T21:26:03+00:00",
+  "first_run": false,
+  "ok": 33,
+  "broken": 1,
+  "newly_broken": [],
+  "changes": [
+   {
+    "competitor": "GoDutch",
+    "signal": "pricing",
+    "key": true,
+    "type": "price",
+    "text": "New price on page: €15"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "pricing",
+    "key": true,
+    "type": "price",
+    "text": "New price on page: €79"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "pricing",
+    "key": true,
+    "type": "price",
+    "text": "Price removed from page: €12"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "pricing",
+    "key": true,
+    "type": "price",
+    "text": "Price removed from page: €29"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Read and pay invoices automatically free to try 10 25 100”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Scan and process receipts free to try 20 50 250”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Store receipts and invoices free to try 20 50 250”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “Read and pay invoices automatically free to try 5 25 100”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “Scan and process receipts free to try 10 50 250”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “Store receipts and invoices free to try 10 50 250”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "app_store",
+    "key": false,
+    "type": "release",
+    "text": "New app version 3.0.21 → 3.0.22"
+   },
+   {
+    "competitor": "Bank.nl ZZP",
+    "signal": "ranking",
+    "type": "fixed",
+    "text": "Source is working again"
+   },
+   {
+    "competitor": "Bank.nl business",
+    "signal": "ranking",
+    "type": "fixed",
+    "text": "Source is working again"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "app_store",
+    "key": false,
+    "type": "rating",
+    "text": "App rating 4.42 → 4.4"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "app_store",
+    "key": false,
+    "type": "release",
+    "text": "New app version 20261217.1 → 20261221.1"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Please WATCHOUT!” — Qonto may close your bank account all of a sudden, and with no explanation. Money are frozen for months. Check on Reddit to make sure what I am saying is true.\n\nFor a normal working person having the bank account blocked for months is absolutely not a possibility.\n\nAvoid at all costs."
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "pricing",
+    "type": "fixed",
+    "text": "Source is working again"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "app_store",
+    "key": false,
+    "type": "release",
+    "text": "New app version 6.21 → 6.23"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "pricing",
+    "type": "fixed",
+    "text": "Source is working again"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Way better than Qonto” — Thank you for the way you handle customers."
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "pricing",
+    "type": "fixed",
+    "text": "Source is working again"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 2★ review: “Bugs in app are not resolved fast” — Also some features are not user friendly. Improvements do not happen often enough for a banking app. Security wise it makes no sense that updates don’t happen weekly. I would like to report a bug. But I can’t find where or how to do that through the app or website. \n\nOne bug as an example: When Sharing Betaalverzoek through an app that is not Whatsapp the full Betaalverzoek message is not copied, just the link. \n\nI can recommend having end users test without much explanation up front and sinply observe them trying to accomplish tasks like this. You will see in half a second that some of the flows in the app are uncomfortable."
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Nog steeds saldo zichtbaar” — Het is heel jammer dat er nog steeds niets gedaan is door Rabo om het saldo van je betaalrekening uit te kunnen zetten ZONDER dat je het uit zet voor de weergave die er onder staat. \nSchijnbaar wil de Rabo hebben dat iedereen in je omgeving je saldo moet kunnen zien en privacy maakt niet uit. Het saldo staat wel heel erg groot op het scherm. \n\nVerschillende keren is aangegeven “we werken aan een oplossing”, “we hebben al van veel mensen deze klacht ontvangen” en nog steeds is het niet uit te zetten. 😠\nWacht al een half jaar, hoe lang moeten we nog wachten?"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Ricky B” — Veel te veel pop ups en feedback vragen tegenwoordig"
+   },
+   {
+    "competitor": "ING",
+    "signal": "pricing",
+    "type": "fixed",
+    "text": "Source is working again"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Indeling beginscherm” — Zou het prettig vinden om de indeling van het beginscherm naar eigen smaak te kunnen indelen.\nBijv. eerst alle rekeningen onder elkaar en dan overige producten."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Berichten” — Je kunt niet eens de nieuwe tarieven lezen dat schiet op en iedere keer omhoog jullie verdien geld zat"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Zelfbankier” — Ik kan met de App alles (echt alles) zelf verzorgen. Ik ben een zelfbankier!"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Open je rekening krijg €150 - Open gratis zakelijke rekening”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Deposit Guarantee: meaning and definition | bunq”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Valuta omrekenen: valutacalculator voor elke munt | bunq”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Bestelling voor feestdagen nooit ontvangen?”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Deposit Guarantee: meaning and”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Business banking”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Knab zakelijke rekening - Nu met gratis privérekening”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Open gratis account - Onbeperkte virtuele kaarten”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Brand of diefstal van goederen - Inventarisverzekering zzp”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Bereken direct je premie - Een scherpe premie”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “ING zakelijke verzekeringen”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “ING Zakelijke Hypotheek”"
+   }
+  ],
+  "ai_share": {},
+  "ai_sov": {}
+ },
+ {
   "run_at": "2026-12-20T17:36:53+00:00",
   "first_run": false,
   "ok": 27,
