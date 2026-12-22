@@ -1,5 +1,177 @@
 [
  {
+  "run_at": "2026-12-22T19:48:55+00:00",
+  "first_run": false,
+  "ok": 33,
+  "broken": 1,
+  "newly_broken": [],
+  "changes": [
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Gratis vanaf €100 saldo”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Zie de Algemene Voorwaarden Spaarrekening. Rentetarieven kunnen op elk moment worden gewijzigd. Op de verdiende rente zijn de toepasselijke belastingen en socialezekerheidsbijdragen van toepassing.”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “Gratis vanaf €100 saldo*”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "homepage",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Gratis vanaf €100 saldo”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "homepage",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “Gratis vanaf €100 saldo*”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Love” — Works great with Moneybird"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Buen servicio” — Nunca he tenido problemas"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Voor groeiende bedrijven: een saldo met rente, toegang voor je boekhouder en inzicht in kasstroomprognoses.”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Rekening met rente: 5% rente gedurende 2 maanden, daarna 1,5% rente”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Zakelijke Rekeningrente”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Bereken je potentiële rente”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “Rekening met vergoeding: 5% vergoeding gedurende 2 maanden, daarna 1,5% vergoeding”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "homepage",
+    "key": true,
+    "type": "headline",
+    "text": "Headline changed: “Zakelijk bankieren dat al je cijfers verbindt.” → “De ondernemersbank die al je cijfers verbindt.”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Geblokkeerd” — Waarom nog steeds"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Unavoidable advertising in a paid banking app” — Despite paying a monthly fee for my bank account, I am constantly presented with promotional banners that reappear every time I open the app, even after manually dismissing them. Customer service confirmed that there is no way to permanently disable these banners. A banking app should prioritize functionality and user experience, not persistent advertising. Very disappointing."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Dik tevreden” — ING app is altijd handig en snel en modern \nHeb ook de abn bank die enigszins anders is,wellicht kunnen ze beide hetzelfde"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Pas kwijt in het buitenland?”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Alerts on every payment Open a bunq Business Account in 5 minutes”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Bespaar cafés tot tot 3% op bespaar betalingen”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Een zakelijke rekening die Knab”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Open zakelijke rekening vof - Zakelijke rekening openen”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Transfers reach payees on the same business day!”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Rabobank Zakelijke Rekening - Vind je zakelijke rekening”"
+   }
+  ],
+  "ai_share": {},
+  "ai_sov": {}
+ },
+ {
   "run_at": "2026-12-21T21:26:03+00:00",
   "first_run": false,
   "ok": 33,
