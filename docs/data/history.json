@@ -1,5 +1,226 @@
 [
  {
+  "run_at": "2026-12-23T19:27:18+00:00",
+  "first_run": false,
+  "ok": 33,
+  "broken": 1,
+  "newly_broken": [],
+  "changes": [
+   {
+    "competitor": "bunq",
+    "signal": "app_store",
+    "key": false,
+    "type": "release",
+    "text": "New app version 33.0.1 → 33.1.0"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "homepage",
+    "key": true,
+    "type": "onboarding",
+    "text": "New onboarding promise: “Open vandaag nog je zakelijke rekening bij dé bank voor zzp’ers.”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "homepage",
+    "key": true,
+    "type": "onboarding",
+    "text": "Onboarding promise removed: “Open vandaag nog je zakelijke rekening bij dé bank voor zzp'ers.”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": true,
+    "type": "price",
+    "text": "New price on page: €46.87"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": true,
+    "type": "price",
+    "text": "Price removed from page: €42.57"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Rekening met rente: 5% rente gedurende 2 maanden, daarna 1,75% rente”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “5% gedurende 2 maanden, daarna 1,75%”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Geschatte rente”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Gemiddelde maandelijkse rente”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “5% voor 2 maanden, daarna het jaarlijkse tarief van 2,75%”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “Rekening met rente: 5% rente gedurende 2 maanden, daarna 1,5% rente”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “5% gedurende 2 maanden, daarna 1,5%”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “5% voor 2 maanden, daarna het jaarlijkse tarief van 2,5%”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "homepage",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Tot 2,75%* vergoeding op het saldo van al je Qonto-rekeningen.”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "homepage",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “Tot 2,5%* vergoeding op het saldo van al je Qonto-rekeningen.”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "app_store",
+    "key": false,
+    "type": "rating",
+    "text": "App rating 4.4 → 4.41"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 2★ review: “Rood staan” — Waarom is het in hemelsnaam zo moeilijk geworden om een klein beetje rood te staan. Je wordt behandeld als een klein kind."
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 4★ review: “Logo en optie” — App werkt prima en is overzichtelijk. Graag terugkeren naar de oude vertrouwde logo Wat een toevoeging zou zijn is de mogelijkheid om in het overzicht bij een transactie nog tekst te kunnen toevoegen voor administratieve doeleinden"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Heel erg goed” — Jullie zijn echt de beste je wordt echt geholpen als je iets vraagt en het helpt je slim sparen kom ook bij ING"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Update” — Druk met slingers maken erg leuk, maar ga gewoon is aan de gang met de kritiek van de klanten !!!!"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Inzicht, controle,”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Open gratis zakelijke rekening - Rekening voor elk bedrijf”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “GoDutch: Zakelijke rekening - Rekening...”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “5 Een minuten”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke Rekeningen - Zakelijke Rekening”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Leasen voor ondernemers - Lease tot 100% van de prijs”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Rabo ZZP Rekening openen weer doorgaan”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Waardebepaling”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Vraag nu je AVB aan - Bereken direct je premie”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “62% van de E zzp’ers weet niet zeker of hun pensioen genoeg is”"
+   }
+  ],
+  "ai_share": {},
+  "ai_sov": {}
+ },
+ {
   "run_at": "2026-12-22T19:48:55+00:00",
   "first_run": false,
   "ok": 33,
