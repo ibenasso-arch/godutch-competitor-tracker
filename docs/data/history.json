@@ -1,5 +1,138 @@
 [
  {
+  "run_at": "2026-12-24T19:23:18+00:00",
+  "first_run": false,
+  "ok": 31,
+  "broken": 3,
+  "newly_broken": [
+   "GoDutch|ads: ad count not found (Ads Transparency page changed)",
+   "bunq|ads: ad count not found (Ads Transparency page changed)"
+  ],
+  "changes": [
+   {
+    "competitor": "GoDutch",
+    "signal": "app_store",
+    "key": false,
+    "type": "rating",
+    "text": "App rating 4.21 → 4.12"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Betaal met je pas in een andere valuta tegen de Mastercard-koers plus 0,5%”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "homepage",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Betaal met je pas in een andere valuta tegen de Mastercard-koers plus 0,5%”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "support",
+    "key": false,
+    "type": "fact",
+    "text": "Watched fact, new wording: “Fijne feestdagen namens het hele Knab-team!Wij staan voor je klaarVind het antwoord op de meestgestelde vragenChat met een Service Expert op maandag t/m zaterdag van 9.00 tot 17.00Bel met een Service Expert op maandag t/m vrijdag van 9.00 tot 15.00Wat is je vraag?De meeste klanten wilden weten...Hoe neem ik contact op met de Knab Fraudehelpdesk?”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "app_store",
+    "key": false,
+    "type": "release",
+    "text": "New app version 20261221.1 → 20261224.0"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "app_store",
+    "key": false,
+    "type": "rating",
+    "text": "App rating 4.76 → 4.75"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 2★ review: “Bugs in app are not resolved fast” — Also some features are not user friendly. Improvements do not happen often enough for a banking app. Security wise it makes no sense that updates don’t happen weekly. I would like to report a bug. But I can’t find where he or how to do that through the app or website. \n\nOne bug as an example: When Sharing Betaalverzoek through an app that is not Whatsapp the full Betaalverzoek message is not copied, just the link. \n\nI can recommend having end users test without much explanation up front and sinply observe them trying to accomplish tasks like this. You will see in half a second that some of the flows in the app are uncomfortable.\n\n\n23-12-27 new bug in recurring payment"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Reisverzekering” — Eenvoudig en vlot af te sluiten en overzichtelijk in keuzes!"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Niet leuk” — Overboeken boven de limiet worden niet opgeslagen met de melding dat wordt gestort zodra de limiet is aangepast, iets dat bij een negatief saldo wel gebeurd. Erg irritant!"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Interpolis” — Na lange wachtstanden en teleurstellend antwoord over een kluis toch een heel goed gevoel gekregen over de overige ongevraagde voorstellen om mijn verzekeringen te updaten, dankjewel en het wachten was de moeite waard"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “gratis voor bv's Een zakelijke rekening binnen 5 minuten”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Open a Global Business Account”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Finom Prime-creditcard - Vooraf goedgekeurd vanaf € 500”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “r on inactieve geld vanuit je rekening in een geldmarktfonds”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Rabo ZZP Rekening weer doorgaan”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Bestuurdersaansprakelijkheid”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “ING Zakelijk beleggen - Beleggen”"
+   }
+  ],
+  "ai_share": {},
+  "ai_sov": {}
+ },
+ {
   "run_at": "2026-12-23T19:27:18+00:00",
   "first_run": false,
   "ok": 33,
