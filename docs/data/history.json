@@ -1,5 +1,203 @@
 [
  {
+  "run_at": "2026-12-25T19:11:55+00:00",
+  "first_run": false,
+  "ok": 27,
+  "broken": 7,
+  "newly_broken": [
+   "Bank.nl ZZP|ranking: page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved",
+   "Bank.nl business|ranking: page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved",
+   "Revolut Business|pricing: page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved",
+   "Finom|pricing: page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved",
+   "Rabobank|pricing: page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved",
+   "ING|pricing: page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved"
+  ],
+  "changes": [
+   {
+    "competitor": "GoDutch",
+    "signal": "app_store",
+    "key": false,
+    "type": "rating",
+    "text": "App rating 4.12 → 4.15"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Vertrouwd” — Begrijp dat alles geld kost, maar ik doe het toch graag met de Rabobank"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Service 10+” — zeer betrouwbare hulp en service"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Tijdverspilling” — Hou hiermee op, of hoe kan ik mij hiervoor afmelden"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Alweer… Updaten…” — Wederom die app bijwerken. Ik wordt er gek van. Onzinnig en verplicht! Btw, sinds de update van mijn iphone naar ios26 zijn ineens al mijn eerdere reviews hier verdwenen uit de app-store blijkbaar?! APPLE??!\n\nING: de app is lelijker, onduidelijker en nog steeds werkt Face-id niet! Prima ingesteld op iphone, alleen de bank-app maakt nog steeds (al sinds mei dezelfde melding dat ik face-id opnieuw moet instellen… Wat allang is…\n\n4 dec 2026: Krijg ik op mmijn iphone een melding dat ING gereageerd heeft, klik je dat aan… Kun je urenlang zelf gaan zoeken naar je eigen review (en die reactie…)… Dat is toch waardeloos?!?🧐😒 Kan me niet schelen bij wie zo’n stomme fout ligt, maar dit werkt gewoon voor geen meter. Het is net zoiets als een review aan Google of Apple willen geven; dat kan niet want dat hebben ze dichtgetimmerd.\n\n23-12-2026:\nBetaal me hier scheel voor deze bank, en enige wat ze kunnen is de user interface constant irritant wijzigen zodat je alles weer kan gaan zoeken, maar ook constant “gedwongen updates doorduwen!” \nNu ook, dag voor kerst, 21:30 moet ik inloggen voor mijn bedrijf, werkt die hele kut-app weer eens niet mee! Ook altijd op dit soort momenten van topdrukte en stress!!😡"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Süper” — Süper"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Deze voor je” — Stop met popups die vragen om mijn recensie aub!"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Makkelijk” — Fijn"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Goed” — Gou leuk 😍"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Too many ads and promotional banners” — Is this a serious banking app or an advertising platform? I pay for banking services and expect a clean, professional experience.\n\nPlease give customers an option to permanently disable all promotional banners, ads and product recommendations. I open the app to manage my finances, not to be sold more products."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Reclame, Reclame, Reclame!” — Je kan de app niet openen zonder begroet te worden met reclame!\nIk wil mijn saldo zien en geld overmaken, afschriften bekijken etc. Niet continu geconfronteerd worden met hypotheken, autoverzekeringen etc!\nIk gebruik de app steeds minder en merk dat ik langzaam aan steeds meer gewend begin te raken de website te gebruiken, die heeft een adblocker!"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Tevreden” — Fijne bank! Ook nu we in Frankrijk wonen denken ze mee."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Zeer tevreden” — Klopt, Fijn in gebruik, veel mogelijkheden en zeer overzichtelijk."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Vol met fouten” — Vol met fouten helaas. Tegenwoordig kunnen grote bedrijven geen systemen meer maken die werken."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Ja leuk en gemak” — Leuk en gemak"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "type": "fixed",
+    "text": "Source is working again"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "type": "fixed",
+    "text": "Source is working again"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “De #1 bank voor zzp'ers - Een gratis zakelijke rekening”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Een zakelijk - rekening die gratis voor bv's werkt voor je bv”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke rekening 100% online”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Tekorten in je cashflow ontstaan soms, maar rekeningen gaan door Rood € 500”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Beleg in EUR of USD”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “ZZP rekening vergelijken - Veel”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Huis kopen als starter - Inzicht in je leenbedrag - Snel inzicht in je...”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “£100 pakken en weer doorgaan”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Elektrische bestelbus leasen? - Lease voor ZZP en MKB”"
+   }
+  ],
+  "ai_share": {},
+  "ai_sov": {}
+ },
+ {
   "run_at": "2026-12-24T19:23:18+00:00",
   "first_run": false,
   "ok": 31,
