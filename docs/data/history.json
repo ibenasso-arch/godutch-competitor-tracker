@@ -1,5 +1,171 @@
 [
  {
+  "run_at": "2026-12-26T17:55:24+00:00",
+  "first_run": false,
+  "ok": 33,
+  "broken": 1,
+  "newly_broken": [],
+  "changes": [
+   {
+    "competitor": "Bank.nl ZZP",
+    "signal": "ranking",
+    "type": "fixed",
+    "text": "Source is working again"
+   },
+   {
+    "competitor": "Bank.nl business",
+    "signal": "ranking",
+    "type": "fixed",
+    "text": "Source is working again"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "app_store",
+    "key": false,
+    "type": "rating",
+    "text": "App rating 4.39 → 4.4"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 2★ review: “Spaarrekening openen lastig” — Ik wil een spaarrekening openen en geen rekening-courant waarmee ik zaken ga betalen. Volgens jullie site kan dat maar in de app word je steeds maar gedwongen om die gewone rekening te openen en € 100 te storten. Waardeloos."
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "pricing",
+    "type": "fixed",
+    "text": "Source is working again"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "pricing",
+    "type": "fixed",
+    "text": "Source is working again"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "pricing",
+    "type": "fixed",
+    "text": "Source is working again"
+   },
+   {
+    "competitor": "ING",
+    "signal": "pricing",
+    "type": "fixed",
+    "text": "Source is working again"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 2★ review: “Negatief bedrag in beeld” — Bij overboeking blijft het negatief bedrag even zichtbaar terwijl de boeking al is gedaan. \nDat lijkt me niet juist en was eerder niet zo."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Deposito” — Jammer dat de ing bank niet aanbied om je spaargeld op n deposito rekening over te zetten Alleen met nieuw geld de ABN bank doet dat wel😂"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Top” — Top"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Ontvang dagelijks”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Open je tweede bankrekening”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Ontdek de voordelen van Knab - Zakelijk en privé in één app”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “en privé in één app”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Knab bankrekening openen - Nu met gratis privérekening”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “De beste online rekeningen”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke betaalrekening - Zakelijke rekening 100% online”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Finom zakelijke creditcard 1% cashback op je eerste transactie”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Account for Small Businesses - Business Account for SMEs”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Bedrijfsaansprakelijkheid zzp”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Voor starters jouw doorstromers - Ontdek mogelijkheden”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Inventaris-goederenverzekering - Inventarisverzekering zzp”"
+   }
+  ],
+  "ai_share": {},
+  "ai_sov": {}
+ },
+ {
   "run_at": "2026-12-25T19:11:55+00:00",
   "first_run": false,
   "ok": 27,
