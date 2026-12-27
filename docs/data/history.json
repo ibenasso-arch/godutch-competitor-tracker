@@ -1,5 +1,149 @@
 [
  {
+  "run_at": "2026-12-27T18:21:13+00:00",
+  "first_run": false,
+  "ok": 33,
+  "broken": 1,
+  "newly_broken": [],
+  "changes": [
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Jaarlijkse rente”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": true,
+    "type": "offer",
+    "text": "New offer: “Rente verhoogd naar 5% gedurende de eerste 2 maanden.”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “5% voor 2 maanden, daarna de jaarlijkse rente van 2,75%”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": true,
+    "type": "offer",
+    "text": "Offer removed: “Tarief verhoogd naar 5% gedurende de eerste 2 maanden.”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “5% voor 2 maanden, daarna het jaarlijkse tarief van 2,75%”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 2★ review: “Uit kering van wat ik heb gespaard” — Vreselijk dat er zoveel er van afgetrokken wordt van wat ik heb gespaard dit vind ik heel erg jullie weten wel mij te sturen dat ik te veel aan boodschappen en de rest uit geef dat weten jullie wel te versturen"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Ik ben heel blij behalve on het foot dat ik bijna geen geld heb” — Nou ik vind het jammer dat ik geen geld heb maar het is echt een fijne app ik ben blij dat het bestaat"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 3★ review: “Kan beter” — Ik mis het totaalbedrag van de rekeningen bij elkaar opgeteld en bij meldingen hoeveel saldo er na een af- en bijschrijving nog op de betaalrekening staat. Kan dit toegevoegd worden?\nVerder goede app."
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Icons” — Hallo! De recente UI veranderingen in de app zijn erg fijn, alles ziet er beter uit! \nZouden er wel meer piggybank icons kunnen komen? en kan de piggy bank icon van de motor wat mooier worden gemaakt? zodat hij meer op een motor lijkt en van een afstand nog steeds herkenbaar is? \nKan er ook een grafiek komen waarin je je networth kan zien? dat je alles wat je bij rabobank aan geld hebt staan kan zien in een grafiek. :)\nIk hoop heel erg dat deze dingen zouden kunnen! goed bezig \n\n:D"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Beste zakelijke alternatief - Rekening voor elk bedrijf - Bespa...”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “rekering in 5 min”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Qonto: rekening voor zzp'ers - Qonto - simpel en snel”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Ultra-beloond: de zakelijke premium kaart”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Startup Business Financing - For Small Big Businesses”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “International SEPA - Unlimited Cashback SEPA”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Nederlandse IBAN - Probeer Finom gratis”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Unlimited Cashback Transfers - Unlimited...”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Gericht op liquiditeit en stabiliteit Beleg je bedrijfskapitaal”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Inventaris-goederenverzekering”"
+   }
+  ],
+  "ai_share": {},
+  "ai_sov": {}
+ },
+ {
   "run_at": "2026-12-26T17:55:24+00:00",
   "first_run": false,
   "ok": 33,
