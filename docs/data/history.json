@@ -1,5 +1,198 @@
 [
  {
+  "run_at": "2026-12-28T23:12:11+00:00",
+  "first_run": false,
+  "ok": 27,
+  "broken": 7,
+  "newly_broken": [
+   "Bank.nl ZZP|ranking: page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved",
+   "Bank.nl business|ranking: page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved",
+   "Revolut Business|pricing: page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved",
+   "Finom|pricing: page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved",
+   "Rabobank|pricing: page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved",
+   "ING|pricing: page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved"
+  ],
+  "changes": [
+   {
+    "competitor": "GoDutch",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “3.10% return with Treasury”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “2.84% return with Treasury”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "support",
+    "key": false,
+    "type": "fact",
+    "text": "Watched fact gone: “Fijne feestdagen namens het hele Knab-team!Wij staan voor je klaarVind het antwoord op de meestgestelde vragenChat met een Service Expert op maandag t/m zaterdag van 9.00 tot 17.00Bel met een Service Expert op maandag t/m vrijdag van 9.00 tot 15.00Wat is je vraag?De meeste klanten wilden weten...Hoe neem ik contact op met de Knab Fraudehelpdesk?”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": true,
+    "type": "offer",
+    "text": "New offer: “Tarief verhoogd naar 5% gedurende de eerste 2 maanden.”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “5% voor 2 maanden, daarna het jaarlijkse tarief van 2,75%”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “Jaarlijkse rente”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": true,
+    "type": "offer",
+    "text": "Offer removed: “Rente verhoogd naar 5% gedurende de eerste 2 maanden.”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “5% voor 2 maanden, daarna de jaarlijkse rente van 2,75%”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Toppie” — Handige app"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Overstapservice” — Snap helemaal niets meer wat er nu wel en niet geregeld is door jullie. Digitale aanvraag lukt niet, meerdere keren telefonisch contact gehad, aanvraag is gedaan door medewerker, nu weer bericht dat er niet is ondertekend!\nWeet het niet meer."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Roof” — Ing Roofbank: 12,9% nemen, 1% geven."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 2★ review: “Eenzijdig” — We verhogen de boeterente, maar niet de spaarrente\nWe verhogen de hypotheekrente maar niet de spaarrente"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Beste bankrekening app” — Ik hou van deze app"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 3★ review: “Prima” — Gewoon prima, nieuwe versie met totaal saldo bovenaan waar je niets mee kan beetje onzin."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 4★ review: “Tsja……” — Ik vind de betaal-app prima voor hetgeen IK hem nodig heb. Soms duizelt het mij (85 jaar!!) HOEVEEL nieuwe MOGELIJKHEDEN jullie telkens aanbieden, omdat ik ze niet allemaal begrijp én omdat ik me dan toch steeds afvraag ; MOET ik hier iets mee OF NIET?????"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 3★ review: “Handig en veilig, maar opnieuw activeren erg moeilijk” — Opnieuw Activeren\nAl jaren een tevreden gebruiker, maar….Ik heb een nieuwe iPad en probeer de bank-app met mijn iphone-app te activeren. Alles gaat goed. Het verifiëren van mijn paspoort duurt tot … Dan komt eerder een melding dat ik er te lang over heb gedaan en het helemaal opnieuw moet doen. Veiligheid is belangrijk, maar als ik alles goed doe, moet ING beter werken dan dit.\n\nHardstikke handig en veilig. Ik kijk er dagelijks even op. Ook als ik net ergens betaald heb kan ik dat met de app meteen controleren. \n\nWens: ik zou graag op de app een nummertje zien als er een bericht is. Bv. als er een aankondiging is dat er een incasso in aantocht is."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Works perfectly” — Best banking app I’ve ever used and even better that it has an English version."
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Gratis voor freelancers - Bankrekening voor zzp'ers”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Issue cards from your phone Open a bunq Business Account in 5 minutes”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “D €250 voor bv's”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Instant SEPA-overboekingen - Stuur geld met één klik”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “€0-rekening voor zzp'ers - Zakelijke rekening vanaf €0”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Open je online bankrekening - Online rekening voor bedrijven”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Business account from €0 - €0 Account for Freelancers”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Open gratis account - Solo Succes met Finom”"
+   }
+  ],
+  "ai_share": {},
+  "ai_sov": {}
+ },
+ {
   "run_at": "2026-12-27T18:21:13+00:00",
   "first_run": false,
   "ok": 33,
