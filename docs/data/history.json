@@ -1,5 +1,220 @@
 [
  {
+  "run_at": "2026-12-29T20:37:22+00:00",
+  "first_run": false,
+  "ok": 33,
+  "broken": 1,
+  "newly_broken": [],
+  "changes": [
+   {
+    "competitor": "GoDutch",
+    "signal": "pricing",
+    "key": true,
+    "type": "price",
+    "text": "Price removed from page: €0.25"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "pricing",
+    "key": true,
+    "type": "price",
+    "text": "Price removed from page: €0.50"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "pricing",
+    "key": true,
+    "type": "price",
+    "text": "Price removed from page: €1.00"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "pricing",
+    "key": true,
+    "type": "price",
+    "text": "Price removed from page: €2.50"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "pricing",
+    "key": true,
+    "type": "price",
+    "text": "Price removed from page: €5.00"
+   },
+   {
+    "competitor": "Bank.nl ZZP",
+    "signal": "ranking",
+    "type": "fixed",
+    "text": "Source is working again"
+   },
+   {
+    "competitor": "Bank.nl business",
+    "signal": "ranking",
+    "type": "fixed",
+    "text": "Source is working again"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Opgelicht” — Ik was opgelicht en heb netjes via bunq me geld en al terug gekregen via abn amro sta je er alleen voor"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Bunq” — Super goede kwaliteit"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "app_store",
+    "key": false,
+    "type": "release",
+    "text": "New app version 20261224.0 → 20261228.0"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "pricing",
+    "type": "fixed",
+    "text": "Source is working again"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "pricing",
+    "type": "fixed",
+    "text": "Source is working again"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "pricing",
+    "type": "fixed",
+    "text": "Source is working again"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 4★ review: “Rabo bank” — Ik vind het een hele chille app dat heel handig is voor beleggers zoals ik"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Belachelijke verborgen  kosten die rabobank betekend” — Verborgen kosten"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 2★ review: “Belachelijk lage spaarrente” — Ik ben al tientallen jaren klant van Rabobank maar erger me steeds meer aan hún winstbejag met afnemende service. Daarom besloten om de afname van diensten af te bouwen en te verplaatsen."
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Veranderingen” — Waardeloos die veranderingen iedere keer. Maak een keuze en laat dit zo."
+   },
+   {
+    "competitor": "ING",
+    "signal": "pricing",
+    "type": "fixed",
+    "text": "Source is working again"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 2★ review: “Slecht redesign” — Van 4 naar nog maar 2. Hoe meer ik de vernieuwde versie gebruik hoe meer ik mij stoor aan het slechte futloze nieuwe design. Kan de vorige designer terugkomen? Typografisch is het all over the place,, de leesbaarheid en overzichtelijkheid door alles op wit te zitten is sterk verminderd. Oranje op wit is heel vervelend om te lezen en waarom overal icoontjes voor? En dan nog maar niet te beginnen over al die reclame.... ik vind het echt heel erg jammer!"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 4★ review: “ING” — Ik vind het een handige app. Ik zou alleen graag gratis een extra spaarrekening willen kunnen aanmaken!"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Oneerlijke tarieven” — Geen ecb conforme rente, daarom spaar en beleg ik elders. Hoge bijdrage rekening. Ai, sluiten kantoren, achteruitgang service (klantenservice) levert ook nog tariefverhoging op terwijl je een verlaging verwacht.\nBinnenkort stap ik helemaal over"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Mijn pakket/mijn passen” — De knoppen mijn pakket en mijn passen op het overzichtscherm, wil ik graag weg hebben. Je moet een mogelijkheid krijgen om dit uit te zetten. Met de nieuwe update zijn de knoppen nog groter geworden. Je hebt deze knoppen toch niet dagelijks nodig???????? Het overzicht is nu nog slechter dan in de vorige versie van de app. Schiet eens op met een aanpassing. Doe eens iets met de recensies!!!!!!"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “GoDutch: Zakelijke rekening - Snel, vriendelijk én makkelijk”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Spreid je geld, blijf veilig”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Bv's ontvangen tijdelijk €250”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Knab Boekhoudpakket - Volledig geautomatiseerd”"
+   },
+   {
+    "competitor": "Revolut Business",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Zakelijke spaarrentes - Dagelijks Sparen - Bedrijfsspaarrekeningen”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Unlimited Cashback SEPA - 5% p.a. for 5 months”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “geur thing Benieuwd wat een zakelijke financiering kost?”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Bedrijfsrekening openen? - Boost je start: €150 cashback”"
+   }
+  ],
+  "ai_share": {},
+  "ai_sov": {}
+ },
+ {
   "run_at": "2026-12-28T23:12:11+00:00",
   "first_run": false,
   "ok": 27,
