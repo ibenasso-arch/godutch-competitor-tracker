@@ -1,5 +1,163 @@
 [
  {
+  "run_at": "2026-12-30T23:34:28+00:00",
+  "first_run": false,
+  "ok": 33,
+  "broken": 1,
+  "newly_broken": [],
+  "changes": [
+   {
+    "competitor": "GoDutch",
+    "signal": "app_store",
+    "key": false,
+    "type": "release",
+    "text": "New app version 3.0.22 → 3.0.23"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "app_store",
+    "key": false,
+    "type": "release",
+    "text": "New app version 33.1.0 → 33.2.0"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Jaarlijkse rente”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": true,
+    "type": "offer",
+    "text": "New offer: “Rente verhoogd naar 5% gedurende de eerste 2 maanden.”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “5% voor 2 maanden, daarna de jaarlijkse rente van 2,75%”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": true,
+    "type": "offer",
+    "text": "Offer removed: “Tarief verhoogd naar 5% gedurende de eerste 2 maanden.”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo_removed",
+    "text": "Removed text: “5% voor 2 maanden, daarna het jaarlijkse tarief van 2,75%”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Uitstekende app🔥” — Bankrekening iets minder uitstekend. Geen zware pas..😢"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Blijft vervelend als men maar blijft vragen naar een recensie. Vooral als je zegt ‘nu even niet’” — Het is erg vervelend dat je geen cursor ziet als je de betaalreferentie moet intoetsen. Ook zou het fijn zijn als er een X staat om de tekst in het vak in èèn keer kunt wissen"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “App meldingen niet zichtbaar” — Wanneer je meldingen geheim houdt worden deze na ontgrendelen van de telefoon niet getoond."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Vlot” — Ik kan alles zeer vlot regelen. Er zijn nauwelijks storingen."
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Waarom zo ingewikkeld” — Onbetrouwbaar internet en dreigingen"
+   },
+   {
+    "competitor": "ING",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 3★ review: “Voortgang is geen vooruitgang” — Waarom is \"mijn pakket\" de meest belangrijke informatie in de app? I don't give a.. Waarom steeds meer reclame? Kom op, het is een bankapp waarvoor ik (steeds meer) betaal. Ik wil geen reclame. Alleen meer rente, maar daar moet je niet voor bij ING zijn."
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “GoDutch: Holding rekening - IBAN en kaart binnen 1 dag”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Meldingen bij elke betaling Geen gedoe met bonnen”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Ultra Card voor ondernemers Ont Fast Track en | Schiphol”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “FINOM Some pay 2%”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Open een bedrijfsrekening - Handelen in opkomende markten”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Business Account for - 5% p.a. for 5 months”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “€100 pakken en weer doorgaan”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Pensioenbeleggen ondernemers”"
+   }
+  ],
+  "ai_share": {},
+  "ai_sov": {}
+ },
+ {
   "run_at": "2026-12-29T20:37:22+00:00",
   "first_run": false,
   "ok": 33,
