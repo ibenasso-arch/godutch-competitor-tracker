@@ -1,5 +1,184 @@
 [
  {
+  "run_at": "2026-12-31T20:24:42+00:00",
+  "first_run": false,
+  "ok": 27,
+  "broken": 7,
+  "newly_broken": [
+   "Bank.nl ZZP|ranking: page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved",
+   "Bank.nl business|ranking: page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved",
+   "Revolut Business|pricing: page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved",
+   "Finom|pricing: page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved",
+   "Rabobank|pricing: page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved",
+   "ING|pricing: page almost empty (46 characters: “Wacht terwijl de aanvraag wordt gecontroleerd…”), likely blocked or moved"
+  ],
+  "changes": [
+   {
+    "competitor": "bunq",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Nasir” — Abdow"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "app_store",
+    "key": false,
+    "type": "release",
+    "text": "New app version 20261228.0 → 20261230.1"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Krijg 4,17% Rendement per jaar - Geen gedoe, wel groei”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “ondernemer slim te”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Krijg 4,17% per jaar - De”"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “binnen 5 min live.”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “minuten.”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Spaarrekening met hoge rente”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Eerste uitbetaling in 7 dagen - Verdien tot 3,36% spaarrente”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Spaarrekening met hoge rente - Verdien tot 3,36% spaarrente”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Spaarrekening met hoge rente”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Spaarrekening met hoge rente”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Belgisch IBAN in 5 minuten - Krijg snel je Belgische IBAN”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Voor groeiende bedrijven”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Dé bank voor zzp'ers - Tijdelijk 6 maanden gratis”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Voor MKB's en freelancers - 750.000 tevreden klanten”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Facturen beheren zonder gedoe - Razendsnel factureren”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “De beste online rekeningen - Persoonlijk support 24/7”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Digitale kaarten voor MKB's - Onbeperkt kaarten aanvragen”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Koppel alle bankrekeningen - Eenvoudig en transparant”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Finom: Business Account - Instant Business Account”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Bereken wat je kunt lenen”"
+   },
+   {
+    "competitor": "ING",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Verzeker je bedrijfsgoederen - Inventarisverzekering zzp”"
+   }
+  ],
+  "ai_share": {},
+  "ai_sov": {}
+ },
+ {
   "run_at": "2026-12-30T23:34:28+00:00",
   "first_run": false,
   "ok": 33,
