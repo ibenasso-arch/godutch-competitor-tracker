@@ -1,5 +1,268 @@
 [
  {
+  "run_at": "2027-01-01T20:40:31+00:00",
+  "first_run": false,
+  "ok": 27,
+  "broken": 7,
+  "newly_broken": [],
+  "changes": [
+   {
+    "competitor": "bunq",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Файний банк” — Файно, кльово, кольорово"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Gewoon goed” — Makkelijke en duidelijke app\nMet duidelijke uitleg via de chat bot"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Erg omslachtig” — 2 uur bezig en nog is het mij niet allemaal duidelijk \n\nBaal ervan dat ik hier een rekening heb geopend, leek makkelijk maar is heel omslachtig en onduidelijk"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Rente drempel peildata etc” — Onduidelijke / ingewikkelde berekening rente mbv een peildatum en drempel. En niet helder wat nu uiteindelijk die drempel is. Uiteindelijk ontvang je gewoon minder rente en lijkt het allemaal 3.3% te zijn zoals Bunq het voorspiegelt"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": true,
+    "type": "price",
+    "text": "New price on page: €100"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": true,
+    "type": "price",
+    "text": "Price removed from page: €250"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": true,
+    "type": "offer",
+    "text": "New offer: “6 maanden gratis en € 100 cadeau*”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": true,
+    "type": "offer",
+    "text": "New offer: “Tijdelijke actie: ontvang € 100 cadeau*”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "pricing",
+    "key": false,
+    "type": "promo",
+    "text": "New text: “Actievoorwaarden € 100”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "homepage",
+    "key": true,
+    "type": "price",
+    "text": "New price on page: €100"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "homepage",
+    "key": true,
+    "type": "price",
+    "text": "Price removed from page: €250"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "homepage",
+    "key": true,
+    "type": "onboarding",
+    "text": "New onboarding promise: “Open je zakelijke rekening in 5 minuten. Minder administratie, méér ondernemen. Da’s knab.”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "homepage",
+    "key": true,
+    "type": "onboarding",
+    "text": "Onboarding promise removed: “Open je zakelijke rekening in 5 minuten. Minder administratie, méér ondernemen. Da's knab.”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "homepage",
+    "key": true,
+    "type": "offer",
+    "text": "New offer: “Tijdelijke actie: ontvang € 100*”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "homepage",
+    "key": true,
+    "type": "offer",
+    "text": "New offer: “Als je nu een zakelijke rekening opent, ontvang je 100 euro. En de eerste 6 maanden zijn gratis! Da’s een lekker begin.”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "homepage",
+    "key": true,
+    "type": "offer",
+    "text": "Offer removed: “Steeds meer ondernemers starten met een bv. Als je nu een zakelijke rekening opent, ontvang je 250 euro. En de eerste 6 maanden zijn gratis! Da's een lekker begin.”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Waardeloze app vol met storingen” — 2e storing in 2 weken tijd waardoor ik mijn zakelijke diensten niet kan uitvoeren. Dankjewel knab!!!!!!!"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Vaak storing” — Ik heb vaak storingen ervaren vaak ook niet kunnen pinnen en niet kunnen betalen en kunnen overboeken dus mijn geld zit daar dan voor niks"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “HEEL GOEDE APP👍😁” — Ik vind het een fijne app want de medewerkers kunnen je vaak goed helpen bij jouw problemen"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Waardeloos na update” — Tot op heden een goede app, na de laatste update een drama. Alle gegevens weg. Alsof ik de app voor de 1e x geïnstalleerd heb. Moet mij opnieuw identificeren en alle andere gegevens opgeven.Alles moet opnieuw. Nee,ik heb geen andere telefoon of de app geen 4 mnd gebruikt."
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 2★ review: “Prima” — De app is mooi maar heeft redelijk veel mankementen. Zo valt face-id regelmatig uit. Als je snel even iets wil overboeken dan tik je vaak verkeerd omdat het scherm verspringt. En toekomstige betalingen cancelen werkt soms niet, de betaling wordt dus soms wel uitgevoerd ook al heb je een paar dagen van tevoren de betaling geannuleerd. Daarnaast vind ik de prominente plaats van ‘favorieten’ hinderlijk."
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": true,
+    "type": "complaint",
+    "text": "New 1★ review: “Onbeschikbaar” — Niet stabiel"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "app_store",
+    "key": false,
+    "type": "review",
+    "text": "New 5★ review: “Nvt” — Goede uitleg betreffende the Rabo app"
+   },
+   {
+    "competitor": "GoDutch",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “4,”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Open bunq Business Account - Open...”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Een zakel Zakelijke rekening in 5 min”"
+   },
+   {
+    "competitor": "bunq",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Eerste uitbetaling in 7 dagen - Spaarrekening met hoge rente”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Knab privérekening openen - Gratis privérekening openen”"
+   },
+   {
+    "competitor": "Knab",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Compleet bankpakket - Privé 12 maanden gratis - In 5 minuten...”"
+   },
+   {
+    "competitor": "Qonto",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Virtuele kaarten zonder kosten - Onbeperkt kaarten aanvragen”"
+   },
+   {
+    "competitor": "Finom",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “met roodstand”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Bedrijfsaansprakelijkheid”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “CAR verzekering”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Hypotheek voor zzp'ers - Wij kijken wat er wél kan”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Aansprakelijkheid zzp'ers”"
+   },
+   {
+    "competitor": "Rabobank",
+    "signal": "ads",
+    "key": true,
+    "type": "ad",
+    "text": "New ad: “Tot 100% van de aanschafwaarde - Leasen vanaf €5.000”"
+   }
+  ],
+  "ai_share": {},
+  "ai_sov": {}
+ },
+ {
   "run_at": "2026-12-31T20:24:42+00:00",
   "first_run": false,
   "ok": 27,
